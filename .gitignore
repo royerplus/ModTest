@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Build & Release outputs
+dist/
+*.tsbuildinfo
+
+# Local caches & agent metadata
+.cache/
+.agents/
+
+# Python artifacts
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# OS / Editor
+.DS_Store
+Thumbs.db

@@ -1,0 +1,34 @@
+{
+  "name": "shattered-pixel-dungeon-bedrock",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "assets": "bun tools/asset-pipeline/build_all.ts",
+    "build": "sh -c 'set -e; for cfg in packages/*/tsconfig.json; do [ -f \"$cfg\" ] && tsc --noEmit -p \"$cfg\"; done; if [ -f packages/bedrock-adapter/src/main.ts ]; then esbuild packages/bedrock-adapter/src/main.ts --bundle --format=esm --platform=neutral --main-fields=module,main --target=es2022 --external:@minecraft/server --external:@minecraft/server-ui --external:@minecraft/server-graphics --outfile=packs/behavior_pack/scripts/main.js; fi'",
+    "test:unit": "sh -c 'set -e; dirs=\"\"; for d in packages/*/tests; do [ -d \"$d\" ] && dirs=\"$dirs $d\"; done; if [ -z \"$dirs\" ]; then echo \"No unit test directories found under packages/*/tests\" >&2; exit 1; fi; exec bun test $dirs'",
+    "test:e2e": "bun test tests/e2e",
+    "validate": "bun tools/validate-pack.ts",
+    "pack": "bun tools/package-addon.ts"
+  },
+  "devDependencies": {
+    "@minecraft/server": "2.11.0",
+    "@minecraft/server-graphics": "1.0.0",
+    "@minecraft/server-ui": "2.3.0",
+    "@types/bun": "^1.4.5",
+    "@types/node": "^22.20.7",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "esbuild": "0.28.2",
+    "ffmpeg-static": "5.3.0",
+    "typescript": "^5.9.3"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "ffmpeg-static@5.3.0": true
+  }
+}
