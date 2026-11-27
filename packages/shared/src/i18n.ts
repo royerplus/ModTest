@@ -51,7 +51,7 @@ export function getAvailableLocales(): readonly LocaleCode[] {
 }
 
 export function getLocaleDisplayName(locale: LocaleCode): string {
-  return LOCALE_NATIVE_NAMES[locale] ?? locale;
+  return isLocaleCode(locale) ? LOCALE_NATIVE_NAMES[locale] : String(locale);
 }
 
 export function getLocaleStats(): typeof LOCALE_STATS {
@@ -73,23 +73,42 @@ export function setLocale(locale: LocaleCode): LocaleCode {
 function formatThousands(intValue: number, locale: LocaleCode): string {
   const negative = intValue < 0;
   const digits = Math.abs(Math.trunc(intValue)).toString();
+  if (digits.includes('e') || digits.includes('E')) {
+    return negative ? `-${digits}` : digits;
+  }
   const sep = locale === 'en' ? ',' : locale === 'fr' ? ' ' : '.';
   const grouped = digits.replace(/\B(?=(\d{3})+(?!\d))/g, sep);
   return negative ? `-${grouped}` : grouped;
 }
 
-function formatFloat(numValue: number, precision: number | undefined, grouping: boolean, locale: LocaleCode): string {
-  const fixed = numValue.toFixed(precision ?? 6);
+function formatFloat(
+  numValue: number,
+  precision: number | undefined,
+  grouping: boolean,
+  locale: LocaleCode,
+): string {
+  const rawPrecision = precision ?? 6;
+  const clampedPrecision = Number.isFinite(rawPrecision)
+    ? Math.max(0, Math.min(100, Math.trunc(rawPrecision)))
+    : rawPrecision > 0
+      ? 100
+      : 0;
+  const fixedRaw = numValue.toFixed(clampedPrecision);
+  const fixed = /^-0(?:\.0+)?$/.test(fixedRaw) ? fixedRaw.slice(1) : fixedRaw;
   if (!grouping) {
+    return fixed;
+  }
+  if (fixed.includes('e') || fixed.includes('E')) {
     return fixed;
   }
   const [intPart = '0', fracPart] = fixed.split('.');
   const negative = intPart.startsWith('-');
   const absDigits = negative ? intPart.slice(1) : intPart;
-  const sep = locale === 'en' ? ',' : locale === 'fr' ? ' ' : '.';
-  const grouped = absDigits.replace(/\B(?=(\d{3})+(?!\d))/g, sep);
+  const groupSep = locale === 'en' ? ',' : locale === 'fr' ? ' ' : '.';
+  const decSep = locale === 'en' ? '.' : ',';
+  const grouped = absDigits.replace(/\B(?=(\d{3})+(?!\d))/g, groupSep);
   const signed = negative ? `-${grouped}` : grouped;
-  return fracPart !== undefined ? `${signed}.${fracPart}` : signed;
+  return fracPart !== undefined ? `${signed}${decSep}${fracPart}` : signed;
 }
 
 const PRINTF_SPECIFIER_RE = /%(?:%|(?:(\d+)\$)?(,)?(?:\.(\d+))?([sdfSDF]))/g;
@@ -136,6 +155,9 @@ export function formatPrintf(
         return spec === 'S' ? text.toUpperCase() : text;
       }
 
+      if (typeof rawArg === 'string' && rawArg.trim() === '') {
+        return rawArg;
+      }
       const numVal = typeof rawArg === 'number' ? rawArg : Number(rawArg);
       if (!Number.isFinite(numVal)) {
         return String(rawArg);
@@ -239,7 +261,8 @@ export function capitalize(str: string, locale: LocaleCode = activeLocale): stri
   if (str.length === 0) {
     return str;
   }
-  return str.slice(0, 1).toLocaleUpperCase(locale) + str.slice(1);
+  const effectiveLocale = isLocaleCode(locale) ? locale : DEFAULT_LOCALE;
+  return str.slice(0, 1).toLocaleUpperCase(effectiveLocale) + str.slice(1);
 }
 
 /**
@@ -252,7 +275,8 @@ export function titleCase(str: string, locale: LocaleCode = activeLocale): strin
   if (str.length === 0) {
     return str;
   }
-  if (locale === 'en') {
+  const effectiveLocale = isLocaleCode(locale) ? locale : DEFAULT_LOCALE;
+  if (effectiveLocale === 'en') {
     const parts = str.split(/(?<=\s)/);
     let out = '';
     for (const word of parts) {
@@ -265,12 +289,12 @@ export function titleCase(str: string, locale: LocaleCode = activeLocale): strin
     }
     return capitalize(out, 'en');
   }
-  return capitalize(str, locale);
+  return capitalize(str, effectiveLocale);
 }
 
-/** Strips upstream SPD `_emphasis_` markers while keeping the enclosed text intact. */
+/** Strips upstream SPD `_emphasis_` (and double-underscore `__emphasis__`) markers while keeping enclosed text intact. */
 export function stripEmphasis(str: string): string {
-  return str.replace(/_([^_]+)_/g, '$1');
+  return str.replace(/__([^_]+)__/g, '$1').replace(/_([^_]+)_/g, '$1');
 }
 
 /** Creates an isolated, hot-swappable localization instance with independent locale state. */

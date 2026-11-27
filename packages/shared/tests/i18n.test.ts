@@ -179,9 +179,12 @@ describe('i18n bundles, hot-swapping & formatting', () => {
     expect(t('mod.lang.current', { lang: '100%solid' }, 'en')).toBe('Current language: 100%solid');
 
     // Upstream printf key called with Record params (as in DomainEvent log)
-    const msg = t('actors.mobs.mob.died', { name: 'rat' }, 'en');
-    expect(msg).not.toContain('%s');
-    expect(msg.toLowerCase()).toContain('rat');
+    expect(t('actors.char.defeat', { name: 'rat' }, 'en')).toBe('you defeated rat.');
+    expect(t('actors.char.defeat', { name: 'rata' }, 'es')).toBe('has vencido a rata.');
+    // Upstream offscreen death key takes no placeholders
+    expect(t('actors.mobs.mob.died', undefined, 'en')).toBe(
+      'You hear something die in the distance.',
+    );
   });
 
   test('capitalize, titleCase, and stripEmphasis match Messages.java behavior', () => {
@@ -194,5 +197,53 @@ describe('i18n bundles, hot-swapping & formatting', () => {
     expect(stripEmphasis('Developed by: _Evan Debenham_ and _Watabou_')).toBe(
       'Developed by: Evan Debenham and Watabou',
     );
+  });
+
+  test('hardens getLocaleDisplayName, formatPrintf float/numeric edge cases, and stripEmphasis double underscores', () => {
+    // getLocaleDisplayName prototype safety
+    for (const key of ['toString', 'constructor', '__proto__', 'hasOwnProperty', 'de']) {
+      const display = getLocaleDisplayName(key as LocaleCode);
+      expect(typeof display).toBe('string');
+      expect(display).toBe(key);
+    }
+
+    // Float precision > 100 clamps safely to 100 without throwing RangeError
+    expect(() => formatPrintf('%.101f', [1.5], 'en')).not.toThrow();
+    expect(formatPrintf('%.101f', [1.5], 'en')).toBe(`1.5${'0'.repeat(99)}`);
+    expect(() => formatPrintf('%.999999f', [2.25], 'en')).not.toThrow();
+    expect(formatPrintf('%.999999f', [2.25], 'en')).toBe(`2.25${'0'.repeat(98)}`);
+
+    // Negative zero normalized after rounding
+    expect(formatPrintf('%.0f', [-0.4], 'en')).toBe('0');
+    expect(formatPrintf('%.2f', [-0.001], 'en')).toBe('0.00');
+    expect(formatPrintf('%,.2f', [-0.001], 'es')).toBe('0,00');
+    expect(formatPrintf('%.2f', [-0.01], 'en')).toBe('-0.01');
+
+    // Grouped floats avoid double-dot collision in es/pt while non-grouped %.Nf keeps '.'
+    expect(formatPrintf('%,.2f', [1234567.89], 'es')).toBe('1.234.567,89');
+    expect(formatPrintf('%,.2f', [1234567.89], 'pt')).toBe('1.234.567,89');
+    expect(formatPrintf('%,.2f', [1234567.89], 'fr')).toBe('1 234 567,89');
+    expect(formatPrintf('%,.2f', [1234567.89], 'en')).toBe('1,234,567.89');
+    expect(formatPrintf('%,.2f', [-1234567.89], 'es')).toBe('-1.234.567,89');
+    expect(formatPrintf('%.2f', [3.14159], 'es')).toBe('3.14');
+
+    // Empty and whitespace-only strings are NOT coerced to 0 for numeric specifiers
+    expect(formatPrintf('%d', [''], 'en')).toBe('');
+    expect(formatPrintf('%d', ['   '], 'en')).toBe('   ');
+    expect(formatPrintf('%,d', [''], 'es')).toBe('');
+    expect(formatPrintf('%.2f', [''], 'en')).toBe('');
+    expect(formatPrintf('%.2f', [' \t '], 'en')).toBe(' \t ');
+    expect(formatPrintf('%d', ['42'], 'en')).toBe('42');
+    expect(formatPrintf('%.2f', [' 3.5 '], 'en')).toBe('3.50');
+
+    // stripEmphasis strips __...__ double-underscore wrappers while preserving existing cases
+    const frAggressiveBarrier = t('actors.hero.talent.aggressive_barrier.meta_desc', undefined, 'fr');
+    const strippedFr = stripEmphasis(frAggressiveBarrier);
+    expect(strippedFr.startsWith('Si ce talent est acquis par un autre héros')).toBe(true);
+    expect(strippedFr).not.toContain('_');
+    expect(stripEmphasis('_one_ and _two_')).toBe('one and two');
+    expect(stripEmphasis('_a__b_')).toBe('ab');
+    expect(stripEmphasis('_lonely')).toBe('_lonely');
+    expect(stripEmphasis('lonely_')).toBe('lonely_');
   });
 });

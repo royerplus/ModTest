@@ -59,7 +59,7 @@ describe('Canonical ID registries', () => {
   });
 
   test('SOUND_IDS (70) matches all 67 real upstream .mp3 SFX + 3 UI SFX 1-to-1', () => {
-    const upstreamVals = Object.values(UPSTREAM_SOUND_IDS);
+    const upstreamVals: readonly string[] = Object.values(UPSTREAM_SOUND_IDS);
     const uiVals = Object.values(UI_SOUND_IDS);
     const allVals = Object.values(SOUND_IDS);
 
@@ -83,7 +83,7 @@ describe('Canonical ID registries', () => {
   });
 
   test('MUSIC_IDS (31) matches all 31 real upstream .ogg tracks 1-to-1 with 8 Phase 1 tracks', () => {
-    const allMusic = Object.values(MUSIC_IDS);
+    const allMusic: readonly string[] = Object.values(MUSIC_IDS);
     const phase1Music = Object.values(PHASE1_MUSIC_IDS);
     expect(allMusic.length).toBe(31);
     expect(new Set(allMusic).size).toBe(31);

@@ -59,10 +59,30 @@ describe('tileToWorldCenter, tileToWorldBounds & worldToTile', () => {
     expect(worldToTile(arenaA, { x: 253.999, y: 100, z: 253.999 })).toEqual({ x: -2, y: -2 });
   });
 
-  test('worldToTile normalizes -0 to +0', () => {
+  test('worldToTile, tileToWorldCenter, and tileToWorldBounds normalize -0 to +0', () => {
     const pos = worldToTile({ x: 0, y: 100, z: 0 }, { x: -0, y: 100, z: -0 });
     expect(Object.is(pos.x, 0)).toBe(true);
     expect(Object.is(pos.y, 0)).toBe(true);
+
+    const negZeroOrigin: Vec3 = { x: -0, y: -0, z: -0 };
+    const center = tileToWorldCenter(negZeroOrigin, 0, 0);
+    expect(Object.is(center.x, 1)).toBe(true);
+    expect(Object.is(center.y, 0)).toBe(true);
+    expect(Object.is(center.z, 1)).toBe(true);
+
+    const bounds = tileToWorldBounds(negZeroOrigin, 0, 0);
+    expect(Object.is(bounds.min.x, 0)).toBe(true);
+    expect(Object.is(bounds.min.y, 0)).toBe(true);
+    expect(Object.is(bounds.min.z, 0)).toBe(true);
+    expect(Object.is(bounds.max.x, 2)).toBe(true);
+    expect(Object.is(bounds.max.y, 4)).toBe(true);
+    expect(Object.is(bounds.max.z, 2)).toBe(true);
+
+    const cancelOrigin: Vec3 = { x: -2, y: -4, z: -2 };
+    const cancelBounds = tileToWorldBounds(cancelOrigin, 0, 0);
+    expect(Object.is(cancelBounds.max.x, 0)).toBe(true);
+    expect(Object.is(cancelBounds.max.y, 0)).toBe(true);
+    expect(Object.is(cancelBounds.max.z, 0)).toBe(true);
   });
 });
 
@@ -144,6 +164,26 @@ describe('quantizeInputToDirection8 (Bedrock 1.26.60.5 sign convention)', () => 
       expect(quantizeInputToDirection8({ x: 0, y: 1 }, yaw)).toBe(dir);
     }
   });
+
+  test('preserves exact direction across 72-yaw sweeps under extreme overflow (1.5e308) and subnormal underflow (Number.MIN_VALUE)', () => {
+    for (let deg = 0; deg < 360; deg += 5) {
+      // Extreme overflow diagonal (1.5e308, 1.5e308) must match unit (1, 1) across every yaw
+      expect(quantizeInputToDirection8({ x: 1.5e308, y: 1.5e308 }, deg)).toBe(
+        quantizeInputToDirection8({ x: 1, y: 1 }, deg),
+      );
+
+      // Subnormal vector (Number.MIN_VALUE, 0) with deadzone = 0 must match (1, 0) across every yaw
+      expect(quantizeInputToDirection8({ x: Number.MIN_VALUE, y: 0 }, deg, 0)).toBe(
+        quantizeInputToDirection8({ x: 1, y: 0 }, deg, 0),
+      );
+    }
+
+    for (let deg = 0; deg < 360; deg += 15) {
+      expect(quantizeInputToDirection8({ x: Number.MIN_VALUE, y: Number.MIN_VALUE }, deg, 0)).toBe(
+        quantizeInputToDirection8({ x: 1, y: 1 }, deg, 0),
+      );
+    }
+  });
 });
 
 describe('createPanelBasis & intersectRayPlane', () => {
@@ -165,9 +205,26 @@ describe('createPanelBasis & intersectRayPlane', () => {
     // Orthogonal check
     expect(diag.normal.x * diag.right.x + diag.normal.z * diag.right.z).toBeCloseTo(0, 9);
 
-    // Zero-vector safe fallback defaults to North-facing panel
+    // Zero-vector and full/partial non-finite XZ inputs safely fall back to North-facing panel
     expect(createPanelBasis({ x: 0, y: 1, z: 0 })).toEqual(north);
     expect(createPanelBasis({ x: Number.NaN, y: 0, z: Number.NaN })).toEqual(north);
+    expect(createPanelBasis({ x: Number.NaN, y: 0, z: 1 })).toEqual(north);
+    expect(createPanelBasis({ x: 1, y: 0, z: Number.NaN })).toEqual(north);
+    expect(createPanelBasis({ x: Number.POSITIVE_INFINITY, y: 0, z: 1 })).toEqual(north);
+    expect(createPanelBasis({ x: 1, y: 0, z: Number.NEGATIVE_INFINITY })).toEqual(north);
+    // Non-finite Y is ignored when XZ is valid
+    expect(createPanelBasis({ x: 0, y: Number.NaN, z: -1 })).toEqual(north);
+
+    // Extreme finite vectors normalize cleanly without Math.hypot overflow to {0, 0, 0}
+    const huge = createPanelBasis({ x: 1.5e308, y: 0, z: 1.5e308 });
+    const refDiag = createPanelBasis({ x: 1, y: 0, z: 1 });
+    expect(Math.hypot(huge.normal.x, huge.normal.z)).toBeCloseTo(1, 9);
+    expect(Math.hypot(huge.right.x, huge.right.z)).toBeCloseTo(1, 9);
+    expect(huge.normal.x * huge.right.x + huge.normal.z * huge.right.z).toBeCloseTo(0, 9);
+    expect(huge.normal.x).toBeCloseTo(refDiag.normal.x, 9);
+    expect(huge.normal.z).toBeCloseTo(refDiag.normal.z, 9);
+    expect(huge.right.x).toBeCloseTo(refDiag.right.x, 9);
+    expect(huge.right.z).toBeCloseTo(refDiag.right.z, 9);
   });
 
   test('hits center and exact corners of a North-facing Lobby panel', () => {
@@ -328,5 +385,33 @@ describe('createPanelBasis & intersectRayPlane', () => {
     expect(
       intersectRayPlane({ x: Number.NaN, y: 0, z: 0 }, { x: 0, y: 0, z: -1 }, center, basis.normal, basis.right, basis.up, 2, 2).hit,
     ).toBe(false);
+
+    // Subnormal width/height miss must return strictly finite t, u, v (never Infinity/NaN)
+    const subnormalWidthMiss = intersectRayPlane(
+      { x: 0, y: 0, z: 1 },
+      { x: 1, y: 0, z: -1 },
+      center,
+      basis.normal,
+      basis.right,
+      basis.up,
+      1e-320,
+      2,
+    );
+    expect(subnormalWidthMiss).toEqual({ hit: false, t: 0, u: 0, v: 0 });
+    expect(Number.isFinite(subnormalWidthMiss.t)).toBe(true);
+    expect(Number.isFinite(subnormalWidthMiss.u)).toBe(true);
+    expect(Number.isFinite(subnormalWidthMiss.v)).toBe(true);
+
+    const subnormalHeightMiss = intersectRayPlane(
+      { x: 0, y: 0, z: 1 },
+      { x: 0, y: 1, z: -1 },
+      center,
+      basis.normal,
+      basis.right,
+      basis.up,
+      2,
+      1e-320,
+    );
+    expect(subnormalHeightMiss).toEqual({ hit: false, t: 0, u: 0, v: 0 });
   });
 });

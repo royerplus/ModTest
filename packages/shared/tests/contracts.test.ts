@@ -167,7 +167,7 @@ describe('Shared contracts, purity & licensing compliance', () => {
       { type: 'sound', soundId: 'spd.hit_slash', pos: { x: 4, y: 5 }, pitch: 1, volume: 1 },
       { type: 'music', trackId: 'spd.music.sewers_1', fadeSeconds: 1.5 },
       { type: 'open_window', window: chasmWindow },
-      { type: 'log', messageKey: 'actors.mobs.mob.died', params: { name: 'rat' }, color: 'positive' },
+      { type: 'log', messageKey: 'actors.char.defeat', params: { name: 'rat' }, color: 'positive' },
       { type: 'boss_bar', visible: true, nameKey: 'actors.mobs.goo.name', hp: 100, maxHp: 100, enraged: false },
       { type: 'hero_died', causeKey: 'actors.mobs.rat.name', depth: 1, level: 1, gold: 0 },
       { type: 'hud_dirty', hud },
@@ -187,11 +187,16 @@ describe('Shared contracts, purity & licensing compliance', () => {
       { type: 'ascend_stairs' },
       { type: 'quest_choice', npcId: 'ghost_1', choiceIndex: 0 },
       { type: 'set_locale', locale: 'es' },
+      { type: 'assign_quickslot', slotIndex: 1, itemId: 'item_2' },
+      { type: 'cast_cleric_spell', spellId: 'guiding_light', targetCell: { x: 4, y: 5 } },
+      { type: 'use_weapon_ability', targetCell: { x: 3, y: 2 } },
+      { type: 'inspect_mob', mobId: 'mob_1' },
+      { type: 'inspect_tile', pos: { x: 4, y: 5 } },
     ];
 
     const result: CommandResult = { ok: true, events, turnAdvanced: true };
     expect(new Set(events.map((e) => e.type)).size).toBe(18);
-    expect(commands.length).toBe(13);
+    expect(new Set(commands.map((c) => c.type)).size).toBe(18);
     expect(JSON.parse(JSON.stringify(result))).toEqual(result);
   });
 

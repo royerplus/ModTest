@@ -176,11 +176,11 @@ Every feature discovered in Phase 0 Survey (Bedrock `1.26.60.5`, SPD `v4.0.3`, S
 
 | # | Name | Scope | Dependencies | Status | Sub-Orch Conv ID |
 |---|---|---|---|---|---|
-| **M1** | Foundation, Asset Pipeline, Localization & 2.5D/3D Packs | F01–F07: Root workspace, `packages/shared`, GPLv3/Credits, upstream SPD v4.0.3 fetch, 3-layer 2.5D extruder + `arrays.geometries`, 3D stairs/doors/blocks, audio `.ogg` + vanilla mute, i18n compiler, `validate-pack.ts`, `package-addon.ts` | none | `IN_PROGRESS` | `742e159dbceba8005f30332d3713659c` |
-| **E2E** | E2E Testing Track (Parallel) | F24: `TEST_INFRA.md`, opaque-box Tiers 1–4 E2E harness & test cases in `tests/e2e/**`, publishes `TEST_READY.md` | none | `IN_PROGRESS` | `84f5dc7bcc529d4a0446c36563674b91` |
-| **M2** | Pure Deterministic SPD Core Engine | F08–F13: `packages/spd-core/**` — full Sewers (Depths 1–5 + Goo + Rat King + Sad Ghost), all 6 Hero Classes, 8-dir movement/FOV/turn queue/combat/items/buffs + unit & 500-seed fuzz tests | M1 | `PLANNED` | — |
-| **M3** | Bedrock World, 2.5D Entities, FOV Lighting, Audio & 3D Cinematics | F14–F18: `packages/bedrock-adapter/src/{world,entities,camera,atmosphere,audio}/**` + headless Bedrock mock + unit tests | M1 | `PLANNED` | — |
-| **M4** | Controls, Pitch-Black Title/Lang/HeroSelect, World-Space 2D UI, Custom HUD & Integration | F19–F23: `packages/bedrock-adapter/src/{input,ui,session,main.ts}/**` + `packs/resource_pack/ui/**` + `esbuild` bundle + `.mcaddon` build | M2, M3 | `PLANNED` | — |
+| **M1** | Foundation, Asset Pipeline, Localization & 2.5D/3D Packs | F01–F07: Root workspace, `packages/shared`, GPLv3/Credits, upstream SPD v4.0.3 fetch, 3-layer 2.5D extruder + `arrays.geometries`, 3D stairs/doors/blocks, audio `.ogg` + vanilla mute, i18n compiler, `validate-pack.ts`, `package-addon.ts` | none | `IN_PROGRESS` | `a3a1140a4042f3f1160dfd9b092f8b59` |
+| **E2E** | E2E Testing Track (Parallel) | F24: `TEST_INFRA.md`, opaque-box Tiers 1–4 E2E harness & test cases in `tests/e2e/**`, publishes `TEST_READY.md` | none | `IN_PROGRESS` | `dc133612c355dcdc7baed99b085ca825` |
+| **M2** | Pure Deterministic SPD Core Engine | F08–F13: `packages/spd-core/**` — full Sewers (Depths 1–5 + Goo + Rat King + Sad Ghost), all 6 Hero Classes, 8-dir movement/FOV/turn queue/combat/items/buffs + unit & 500-seed fuzz tests | M1A | `PLANNED` | — |
+| **M3** | Bedrock World, 2.5D Entities, FOV Lighting, Audio & 3D Cinematics | F14–F18: `packages/bedrock-adapter/src/{world,entities,camera,atmosphere,audio}/**` + headless Bedrock mock + unit tests | M1A | `PLANNED` | — |
+| **M4** | Controls, Pitch-Black Title/Lang/HeroSelect, World-Space 2D UI, Custom HUD & Integration | F19–F23: `packages/bedrock-adapter/src/{input,ui,session,main.ts}/**` + `packs/resource_pack/ui/**` + `esbuild` bundle + `.mcaddon` build | M1D, M2, M3 | `PLANNED` | — |
 | **M5** | Final Milestone: E2E Tiers 1–4 Pass + Tier 5 Adversarial Hardening | F25: Pass 100% of E2E Tiers 1–4 sequentially + Tier 5 Challenger-initiated white-box hardening + whole-project Forensic Audit + verified `.mcaddon` | M4, E2E (`TEST_READY.md`) | `PLANNED` | — |
 
 ---

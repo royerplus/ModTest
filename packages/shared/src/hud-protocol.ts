@@ -169,6 +169,10 @@ export interface HudSubtitleInput {
   logLine?: string;
 }
 
+function ownGet<V>(table: Readonly<Record<string, V>>, key: string): V | undefined {
+  return Object.prototype.hasOwnProperty.call(table, key) ? table[key] : undefined;
+}
+
 function clampInt(value: number, min: number, max: number): number {
   if (!Number.isFinite(value)) {
     return min;
@@ -188,6 +192,7 @@ function encodeBuffs(hud: HudSnapshot): string {
   const seen = new Set<string>();
 
   const pushUnique = (rawId: string): void => {
+    if (typeof rawId !== 'string') return;
     const id = rawId.trim().toLowerCase();
     if (!id || seen.has(id)) return;
     seen.add(id);
@@ -217,7 +222,7 @@ function encodeBuffs(hud: HudSnapshot): string {
     if (id === undefined) {
       encoded += '.';
     } else {
-      encoded += BUFF_ID_TO_CHAR[id] ?? '?';
+      encoded += ownGet(BUFF_ID_TO_CHAR, id) ?? '?';
     }
   }
   return encoded;
@@ -243,7 +248,7 @@ function encodeQuickslots(hud: HudSnapshot): string {
     } else if (slot.kind === 'depleted') {
       encoded += '0';
     } else {
-      const upper = QUICKSLOT_READY_CODES[slot.kind] ?? 'I';
+      const upper = ownGet(QUICKSLOT_READY_CODES, slot.kind) ?? 'I';
       encoded += slot.selected ? upper.toLowerCase() : upper;
     }
   }
@@ -270,7 +275,7 @@ export function encodeHudTitle(hud: HudSnapshot): string {
   const crystalKey = padDigits(hud.keys.crystal, 1, 9);
   const keys = `${ironKey}${goldenKey}${crystalKey}`;
 
-  const feelingChar = FEELING_TO_CHAR[hud.feeling] ?? 'N';
+  const feelingChar = ownGet(FEELING_TO_CHAR, hud.feeling) ?? 'N';
   let flagBits = 0;
   if (hud.bossVisible) flagBits |= HUD_FLAG_BITS.BOSS_VISIBLE;
   if (hud.bossEnraged) flagBits |= HUD_FLAG_BITS.BOSS_ENRAGED;
@@ -340,7 +345,7 @@ export function decodeHudTitle(encoded: string): DecodedHudTitle | null {
   }
 
   const flagsRaw = encoded.slice(O.flags.offset, O.flags.end);
-  const feeling = CHAR_TO_FEELING[flagsRaw.charAt(0)];
+  const feeling = ownGet(CHAR_TO_FEELING, flagsRaw.charAt(0));
   const flagHexChar = flagsRaw.charAt(1);
   if (feeling === undefined || !/^[0-9A-F]$/.test(flagHexChar)) {
     return null;
@@ -358,7 +363,7 @@ export function decodeHudTitle(encoded: string): DecodedHudTitle | null {
       buffIds.push('unknown');
       continue;
     }
-    const buffId = CHAR_TO_BUFF_ID[ch];
+    const buffId = ownGet(CHAR_TO_BUFF_ID, ch);
     if (buffId === undefined) {
       return null;
     }
@@ -368,7 +373,7 @@ export function decodeHudTitle(encoded: string): DecodedHudTitle | null {
   const qsRaw = encoded.slice(O.quickslots.offset, O.quickslots.end);
   const quickslots: DecodedQuickslotState[] = [];
   for (let i = 0; i < qsRaw.length; i++) {
-    const decodedSlot = CHAR_TO_QUICKSLOT[qsRaw.charAt(i)];
+    const decodedSlot = ownGet(CHAR_TO_QUICKSLOT, qsRaw.charAt(i));
     if (decodedSlot === undefined) {
       return null;
     }
@@ -400,44 +405,62 @@ export function decodeHudTitle(encoded: string): DecodedHudTitle | null {
   };
 }
 
+function sanitizeSingleLine(text: string): string {
+  return text
+    .replace(/\r\n|\r|\n|\t/g, ' ')
+    .replace(/[\x00-\x1F\x7F]/g, '')
+    .replace(/ {2,}/g, ' ')
+    .trim();
+}
+
 /**
  * Formats localized UTF-8 text (preserving accented Spanish/Portuguese/French characters
  * and Minecraft `§` color codes) for `#hud_subtitle_text_string`.
  * Replaces newlines/tabs with spaces, strips control characters, collapses repeated spaces,
- * trims, and truncates safely to `maxLength`.
+ * trims, and truncates safely to `maxLength` without splitting UTF-16 surrogate pairs.
  */
-export function encodeHudSubtitle(input: string | HudSubtitleInput, maxLength = 256): string {
+export function encodeHudSubtitle(input: string | HudSubtitleInput, maxLength: number = 256): string {
   let raw: string;
   if (typeof input === 'string') {
     raw = input;
   } else {
     const parts: string[] = [];
-    if (input.bossName) {
+    const bossName = input.bossName ? sanitizeSingleLine(input.bossName) : '';
+    if (bossName) {
       const hpPart =
         input.bossHp !== undefined && input.bossMaxHp !== undefined
           ? ` (${clampInt(input.bossHp, 0, 99999)}/${clampInt(input.bossMaxHp, 0, 99999)})`
           : '';
       const ragePart = input.bossEnraged ? ' §c[!]§r' : '';
-      parts.push(`${input.bossName}${hpPart}${ragePart}`);
+      parts.push(`${bossName}${hpPart}${ragePart}`);
     }
-    if (input.statusText) {
-      parts.push(input.statusText);
+    const statusText = input.statusText ? sanitizeSingleLine(input.statusText) : '';
+    if (statusText) {
+      parts.push(statusText);
     }
-    if (input.logLine) {
-      parts.push(input.logLine);
+    const logLine = input.logLine ? sanitizeSingleLine(input.logLine) : '';
+    if (logLine) {
+      parts.push(logLine);
     }
     raw = parts.join(' | ');
   }
 
-  const sanitized = raw
-    .replace(/\r\n|\r|\n|\t/g, ' ')
-    .replace(/[\x00-\x1F\x7F]/g, '')
-    .replace(/ {2,}/g, ' ')
-    .trim();
+  const sanitized = sanitizeSingleLine(raw);
 
   const limit = Number.isFinite(maxLength) ? Math.max(0, Math.floor(maxLength)) : 256;
   if (sanitized.length <= limit) {
     return sanitized;
   }
-  return sanitized.slice(0, limit).trimEnd();
+
+  // Never split a UTF-16 surrogate pair by stopping on a trailing high surrogate (0xD800..0xDBFF).
+  let end = limit;
+  while (end > 0) {
+    const code = sanitized.charCodeAt(end - 1);
+    if (code >= 0xd800 && code <= 0xdbff) {
+      end -= 1;
+    } else {
+      break;
+    }
+  }
+  return sanitized.slice(0, end).trimEnd();
 }

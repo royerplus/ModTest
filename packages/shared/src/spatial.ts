@@ -75,9 +75,9 @@ function normalizeZero(n: number): number {
 export function tileToWorldCenter(arenaOrigin: Vec3, tx: number, ty: number): Vec3 {
   const s = SPATIAL_CONSTANTS.TILE_SIZE_XZ;
   return {
-    x: arenaOrigin.x + s * tx + 1.0,
-    y: arenaOrigin.y,
-    z: arenaOrigin.z + s * ty + 1.0,
+    x: normalizeZero(arenaOrigin.x + s * tx + 1.0),
+    y: normalizeZero(arenaOrigin.y),
+    z: normalizeZero(arenaOrigin.z + s * ty + 1.0),
   };
 }
 
@@ -87,11 +87,16 @@ export function tileToWorldCenter(arenaOrigin: Vec3, tx: number, ty: number): Ve
 export function tileToWorldBounds(arenaOrigin: Vec3, tx: number, ty: number): TileWorldBounds {
   const s = SPATIAL_CONSTANTS.TILE_SIZE_XZ;
   const h = SPATIAL_CONSTANTS.ROOM_HEIGHT_Y;
-  const minX = arenaOrigin.x + s * tx;
-  const minZ = arenaOrigin.z + s * ty;
+  const minX = normalizeZero(arenaOrigin.x + s * tx);
+  const minY = normalizeZero(arenaOrigin.y);
+  const minZ = normalizeZero(arenaOrigin.z + s * ty);
   return {
-    min: { x: minX, y: arenaOrigin.y, z: minZ },
-    max: { x: minX + s, y: arenaOrigin.y + h, z: minZ + s },
+    min: { x: minX, y: minY, z: minZ },
+    max: {
+      x: normalizeZero(minX + s),
+      y: normalizeZero(minY + h),
+      z: normalizeZero(minZ + s),
+    },
   };
 }
 
@@ -135,7 +140,7 @@ export function worldToTile(arenaOrigin: Vec3, pos: Vec3): GridPos {
 export function quantizeInputToDirection8(
   moveVec: Vec2,
   cameraYawDeg: number,
-  deadzone = SPATIAL_CONSTANTS.DEFAULT_DEADZONE,
+  deadzone: number = SPATIAL_CONSTANTS.DEFAULT_DEADZONE,
 ): Direction8 | null {
   if (
     !Number.isFinite(moveVec.x) ||
@@ -148,17 +153,30 @@ export function quantizeInputToDirection8(
   const effectiveDeadzone = Number.isFinite(deadzone)
     ? Math.max(0, deadzone)
     : SPATIAL_CONSTANTS.DEFAULT_DEADZONE;
-  const mag = Math.hypot(moveVec.x, moveVec.y);
-  if (mag === 0 || mag < effectiveDeadzone) {
+
+  const maxAbs = Math.max(Math.abs(moveVec.x), Math.abs(moveVec.y));
+  if (maxAbs === 0) {
     return null;
   }
+
+  const sx = moveVec.x / maxAbs;
+  const sy = moveVec.y / maxAbs;
+  const unitLen = Math.hypot(sx, sy); // guaranteed in [1, Math.SQRT2]
+  if (maxAbs < effectiveDeadzone && maxAbs * unitLen < effectiveDeadzone) {
+    return null;
+  }
+
+  // Pre-normalize to unit length so neither extreme overflow (1.5e308) nor
+  // subnormal underflow (Number.MIN_VALUE) distorts the rotated direction angle.
+  const nx = sx / unitLen;
+  const ny = sy / unitLen;
 
   const yawRad = (cameraYawDeg * Math.PI) / 180;
   const sinYaw = Math.sin(yawRad);
   const cosYaw = Math.cos(yawRad);
 
-  const worldX = moveVec.x * cosYaw - moveVec.y * sinYaw;
-  const worldZ = moveVec.x * sinYaw + moveVec.y * cosYaw;
+  const worldX = nx * cosYaw - ny * sinYaw;
+  const worldZ = nx * sinYaw + ny * cosYaw;
 
   const bearingDeg = ((Math.atan2(worldX, -worldZ) * 180) / Math.PI + 360) % 360;
   const sector = ((Math.floor((bearingDeg + 22.5) / 45) % 8) + 8) % 8;
@@ -184,16 +202,22 @@ export function direction8ToYawDeg(dir: Direction8): number {
  * If `playerForwardHoriz` is zero-length or non-finite in XZ, safely falls back to North `(0, 0, -1)`.
  */
 export function createPanelBasis(playerForwardHoriz: Vec3): PanelBasis {
-  let fx = Number.isFinite(playerForwardHoriz.x) ? playerForwardHoriz.x : 0;
-  let fz = Number.isFinite(playerForwardHoriz.z) ? playerForwardHoriz.z : 0;
-  const horizLen = Math.hypot(fx, fz);
+  let fx = 0;
+  let fz = -1;
 
-  if (horizLen < RAY_EPS) {
-    fx = 0;
-    fz = -1;
-  } else {
-    fx /= horizLen;
-    fz /= horizLen;
+  if (Number.isFinite(playerForwardHoriz.x) && Number.isFinite(playerForwardHoriz.z)) {
+    const rawX = playerForwardHoriz.x;
+    const rawZ = playerForwardHoriz.z;
+    const maxAbs = Math.max(Math.abs(rawX), Math.abs(rawZ));
+    if (maxAbs > 0) {
+      const sx = rawX / maxAbs;
+      const sz = rawZ / maxAbs;
+      const scaledLen = Math.hypot(sx, sz); // guaranteed in [1, Math.SQRT2]
+      if (maxAbs * scaledLen >= RAY_EPS) {
+        fx = sx / scaledLen;
+        fz = sz / scaledLen;
+      }
+    }
   }
 
   // Normal points toward viewer (-F_xz)
@@ -303,14 +327,24 @@ export function intersectRayPlane(
     y: rayOrigin.y + t * rayDir.y,
     z: rayOrigin.z + t * rayDir.z,
   };
+  if (!isFiniteVec3(hitPoint)) {
+    return missZero;
+  }
   const delta: Vec3 = {
     x: hitPoint.x - planeCenter.x,
     y: hitPoint.y - planeCenter.y,
     z: hitPoint.z - planeCenter.z,
   };
+  if (!isFiniteVec3(delta)) {
+    return missZero;
+  }
 
   const uRaw = 0.5 + dot3(delta, r) / width;
   const vRaw = 0.5 - dot3(delta, up) / height;
+
+  if (!Number.isFinite(uRaw) || !Number.isFinite(vRaw)) {
+    return missZero;
+  }
 
   if (
     uRaw >= -UV_EDGE_EPS &&
@@ -320,8 +354,8 @@ export function intersectRayPlane(
   ) {
     const u = Math.min(1, Math.max(0, uRaw));
     const v = Math.min(1, Math.max(0, vRaw));
-    return { hit: true, t, u: normalizeZero(u), v: normalizeZero(v) };
+    return { hit: true, t: normalizeZero(t), u: normalizeZero(u), v: normalizeZero(v) };
   }
 
-  return { hit: false, t, u: uRaw, v: vRaw };
+  return { hit: false, t: normalizeZero(t), u: normalizeZero(uRaw), v: normalizeZero(vRaw) };
 }

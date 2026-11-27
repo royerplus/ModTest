@@ -8,6 +8,7 @@ import {
   decodeHudTitle,
   encodeHudSubtitle,
   encodeHudTitle,
+  type HudFieldSpan,
   type HudSnapshot,
   type LevelFeeling,
   type QuickslotKind,
@@ -42,7 +43,7 @@ function makeHud(overrides: Partial<HudSnapshot> = {}): HudSnapshot {
 
 describe('HUD 49-byte 7-bit ASCII protocol', () => {
   test('field offsets partition bytes 0..49 contiguously with zero gaps or overlaps', () => {
-    const spans = Object.values(HUD_TITLE_FIELD_OFFSETS);
+    const spans: readonly HudFieldSpan[] = Object.values(HUD_TITLE_FIELD_OFFSETS);
     let cursor = 0;
     for (const span of spans) {
       expect(span.offset).toBe(cursor);
@@ -297,5 +298,123 @@ describe('HUD 49-byte 7-bit ASCII protocol', () => {
 
     expect(encodeHudSubtitle('abcdefghij', 5)).toBe('abcde');
     expect(encodeHudSubtitle('abc', 0)).toBe('');
+  });
+
+  test('guards all lookup tables against Object.prototype property injection without throwing or breaking 49-byte ASCII', () => {
+    const protoKeys = ['constructor', '__proto__', 'toString', 'valueOf', 'hasOwnProperty'] as const;
+
+    for (const key of protoKeys) {
+      // Buff ID injection (no cast required: BuffSnapshot.id is string)
+      const buffEncoded = encodeHudTitle(makeHud({ buffs: [{ id: key, nameKey: 'x' }] }));
+      expect(buffEncoded.length).toBe(49);
+      expect(Buffer.byteLength(buffEncoded, 'utf8')).toBe(49);
+      expect(buffEncoded).toMatch(/^[\x20-\x7E]{49}$/);
+      expect(decodeHudTitle(buffEncoded)?.buffIds).toEqual(['unknown']);
+
+      // Feeling injection
+      const feelingEncoded = encodeHudTitle(makeHud({ feeling: key as LevelFeeling }));
+      expect(feelingEncoded.length).toBe(49);
+      expect(feelingEncoded).toMatch(/^[\x20-\x7E]{49}$/);
+      expect(decodeHudTitle(feelingEncoded)?.feeling).toBe('none');
+
+      // Quickslot kind injection (unselected & selected — must never throw TypeError)
+      for (const selected of [false, true]) {
+        const qsEncoded = encodeHudTitle(
+          makeHud({
+            quickslots: [
+              {
+                slotIndex: 0,
+                itemId: 'x',
+                spriteId: 'x',
+                kind: key as QuickslotKind,
+                selected,
+              },
+            ],
+          }),
+        );
+        expect(qsEncoded.length).toBe(49);
+        expect(qsEncoded).toMatch(/^[\x20-\x7E]{49}$/);
+        expect(decodeHudTitle(qsEncoded)?.quickslots[0]).toEqual({ kind: 'item', selected });
+      }
+    }
+
+    // Combined hostile snapshot with all prototype keys at once
+    const combined = encodeHudTitle(
+      makeHud({
+        feeling: 'constructor' as LevelFeeling,
+        buffs: protoKeys.map((key) => ({ id: key, nameKey: key })),
+        quickslots: [
+          { slotIndex: 0, itemId: 'a', spriteId: 'a', kind: 'constructor' as QuickslotKind, selected: true },
+          { slotIndex: 1, itemId: 'b', spriteId: 'b', kind: '__proto__' as QuickslotKind, selected: false },
+          { slotIndex: 2, itemId: 'c', spriteId: 'c', kind: 'toString' as QuickslotKind, selected: true },
+        ],
+      }),
+    );
+    expect(combined.length).toBe(49);
+    expect(combined).toMatch(/^[\x20-\x7E]{49}$/);
+    const decoded = decodeHudTitle(combined);
+    expect(decoded).not.toBeNull();
+    expect(decoded?.feeling).toBe('none');
+    expect(decoded?.buffIds).toEqual(['unknown', 'unknown', 'unknown', 'unknown', 'unknown']);
+    expect(decoded?.quickslots.slice(0, 3)).toEqual([
+      { kind: 'item', selected: true },
+      { kind: 'item', selected: false },
+      { kind: 'item', selected: true },
+    ]);
+  });
+
+  test('encodeHudSubtitle never splits UTF-16 surrogate pairs on truncation and trims whitespace-only bossName', () => {
+    const hasLoneSurrogate = (s: string): boolean => {
+      for (let i = 0; i < s.length; i++) {
+        const c = s.charCodeAt(i);
+        if (c >= 0xd800 && c <= 0xdbff) {
+          const next = i + 1 < s.length ? s.charCodeAt(i + 1) : 0;
+          if (next < 0xdc00 || next > 0xdfff) return true;
+          i++;
+        } else if (c >= 0xdc00 && c <= 0xdfff) {
+          return true;
+        }
+      }
+      return false;
+    };
+
+    // Surrogate pair '🔥' straddling the 256-code-unit boundary (index 255..256)
+    const straddling = 'a'.repeat(255) + '🔥';
+    const truncated = encodeHudSubtitle(straddling, 256);
+    expect(truncated).toBe('a'.repeat(255));
+    expect(hasLoneSurrogate(truncated)).toBe(false);
+
+    // Exact fit keeps the complete surrogate pair intact
+    const exactFit = 'a'.repeat(254) + '🔥';
+    expect(encodeHudSubtitle(exactFit, 256)).toBe(exactFit);
+    expect(hasLoneSurrogate(encodeHudSubtitle(exactFit, 256))).toBe(false);
+
+    // maxLength = 1 on a 2-unit emoji produces '' rather than a lone high surrogate
+    expect(encodeHudSubtitle('🔥', 1)).toBe('');
+    expect(hasLoneSurrogate(encodeHudSubtitle('🔥', 1))).toBe(false);
+
+    // Trailing space exposed after stepping back before a high surrogate is trimmed
+    expect(encodeHudSubtitle('a'.repeat(254) + ' 🔥', 256)).toBe('a'.repeat(254));
+
+    // Whitespace-only bossName does not emit bare '(50/100)'
+    expect(encodeHudSubtitle({ bossName: '   ', bossHp: 50, bossMaxHp: 100 })).toBe('');
+    expect(
+      encodeHudSubtitle({
+        bossName: '\t\n  ',
+        bossHp: 50,
+        bossMaxHp: 100,
+        bossEnraged: true,
+        logLine: '¡Golpe crítico!',
+      }),
+    ).toBe('¡Golpe crítico!');
+    expect(
+      encodeHudSubtitle({
+        bossName: '  Goo  ',
+        bossHp: 50,
+        bossMaxHp: 100,
+        statusText: '   ',
+        logLine: '  ¡Cargando!  ',
+      }),
+    ).toBe('Goo (50/100) | ¡Cargando!');
   });
 });
