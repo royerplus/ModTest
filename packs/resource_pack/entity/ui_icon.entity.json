@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "geometry": {
+        "default": "geometry.spd.ui_icon"
+      },
+      "identifier": "spd:ui_icon",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "render_controllers": [
+        "controller.render.spd.ui_icon"
+      ],
+      "textures": {
+        "default": "textures/entity/spd/ui_icon"
+      }
+    }
+  }
+}

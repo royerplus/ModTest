@@ -1,0 +1,30 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.spd.door_entity": {
+      "arrays": {
+        "textures": {
+          "Array.door": [
+            "Texture.default",
+            "Texture.locked",
+            "Texture.crystal"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "part_visibility": [
+        {
+          "*": "query.property('spd:in_fov')"
+        }
+      ],
+      "textures": [
+        "Array.door[(query.property('spd:variant') == 2) ? 2 : ((query.property('spd:door_locked') || query.property('spd:variant') == 1) ? 1 : 0)]"
+      ]
+    }
+  }
+}

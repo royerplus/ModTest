@@ -1,0 +1,285 @@
+{
+  "format_version": "1.26.60",
+  "minecraft:block": {
+    "components": {
+      "minecraft:collision_box": [
+        {
+          "max": [
+            16,
+            4,
+            16
+          ],
+          "min": [
+            0,
+            0,
+            12
+          ]
+        },
+        {
+          "max": [
+            16,
+            8,
+            12
+          ],
+          "min": [
+            0,
+            0,
+            8
+          ]
+        },
+        {
+          "max": [
+            16,
+            12,
+            8
+          ],
+          "min": [
+            0,
+            0,
+            4
+          ]
+        },
+        {
+          "max": [
+            16,
+            16,
+            4
+          ],
+          "min": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "minecraft:destructible_by_explosion": false,
+      "minecraft:destructible_by_mining": false,
+      "minecraft:flammable": false,
+      "minecraft:friction": 0.4,
+      "minecraft:geometry": {
+        "bone_visibility": {
+          "arch_left": "q.block_state('spd:variant') == 0 || q.block_state('spd:variant') == 1",
+          "arch_right": "q.block_state('spd:variant') == 0 || q.block_state('spd:variant') == 2",
+          "arch_vault": true,
+          "steps": true
+        },
+        "identifier": "geometry.spd.stairs_up"
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:light_emission": 0,
+      "minecraft:map_color": "#65716b",
+      "minecraft:material_instances": {
+        "*": {
+          "ambient_occlusion": 0.0,
+          "face_dimming": false,
+          "render_method": "opaque",
+          "texture": "spd_sewer_wall_v0_0"
+        },
+        "alcove": {
+          "ambient_occlusion": 0.0,
+          "face_dimming": false,
+          "render_method": "opaque",
+          "texture": "spd_sewer_floor_v0_0"
+        },
+        "riser": {
+          "ambient_occlusion": 0.0,
+          "face_dimming": false,
+          "render_method": "opaque",
+          "texture": "spd_sewer_wall_v0_0"
+        },
+        "tread": {
+          "ambient_occlusion": 0.0,
+          "face_dimming": false,
+          "render_method": "opaque",
+          "texture": "spd_stairs_entrance_0"
+        }
+      },
+      "minecraft:redstone_conductivity": {
+        "redstone_conductor": false
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -8,
+          0,
+          -8
+        ],
+        "size": [
+          16,
+          16,
+          16
+        ]
+      },
+      "minecraft:sound": {
+        "sound": "spd_silent"
+      },
+      "minecraft:tags": [
+        "spd:stairs",
+        "spd:floor",
+        "spd:silent"
+      ]
+    },
+    "description": {
+      "identifier": "spd:stairs_up",
+      "menu_category": {
+        "category": "construction",
+        "is_hidden_in_commands": false
+      },
+      "states": {
+        "spd:variant": {
+          "values": {
+            "max": 3,
+            "min": 0
+          }
+        },
+        "spd:vis": {
+          "values": {
+            "max": 2,
+            "min": 0
+          }
+        }
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "enabled_states": [
+            "minecraft:cardinal_direction"
+          ],
+          "y_rotation_offset": 180
+        }
+      }
+    },
+    "permutations": [
+      {
+        "components": {
+          "minecraft:light_emission": 0,
+          "minecraft:material_instances": {
+            "*": {
+              "ambient_occlusion": 0.0,
+              "face_dimming": false,
+              "render_method": "opaque",
+              "texture": "spd_sewer_wall_v0_0"
+            },
+            "alcove": {
+              "ambient_occlusion": 0.0,
+              "face_dimming": false,
+              "render_method": "opaque",
+              "texture": "spd_sewer_floor_v0_0"
+            },
+            "riser": {
+              "ambient_occlusion": 0.0,
+              "face_dimming": false,
+              "render_method": "opaque",
+              "texture": "spd_sewer_wall_v0_0"
+            },
+            "tread": {
+              "ambient_occlusion": 0.0,
+              "face_dimming": false,
+              "render_method": "opaque",
+              "texture": "spd_stairs_entrance_0"
+            }
+          }
+        },
+        "condition": "q.block_state('spd:vis') == 0"
+      },
+      {
+        "components": {
+          "minecraft:light_emission": 3,
+          "minecraft:material_instances": {
+            "*": {
+              "ambient_occlusion": 0.5,
+              "face_dimming": true,
+              "render_method": "opaque",
+              "texture": "spd_sewer_wall_v0_1"
+            },
+            "alcove": {
+              "ambient_occlusion": 0.5,
+              "face_dimming": true,
+              "render_method": "opaque",
+              "texture": "spd_sewer_floor_v0_1"
+            },
+            "riser": {
+              "ambient_occlusion": 0.5,
+              "face_dimming": true,
+              "render_method": "opaque",
+              "texture": "spd_sewer_wall_v0_1"
+            },
+            "tread": {
+              "ambient_occlusion": 0.5,
+              "face_dimming": true,
+              "render_method": "opaque",
+              "texture": "spd_stairs_entrance_1"
+            }
+          }
+        },
+        "condition": "q.block_state('spd:vis') == 1"
+      },
+      {
+        "components": {
+          "minecraft:light_emission": 10,
+          "minecraft:material_instances": {
+            "*": {
+              "ambient_occlusion": 1.0,
+              "face_dimming": true,
+              "render_method": "opaque",
+              "texture": "spd_sewer_wall_v0_2"
+            },
+            "alcove": {
+              "ambient_occlusion": 1.0,
+              "face_dimming": true,
+              "render_method": "opaque",
+              "texture": "spd_sewer_floor_v0_2"
+            },
+            "riser": {
+              "ambient_occlusion": 1.0,
+              "face_dimming": true,
+              "render_method": "opaque",
+              "texture": "spd_sewer_wall_v0_2"
+            },
+            "tread": {
+              "ambient_occlusion": 1.0,
+              "face_dimming": true,
+              "render_method": "opaque",
+              "texture": "spd_stairs_entrance_2"
+            }
+          }
+        },
+        "condition": "q.block_state('spd:vis') == 2"
+      },
+      {
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          }
+        },
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'south'"
+      },
+      {
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        },
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'west'"
+      },
+      {
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              270,
+              0
+            ]
+          }
+        },
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'east'"
+      }
+    ]
+  }
+}

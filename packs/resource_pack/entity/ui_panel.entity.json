@@ -1,0 +1,21 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "geometry": {
+        "default": "geometry.spd.ui_panel"
+      },
+      "identifier": "spd:ui_panel",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "render_controllers": [
+        "controller.render.spd.ui_panel"
+      ],
+      "textures": {
+        "default": "textures/entity/spd/ui_panel_window",
+        "silver": "textures/entity/spd/ui_panel_silver"
+      }
+    }
+  }
+}

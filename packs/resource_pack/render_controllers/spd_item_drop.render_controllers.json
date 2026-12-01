@@ -1,0 +1,45 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.spd.item_drop": {
+      "arrays": {
+        "geometries": {
+          "Array.variants": [
+            "Geometry.var_0",
+            "Geometry.var_1",
+            "Geometry.var_2",
+            "Geometry.var_3",
+            "Geometry.var_4",
+            "Geometry.var_5",
+            "Geometry.var_6",
+            "Geometry.var_7",
+            "Geometry.var_8",
+            "Geometry.var_9",
+            "Geometry.var_10",
+            "Geometry.var_11"
+          ]
+        }
+      },
+      "geometry": "Array.variants[math.clamp(query.property('spd:variant'), 0, 11)]",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "overlay_color": {
+        "a": "query.property('spd:hovered') ? 0.28 : 0.0",
+        "b": 0.25,
+        "g": 0.85,
+        "r": 1.0
+      },
+      "part_visibility": [
+        {
+          "*": "query.property('spd:in_fov')"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    }
+  }
+}

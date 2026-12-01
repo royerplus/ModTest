@@ -1,0 +1,74 @@
+[
+  {
+    "atlas_tile": "spd_sewer_water_0",
+    "blend_frames": true,
+    "flipbook_texture": "textures/blocks/spd_sewer_water_0",
+    "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "ticks_per_frame": 3
+  },
+  {
+    "atlas_tile": "spd_sewer_water_1",
+    "blend_frames": true,
+    "flipbook_texture": "textures/blocks/spd_sewer_water_1",
+    "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "ticks_per_frame": 3
+  },
+  {
+    "atlas_tile": "spd_sewer_water_2",
+    "blend_frames": true,
+    "flipbook_texture": "textures/blocks/spd_sewer_water_2",
+    "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "ticks_per_frame": 3
+  }
+]

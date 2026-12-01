@@ -1,0 +1,55 @@
+{
+  "format_version": "1.26.60",
+  "minecraft:block": {
+    "components": {
+      "minecraft:collision_box": [
+        {
+          "max": [
+            16,
+            16,
+            16
+          ],
+          "min": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "minecraft:destructible_by_explosion": false,
+      "minecraft:destructible_by_mining": false,
+      "minecraft:flammable": false,
+      "minecraft:friction": 0.4,
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:light_dampening": 15,
+      "minecraft:light_emission": 0,
+      "minecraft:map_color": "#000000",
+      "minecraft:material_instances": {
+        "*": {
+          "ambient_occlusion": 0.0,
+          "face_dimming": false,
+          "render_method": "opaque",
+          "texture": "spd_void_black"
+        }
+      },
+      "minecraft:redstone_conductivity": {
+        "redstone_conductor": false
+      },
+      "minecraft:selection_box": false,
+      "minecraft:sound": {
+        "sound": "spd_silent"
+      },
+      "minecraft:tags": [
+        "spd:void",
+        "spd:silent"
+      ]
+    },
+    "description": {
+      "identifier": "spd:void_black",
+      "menu_category": {
+        "category": "construction",
+        "is_hidden_in_commands": false
+      }
+    }
+  }
+}

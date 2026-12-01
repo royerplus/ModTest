@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "animations": {
+        "ctrl": "controller.animation.spd.door",
+        "door_closed": "animation.spd.door.closed",
+        "door_open": "animation.spd.door.open"
+      },
+      "geometry": {
+        "default": "geometry.spd.door_entity"
+      },
+      "identifier": "spd:door_entity",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "render_controllers": [
+        "controller.render.spd.door_entity"
+      ],
+      "scripts": {
+        "animate": [
+          "ctrl"
+        ]
+      },
+      "textures": {
+        "crystal": "textures/entity/spd/door_crystal",
+        "default": "textures/entity/spd/door_wood",
+        "locked": "textures/entity/spd/door_locked"
+      }
+    }
+  }
+}

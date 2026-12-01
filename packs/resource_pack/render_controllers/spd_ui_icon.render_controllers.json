@@ -1,0 +1,38 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.spd.ui_icon": {
+      "geometry": "Geometry.default",
+      "ignore_lighting": true,
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "overlay_color": {
+        "a": "query.property('spd:hovered') ? 0.25 : 0.0",
+        "b": 0.25,
+        "g": 0.85,
+        "r": 1.0
+      },
+      "part_visibility": [
+        {
+          "*": "query.property('spd:in_fov')"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "uv_anim": {
+        "offset": [
+          "query.property('spd:icon_u') / 16.0",
+          "query.property('spd:icon_v') / 8.0"
+        ],
+        "scale": [
+          1.0,
+          1.0
+        ]
+      }
+    }
+  }
+}

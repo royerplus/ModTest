@@ -1,0 +1,21 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "geometry": {
+        "default": "geometry.spd.ui_button"
+      },
+      "identifier": "spd:ui_button",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "render_controllers": [
+        "controller.render.spd.ui_button"
+      ],
+      "textures": {
+        "default": "textures/entity/spd/ui_button_normal",
+        "hovered": "textures/entity/spd/ui_button_hovered"
+      }
+    }
+  }
+}

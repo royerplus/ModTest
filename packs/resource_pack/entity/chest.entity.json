@@ -1,0 +1,23 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "geometry": {
+        "default": "geometry.spd.chest.v0",
+        "var_0": "geometry.spd.chest.v0",
+        "var_1": "geometry.spd.chest.v1",
+        "var_2": "geometry.spd.chest.v2"
+      },
+      "identifier": "spd:chest",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "render_controllers": [
+        "controller.render.spd.chest"
+      ],
+      "textures": {
+        "default": "textures/entity/spd/items"
+      }
+    }
+  }
+}

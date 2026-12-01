@@ -1,0 +1,37 @@
+{
+  "animations": {
+    "animation.spd.door.closed": {
+      "bones": {
+        "door_leaf": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "loop": true
+    },
+    "animation.spd.door.open": {
+      "animation_length": 0.25,
+      "bones": {
+        "door_leaf": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.25": [
+              0,
+              92,
+              0
+            ]
+          }
+        }
+      },
+      "loop": "hold_on_last_frame"
+    }
+  },
+  "format_version": "1.8.0"
+}

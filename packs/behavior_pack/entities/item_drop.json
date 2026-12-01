@@ -1,0 +1,90 @@
+{
+  "format_version": "1.26.60",
+  "minecraft:entity": {
+    "components": {
+      "minecraft:collision_box": {
+        "height": 0.8,
+        "width": 0.7
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "all",
+            "deals_damage": "no"
+          }
+        ]
+      },
+      "minecraft:dimension_bound": {},
+      "minecraft:fire_immune": {},
+      "minecraft:health": {
+        "max": 100,
+        "value": 100
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1.0
+      },
+      "minecraft:nameable": {
+        "allow_name_tag_renaming": false,
+        "always_show": false
+      },
+      "minecraft:persistent": {},
+      "minecraft:physics": {
+        "has_collision": false,
+        "has_gravity": false,
+        "push_towards_closest_space": false
+      },
+      "minecraft:type_family": {
+        "family": [
+          "spd",
+          "spd_item"
+        ]
+      }
+    },
+    "description": {
+      "identifier": "spd:item_drop",
+      "is_experimental": false,
+      "is_spawnable": false,
+      "is_summonable": true,
+      "properties": {
+        "spd:hovered": {
+          "client_sync": true,
+          "default": false,
+          "type": "bool"
+        },
+        "spd:icon_u": {
+          "client_sync": true,
+          "default": 0,
+          "range": [
+            0,
+            31
+          ],
+          "type": "int"
+        },
+        "spd:icon_v": {
+          "client_sync": true,
+          "default": 0,
+          "range": [
+            0,
+            31
+          ],
+          "type": "int"
+        },
+        "spd:in_fov": {
+          "client_sync": true,
+          "default": true,
+          "type": "bool"
+        },
+        "spd:variant": {
+          "client_sync": true,
+          "default": 0,
+          "range": [
+            0,
+            31
+          ],
+          "type": "int"
+        }
+      },
+      "spawn_category": "misc"
+    }
+  }
+}

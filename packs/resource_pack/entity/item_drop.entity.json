@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "animations": {
+        "bob": "animation.spd.item.bob"
+      },
+      "geometry": {
+        "default": "geometry.spd.item_drop.v0",
+        "var_0": "geometry.spd.item_drop.v0",
+        "var_1": "geometry.spd.item_drop.v1",
+        "var_10": "geometry.spd.item_drop.v10",
+        "var_11": "geometry.spd.item_drop.v11",
+        "var_2": "geometry.spd.item_drop.v2",
+        "var_3": "geometry.spd.item_drop.v3",
+        "var_4": "geometry.spd.item_drop.v4",
+        "var_5": "geometry.spd.item_drop.v5",
+        "var_6": "geometry.spd.item_drop.v6",
+        "var_7": "geometry.spd.item_drop.v7",
+        "var_8": "geometry.spd.item_drop.v8",
+        "var_9": "geometry.spd.item_drop.v9"
+      },
+      "identifier": "spd:item_drop",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "render_controllers": [
+        "controller.render.spd.item_drop"
+      ],
+      "scripts": {
+        "animate": [
+          "bob"
+        ]
+      },
+      "textures": {
+        "default": "textures/entity/spd/items"
+      }
+    }
+  }
+}

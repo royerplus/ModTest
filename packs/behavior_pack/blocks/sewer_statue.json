@@ -1,0 +1,252 @@
+{
+  "format_version": "1.26.60",
+  "minecraft:block": {
+    "components": {
+      "minecraft:collision_box": [
+        {
+          "max": [
+            15,
+            24,
+            15
+          ],
+          "min": [
+            1,
+            0,
+            1
+          ]
+        }
+      ],
+      "minecraft:destructible_by_explosion": false,
+      "minecraft:destructible_by_mining": false,
+      "minecraft:flammable": false,
+      "minecraft:friction": 0.4,
+      "minecraft:geometry": "geometry.spd.sewer_statue",
+      "minecraft:light_dampening": 0,
+      "minecraft:light_emission": 0,
+      "minecraft:map_color": "#6a736e",
+      "minecraft:material_instances": {
+        "*": {
+          "ambient_occlusion": 0.0,
+          "face_dimming": false,
+          "render_method": "opaque",
+          "texture": "spd_sewer_pedestal_0"
+        },
+        "body": {
+          "ambient_occlusion": 0.0,
+          "face_dimming": false,
+          "render_method": "opaque",
+          "texture": "spd_sewer_statue_v0_0"
+        }
+      },
+      "minecraft:redstone_conductivity": {
+        "redstone_conductor": false
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -7,
+          0,
+          -7
+        ],
+        "size": [
+          14,
+          16,
+          14
+        ]
+      },
+      "minecraft:sound": {
+        "sound": "spd_silent"
+      },
+      "minecraft:tags": [
+        "spd:wall",
+        "spd:silent"
+      ]
+    },
+    "description": {
+      "identifier": "spd:sewer_statue",
+      "menu_category": {
+        "category": "construction",
+        "is_hidden_in_commands": false
+      },
+      "states": {
+        "spd:variant": {
+          "values": {
+            "max": 1,
+            "min": 0
+          }
+        },
+        "spd:vis": {
+          "values": {
+            "max": 2,
+            "min": 0
+          }
+        }
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "enabled_states": [
+            "minecraft:cardinal_direction"
+          ],
+          "y_rotation_offset": 180
+        }
+      }
+    },
+    "permutations": [
+      {
+        "components": {
+          "minecraft:light_emission": 0,
+          "minecraft:material_instances": {
+            "*": {
+              "ambient_occlusion": 0.0,
+              "face_dimming": false,
+              "render_method": "opaque",
+              "texture": "spd_sewer_pedestal_0"
+            },
+            "body": {
+              "ambient_occlusion": 0.0,
+              "face_dimming": false,
+              "render_method": "opaque",
+              "texture": "spd_sewer_statue_v0_0"
+            }
+          }
+        },
+        "condition": "q.block_state('spd:vis') == 0 && q.block_state('spd:variant') == 0"
+      },
+      {
+        "components": {
+          "minecraft:light_emission": 3,
+          "minecraft:material_instances": {
+            "*": {
+              "ambient_occlusion": 0.5,
+              "face_dimming": true,
+              "render_method": "opaque",
+              "texture": "spd_sewer_pedestal_1"
+            },
+            "body": {
+              "ambient_occlusion": 0.5,
+              "face_dimming": true,
+              "render_method": "opaque",
+              "texture": "spd_sewer_statue_v0_1"
+            }
+          }
+        },
+        "condition": "q.block_state('spd:vis') == 1 && q.block_state('spd:variant') == 0"
+      },
+      {
+        "components": {
+          "minecraft:light_emission": 10,
+          "minecraft:material_instances": {
+            "*": {
+              "ambient_occlusion": 1.0,
+              "face_dimming": true,
+              "render_method": "opaque",
+              "texture": "spd_sewer_pedestal_2"
+            },
+            "body": {
+              "ambient_occlusion": 1.0,
+              "face_dimming": true,
+              "render_method": "opaque",
+              "texture": "spd_sewer_statue_v0_2"
+            }
+          }
+        },
+        "condition": "q.block_state('spd:vis') == 2 && q.block_state('spd:variant') == 0"
+      },
+      {
+        "components": {
+          "minecraft:light_emission": 0,
+          "minecraft:material_instances": {
+            "*": {
+              "ambient_occlusion": 0.0,
+              "face_dimming": false,
+              "render_method": "opaque",
+              "texture": "spd_sewer_pedestal_0"
+            },
+            "body": {
+              "ambient_occlusion": 0.0,
+              "face_dimming": false,
+              "render_method": "opaque",
+              "texture": "spd_sewer_statue_v1_0"
+            }
+          }
+        },
+        "condition": "q.block_state('spd:vis') == 0 && q.block_state('spd:variant') == 1"
+      },
+      {
+        "components": {
+          "minecraft:light_emission": 3,
+          "minecraft:material_instances": {
+            "*": {
+              "ambient_occlusion": 0.5,
+              "face_dimming": true,
+              "render_method": "opaque",
+              "texture": "spd_sewer_pedestal_1"
+            },
+            "body": {
+              "ambient_occlusion": 0.5,
+              "face_dimming": true,
+              "render_method": "opaque",
+              "texture": "spd_sewer_statue_v1_1"
+            }
+          }
+        },
+        "condition": "q.block_state('spd:vis') == 1 && q.block_state('spd:variant') == 1"
+      },
+      {
+        "components": {
+          "minecraft:light_emission": 10,
+          "minecraft:material_instances": {
+            "*": {
+              "ambient_occlusion": 1.0,
+              "face_dimming": true,
+              "render_method": "opaque",
+              "texture": "spd_sewer_pedestal_2"
+            },
+            "body": {
+              "ambient_occlusion": 1.0,
+              "face_dimming": true,
+              "render_method": "opaque",
+              "texture": "spd_sewer_statue_v1_2"
+            }
+          }
+        },
+        "condition": "q.block_state('spd:vis') == 2 && q.block_state('spd:variant') == 1"
+      },
+      {
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          }
+        },
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'south'"
+      },
+      {
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        },
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'west'"
+      },
+      {
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              270,
+              0
+            ]
+          }
+        },
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'east'"
+      }
+    ]
+  }
+}

@@ -1,6 +1,8 @@
 import * as crypto from 'node:crypto';
 import * as fs from 'node:fs';
+import * as os from 'node:os';
 import * as path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { mock } from 'bun:test';
 import {
   ContractNotReadyError,
@@ -636,9 +638,31 @@ export interface MusicOptions {
   volume?: number;
 }
 
-export interface SoundDurationInfo {
+export interface SoundDefinitionDurationInfo {
   readonly duration: number;
-  readonly isActive: boolean;
+}
+
+export interface SoundDefinitionMusicInfo {
+  readonly artist?: string;
+  readonly genres?: string[];
+  readonly moods?: string[];
+  readonly title?: string;
+}
+
+export interface SoundDefinitionFilter {
+  artists?: string[];
+  genres?: string[];
+  maxDuration?: number;
+  minDuration?: number;
+  moods?: string[];
+  tags?: Map<string, string[]>;
+  titles?: string[];
+}
+
+export interface SoundDefinitionOptions {
+  durationInfo?: SoundDefinitionDurationInfo;
+  musicInfo?: SoundDefinitionMusicInfo;
+  tags?: Map<string, string[]> | Record<string, string[]>;
 }
 
 export interface TickingAreaOptions {
@@ -1364,27 +1388,146 @@ function matchesEntityFilter(entity: Entity, filter?: EntityFilter): boolean {
   return true;
 }
 
+const TICK_EPSILON = 1e-9;
+
 export class SoundDefinition {
-  readonly id: string;
-  readonly duration: number | undefined;
-  constructor(id: string, duration?: number) {
-    this.id = id;
-    this.duration = duration;
+  readonly soundEventId: string;
+  readonly durationInfo: SoundDefinitionDurationInfo | undefined;
+  readonly musicInfo: SoundDefinitionMusicInfo | undefined;
+  readonly tags: Map<string, string[]> | undefined;
+
+  constructor(soundEventId: string, options?: SoundDefinitionOptions | number) {
+    this.soundEventId = soundEventId;
+    if (typeof options === 'number') {
+      this.durationInfo = { duration: options };
+      this.musicInfo = undefined;
+      this.tags = undefined;
+    } else {
+      this.durationInfo = options?.durationInfo
+        ? { duration: options.durationInfo.duration }
+        : undefined;
+      this.musicInfo = options?.musicInfo
+        ? {
+            artist: options.musicInfo.artist,
+            genres: options.musicInfo.genres ? [...options.musicInfo.genres] : undefined,
+            moods: options.musicInfo.moods ? [...options.musicInfo.moods] : undefined,
+            title: options.musicInfo.title,
+          }
+        : undefined;
+      if (options?.tags instanceof Map) {
+        this.tags = new Map([...options.tags.entries()].map(([k, vals]) => [k, [...vals]]));
+      } else if (options?.tags) {
+        this.tags = new Map(Object.entries(options.tags).map(([k, vals]) => [k, [...vals]]));
+      } else {
+        this.tags = undefined;
+      }
+    }
   }
 }
 
 export class SoundDefinitionRegistry {
   private readonly _defs = new Map<string, SoundDefinition>();
-  register(id: string, duration?: number): SoundDefinition {
-    const def = new SoundDefinition(id, duration);
-    this._defs.set(id, def);
+
+  /** Harness setup helper to populate BP sound definitions for tests. */
+  register(definition: SoundDefinition): SoundDefinition;
+  register(soundEventId: string, options?: SoundDefinitionOptions | number): SoundDefinition;
+  register(
+    definitionOrId: SoundDefinition | string,
+    options?: SoundDefinitionOptions | number,
+  ): SoundDefinition {
+    const def =
+      definitionOrId instanceof SoundDefinition
+        ? definitionOrId
+        : new SoundDefinition(definitionOrId, options);
+    this._defs.set(def.soundEventId, def);
     return def;
   }
-  get(id: string): SoundDefinition | undefined {
-    return this._defs.get(id);
+
+  /** @internal */
+  _get(soundEventId: string): SoundDefinition | undefined {
+    return this._defs.get(soundEventId);
   }
-  getAll(): SoundDefinition[] {
-    return [...this._defs.values()];
+
+  /** Official `@minecraft/server@2.11.0` method. */
+  getDefinitions(filter?: SoundDefinitionFilter): SoundDefinition[] {
+    if (!filter) {
+      return [...this._defs.values()];
+    }
+    if (filter.minDuration !== undefined && (!Number.isFinite(filter.minDuration) || filter.minDuration < 0)) {
+      throw new RangeError(`SoundDefinitionFilter.minDuration must be a finite number >= 0, got ${filter.minDuration}`);
+    }
+    if (filter.maxDuration !== undefined && (!Number.isFinite(filter.maxDuration) || filter.maxDuration < 0)) {
+      throw new RangeError(`SoundDefinitionFilter.maxDuration must be a finite number >= 0, got ${filter.maxDuration}`);
+    }
+    if (
+      filter.minDuration !== undefined &&
+      filter.maxDuration !== undefined &&
+      filter.minDuration > filter.maxDuration
+    ) {
+      throw new RangeError(
+        `SoundDefinitionFilter.minDuration (${filter.minDuration}) cannot exceed maxDuration (${filter.maxDuration})`,
+      );
+    }
+
+    const out: SoundDefinition[] = [];
+    for (const def of this._defs.values()) {
+      if (filter.minDuration !== undefined) {
+        if (!def.durationInfo || def.durationInfo.duration < filter.minDuration) continue;
+      }
+      if (filter.maxDuration !== undefined) {
+        if (!def.durationInfo || def.durationInfo.duration > filter.maxDuration) continue;
+      }
+      if (filter.artists && filter.artists.length > 0) {
+        if (!def.musicInfo?.artist || !filter.artists.includes(def.musicInfo.artist)) continue;
+      }
+      if (filter.titles && filter.titles.length > 0) {
+        if (!def.musicInfo?.title || !filter.titles.includes(def.musicInfo.title)) continue;
+      }
+      if (filter.genres && filter.genres.length > 0) {
+        const defGenres = def.musicInfo?.genres;
+        if (!defGenres || !filter.genres.some((g) => defGenres.includes(g))) continue;
+      }
+      if (filter.moods && filter.moods.length > 0) {
+        const defMoods = def.musicInfo?.moods;
+        if (!defMoods || !filter.moods.some((m) => defMoods.includes(m))) continue;
+      }
+      if (filter.tags && filter.tags.size > 0) {
+        if (!def.tags) continue;
+        let tagsMatch = true;
+        for (const [key, expectedVals] of filter.tags.entries()) {
+          const defVals = def.tags.get(key);
+          if (!defVals) {
+            tagsMatch = false;
+            break;
+          }
+          if (expectedVals.length > 0 && !expectedVals.some((v) => defVals.includes(v))) {
+            tagsMatch = false;
+            break;
+          }
+        }
+        if (!tagsMatch) continue;
+      }
+      out.push(def);
+    }
+    return out;
+  }
+}
+
+export class SoundDurationInfo {
+  private readonly _instance: SoundInstance;
+  readonly duration: number;
+
+  constructor(instance: SoundInstance, duration: number) {
+    this._instance = instance;
+    this.duration = duration;
+  }
+
+  get isActive(): boolean {
+    return this._instance.isActive;
+  }
+
+  getPlaybackPosition(): number {
+    return this._instance._getPlaybackPosition();
   }
 }
 
@@ -1395,16 +1538,19 @@ export class SoundInstance {
   readonly baseVolume: number;
   readonly loopCount: number;
   private readonly _driver: BedrockRuntimeDriver;
+  private readonly _durationInfo: SoundDurationInfo;
   private _volumeMultiplier = 1.0;
   private _pitch: number;
   private _isActive = true;
   private _isPaused = false;
   private _duration: number;
-  private _elapsed = 0;
+  private _seekBaseSeconds = 0;
+  private _ticksSinceSeek = 0;
   private _activeFade: {
     startVolume: number;
     targetVolume: number;
     durationSeconds: number;
+    elapsedTicks: number;
     elapsedSeconds: number;
   } | null = null;
 
@@ -1414,18 +1560,31 @@ export class SoundInstance {
     recipient: Player | undefined,
     opts?: { volume?: number; pitch?: number; loopCount?: number; duration?: number },
   ) {
+    const volume = opts?.volume ?? 1.0;
+    const pitch = opts?.pitch ?? 1.0;
+    const loopCount = opts?.loopCount ?? 0;
+    if (!Number.isFinite(volume) || volume < 0 || volume > 10) {
+      throw new RangeError(`SoundInstance volume must be in [0, 10], got ${volume}`);
+    }
+    if (!Number.isFinite(pitch) || pitch < 0.01 || pitch > 10) {
+      throw new RangeError(`SoundInstance pitch must be in [0.01, 10], got ${pitch}`);
+    }
+    if (!Number.isInteger(loopCount) || loopCount < -1) {
+      throw new RangeError(`SoundInstance loopCount must be an integer >= -1, got ${loopCount}`);
+    }
     this._driver = driver;
     this.id = `snd_${driver._nextId()}`;
     this.soundEventId = soundEventId;
     this.recipient = recipient;
-    this.baseVolume = opts?.volume ?? 1.0;
-    this._pitch = opts?.pitch ?? 1.0;
-    this.loopCount = opts?.loopCount ?? 0;
+    this.baseVolume = volume;
+    this._pitch = pitch;
+    this.loopCount = loopCount;
     this._duration = opts?.duration ?? 1.0;
+    this._durationInfo = new SoundDurationInfo(this, this._duration);
   }
 
   get durationInfo(): SoundDurationInfo | undefined {
-    return { duration: this._duration, isActive: this._isActive };
+    return this._durationInfo;
   }
 
   /** Harness inspection getters */
@@ -1457,6 +1616,30 @@ export class SoundInstance {
       : null;
   }
 
+  private _totalElapsedSeconds(): number {
+    return this._seekBaseSeconds + this._ticksSinceSeek / TicksPerSecond;
+  }
+
+  /** @internal */
+  _getPlaybackPosition(): number {
+    if (this._duration <= 0) return 0;
+    const raw = Math.max(0, this._totalElapsedSeconds());
+    if (this.loopCount === 0) {
+      return Math.min(this._duration, raw);
+    }
+    if (this.loopCount > 0) {
+      const totalDuration = this._duration * (this.loopCount + 1);
+      if (!this._isActive && raw + TICK_EPSILON >= totalDuration) {
+        return this._duration;
+      }
+    }
+    const mod = raw % this._duration;
+    if (mod < TICK_EPSILON || this._duration - mod < TICK_EPSILON) {
+      return 0;
+    }
+    return mod;
+  }
+
   fade(duration: number, targetVolume: number): void {
     if (!Number.isFinite(duration) || duration < 0) {
       throw new RangeError(`SoundInstance.fade duration must be >= 0, got ${duration}`);
@@ -1473,6 +1656,7 @@ export class SoundInstance {
       startVolume: this._volumeMultiplier,
       targetVolume,
       durationSeconds: duration,
+      elapsedTicks: 0,
       elapsedSeconds: 0,
     };
   }
@@ -1496,7 +1680,8 @@ export class SoundInstance {
     if (!Number.isFinite(seconds) || seconds < 0 || seconds > 107374184) {
       throw new RangeError(`SoundInstance.seekTo must be in [0, 107374184], got ${seconds}`);
     }
-    this._elapsed = seconds;
+    this._seekBaseSeconds = seconds;
+    this._ticksSinceSeek = 0;
   }
 
   pause(): void {
@@ -1517,25 +1702,40 @@ export class SoundInstance {
   _tick(dtSeconds: number): boolean {
     if (!this._isActive || this._isPaused) return false;
 
+    const isCanonicalTick = Math.abs(dtSeconds - 1 / TicksPerSecond) < 1e-12;
+
     if (this._activeFade) {
-      this._activeFade.elapsedSeconds += dtSeconds;
-      const t = Math.min(1, this._activeFade.elapsedSeconds / this._activeFade.durationSeconds);
-      this._volumeMultiplier =
-        this._activeFade.startVolume + (this._activeFade.targetVolume - this._activeFade.startVolume) * t;
-      if (t >= 1) {
+      this._activeFade.elapsedTicks++;
+      this._activeFade.elapsedSeconds = isCanonicalTick
+        ? this._activeFade.elapsedTicks / TicksPerSecond
+        : this._activeFade.elapsedSeconds + dtSeconds;
+      if (this._activeFade.elapsedSeconds + TICK_EPSILON >= this._activeFade.durationSeconds) {
         this._volumeMultiplier = this._activeFade.targetVolume;
         this._activeFade = null;
+      } else {
+        const t = Math.min(1, this._activeFade.elapsedSeconds / this._activeFade.durationSeconds);
+        this._volumeMultiplier =
+          this._activeFade.startVolume + (this._activeFade.targetVolume - this._activeFade.startVolume) * t;
       }
+    }
+
+    if (isCanonicalTick) {
+      this._ticksSinceSeek++;
+    } else {
+      this._seekBaseSeconds += dtSeconds;
     }
 
     if (this.loopCount === -1) {
       return false; // infinite loop never auto-completes
     }
 
-    this._elapsed += dtSeconds;
     const totalPlays = Math.max(1, this.loopCount + 1);
-    if (this._elapsed >= this._duration * totalPlays) {
+    const totalDuration = this._duration * totalPlays;
+    if (this._totalElapsedSeconds() + TICK_EPSILON >= totalDuration) {
+      this._seekBaseSeconds = totalDuration;
+      this._ticksSinceSeek = 0;
       this._isActive = false;
+      this._activeFade = null;
       this._driver.world.afterEvents.soundCompleted.emit({ soundInstanceId: this.id });
       return true;
     }
@@ -1603,7 +1803,7 @@ export class PrimitiveShapesManager {
     for (const shape of this._shapes) {
       if (shape.timeLeft !== undefined) {
         shape.timeLeft -= dtSeconds;
-        if (shape.timeLeft <= 0) {
+        if (shape.timeLeft <= TICK_EPSILON) {
           shape.timeLeft = 0;
           expired.push(shape);
         }
@@ -1696,6 +1896,11 @@ export class FogSettings {
   }
 
   setStack(fogIds: string[], tag?: string): void {
+    for (const id of fogIds) {
+      if (!id || typeof id !== 'string') {
+        throw new FogSettingsError('FogSettings.setStack requires non-empty string fogIds');
+      }
+    }
     if (tag === undefined) {
       this._entries = fogIds.map((fogId) => ({ fogId }));
     } else {
@@ -1843,12 +2048,14 @@ export class LocatorBar {
 
 export class TickingAreaManager {
   readonly maxChunkCount: number;
+  readonly maxSideLengthChunks: number;
   readonly maxAreas: number;
   private readonly _areas = new Map<string, TickingArea>();
 
-  constructor(maxChunkCount = 100, maxAreas = 10) {
+  constructor(maxChunkCount = 100, maxAreas = 10, maxSideLengthChunks = maxChunkCount) {
     this.maxChunkCount = maxChunkCount;
     this.maxAreas = maxAreas;
+    this.maxSideLengthChunks = maxSideLengthChunks;
   }
 
   get chunkCount(): number {
@@ -1859,9 +2066,29 @@ export class TickingAreaManager {
 
   private _computeChunks(options: TickingAreaOptions): {
     chunks: number;
+    cxSpan: number;
+    czSpan: number;
     min: Vector3;
     max: Vector3;
+    finite: boolean;
   } {
+    const finite =
+      Number.isFinite(options.from.x) &&
+      Number.isFinite(options.from.y) &&
+      Number.isFinite(options.from.z) &&
+      Number.isFinite(options.to.x) &&
+      Number.isFinite(options.to.y) &&
+      Number.isFinite(options.to.z);
+    if (!finite) {
+      return {
+        chunks: Infinity,
+        cxSpan: Infinity,
+        czSpan: Infinity,
+        min: { x: 0, y: 0, z: 0 },
+        max: { x: 0, y: 0, z: 0 },
+        finite: false,
+      };
+    }
     const min: Vector3 = {
       x: Math.floor(Math.min(options.from.x, options.to.x)),
       y: Math.floor(Math.min(options.from.y, options.to.y)),
@@ -1874,12 +2101,15 @@ export class TickingAreaManager {
     };
     const cxSpan = Math.floor(max.x / 16) - Math.floor(min.x / 16) + 1;
     const czSpan = Math.floor(max.z / 16) - Math.floor(min.z / 16) + 1;
-    return { chunks: cxSpan * czSpan, min, max };
+    return { chunks: cxSpan * czSpan, cxSpan, czSpan, min, max, finite: true };
   }
 
   hasCapacity(options: TickingAreaOptions): boolean {
-    const { chunks } = this._computeChunks(options);
+    const { chunks, cxSpan, czSpan, finite } = this._computeChunks(options);
     return (
+      finite &&
+      cxSpan <= this.maxSideLengthChunks &&
+      czSpan <= this.maxSideLengthChunks &&
       this._areas.size < this.maxAreas &&
       chunks <= this.maxChunkCount &&
       this.chunkCount + chunks <= this.maxChunkCount
@@ -1893,7 +2123,13 @@ export class TickingAreaManager {
         TickingAreaErrorReason.IdentifierAlreadyExists,
       );
     }
-    const { chunks, min, max } = this._computeChunks(options);
+    const { chunks, cxSpan, czSpan, min, max, finite } = this._computeChunks(options);
+    if (!finite || cxSpan > this.maxSideLengthChunks || czSpan > this.maxSideLengthChunks) {
+      throw new TickingAreaError(
+        `Ticking area '${identifier}' side length [${cxSpan}x${czSpan}] chunks exceeds max side length (${this.maxSideLengthChunks})`,
+        TickingAreaErrorReason.SideLengthExceeded,
+      );
+    }
     if (chunks > this.maxChunkCount || this.chunkCount + chunks > this.maxChunkCount) {
       throw new TickingAreaError(
         `Ticking area '${identifier}' requires ${chunks} chunks (current=${this.chunkCount}, max=${this.maxChunkCount})`,
@@ -1983,13 +2219,28 @@ export class InputInfo {
 
 export class PlayerInputPermissions {
   private readonly _enabled = new Map<InputPermissionCategory, boolean>();
+  private readonly _driver?: BedrockRuntimeDriver;
+  private readonly _player?: Player;
+
+  constructor(driver?: BedrockRuntimeDriver, player?: Player) {
+    this._driver = driver;
+    this._player = player;
+  }
 
   isPermissionCategoryEnabled(permissionCategory: InputPermissionCategory): boolean {
     return this._enabled.get(permissionCategory) ?? true;
   }
 
   setPermissionCategory(permissionCategory: InputPermissionCategory, isEnabled: boolean): void {
+    const prev = this.isPermissionCategoryEnabled(permissionCategory);
     this._enabled.set(permissionCategory, isEnabled);
+    if (prev !== isEnabled && this._driver && this._player) {
+      this._driver.world.afterEvents.playerInputPermissionCategoryChange.emit({
+        category: permissionCategory,
+        enabled: isEnabled,
+        player: this._player,
+      });
+    }
   }
 }
 
@@ -2001,6 +2252,7 @@ export class Camera {
   private _defaultPreset = 'minecraft:first_person';
   private _activeFov: number | undefined = undefined;
   private _isShaking = false;
+  private _remainingShakeTicks = 0;
   private _attachedTo: CameraAttachOptions | undefined = undefined;
   private _activeAnimation: {
     spline: CatmullRomSpline | LinearSpline;
@@ -2028,6 +2280,12 @@ export class Camera {
   }
   get isAnimating(): boolean {
     return this._activeAnimation !== null;
+  }
+  get isFading(): boolean {
+    return this._activeFade !== null;
+  }
+  get attachedTo(): CameraAttachOptions | undefined {
+    return this._attachedTo;
   }
 
   setCamera(cameraPreset: string, setOptions?: CameraSetOptions): void {
@@ -2089,8 +2347,9 @@ export class Camera {
           throw new RangeError(`Camera.fade fadeTime.${k} must be in [0, 10] seconds, got ${val}`);
         }
       }
-      const totalTicks = Math.ceil((fadeInTime + holdTime + fadeOutTime) * TicksPerSecond);
-      this._activeFade = { options: fadeCameraOptions, remainingTicks: totalTicks };
+      const rawFadeTicks = (fadeInTime + holdTime + fadeOutTime) * TicksPerSecond;
+      const totalTicks = rawFadeTicks <= 0 ? 0 : Math.ceil(rawFadeTicks - TICK_EPSILON);
+      this._activeFade = totalTicks > 0 ? { options: fadeCameraOptions, remainingTicks: totalTicks } : null;
     } else {
       this._activeFade = { options: fadeCameraOptions, remainingTicks: TicksPerSecond };
     }
@@ -2103,6 +2362,14 @@ export class Camera {
   }
 
   playAnimation(splineType: CatmullRomSpline | LinearSpline, cameraAnimationOptions: AnimationOptions): void {
+    if (
+      !Number.isFinite(cameraAnimationOptions.totalTimeSeconds) ||
+      cameraAnimationOptions.totalTimeSeconds <= 0
+    ) {
+      throw new RangeError(
+        `Camera.playAnimation totalTimeSeconds must be > 0, got ${cameraAnimationOptions.totalTimeSeconds}`,
+      );
+    }
     const ticks = Math.max(1, Math.ceil(cameraAnimationOptions.totalTimeSeconds * TicksPerSecond));
     this._activeAnimation = {
       spline: splineType,
@@ -2123,7 +2390,21 @@ export class Camera {
   }
 
   addShake(shakeCameraOptions: CameraShakeOptions): void {
-    this._isShaking = true;
+    if (!Number.isFinite(shakeCameraOptions.duration) || shakeCameraOptions.duration < 0) {
+      throw new RangeError(`Camera.addShake duration must be >= 0, got ${shakeCameraOptions.duration}`);
+    }
+    if (
+      !Number.isFinite(shakeCameraOptions.intensity) ||
+      shakeCameraOptions.intensity < 0 ||
+      shakeCameraOptions.intensity > 4
+    ) {
+      throw new RangeError(
+        `Camera.addShake intensity must be in [0, 4], got ${shakeCameraOptions.intensity}`,
+      );
+    }
+    const rawShakeTicks = shakeCameraOptions.duration * TicksPerSecond;
+    this._remainingShakeTicks = rawShakeTicks <= 0 ? 0 : Math.ceil(rawShakeTicks - TICK_EPSILON);
+    this._isShaking = this._remainingShakeTicks > 0;
     this._driver._recordCamera({
       tick: this._driver.system.currentTick,
       playerId: this._player.id,
@@ -2133,6 +2414,7 @@ export class Camera {
   }
 
   stopShaking(): void {
+    this._remainingShakeTicks = 0;
     this._isShaking = false;
     this._driver._recordCamera({
       tick: this._driver.system.currentTick,
@@ -2142,6 +2424,11 @@ export class Camera {
   }
 
   setFov(fovCameraOptions?: CameraFovOptions): void {
+    if (fovCameraOptions?.fov !== undefined) {
+      if (!Number.isFinite(fovCameraOptions.fov) || fovCameraOptions.fov <= 0 || fovCameraOptions.fov >= 180) {
+        throw new RangeError(`Camera.setFov fov must be in (0, 180), got ${fovCameraOptions.fov}`);
+      }
+    }
     this._activeFov = fovCameraOptions?.fov;
     this._driver._recordCamera({
       tick: this._driver.system.currentTick,
@@ -2168,6 +2455,7 @@ export class Camera {
     this._activePreset = 'minecraft:first_person';
     this._defaultPreset = 'minecraft:first_person';
     this._activeFov = undefined;
+    this._remainingShakeTicks = 0;
     this._isShaking = false;
     this._attachedTo = undefined;
     this._activeAnimation = null;
@@ -2183,6 +2471,13 @@ export class Camera {
     if (this._activeFade) {
       this._activeFade.remainingTicks--;
       if (this._activeFade.remainingTicks <= 0) this._activeFade = null;
+    }
+    if (this._remainingShakeTicks > 0) {
+      this._remainingShakeTicks--;
+      if (this._remainingShakeTicks <= 0) {
+        this._remainingShakeTicks = 0;
+        this._isShaking = false;
+      }
     }
   }
 }
@@ -2672,7 +2967,7 @@ export class Player extends Entity {
     this.onScreenDisplay = new ScreenDisplay(driver, this);
     this.locatorBar = new LocatorBar();
     this.inputInfo = new InputInfo(opts?.inputMode ?? InputMode.KeyboardAndMouse);
-    this.inputPermissions = new PlayerInputPermissions();
+    this.inputPermissions = new PlayerInputPermissions(driver, this);
   }
 
   get graphicsMode(): GraphicsMode {
@@ -2691,13 +2986,14 @@ export class Player extends Entity {
   }
 
   playSound(soundId: SoundDefinition | string, soundOptions?: PlayerSoundOptions): SoundInstance {
-    const id = typeof soundId === 'string' ? soundId : soundId.id;
-    const def = this._driver.world.soundDefinitionRegistry.get(id);
+    const id = typeof soundId === 'string' ? soundId : soundId.soundEventId;
+    const passedDuration = typeof soundId === 'string' ? undefined : soundId.durationInfo?.duration;
+    const regDef = this._driver.world.soundDefinitionRegistry._get(id);
     const instance = new SoundInstance(this._driver, id, this, {
       volume: soundOptions?.volume,
       pitch: soundOptions?.pitch,
       loopCount: soundOptions?.loopCount,
-      duration: def?.duration,
+      duration: passedDuration ?? regDef?.durationInfo?.duration,
     });
     this._driver._recordSound({
       tick: this._driver.system.currentTick,
@@ -2903,6 +3199,52 @@ export class Dimension {
     return false;
   }
 
+  cloneBlocks(
+    beginLocation: Vector3,
+    endLocation: Vector3,
+    destination: Vector3,
+    _cloneMode?: string,
+    filter?: BlockFilter,
+  ): void {
+    const vol = new BlockVolume(beginLocation, endLocation);
+    const min = vol.getMin();
+    const destMin = { x: Math.floor(destination.x), y: Math.floor(destination.y), z: Math.floor(destination.z) };
+    const snapshot: Array<{ dx: number; dy: number; dz: number; perm: BlockPermutation }> = [];
+    for (const loc of vol.getBlockLocationIterator()) {
+      const perm = this._getPermutationAt(loc.x, loc.y, loc.z);
+      if (filter && !matchesBlockFilter(perm, filter)) continue;
+      snapshot.push({ dx: loc.x - min.x, dy: loc.y - min.y, dz: loc.z - min.z, perm });
+    }
+    for (const item of snapshot) {
+      this.setBlockPermutation(
+        { x: destMin.x + item.dx, y: destMin.y + item.dy, z: destMin.z + item.dz },
+        item.perm,
+      );
+    }
+  }
+
+  getBlockAbove(location: Vector3, options?: BlockRaycastOptions): Block | undefined {
+    const hit = this.getBlockFromRay(location, { x: 0, y: 1, z: 0 }, options);
+    return hit?.block;
+  }
+
+  getBlockBelow(location: Vector3, options?: BlockRaycastOptions): Block | undefined {
+    const hit = this.getBlockFromRay(location, { x: 0, y: -1, z: 0 }, options);
+    return hit?.block;
+  }
+
+  getTopmostBlock(locationXZ: VectorXZ, minHeight?: number): Block | undefined {
+    const bx = Math.floor(locationXZ.x);
+    const bz = Math.floor(locationXZ.z);
+    const floorMin = Math.max(this.heightRange.min, Math.floor(minHeight ?? this.heightRange.min));
+    for (let y = this.heightRange.max; y >= floorMin; y--) {
+      if (this._getPermutationAt(bx, y, bz).type.id !== 'minecraft:air') {
+        return new Block(this, bx, y, bz);
+      }
+    }
+    return undefined;
+  }
+
   getBlockFromRay(
     location: Vector3,
     direction: Vector3,
@@ -2984,6 +3326,11 @@ export class Dimension {
     return ent;
   }
 
+  spawnXp(location: Vector3, amount: number): void {
+    const orb = this.spawnEntity('minecraft:xp_orb', location);
+    orb.setDynamicProperty('xp_amount', Math.max(0, Math.floor(amount)));
+  }
+
   getEntities(options?: EntityQueryOptions): Entity[] {
     let list = [...this._entities.values()].filter((e) => e.isValid && matchesEntityFilter(e, options));
     if (options?.location && (options.closest !== undefined || options.farthest !== undefined)) {
@@ -3051,18 +3398,24 @@ export class Dimension {
     return this.getEntities(options).filter((e): e is Player => e instanceof Player);
   }
 
-  playSound(soundId: string, location: Vector3, soundOptions?: WorldSoundOptions): SoundInstance {
-    const def = this._driver.world.soundDefinitionRegistry.get(soundId);
-    const instance = new SoundInstance(this._driver, soundId, undefined, {
+  playSound(
+    soundId: SoundDefinition | string,
+    location: Vector3,
+    soundOptions?: WorldSoundOptions,
+  ): SoundInstance {
+    const id = typeof soundId === 'string' ? soundId : soundId.soundEventId;
+    const passedDuration = typeof soundId === 'string' ? undefined : soundId.durationInfo?.duration;
+    const regDef = this._driver.world.soundDefinitionRegistry._get(id);
+    const instance = new SoundInstance(this._driver, id, undefined, {
       volume: soundOptions?.volume,
       pitch: soundOptions?.pitch,
       loopCount: soundOptions?.loopCount,
-      duration: def?.duration,
+      duration: passedDuration ?? regDef?.durationInfo?.duration,
     });
     this._driver._recordSound({
       tick: this._driver.system.currentTick,
       id: instance.id,
-      soundEventId: soundId,
+      soundEventId: id,
       scope: 'dimension',
       location: { ...location },
       baseVolume: instance.baseVolume,
@@ -3362,6 +3715,24 @@ export class WorldAfterEvents {
     return true;
   });
   readonly entityDie = new EventSignal<EntityDieAfterEvent>();
+  readonly playerInputPermissionCategoryChange = new EventSignal<{
+    readonly category: InputPermissionCategory;
+    readonly enabled: boolean;
+    readonly player: Player;
+  }>();
+  readonly playerBreakBlock = new EventSignal<{
+    readonly block: Block;
+    readonly brokenBlockPermutation: BlockPermutation;
+    readonly player: Player;
+  }>();
+  readonly playerPlaceBlock = new EventSignal<{
+    readonly block: Block;
+    readonly player: Player;
+  }>();
+  readonly gameRuleChange = new EventSignal<{
+    readonly rule: string;
+    readonly value: boolean | number;
+  }>();
   readonly itemUse = new EventSignal<{ itemStack: ItemStack; source: Player }>();
 
   clearAll(): void {
@@ -3370,6 +3741,7 @@ export class WorldAfterEvents {
     this.playerJoin.clear();
     this.playerLeave.clear();
     this.playerInputModeChange.clear();
+    this.playerInputPermissionCategoryChange.clear();
     this.playerSwingStart.clear();
     this.entityHitEntity.clear();
     this.entityHitBlock.clear();
@@ -3380,6 +3752,9 @@ export class WorldAfterEvents {
     this.soundCompleted.clear();
     this.entityHurt.clear();
     this.entityDie.clear();
+    this.playerBreakBlock.clear();
+    this.playerPlaceBlock.clear();
+    this.gameRuleChange.clear();
     this.itemUse.clear();
   }
 }
@@ -3392,6 +3767,15 @@ export class WorldBeforeEvents {
   });
   readonly playerInteractWithEntity = new EventSignal<PlayerInteractWithEntityBeforeEvent>();
   readonly playerInteractWithBlock = new EventSignal<PlayerInteractWithBlockBeforeEvent>();
+  readonly playerBreakBlock = new EventSignal<{ cancel: boolean; block: Block; player: Player }>();
+  readonly playerGameModeChange = new EventSignal<{
+    cancel: boolean;
+    fromGameMode: GameMode;
+    toGameMode: GameMode;
+    player: Player;
+  }>();
+  readonly effectAdd = new EventSignal<{ cancel: boolean; effectType: string; entity: Entity }>();
+  readonly entityRemove = new EventSignal<{ readonly removedEntity: Entity }>();
   readonly playerLeave = new EventSignal<PlayerLeaveBeforeEvent>();
   readonly itemUse = new EventSignal<{ cancel: boolean; itemStack: ItemStack; source: Player }>();
 
@@ -3399,6 +3783,10 @@ export class WorldBeforeEvents {
     this.entityHurt.clear();
     this.playerInteractWithEntity.clear();
     this.playerInteractWithBlock.clear();
+    this.playerBreakBlock.clear();
+    this.playerGameModeChange.clear();
+    this.effectAdd.clear();
+    this.entityRemove.clear();
     this.playerLeave.clear();
     this.itemUse.clear();
   }
@@ -3420,6 +3808,17 @@ export class World {
   readonly primitiveShapesManager: PrimitiveShapesManager;
   readonly soundDefinitionRegistry = new SoundDefinitionRegistry();
   readonly tickingAreaManager: TickingAreaManager;
+  readonly scoreboard: {
+    readonly _objectives: Map<string, { id: string; displayName: string }>;
+    getObjectives(): Array<{ id: string; displayName: string }>;
+    getObjective(objectiveId: string): { id: string; displayName: string } | undefined;
+    addObjective(objectiveId: string, displayName?: string): { id: string; displayName: string };
+    removeObjective(objectiveId: string): boolean;
+  };
+  readonly structureManager = {
+    get: (_identifier: string): undefined => undefined,
+    getWorldStructureIds: (): string[] => [],
+  };
   readonly seed = '123456789';
   private readonly _driver: BedrockRuntimeDriver;
   private readonly _dimensions = new Map<string, Dimension>();
@@ -3429,10 +3828,30 @@ export class World {
   private readonly _dynamicProperties = new Map<string, boolean | number | string | Vector3>();
   private readonly _messages: Array<{ tick: number; text: string }> = [];
 
-  constructor(driver: BedrockRuntimeDriver, opts?: { maxShapes?: number; maxTickingChunks?: number }) {
+  constructor(
+    driver: BedrockRuntimeDriver,
+    opts?: { maxShapes?: number; maxTickingChunks?: number; maxSideLengthChunks?: number },
+  ) {
     this._driver = driver;
     this.primitiveShapesManager = new PrimitiveShapesManager(driver, opts?.maxShapes ?? 256);
-    this.tickingAreaManager = new TickingAreaManager(opts?.maxTickingChunks ?? 100, 10);
+    const maxChunks = opts?.maxTickingChunks ?? 100;
+    this.tickingAreaManager = new TickingAreaManager(
+      maxChunks,
+      10,
+      opts?.maxSideLengthChunks ?? maxChunks,
+    );
+    const objectives = new Map<string, { id: string; displayName: string }>();
+    this.scoreboard = {
+      _objectives: objectives,
+      getObjectives: () => [...objectives.values()],
+      getObjective: (id: string) => objectives.get(id),
+      addObjective: (id: string, displayName?: string) => {
+        const obj = { id, displayName: displayName ?? id };
+        objectives.set(id, obj);
+        return obj;
+      },
+      removeObjective: (id: string) => objectives.delete(id),
+    };
     for (const id of ['minecraft:overworld', 'minecraft:nether', 'minecraft:the_end']) {
       this._dimensions.set(id, new Dimension(driver, id));
     }
@@ -3542,6 +3961,10 @@ export class World {
     const text = rawDisplayTextToString(message);
     this._messages.push({ tick: this._driver.system.currentTick, text });
     for (const p of this.getAllPlayers()) p.sendMessage(message);
+  }
+
+  getPackSettings(): Record<string, string[] | boolean | number | string> {
+    return {};
   }
 }
 
@@ -4093,6 +4516,7 @@ export class UIManager {
 export interface BedrockRuntimeDriverOptions {
   maxShapes?: number;
   maxTickingChunks?: number;
+  maxSideLengthChunks?: number;
 }
 
 export class BedrockRuntimeDriver {
@@ -4118,6 +4542,7 @@ export class BedrockRuntimeDriver {
     this.world = new World(this, {
       maxShapes: options?.maxShapes ?? 256,
       maxTickingChunks: options?.maxTickingChunks ?? 100,
+      maxSideLengthChunks: options?.maxSideLengthChunks,
     });
     this.uiManager = new UIManager();
 
@@ -4188,6 +4613,7 @@ export class BedrockRuntimeDriver {
       Waypoint,
       SoundDefinition,
       SoundDefinitionRegistry,
+      SoundDurationInfo,
       SoundInstance,
       TickingAreaManager,
       InputInfo,
@@ -4316,15 +4742,21 @@ export class BedrockRuntimeDriver {
   _executeCommand(source: 'dimension' | 'entity', sourceId: string, command: string): CommandResult {
     this._commands.push({ tick: this.system.currentTick, source, sourceId, command });
     const trimmed = command.trim().replace(/^\//, '');
-    const grMatch = trimmed.match(/^gamerule\s+(\S+)\s+(true|false|\d+)$/i);
+    const grMatch = trimmed.match(/^gamerule\s+(\S+)\s+(true|false|on|off|\d+)$/i);
     if (grMatch) {
       const ruleName = grMatch[1]!;
       const rawVal = grMatch[2]!.toLowerCase();
-      const val = rawVal === 'true' ? true : rawVal === 'false' ? false : Number(rawVal);
-      this.world.gameRules[ruleName] = val;
-      if (ruleName.toLowerCase() === 'playerwaypoints') {
-        this.world.gameRules.playerWaypoints = Boolean(val);
-      }
+      const val: boolean | number =
+        rawVal === 'true' || rawVal === 'on'
+          ? true
+          : rawVal === 'false' || rawVal === 'off'
+            ? false
+            : Number(rawVal);
+      const lowerRule = ruleName.toLowerCase();
+      const canonicalRule =
+        Object.keys(this.world.gameRules).find((k) => k.toLowerCase() === lowerRule) ?? ruleName;
+      this.world.gameRules[canonicalRule] = val;
+      this.world.afterEvents.gameRuleChange.emit({ rule: canonicalRule, value: val });
     }
     return { successCount: 1 };
   }
@@ -4400,8 +4832,9 @@ export class BedrockRuntimeDriver {
   /**
    * Drives an opaque-box 8-directional step input.
    * When `cameraYawDeg` is omitted, turns the player to face `dir` and applies pure
-   * forward `{ x: 0, y: 1 }` (invariant to lateral sign). When `cameraYawDeg` is
-   * provided, rotates world direction `(wx, wz)` into camera-relative `(x, y)`.
+   * forward `{ x: 0, y: 1 }`. When `cameraYawDeg` is provided, rotates world direction
+   * `(wx, wz)` into Bedrock `InputInfo.getMovementVector()` camera-relative `(x, y)`
+   * where `y = +1` is Forward (`W`), `x = +1` is Left (`A`), and `x = -1` is Right (`D`).
    */
   stepDirection8(
     player: Player,
@@ -4419,12 +4852,12 @@ export class BedrockRuntimeDriver {
     const yawRad = (cameraYawDeg * Math.PI) / 180;
     const fx = -Math.sin(yawRad);
     const fz = Math.cos(yawRad);
-    // Right in XZ for forward (fx, fz) is (-fz, fx)
+    // Right in XZ for forward (fx, fz) is (-fz, fx); Bedrock getMovementVector uses -1 for Right (D) and +1 for Left (A)
     const rx = -fz;
     const rz = fx;
     const forward = vec.wx * fx + vec.wz * fz;
     const right = vec.wx * rx + vec.wz * rz;
-    const sign = opts?.rightSign ?? 1;
+    const sign = opts?.rightSign ?? -1;
     player.inputInfo._setMovementVector(right * sign, forward);
   }
 
@@ -4467,6 +4900,24 @@ export class BedrockRuntimeDriver {
     });
     if (alsoEmitSwingStart) {
       this.leftClick(player, EntitySwingSource.Attack);
+    }
+  }
+
+  hitBlock(
+    player: Player,
+    block: Block,
+    blockFace: Direction = Direction.Up,
+    alsoEmitSwingStart = true,
+  ): void {
+    player.lookAt(block.center());
+    this.world.afterEvents.entityHitBlock.emit({
+      blockFace,
+      damagingEntity: player,
+      hitBlock: block,
+      hitBlockPermutation: block.permutation,
+    });
+    if (alsoEmitSwingStart) {
+      this.leftClick(player, EntitySwingSource.Mine);
     }
   }
 
@@ -4595,6 +5046,7 @@ export class BedrockRuntimeDriver {
     const health = targetEntity.getComponent(EntityComponentTypes.Health) as
       | EntityHealthComponent
       | undefined;
+    const prevHp = health?.currentValue ?? 0;
     if (health) {
       health.setCurrentValue(health.currentValue - finalDamage);
     }
@@ -4603,6 +5055,12 @@ export class BedrockRuntimeDriver {
       damageSource: src,
       hurtEntity: targetEntity,
     });
+    if (health && prevHp > 0 && health.currentValue <= 0) {
+      this.world.afterEvents.entityDie.emit({
+        deadEntity: targetEntity,
+        damageSource: src,
+      });
+    }
     return { canceled: false, finalDamage };
   }
 
@@ -4619,6 +5077,19 @@ export class BedrockRuntimeDriver {
       for (const p of this.world.getAllPlayers()) {
         p.camera._tick();
       }
+    }
+  }
+
+  /**
+   * Async tick stepper that flushes microtasks after each tick so chained
+   * `await system.waitTicks(...)` coroutines (e.g. cinematics) settle deterministically.
+   */
+  async advanceTicksAsync(count: number): Promise<void> {
+    const ticks = Math.max(0, Math.floor(count));
+    for (let i = 0; i < ticks; i++) {
+      this.advanceTicks(1);
+      await Promise.resolve();
+      await Promise.resolve();
     }
   }
 
@@ -4653,6 +5124,14 @@ export class BedrockRuntimeDriver {
   getPropertyOverrides(playerId?: string): PropertyOverrideRecord[] {
     const all = [...this._propertyOverrides.values()];
     return playerId ? all.filter((r) => r.playerId === playerId) : all;
+  }
+
+  getPropertyOverride(
+    playerId: string,
+    targetEntityId: string,
+    identifier: string,
+  ): boolean | number | string | undefined {
+    return this._propertyOverrides.get(`${playerId}:${targetEntityId}:${identifier}`)?.value;
   }
 
   getExecutedCommands(): ExecutedCommandRecord[] {
@@ -4690,20 +5169,66 @@ const MC_EXTERNAL_MODULES = [
   '@minecraft/server-graphics',
 ] as const;
 
-const bundleTemplateCache = new Map<string, string>();
 let bootRunSequence = 0;
 
-async function getBundledTemplate(entryAbsPath: string): Promise<string> {
-  const stat = fs.statSync(entryAbsPath);
-  const cacheKey = `${entryAbsPath}:${stat.mtimeMs}:${stat.size}`;
-  const cached = bundleTemplateCache.get(cacheKey);
-  if (cached !== undefined) return cached;
+/** Retained for compatibility; AST-level per-run isolation bundles directly without stale template caches. */
+export function clearAddonBundleCache(): void {
+  // No-op: each bootBedrockAddon invocation isolates via an AST-level Bun.build plugin.
+}
+
+/**
+ * Bundles the Bedrock addon entrypoint via an AST-level `Bun.build` plugin (`onResolve` +
+ * virtual `onLoad` bridge) so ONLY genuine ESM imports, re-exports, bare imports, and
+ * dynamic `import()` specifiers targeting `@minecraft/(server|server-ui|server-graphics)`
+ * are isolated to `${runId}/${pkg}` — preserving every string literal, template literal,
+ * regex literal, comment, and operator sequence with 100% JS/ESM lexical fidelity.
+ */
+async function bundleIsolatedAddon(
+  entryAbsPath: string,
+  runId: string,
+  driver: BedrockRuntimeDriver,
+): Promise<string> {
+  const moduleMap: Record<string, Record<string, unknown>> = {
+    '@minecraft/server': driver.serverModule,
+    '@minecraft/server-ui': driver.serverUiModule,
+    '@minecraft/server-graphics': driver.serverGraphicsModule,
+  };
+  const externals = MC_EXTERNAL_MODULES.map((pkg) => `${runId}/${pkg}`);
 
   const built = await Bun.build({
     entrypoints: [entryAbsPath],
     target: 'bun',
     format: 'esm',
-    external: [...MC_EXTERNAL_MODULES],
+    external: externals,
+    plugins: [
+      {
+        name: 'spd-minecraft-isolate',
+        setup(build) {
+          build.onResolve(
+            { filter: /^@minecraft\/(server|server-ui|server-graphics)$/ },
+            (args) => ({ path: args.path, namespace: 'spd-mc-bridge' }),
+          );
+          build.onLoad(
+            { filter: /.*/, namespace: 'spd-mc-bridge' },
+            (args) => {
+              const mod = moduleMap[args.path];
+              if (!mod) {
+                throw new Error(`Unknown virtual Bedrock module '${args.path}'`);
+              }
+              const exportNames = Object.keys(mod).filter((k) =>
+                /^[A-Za-z_$][A-Za-z0-9_$]*$/.test(k),
+              );
+              const targetSpec = JSON.stringify(`${runId}/${args.path}`);
+              const contents =
+                exportNames.length > 0
+                  ? `export { ${exportNames.join(', ')} } from ${targetSpec};\n`
+                  : `import ${targetSpec};\n`;
+              return { contents, loader: 'js' };
+            },
+          );
+        },
+      },
+    ],
   });
 
   if (!built.success || built.outputs.length === 0) {
@@ -4711,23 +5236,7 @@ async function getBundledTemplate(entryAbsPath: string): Promise<string> {
     throw new Error(`Failed to bundle Bedrock addon entrypoint '${entryAbsPath}':\n${logs}`);
   }
 
-  const code = await built.outputs[0]!.text();
-  bundleTemplateCache.set(cacheKey, code);
-  return code;
-}
-
-function rewriteMinecraftSpecifiers(templateCode: string, runId: string): string {
-  // Rewrite ONLY line-anchored static import/export statements (preserving string literals!)
-  let code = templateCode.replace(
-    /^((?:import|export)(?:\s+[^;\n]*?\s+from\s+|\s+))(["'])(@minecraft\/(?:server|server-ui|server-graphics))\2/gm,
-    (_m, head: string, quote: string, pkg: string) => `${head}${quote}${runId}/${pkg}${quote}`,
-  );
-  // Rewrite dynamic import('@minecraft/...') calls (not method calls like foo.import(...))
-  code = code.replace(
-    /(?<![.\w$])import\(\s*(["'])(@minecraft\/(?:server|server-ui|server-graphics))\1\s*\)/g,
-    (_m, quote: string, pkg: string) => `import(${quote}${runId}/${pkg}${quote})`,
-  );
-  return code;
+  return await built.outputs[0]!.text();
 }
 
 export interface BootBedrockAddonOptions {
@@ -4778,16 +5287,28 @@ export async function bootBedrockAddon(
     entryFile = resolveAddonEntrypoint();
   }
 
-  const template = await getBundledTemplate(entryFile);
   const runId = `spd-run-${++bootRunSequence}-${crypto.randomUUID().slice(0, 8)}`;
-  const isolatedCode = rewriteMinecraftSpecifiers(template, runId);
+  const isolatedCode = await bundleIsolatedAddon(entryFile, runId, driver);
 
   mock.module(`${runId}/@minecraft/server`, () => driver.serverModule);
   mock.module(`${runId}/@minecraft/server-ui`, () => driver.serverUiModule);
   mock.module(`${runId}/@minecraft/server-graphics`, () => driver.serverGraphicsModule);
 
-  const dataUrl = `data:text/javascript;base64,${Buffer.from(isolatedCode, 'utf8').toString('base64')}`;
-  const moduleExports = (await import(dataUrl)) as Record<string, unknown>;
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'spd-addon-boot-'));
+  let moduleExports: Record<string, unknown>;
+  try {
+    fs.chmodSync(tmpDir, 0o700);
+    const tmpEntry = path.join(tmpDir, `${runId}.mjs`);
+    fs.writeFileSync(tmpEntry, isolatedCode, 'utf8');
+    moduleExports = (await import(pathToFileURL(tmpEntry).href)) as Record<string, unknown>;
+  } catch (err) {
+    for (const pkg of MC_EXTERNAL_MODULES) {
+      mock.module(`${runId}/${pkg}`, () => ({}));
+    }
+    throw err;
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
 
   let player: Player | null = options.player ?? null;
   if (options.fireLifecycle !== false) {

@@ -1,0 +1,192 @@
+{
+  "animation_controllers": {
+    "controller.animation.spd.mob": {
+      "initial_state": "idle",
+      "states": {
+        "attack": {
+          "animations": [
+            "attack"
+          ],
+          "blend_transition": 0.1,
+          "transitions": [
+            {
+              "idle": "query.property('spd:anim_state') == 'idle'"
+            },
+            {
+              "run": "query.property('spd:anim_state') == 'run'"
+            },
+            {
+              "die": "query.property('spd:anim_state') == 'die'"
+            },
+            {
+              "sleep": "query.property('spd:anim_state') == 'sleep'"
+            },
+            {
+              "zap": "query.property('spd:anim_state') == 'zap'"
+            },
+            {
+              "pump": "query.property('spd:anim_state') == 'pump'"
+            }
+          ]
+        },
+        "die": {
+          "animations": [
+            "die"
+          ],
+          "blend_transition": 0.1,
+          "transitions": [
+            {
+              "idle": "query.property('spd:anim_state') == 'idle'"
+            },
+            {
+              "run": "query.property('spd:anim_state') == 'run'"
+            },
+            {
+              "attack": "query.property('spd:anim_state') == 'attack'"
+            },
+            {
+              "sleep": "query.property('spd:anim_state') == 'sleep'"
+            },
+            {
+              "zap": "query.property('spd:anim_state') == 'zap'"
+            },
+            {
+              "pump": "query.property('spd:anim_state') == 'pump'"
+            }
+          ]
+        },
+        "idle": {
+          "animations": [
+            "idle"
+          ],
+          "blend_transition": 0.1,
+          "transitions": [
+            {
+              "run": "query.property('spd:anim_state') == 'run'"
+            },
+            {
+              "attack": "query.property('spd:anim_state') == 'attack'"
+            },
+            {
+              "die": "query.property('spd:anim_state') == 'die'"
+            },
+            {
+              "sleep": "query.property('spd:anim_state') == 'sleep'"
+            },
+            {
+              "zap": "query.property('spd:anim_state') == 'zap'"
+            },
+            {
+              "pump": "query.property('spd:anim_state') == 'pump'"
+            }
+          ]
+        },
+        "pump": {
+          "animations": [
+            "pump"
+          ],
+          "blend_transition": 0.1,
+          "transitions": [
+            {
+              "idle": "query.property('spd:anim_state') == 'idle'"
+            },
+            {
+              "run": "query.property('spd:anim_state') == 'run'"
+            },
+            {
+              "attack": "query.property('spd:anim_state') == 'attack'"
+            },
+            {
+              "die": "query.property('spd:anim_state') == 'die'"
+            },
+            {
+              "sleep": "query.property('spd:anim_state') == 'sleep'"
+            },
+            {
+              "zap": "query.property('spd:anim_state') == 'zap'"
+            }
+          ]
+        },
+        "run": {
+          "animations": [
+            "run"
+          ],
+          "blend_transition": 0.1,
+          "transitions": [
+            {
+              "idle": "query.property('spd:anim_state') == 'idle'"
+            },
+            {
+              "attack": "query.property('spd:anim_state') == 'attack'"
+            },
+            {
+              "die": "query.property('spd:anim_state') == 'die'"
+            },
+            {
+              "sleep": "query.property('spd:anim_state') == 'sleep'"
+            },
+            {
+              "zap": "query.property('spd:anim_state') == 'zap'"
+            },
+            {
+              "pump": "query.property('spd:anim_state') == 'pump'"
+            }
+          ]
+        },
+        "sleep": {
+          "animations": [
+            "sleep"
+          ],
+          "blend_transition": 0.1,
+          "transitions": [
+            {
+              "idle": "query.property('spd:anim_state') == 'idle'"
+            },
+            {
+              "run": "query.property('spd:anim_state') == 'run'"
+            },
+            {
+              "attack": "query.property('spd:anim_state') == 'attack'"
+            },
+            {
+              "die": "query.property('spd:anim_state') == 'die'"
+            },
+            {
+              "zap": "query.property('spd:anim_state') == 'zap'"
+            },
+            {
+              "pump": "query.property('spd:anim_state') == 'pump'"
+            }
+          ]
+        },
+        "zap": {
+          "animations": [
+            "zap"
+          ],
+          "blend_transition": 0.1,
+          "transitions": [
+            {
+              "idle": "query.property('spd:anim_state') == 'idle'"
+            },
+            {
+              "run": "query.property('spd:anim_state') == 'run'"
+            },
+            {
+              "attack": "query.property('spd:anim_state') == 'attack'"
+            },
+            {
+              "die": "query.property('spd:anim_state') == 'die'"
+            },
+            {
+              "sleep": "query.property('spd:anim_state') == 'sleep'"
+            },
+            {
+              "pump": "query.property('spd:anim_state') == 'pump'"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "format_version": "1.10.0"
+}

@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.spd.ui_hero_card": {
+      "arrays": {
+        "textures": {
+          "Array.classes": [
+            "Texture.warrior",
+            "Texture.mage",
+            "Texture.rogue",
+            "Texture.huntress",
+            "Texture.duelist",
+            "Texture.cleric"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "ignore_lighting": true,
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "overlay_color": {
+        "a": "query.property('spd:hovered') ? 0.25 : 0.0",
+        "b": 0.25,
+        "g": 0.85,
+        "r": 1.0
+      },
+      "part_visibility": [
+        {
+          "*": "query.property('spd:in_fov')"
+        }
+      ],
+      "textures": [
+        "Array.classes[math.clamp(query.property('spd:variant'), 0, 5)]"
+      ]
+    }
+  }
+}

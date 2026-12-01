@@ -1,0 +1,60 @@
+{
+  "format_version": "1.21.40",
+  "spd:ceiling_void": {
+    "sound": "spd_silent"
+  },
+  "spd:door_frame": {
+    "sound": "spd_silent"
+  },
+  "spd:sewer_alchemy": {
+    "sound": "spd_silent"
+  },
+  "spd:sewer_barricade": {
+    "sound": "spd_silent"
+  },
+  "spd:sewer_bookshelf": {
+    "sound": "spd_silent"
+  },
+  "spd:sewer_chasm_lip": {
+    "sound": "spd_silent"
+  },
+  "spd:sewer_floor": {
+    "sound": "spd_silent"
+  },
+  "spd:sewer_grass": {
+    "sound": "spd_silent"
+  },
+  "spd:sewer_high_grass": {
+    "sound": "spd_silent"
+  },
+  "spd:sewer_pedestal": {
+    "sound": "spd_silent"
+  },
+  "spd:sewer_statue": {
+    "sound": "spd_silent"
+  },
+  "spd:sewer_trap": {
+    "sound": "spd_silent"
+  },
+  "spd:sewer_wall": {
+    "sound": "spd_silent"
+  },
+  "spd:sewer_wall_deco": {
+    "sound": "spd_silent"
+  },
+  "spd:sewer_water": {
+    "sound": "spd_silent"
+  },
+  "spd:sewer_well": {
+    "sound": "spd_silent"
+  },
+  "spd:stairs_down": {
+    "sound": "spd_silent"
+  },
+  "spd:stairs_up": {
+    "sound": "spd_silent"
+  },
+  "spd:void_black": {
+    "sound": "spd_silent"
+  }
+}

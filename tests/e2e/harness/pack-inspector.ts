@@ -54,6 +54,7 @@ export function parseJsonc(text: string): unknown {
     if (ch === '/' && next === '*') {
       i += 2;
       let closed = false;
+      let hadNewline = false;
       while (i < n) {
         if (input[i] === '*' && i + 1 < n && input[i + 1] === '/') {
           i += 2;
@@ -62,11 +63,15 @@ export function parseJsonc(text: string): unknown {
         }
         if (input[i] === '\n') {
           noComments.push('\n');
+          hadNewline = true;
         }
         i++;
       }
       if (!closed) {
         throw new SyntaxError('Unterminated block comment in JSONC');
+      }
+      if (!hadNewline) {
+        noComments.push(' ');
       }
       continue;
     }
@@ -75,10 +80,11 @@ export function parseJsonc(text: string): unknown {
     i++;
   }
 
-  // Strip trailing commas before '}' or ']' outside string literals.
+  // Strip genuine trailing commas before '}' or ']' outside string literals.
   const stripped = noComments.join('');
   const out: string[] = [];
   inString = false;
+  let lastNonWs = '';
   for (let j = 0; j < stripped.length; j++) {
     const ch = stripped[j]!;
     if (inString) {
@@ -90,6 +96,7 @@ export function parseJsonc(text: string): unknown {
       }
       if (ch === '"') {
         inString = false;
+        lastNonWs = '"';
       }
       continue;
     }
@@ -105,12 +112,22 @@ export function parseJsonc(text: string): unknown {
       while (k < stripped.length && /\s/.test(stripped[k]!)) {
         k++;
       }
-      if (k < stripped.length && (stripped[k] === '}' || stripped[k] === ']')) {
+      const isTrailing =
+        k < stripped.length &&
+        (stripped[k] === '}' || stripped[k] === ']') &&
+        lastNonWs !== '' &&
+        lastNonWs !== '[' &&
+        lastNonWs !== '{' &&
+        lastNonWs !== ',';
+      if (isTrailing) {
         continue;
       }
     }
 
     out.push(ch);
+    if (!/\s/.test(ch)) {
+      lastNonWs = ch;
+    }
   }
 
   return JSON.parse(out.join(''));
@@ -418,7 +435,7 @@ export type OggParseResult =
  * `pktOffset = 27 + buf[26]`. Explicitly rejects Ogg Opus (`OpusHead`).
  */
 export function parseOggVorbisHeader(buf: Uint8Array): OggParseResult {
-  if (buf.byteLength < 58) {
+  if (buf.byteLength < 28) {
     return { valid: false, reason: `OGG buffer too small (${buf.byteLength} bytes; need >= 58)` };
   }
   if (readAscii(buf, 0, 4) !== 'OggS') {
@@ -436,15 +453,14 @@ export function parseOggVorbisHeader(buf: Uint8Array): OggParseResult {
     return { valid: false, reason: 'Ogg page_segments must be >= 1' };
   }
   const pktOffset = 27 + pageSegments;
-  if (buf.byteLength < pktOffset + 30) {
+  if (buf.byteLength >= pktOffset + 8 && readAscii(buf, pktOffset, 8) === 'OpusHead') {
+    return { valid: false, reason: 'Ogg Opus (OpusHead) is rejected; Bedrock requires Ogg Vorbis' };
+  }
+  if (buf.byteLength < 58 || buf.byteLength < pktOffset + 30) {
     return {
       valid: false,
-      reason: `Truncated Ogg Vorbis identification packet (need >= ${pktOffset + 30} bytes, got ${buf.byteLength})`,
+      reason: `Truncated Ogg Vorbis identification packet (need >= ${Math.max(58, pktOffset + 30)} bytes, got ${buf.byteLength})`,
     };
-  }
-
-  if (readAscii(buf, pktOffset, 8) === 'OpusHead') {
-    return { valid: false, reason: 'Ogg Opus (OpusHead) is rejected; Bedrock requires Ogg Vorbis' };
   }
   if (buf[pktOffset] !== 0x01 || readAscii(buf, pktOffset + 1, 6) !== 'vorbis') {
     return { valid: false, reason: 'Missing \\x01vorbis identification header' };
@@ -547,6 +563,12 @@ export function parseWavHeader(buf: Uint8Array): WavParseResult {
         bitsPerSample: view.getUint16(bodyOffset + 14, true),
       };
     } else if (chunkId === 'data') {
+      if (bodyOffset + chunkSize > buf.byteLength) {
+        return {
+          valid: false,
+          reason: `Truncated WAV 'data' subchunk (declared ${chunkSize} bytes, only ${buf.byteLength - bodyOffset} available)`,
+        };
+      }
       hasDataChunk = true;
       dataSize = chunkSize;
     }
@@ -560,6 +582,9 @@ export function parseWavHeader(buf: Uint8Array): WavParseResult {
 
   if (!fmt) {
     return { valid: false, reason: "WAV missing 'fmt ' subchunk" };
+  }
+  if (!hasDataChunk) {
+    return { valid: false, reason: "WAV missing 'data' subchunk" };
   }
   if (fmt.audioFormat !== 1 && fmt.audioFormat !== 3 && fmt.audioFormat !== 0xfffe) {
     return { valid: false, reason: `Unsupported WAV audioFormat: ${fmt.audioFormat}` };
@@ -779,10 +804,17 @@ export function validateManifestV2(manifest: unknown, kind: 'bp' | 'rp'): Valida
     }
   }
 
-  if (Array.isArray(manifest.capabilities)) {
-    for (const cap of manifest.capabilities) {
-      if (typeof cap === 'string' && /experimental|beta|script_eval/i.test(cap)) {
-        errors.push(`Disallowed experimental/beta capability '${cap}' in manifest`);
+  if (manifest.capabilities !== undefined) {
+    if (!Array.isArray(manifest.capabilities)) {
+      errors.push('Manifest capabilities must be an array when defined');
+    } else {
+      for (let i = 0; i < manifest.capabilities.length; i++) {
+        const cap = manifest.capabilities[i];
+        if (typeof cap !== 'string' || cap.trim().length === 0) {
+          errors.push(`Manifest capabilities[${i}] must be a non-empty string`);
+        } else if (/experimental|beta|script_eval/i.test(cap)) {
+          errors.push(`Disallowed experimental/beta capability '${cap}' in manifest`);
+        }
       }
     }
   }
@@ -876,6 +908,27 @@ export function validateManifestV2(manifest: unknown, kind: 'bp' | 'rp'): Valida
     }
   }
 
+  // Intra-manifest UUID uniqueness check (header.uuid vs modules[*].uuid)
+  const seenIntra = new Map<string, string>();
+  const checkIntraUuid = (uuid: unknown, loc: string): void => {
+    if (typeof uuid !== 'string' || !UUID_REGEX.test(uuid)) return;
+    const norm = uuid.toLowerCase();
+    const prev = seenIntra.get(norm);
+    if (prev) {
+      errors.push(`Duplicate UUID '${uuid}' shared by ${prev} and ${loc}`);
+    } else {
+      seenIntra.set(norm, loc);
+    }
+  };
+  if (isRecord(manifest.header)) {
+    checkIntraUuid(manifest.header.uuid, 'header.uuid');
+  }
+  if (Array.isArray(manifest.modules)) {
+    manifest.modules.forEach((m, idx) => {
+      if (isRecord(m)) checkIntraUuid(m.uuid, `modules[${idx}].uuid`);
+    });
+  }
+
   return { valid: errors.length === 0, errors };
 }
 
@@ -938,6 +991,10 @@ function validateBoundingBoxData(
 
   if (!hasMinMax && !hasOriginSize) {
     errors.push(`${pathLabel} must define { min, max } or { origin, size }`);
+    return;
+  }
+  if (hasMinMax && hasOriginSize) {
+    errors.push(`${pathLabel} cannot mix { min, max } and { origin, size } in the same box`);
     return;
   }
 
@@ -1081,6 +1138,13 @@ export function validateBlock12660(blockJson: unknown): ValidationResult {
   }
   if (!isRecord(block.description) || typeof block.description.identifier !== 'string' || !block.description.identifier) {
     errors.push("minecraft:block.description.identifier must be a non-empty string");
+  } else {
+    if (block.description.states !== undefined && !isRecord(block.description.states)) {
+      errors.push('minecraft:block.description.states must be an object');
+    }
+    if (block.description.traits !== undefined && !isRecord(block.description.traits)) {
+      errors.push('minecraft:block.description.traits must be an object');
+    }
   }
   if (block.components !== undefined) {
     if (!isRecord(block.components)) {
@@ -1101,7 +1165,9 @@ export function validateBlock12660(blockJson: unknown): ValidationResult {
         if (typeof perm.condition !== 'string' || perm.condition.trim().length === 0) {
           errors.push(`permutations[${idx}].condition must be a non-empty string`);
         }
-        if (isRecord(perm.components)) {
+        if (!isRecord(perm.components)) {
+          errors.push(`permutations[${idx}].components must be an object`);
+        } else {
           validateBlockComponentsMap(perm.components, `permutations[${idx}].components`, errors);
         }
       });
@@ -1111,36 +1177,85 @@ export function validateBlock12660(blockJson: unknown): ValidationResult {
   return { valid: errors.length === 0, errors };
 }
 
+function validateNestedFloatRanges(node: unknown, pathLabel: string, errors: string[]): void {
+  if (Array.isArray(node)) {
+    node.forEach((item, idx) => validateNestedFloatRanges(item, `${pathLabel}[${idx}]`, errors));
+    return;
+  }
+  if (!isRecord(node)) return;
+
+  if ('range_min' in node || 'range_max' in node) {
+    errors.push(`${pathLabel} uses legacy range_min/range_max; 1.26.60 FloatRange uses { min, max }`);
+  }
+
+  const hasMin = 'min' in node;
+  const hasMax = 'max' in node;
+  if (hasMin || hasMax) {
+    const keys = Object.keys(node);
+    const isPureRangeObject = keys.every((k) => k === 'min' || k === 'max');
+    if (isPureRangeObject || (hasMin && hasMax)) {
+      // Pure FloatRange ({ min, max } or incomplete single-bound { min } / { max }),
+      // or any object declaring both min and max bounds.
+      const minV = node.min;
+      const maxV = node.max;
+      if (
+        typeof minV !== 'number' ||
+        typeof maxV !== 'number' ||
+        !Number.isFinite(minV) ||
+        !Number.isFinite(maxV)
+      ) {
+        errors.push(`${pathLabel} FloatRange must have finite numeric { min, max }`);
+      } else if (minV > maxV) {
+        errors.push(`${pathLabel} FloatRange has min (${minV}) > max (${maxV})`);
+      }
+    } else {
+      // Non-FloatRange Bedrock component/config object with other schema keys alongside min/max
+      // (e.g., attribute components such as minecraft:health / minecraft:movement / minecraft:strength: { value, max }).
+      if (hasMin && (typeof node.min !== 'number' || !Number.isFinite(node.min))) {
+        errors.push(`${pathLabel}.min must be a finite number`);
+      }
+      if (hasMax && (typeof node.max !== 'number' || !Number.isFinite(node.max))) {
+        errors.push(`${pathLabel}.max must be a finite number`);
+      }
+    }
+
+    if ('value' in node) {
+      const val = node.value;
+      const isFiniteNum = typeof val === 'number' && Number.isFinite(val);
+      const isRangeObj =
+        isRecord(val) && ('min' in val || 'max' in val || 'range_min' in val || 'range_max' in val);
+      if (!isFiniteNum && !isRangeObj) {
+        errors.push(`${pathLabel}.value must be a finite number or FloatRange object`);
+      }
+    }
+  }
+
+  for (const [k, v] of Object.entries(node)) {
+    if (k === 'filters') continue;
+    if (Array.isArray(v) || isRecord(v)) {
+      validateNestedFloatRanges(v, `${pathLabel}.${k}`, errors);
+    }
+  }
+}
+
 function validateEntityComponentBag(
   bag: Record<string, unknown>,
   scope: string,
   errors: string[],
 ): void {
   for (const [compKey, compVal] of Object.entries(bag)) {
-    if (compKey === 'minecraft:rideable' && isRecord(compVal) && 'seats' in compVal) {
-      if (!Array.isArray(compVal.seats)) {
+    if (compKey === 'minecraft:rideable') {
+      if (!isRecord(compVal)) {
+        errors.push(`${scope}.minecraft:rideable must be an object`);
+        continue;
+      }
+      if ('seats' in compVal && !Array.isArray(compVal.seats)) {
         errors.push(`${scope}.minecraft:rideable.seats must be an array in 1.26.60`);
       }
     }
 
-    if (isRecord(compVal)) {
-      // Check FloatRange objects ({ min, max }) anywhere directly inside component
-      for (const [field, fVal] of Object.entries(compVal)) {
-        if (isRecord(fVal) && ('min' in fVal || 'max' in fVal)) {
-          const minV = fVal.min;
-          const maxV = fVal.max;
-          if (typeof minV !== 'number' || typeof maxV !== 'number' || !Number.isFinite(minV) || !Number.isFinite(maxV)) {
-            errors.push(`${scope}.${compKey}.${field} FloatRange must have finite numeric { min, max }`);
-          } else if (minV > maxV) {
-            errors.push(`${scope}.${compKey}.${field} FloatRange has min (${minV}) > max (${maxV})`);
-          }
-        }
-        if (isRecord(fVal) && ('range_min' in fVal || 'range_max' in fVal)) {
-          errors.push(
-            `${scope}.${compKey}.${field} uses legacy range_min/range_max; 1.26.60 FloatRange uses { min, max }`,
-          );
-        }
-      }
+    if (isRecord(compVal) || Array.isArray(compVal)) {
+      validateNestedFloatRanges(compVal, `${scope}.${compKey}`, errors);
     }
   }
 }
@@ -1190,6 +1305,20 @@ export function validateEntity12660(entityJson: unknown): EntityValidationResult
           if (propDef.type === 'enum' && (!Array.isArray(propDef.values) || propDef.values.length === 0)) {
             errors.push(`description.properties['${propName}'] enum property requires non-empty values array`);
           }
+          if ((propDef.type === 'int' || propDef.type === 'float') && 'range' in propDef) {
+            const r = propDef.range;
+            if (
+              !Array.isArray(r) ||
+              r.length !== 2 ||
+              typeof r[0] !== 'number' ||
+              typeof r[1] !== 'number' ||
+              !Number.isFinite(r[0]) ||
+              !Number.isFinite(r[1]) ||
+              r[0] > r[1]
+            ) {
+              errors.push(`description.properties['${propName}'].range must be [min, max] with min <= max`);
+            }
+          }
           if ('client_sync' in propDef) {
             if (typeof propDef.client_sync !== 'boolean') {
               errors.push(`description.properties['${propName}'].client_sync must be boolean`);
@@ -1215,11 +1344,17 @@ export function validateEntity12660(entityJson: unknown): EntityValidationResult
       errors.push('minecraft:entity.component_groups must be an object');
     } else {
       for (const [grpName, grpBag] of Object.entries(ent.component_groups)) {
-        if (isRecord(grpBag)) {
+        if (!isRecord(grpBag)) {
+          errors.push(`component_groups['${grpName}'] must be an object`);
+        } else {
           validateEntityComponentBag(grpBag, `component_groups.${grpName}`, errors);
         }
       }
     }
+  }
+
+  if (ent.events !== undefined && ent.events !== null && !isRecord(ent.events)) {
+    errors.push('minecraft:entity.events must be an object or null');
   }
 
   return { valid: errors.length === 0, errors, identifier, syncedProperties };
@@ -1235,10 +1370,11 @@ export interface BlockGeoBoundsResult extends ValidationResult {
 }
 
 /**
- * Verifies Bedrock custom block `.geo.json` 30×30×30 pixel-cube constraints:
+ * Verifies Bedrock custom block `.geo.json` 30×30×30 pixel-cube constraints per geometry:
  *  - Every cube vertex within [-30, 30] on X, Y, Z
  *  - Total span <= 30 on X, Y, Z
- *  - Bounding box overlaps base block [-8, 0, -8]..[8, 16, 8] by > 0 on all 3 axes
+ *  - Bounding box overlaps base block [-8, 0, -8]..[8, 16, 8] on all 3 axes
+ *    (supporting centered zero-thickness crossed planes while rejecting exterior face-touching cubes)
  */
 export function validateCustomBlockGeoBounds(geoJson: unknown): BlockGeoBoundsResult {
   const errors: string[] = [];
@@ -1246,13 +1382,11 @@ export function validateCustomBlockGeoBounds(geoJson: unknown): BlockGeoBoundsRe
     return { valid: false, errors: ["Missing non-empty 'minecraft:geometry' array"], cubeCount: 0 };
   }
 
-  let minX = Infinity;
-  let minY = Infinity;
-  let minZ = Infinity;
-  let maxX = -Infinity;
-  let maxY = -Infinity;
-  let maxZ = -Infinity;
-  let cubeCount = 0;
+  const overlapsBaseAxis = (lo: number, hi: number, bMin: number, bMax: number): boolean =>
+    lo === hi ? lo >= bMin && hi <= bMax : Math.min(hi, bMax) - Math.max(lo, bMin) > 0;
+
+  let totalCubes = 0;
+  let reportedBounds: BlockGeoBoundsResult['bounds'];
 
   for (let gIdx = 0; gIdx < geoJson['minecraft:geometry'].length; gIdx++) {
     const geo = geoJson['minecraft:geometry'][gIdx];
@@ -1260,6 +1394,15 @@ export function validateCustomBlockGeoBounds(geoJson: unknown): BlockGeoBoundsRe
       errors.push(`minecraft:geometry[${gIdx}] missing bones array`);
       continue;
     }
+
+    let minX = Infinity;
+    let minY = Infinity;
+    let minZ = Infinity;
+    let maxX = -Infinity;
+    let maxY = -Infinity;
+    let maxZ = -Infinity;
+    let geoCubes = 0;
+
     for (const bone of geo.bones) {
       if (!isRecord(bone) || !Array.isArray(bone.cubes)) continue;
       for (let cIdx = 0; cIdx < bone.cubes.length; cIdx++) {
@@ -1295,43 +1438,54 @@ export function validateCustomBlockGeoBounds(geoJson: unknown): BlockGeoBoundsRe
         maxY = Math.max(maxY, hiY);
         minZ = Math.min(minZ, loZ);
         maxZ = Math.max(maxZ, hiZ);
-        cubeCount++;
+        geoCubes++;
+        totalCubes++;
       }
+    }
+
+    if (geoCubes === 0) {
+      errors.push(`Custom block geometry[${gIdx}] contains zero cubes`);
+      continue;
+    }
+
+    const spanX = maxX - minX;
+    const spanY = maxY - minY;
+    const spanZ = maxZ - minZ;
+
+    if (spanX > 30 || spanY > 30 || spanZ > 30) {
+      errors.push(
+        `Custom block geometry[${gIdx}] span [${spanX}, ${spanY}, ${spanZ}] exceeds 30x30x30 limit`,
+      );
+    }
+
+    if (
+      !overlapsBaseAxis(minX, maxX, -8, 8) ||
+      !overlapsBaseAxis(minY, maxY, 0, 16) ||
+      !overlapsBaseAxis(minZ, maxZ, -8, 8)
+    ) {
+      errors.push(
+        `Custom block geometry[${gIdx}] bounds [${minX},${minY},${minZ}]..[${maxX},${maxY},${maxZ}] do not overlap base block [-8,0,-8]..[8,16,8] on all 3 axes`,
+      );
+    }
+
+    if (!reportedBounds) {
+      reportedBounds = {
+        min: [minX, minY, minZ],
+        max: [maxX, maxY, maxZ],
+        span: [spanX, spanY, spanZ],
+      };
     }
   }
 
-  if (cubeCount === 0) {
+  if (totalCubes === 0 && errors.length === 0) {
     errors.push('Custom block geometry contains zero cubes');
-    return { valid: false, errors, cubeCount: 0 };
-  }
-
-  const spanX = maxX - minX;
-  const spanY = maxY - minY;
-  const spanZ = maxZ - minZ;
-
-  if (spanX > 30 || spanY > 30 || spanZ > 30) {
-    errors.push(`Custom block geometry span [${spanX}, ${spanY}, ${spanZ}] exceeds 30x30x30 limit`);
-  }
-
-  // Must overlap base unit block [-8, 0, -8]..[8, 16, 8] by > 0 on all 3 axes
-  const overlapX = Math.min(maxX, 8) - Math.max(minX, -8);
-  const overlapY = Math.min(maxY, 16) - Math.max(minY, 0);
-  const overlapZ = Math.min(maxZ, 8) - Math.max(minZ, -8);
-  if (overlapX <= 0 || overlapY <= 0 || overlapZ <= 0) {
-    errors.push(
-      `Custom block geometry bounds [${minX},${minY},${minZ}]..[${maxX},${maxY},${maxZ}] do not overlap base block [-8,0,-8]..[8,16,8] on all 3 axes`,
-    );
   }
 
   return {
     valid: errors.length === 0,
     errors,
-    cubeCount,
-    bounds: {
-      min: [minX, minY, minZ],
-      max: [maxX, maxY, maxZ],
-      span: [spanX, spanY, spanZ],
-    },
+    cubeCount: totalCubes,
+    bounds: reportedBounds,
   };
 }
 
@@ -1386,11 +1540,13 @@ export function validateExtruded25DGeo(
       identifiers.push(geo.description.identifier);
       if (
         typeof geo.description.texture_width !== 'number' ||
+        !Number.isFinite(geo.description.texture_width) ||
         geo.description.texture_width <= 0 ||
         typeof geo.description.texture_height !== 'number' ||
+        !Number.isFinite(geo.description.texture_height) ||
         geo.description.texture_height <= 0
       ) {
-        errors.push(`minecraft:geometry[${gIdx}] requires positive texture_width and texture_height`);
+        errors.push(`minecraft:geometry[${gIdx}] requires finite positive texture_width and texture_height`);
       }
     }
 
@@ -1422,6 +1578,14 @@ export function validateExtruded25DGeo(
             errors.push(
               `bone '${bone.name}' cube[${cIdx}] uses legacy box-UV array [u,v] on ${isThin ? 'sub-pixel thin' : ''} cube (size=${JSON.stringify(cube.size)}); per-face UV object required`,
             );
+          } else if (
+            cube.uv.length !== 2 ||
+            typeof cube.uv[0] !== 'number' ||
+            typeof cube.uv[1] !== 'number' ||
+            !Number.isFinite(cube.uv[0]) ||
+            !Number.isFinite(cube.uv[1])
+          ) {
+            errors.push(`bone '${bone.name}' cube[${cIdx}].uv box-UV array must be a 2-finite-number [u, v] tuple`);
           }
         } else if (isRecord(cube.uv)) {
           let faceCount = 0;
@@ -1429,14 +1593,15 @@ export function validateExtruded25DGeo(
             if (!(face in cube.uv)) continue;
             faceCount++;
             const fObj = cube.uv[face];
-            if (
-              !isRecord(fObj) ||
-              !Array.isArray(fObj.uv) ||
-              fObj.uv.length !== 2 ||
-              !Array.isArray(fObj.uv_size) ||
-              fObj.uv_size.length !== 2
-            ) {
-              errors.push(`bone '${bone.name}' cube[${cIdx}].uv.${face} must contain { uv: [u,v], uv_size: [w,h] }`);
+            const isNumPair = (pair: unknown): boolean =>
+              Array.isArray(pair) &&
+              pair.length === 2 &&
+              typeof pair[0] === 'number' &&
+              typeof pair[1] === 'number' &&
+              Number.isFinite(pair[0]) &&
+              Number.isFinite(pair[1]);
+            if (!isRecord(fObj) || !isNumPair(fObj.uv) || !isNumPair(fObj.uv_size)) {
+              errors.push(`bone '${bone.name}' cube[${cIdx}].uv.${face} must contain numeric { uv: [u,v], uv_size: [w,h] }`);
             }
           }
           if (faceCount === 0) {
@@ -1526,16 +1691,23 @@ export function validateRenderController(
     if (!Array.isArray(ctrl.materials) || ctrl.materials.length === 0) {
       errors.push(`render_controllers['${id}'].materials must be a non-empty array`);
     } else {
-      for (const mEntry of ctrl.materials) {
-        if (isRecord(mEntry)) {
-          for (const matRef of Object.values(mEntry)) {
-            if (typeof matRef === 'string') {
-              materialsUsed.push(matRef);
-              for (const bad of disallowed) {
-                if (matRef.includes(bad)) {
-                  errors.push(`render_controllers['${id}'] uses disallowed material '${matRef}'`);
-                }
-              }
+      for (let mIdx = 0; mIdx < ctrl.materials.length; mIdx++) {
+        const mEntry = ctrl.materials[mIdx];
+        if (!isRecord(mEntry) || Object.keys(mEntry).length === 0) {
+          errors.push(`render_controllers['${id}'].materials[${mIdx}] must be a non-empty object`);
+          continue;
+        }
+        for (const [bonePattern, matRef] of Object.entries(mEntry)) {
+          if (typeof matRef !== 'string' || matRef.trim().length === 0) {
+            errors.push(
+              `render_controllers['${id}'].materials[${mIdx}]['${bonePattern}'] must be a non-empty material string`,
+            );
+            continue;
+          }
+          materialsUsed.push(matRef);
+          for (const bad of disallowed) {
+            if (matRef.includes(bad)) {
+              errors.push(`render_controllers['${id}'] uses disallowed material '${matRef}'`);
             }
           }
         }
@@ -1543,6 +1715,13 @@ export function validateRenderController(
     }
     if (!Array.isArray(ctrl.textures) || ctrl.textures.length === 0) {
       errors.push(`render_controllers['${id}'].textures must be a non-empty array`);
+    } else {
+      for (let tIdx = 0; tIdx < ctrl.textures.length; tIdx++) {
+        const tEntry = ctrl.textures[tIdx];
+        if (typeof tEntry !== 'string' || tEntry.trim().length === 0) {
+          errors.push(`render_controllers['${id}'].textures[${tIdx}] must be a non-empty string`);
+        }
+      }
     }
 
     if (isRecord(ctrl.arrays) && isRecord(ctrl.arrays.geometries)) {
@@ -1598,8 +1777,15 @@ export function validateFog12660(fogJson: unknown): ValidationResult {
     errors.push('minecraft:fog_settings.distance.air is required');
   } else {
     const air = settings.distance.air;
-    if (typeof air.fog_start !== 'number' || typeof air.fog_end !== 'number') {
-      errors.push('distance.air.fog_start and fog_end must be numbers');
+    if (
+      typeof air.fog_start !== 'number' ||
+      typeof air.fog_end !== 'number' ||
+      !Number.isFinite(air.fog_start) ||
+      !Number.isFinite(air.fog_end)
+    ) {
+      errors.push('distance.air.fog_start and fog_end must be finite numbers');
+    } else if (air.fog_start < 0 || air.fog_end < 0) {
+      errors.push(`distance.air.fog_start (${air.fog_start}) and fog_end (${air.fog_end}) must be >= 0`);
     } else if (air.fog_start > air.fog_end) {
       errors.push(`distance.air.fog_start (${air.fog_start}) must be <= fog_end (${air.fog_end})`);
     }
@@ -1782,9 +1968,15 @@ export function validateSoundDefinitionsRP(soundDefsJson: unknown): SoundDefinit
       errors.push(`sound_definitions['${eventId}'] must be an object`);
       continue;
     }
-    const category = typeof entry.category === 'string' ? entry.category : 'neutral';
-    if ('category' in entry && !VALID_RP_SOUND_CATEGORIES.has(category)) {
-      errors.push(`sound_definitions['${eventId}'].category '${category}' is not a valid Bedrock category`);
+    let category = 'neutral';
+    if ('category' in entry) {
+      if (typeof entry.category !== 'string' || !VALID_RP_SOUND_CATEGORIES.has(entry.category)) {
+        errors.push(
+          `sound_definitions['${eventId}'].category ${JSON.stringify(entry.category)} is not a valid Bedrock category`,
+        );
+      } else {
+        category = entry.category;
+      }
     }
     if (!Array.isArray(entry.sounds)) {
       errors.push(`sound_definitions['${eventId}'].sounds must be an array`);
@@ -1797,12 +1989,18 @@ export function validateSoundDefinitionsRP(soundDefsJson: unknown): SoundDefinit
         if (s.trim().length === 0) {
           errors.push(`sound_definitions['${eventId}'].sounds[${i}] is empty`);
         } else {
+          if (s.toLowerCase().endsWith('.mp3')) {
+            errors.push(`sound_definitions['${eventId}'].sounds[${i}] references forbidden .mp3 '${s}'`);
+          }
           soundRefs.push({ eventId, category, name: s, stream: false });
         }
       } else if (isRecord(s)) {
         if (typeof s.name !== 'string' || s.name.trim().length === 0) {
           errors.push(`sound_definitions['${eventId}'].sounds[${i}].name must be a non-empty string`);
           continue;
+        }
+        if (s.name.toLowerCase().endsWith('.mp3')) {
+          errors.push(`sound_definitions['${eventId}'].sounds[${i}].name references forbidden .mp3 '${s.name}'`);
         }
         const stream = s.stream === true;
         if (stream && !isStreamAllowed) {
@@ -1826,6 +2024,22 @@ export function validateSoundDefinitionsRP(soundDefsJson: unknown): SoundDefinit
   }
 
   return { valid: errors.length === 0, errors, soundRefs, eventIds };
+}
+
+/**
+ * Resolves an extensionless Bedrock RP sound path (e.g. `sounds/spd/hit`) against
+ * an RP directory on disk, preferring `.ogg` then `.wav` (never `.mp3`).
+ */
+export function resolveRpSoundFile(
+  rpRootAbs: string,
+  soundName: string,
+): { absPath: string; ext: '.ogg' | '.wav' } | null {
+  const clean = soundName.replace(/\.(ogg|wav)$/i, '');
+  const oggPath = path.join(rpRootAbs, `${clean}.ogg`);
+  if (fs.existsSync(oggPath)) return { absPath: oggPath, ext: '.ogg' };
+  const wavPath = path.join(rpRootAbs, `${clean}.wav`);
+  if (fs.existsSync(wavPath)) return { absPath: wavPath, ext: '.wav' };
+  return null;
 }
 
 /**
@@ -1859,11 +2073,9 @@ export function validateSoundDefinitionsBP(serverSoundDefsJson: unknown): Valida
             `BP sound_definitions[${idx}].duration_info.mode must be 'game_time' or 'real_time', got ${JSON.stringify(mode)}`,
           );
         }
-        if (
-          item.duration_info.seconds !== undefined &&
-          (typeof item.duration_info.seconds !== 'number' || item.duration_info.seconds < 0)
-        ) {
-          errors.push(`BP sound_definitions[${idx}].duration_info.seconds must be a non-negative number`);
+        const seconds = item.duration_info.seconds;
+        if (typeof seconds !== 'number' || !Number.isFinite(seconds) || seconds < 0) {
+          errors.push(`BP sound_definitions[${idx}].duration_info.seconds must be a finite non-negative number`);
         }
       }
     }
@@ -1898,6 +2110,7 @@ export interface HudScreenValidationResult extends ValidationResult {
 export function validateHudScreenJson(
   hudJson: unknown,
   uiDefsJson?: unknown,
+  extraUiJsons: readonly unknown[] = [],
 ): HudScreenValidationResult {
   const errors: string[] = [];
   const byteSliceExpressions: string[] = [];
@@ -1962,6 +2175,9 @@ export function validateHudScreenJson(
   };
 
   walk(hudJson);
+  for (const extra of extraUiJsons) {
+    walk(extra);
+  }
 
   if (!hasPlayerRenderer) {
     errors.push("HUD UI missing 'hud_player_renderer' for user's live skin portrait");

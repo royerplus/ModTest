@@ -1,0 +1,64 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "animations": {
+        "attack": "animation.spd.mob.attack",
+        "ctrl": "controller.animation.spd.mob",
+        "die": "animation.spd.mob.die",
+        "idle": "animation.spd.mob.idle",
+        "pump": "animation.spd.mob.pump",
+        "run": "animation.spd.mob.run",
+        "sleep": "animation.spd.mob.sleep",
+        "zap": "animation.spd.mob.zap"
+      },
+      "geometry": {
+        "default": "geometry.spd.snake.f0",
+        "frame_0": "geometry.spd.snake.f0",
+        "frame_1": "geometry.spd.snake.f1",
+        "frame_10": "geometry.spd.snake.f10",
+        "frame_11": "geometry.spd.snake.f11",
+        "frame_12": "geometry.spd.snake.f12",
+        "frame_13": "geometry.spd.snake.f13",
+        "frame_2": "geometry.spd.snake.f2",
+        "frame_3": "geometry.spd.snake.f3",
+        "frame_4": "geometry.spd.snake.f4",
+        "frame_5": "geometry.spd.snake.f5",
+        "frame_6": "geometry.spd.snake.f6",
+        "frame_7": "geometry.spd.snake.f7",
+        "frame_8": "geometry.spd.snake.f8",
+        "frame_9": "geometry.spd.snake.f9"
+      },
+      "identifier": "spd:snake",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "render_controllers": [
+        "controller.render.spd.snake"
+      ],
+      "scripts": {
+        "animate": [
+          "ctrl"
+        ],
+        "initialize": [
+          "v.prev_st = 0;",
+          "v.state_t0 = 0.0;",
+          "v.state_t = 0.0;",
+          "v.st = 0;",
+          "v.spd_frame = 0;"
+        ],
+        "pre_animation": [
+          "t.st_str = query.property('spd:anim_state');",
+          "v.st = (t.st_str == 'run') ? 1 : ((t.st_str == 'attack') ? 2 : ((t.st_str == 'die') ? 3 : ((t.st_str == 'sleep') ? 4 : ((t.st_str == 'zap') ? 5 : ((t.st_str == 'pump') ? 6 : 0)))));",
+          "v.state_t0 = (v.st != v.prev_st) ? query.life_time : v.state_t0;",
+          "v.prev_st = v.st;",
+          "v.state_t = math.max(0.0, query.life_time - v.state_t0);",
+          "v.spd_frame = (v.st == 1) ? (math.floor(math.mod(v.state_t * 8.0, 4))) : ((v.st == 2) ? (math.min(4, math.floor(v.state_t * 15.0))) : ((v.st == 3) ? (math.min(2, math.floor(v.state_t * 10.0))) : ((v.st == 4) ? (math.floor(math.mod(v.state_t * 2.0, 4))) : ((v.st == 5) ? (math.min(4, math.floor(v.state_t * 15.0))) : ((v.st == 6) ? (math.floor(math.mod(v.state_t * 4.0, 2))) : (math.floor(math.mod(v.state_t * 10.0, 30))))))));"
+        ]
+      },
+      "textures": {
+        "default": "textures/entity/spd/snake"
+      }
+    }
+  }
+}

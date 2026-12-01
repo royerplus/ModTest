@@ -1,0 +1,90 @@
+{
+  "format_version": "1.26.60",
+  "minecraft:entity": {
+    "components": {
+      "minecraft:collision_box": {
+        "height": 1.5,
+        "width": 0.9
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "all",
+            "deals_damage": "no"
+          }
+        ]
+      },
+      "minecraft:dimension_bound": {},
+      "minecraft:fire_immune": {},
+      "minecraft:health": {
+        "max": 100,
+        "value": 100
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1.0
+      },
+      "minecraft:nameable": {
+        "allow_name_tag_renaming": false,
+        "always_show": false
+      },
+      "minecraft:persistent": {},
+      "minecraft:physics": {
+        "has_collision": false,
+        "has_gravity": false,
+        "push_towards_closest_space": false
+      },
+      "minecraft:type_family": {
+        "family": [
+          "spd",
+          "spd_npc"
+        ]
+      }
+    },
+    "description": {
+      "identifier": "spd:sad_ghost",
+      "is_experimental": false,
+      "is_spawnable": false,
+      "is_summonable": true,
+      "properties": {
+        "spd:anim_state": {
+          "client_sync": true,
+          "default": "idle",
+          "type": "enum",
+          "values": [
+            "idle",
+            "run",
+            "attack",
+            "die",
+            "sleep",
+            "zap",
+            "pump"
+          ]
+        },
+        "spd:flash_state": {
+          "client_sync": true,
+          "default": "none",
+          "type": "enum",
+          "values": [
+            "none",
+            "hit",
+            "burn",
+            "chill",
+            "ooze",
+            "bleed"
+          ]
+        },
+        "spd:hovered": {
+          "client_sync": true,
+          "default": false,
+          "type": "bool"
+        },
+        "spd:in_fov": {
+          "client_sync": true,
+          "default": true,
+          "type": "bool"
+        }
+      },
+      "spawn_category": "creature"
+    }
+  }
+}

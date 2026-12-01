@@ -1,0 +1,401 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:geometry": [
+    {
+      "bones": [
+        {
+          "cubes": [
+            {
+              "origin": [
+                -7.5,
+                0,
+                -0.25
+              ],
+              "pivot": [
+                0,
+                10,
+                0
+              ],
+              "rotation": [
+                0,
+                45,
+                0
+              ],
+              "size": [
+                15,
+                20,
+                0.5
+              ],
+              "uv": {
+                "down": {
+                  "material_instance": "high",
+                  "uv": [
+                    0,
+                    1
+                  ],
+                  "uv_size": [
+                    1,
+                    -1
+                  ]
+                },
+                "east": {
+                  "material_instance": "high",
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                },
+                "north": {
+                  "material_instance": "high",
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    16,
+                    16
+                  ]
+                },
+                "south": {
+                  "material_instance": "high",
+                  "uv": [
+                    16,
+                    0
+                  ],
+                  "uv_size": [
+                    -16,
+                    16
+                  ]
+                },
+                "up": {
+                  "material_instance": "high",
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                },
+                "west": {
+                  "material_instance": "high",
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -0.25,
+                0,
+                -7.5
+              ],
+              "pivot": [
+                0,
+                10,
+                0
+              ],
+              "rotation": [
+                0,
+                45,
+                0
+              ],
+              "size": [
+                0.5,
+                20,
+                15
+              ],
+              "uv": {
+                "down": {
+                  "material_instance": "high",
+                  "uv": [
+                    0,
+                    1
+                  ],
+                  "uv_size": [
+                    1,
+                    -1
+                  ]
+                },
+                "east": {
+                  "material_instance": "high",
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    16,
+                    16
+                  ]
+                },
+                "north": {
+                  "material_instance": "high",
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                },
+                "south": {
+                  "material_instance": "high",
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                },
+                "up": {
+                  "material_instance": "high",
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                },
+                "west": {
+                  "material_instance": "high",
+                  "uv": [
+                    16,
+                    0
+                  ],
+                  "uv_size": [
+                    -16,
+                    16
+                  ]
+                }
+              }
+            }
+          ],
+          "name": "high_blades",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "cubes": [
+            {
+              "origin": [
+                -7.5,
+                0,
+                -0.25
+              ],
+              "pivot": [
+                0,
+                5,
+                0
+              ],
+              "rotation": [
+                0,
+                45,
+                0
+              ],
+              "size": [
+                15,
+                10,
+                0.5
+              ],
+              "uv": {
+                "down": {
+                  "material_instance": "furrowed",
+                  "uv": [
+                    0,
+                    1
+                  ],
+                  "uv_size": [
+                    1,
+                    -1
+                  ]
+                },
+                "east": {
+                  "material_instance": "furrowed",
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                },
+                "north": {
+                  "material_instance": "furrowed",
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    16,
+                    16
+                  ]
+                },
+                "south": {
+                  "material_instance": "furrowed",
+                  "uv": [
+                    16,
+                    0
+                  ],
+                  "uv_size": [
+                    -16,
+                    16
+                  ]
+                },
+                "up": {
+                  "material_instance": "furrowed",
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                },
+                "west": {
+                  "material_instance": "furrowed",
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -0.25,
+                0,
+                -7.5
+              ],
+              "pivot": [
+                0,
+                5,
+                0
+              ],
+              "rotation": [
+                0,
+                45,
+                0
+              ],
+              "size": [
+                0.5,
+                10,
+                15
+              ],
+              "uv": {
+                "down": {
+                  "material_instance": "furrowed",
+                  "uv": [
+                    0,
+                    1
+                  ],
+                  "uv_size": [
+                    1,
+                    -1
+                  ]
+                },
+                "east": {
+                  "material_instance": "furrowed",
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    16,
+                    16
+                  ]
+                },
+                "north": {
+                  "material_instance": "furrowed",
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                },
+                "south": {
+                  "material_instance": "furrowed",
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                },
+                "up": {
+                  "material_instance": "furrowed",
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                },
+                "west": {
+                  "material_instance": "furrowed",
+                  "uv": [
+                    16,
+                    0
+                  ],
+                  "uv_size": [
+                    -16,
+                    16
+                  ]
+                }
+              }
+            }
+          ],
+          "name": "furrowed_blades",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "description": {
+        "identifier": "geometry.spd.sewer_high_grass",
+        "texture_height": 16,
+        "texture_width": 16,
+        "visible_bounds_height": 3,
+        "visible_bounds_offset": [
+          0,
+          1.0,
+          0
+        ],
+        "visible_bounds_width": 3
+      }
+    }
+  ]
+}

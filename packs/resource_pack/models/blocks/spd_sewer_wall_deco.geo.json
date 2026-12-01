@@ -1,0 +1,191 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:geometry": [
+    {
+      "bones": [
+        {
+          "cubes": [
+            {
+              "origin": [
+                -8,
+                0,
+                -8
+              ],
+              "size": [
+                16,
+                16,
+                16
+              ],
+              "uv": {
+                "down": {
+                  "material_instance": "*",
+                  "uv": [
+                    0,
+                    16
+                  ],
+                  "uv_size": [
+                    16,
+                    -16
+                  ]
+                },
+                "east": {
+                  "material_instance": "*",
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    16,
+                    16
+                  ]
+                },
+                "north": {
+                  "material_instance": "*",
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    16,
+                    16
+                  ]
+                },
+                "south": {
+                  "material_instance": "*",
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    16,
+                    16
+                  ]
+                },
+                "up": {
+                  "material_instance": "*",
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    16,
+                    16
+                  ]
+                },
+                "west": {
+                  "material_instance": "*",
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    16,
+                    16
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -5,
+                3,
+                -10
+              ],
+              "size": [
+                10,
+                10,
+                2
+              ],
+              "uv": {
+                "down": {
+                  "material_instance": "deco",
+                  "uv": [
+                    3,
+                    13
+                  ],
+                  "uv_size": [
+                    10,
+                    -2
+                  ]
+                },
+                "east": {
+                  "material_instance": "deco",
+                  "uv": [
+                    3,
+                    3
+                  ],
+                  "uv_size": [
+                    2,
+                    10
+                  ]
+                },
+                "north": {
+                  "material_instance": "deco",
+                  "uv": [
+                    3,
+                    3
+                  ],
+                  "uv_size": [
+                    10,
+                    10
+                  ]
+                },
+                "south": {
+                  "material_instance": "deco",
+                  "uv": [
+                    3,
+                    3
+                  ],
+                  "uv_size": [
+                    10,
+                    10
+                  ]
+                },
+                "up": {
+                  "material_instance": "deco",
+                  "uv": [
+                    3,
+                    3
+                  ],
+                  "uv_size": [
+                    10,
+                    2
+                  ]
+                },
+                "west": {
+                  "material_instance": "deco",
+                  "uv": [
+                    11,
+                    3
+                  ],
+                  "uv_size": [
+                    2,
+                    10
+                  ]
+                }
+              }
+            }
+          ],
+          "name": "wall",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "description": {
+        "identifier": "geometry.spd.sewer_wall_deco",
+        "texture_height": 16,
+        "texture_width": 16,
+        "visible_bounds_height": 3,
+        "visible_bounds_offset": [
+          0,
+          1.0,
+          0
+        ],
+        "visible_bounds_width": 3
+      }
+    }
+  ]
+}

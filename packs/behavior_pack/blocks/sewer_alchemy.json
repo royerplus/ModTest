@@ -1,0 +1,142 @@
+{
+  "format_version": "1.26.60",
+  "minecraft:block": {
+    "components": {
+      "minecraft:collision_box": [
+        {
+          "max": [
+            15,
+            15,
+            15
+          ],
+          "min": [
+            1,
+            0,
+            1
+          ]
+        }
+      ],
+      "minecraft:destructible_by_explosion": false,
+      "minecraft:destructible_by_mining": false,
+      "minecraft:flammable": false,
+      "minecraft:friction": 0.4,
+      "minecraft:geometry": "geometry.spd.sewer_alchemy",
+      "minecraft:light_dampening": 0,
+      "minecraft:light_emission": 0,
+      "minecraft:map_color": "#2a6d56",
+      "minecraft:material_instances": {
+        "*": {
+          "ambient_occlusion": 0.0,
+          "face_dimming": false,
+          "render_method": "opaque",
+          "texture": "spd_sewer_wall_v0_0"
+        },
+        "brew": {
+          "ambient_occlusion": 0.0,
+          "face_dimming": false,
+          "render_method": "opaque",
+          "texture": "spd_sewer_alchemy_0"
+        }
+      },
+      "minecraft:redstone_conductivity": {
+        "redstone_conductor": false
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -7,
+          0,
+          -7
+        ],
+        "size": [
+          14,
+          15,
+          14
+        ]
+      },
+      "minecraft:sound": {
+        "sound": "spd_silent"
+      },
+      "minecraft:tags": [
+        "spd:wall",
+        "spd:silent"
+      ]
+    },
+    "description": {
+      "identifier": "spd:sewer_alchemy",
+      "menu_category": {
+        "category": "construction",
+        "is_hidden_in_commands": false
+      },
+      "states": {
+        "spd:vis": {
+          "values": {
+            "max": 2,
+            "min": 0
+          }
+        }
+      }
+    },
+    "permutations": [
+      {
+        "components": {
+          "minecraft:light_emission": 0,
+          "minecraft:material_instances": {
+            "*": {
+              "ambient_occlusion": 0.0,
+              "face_dimming": false,
+              "render_method": "opaque",
+              "texture": "spd_sewer_wall_v0_0"
+            },
+            "brew": {
+              "ambient_occlusion": 0.0,
+              "face_dimming": false,
+              "render_method": "opaque",
+              "texture": "spd_sewer_alchemy_0"
+            }
+          }
+        },
+        "condition": "q.block_state('spd:vis') == 0"
+      },
+      {
+        "components": {
+          "minecraft:light_emission": 3,
+          "minecraft:material_instances": {
+            "*": {
+              "ambient_occlusion": 0.5,
+              "face_dimming": true,
+              "render_method": "opaque",
+              "texture": "spd_sewer_wall_v0_1"
+            },
+            "brew": {
+              "ambient_occlusion": 0.5,
+              "face_dimming": true,
+              "render_method": "opaque",
+              "texture": "spd_sewer_alchemy_1"
+            }
+          }
+        },
+        "condition": "q.block_state('spd:vis') == 1"
+      },
+      {
+        "components": {
+          "minecraft:light_emission": 10,
+          "minecraft:material_instances": {
+            "*": {
+              "ambient_occlusion": 1.0,
+              "face_dimming": true,
+              "render_method": "opaque",
+              "texture": "spd_sewer_wall_v0_2"
+            },
+            "brew": {
+              "ambient_occlusion": 1.0,
+              "face_dimming": true,
+              "render_method": "opaque",
+              "texture": "spd_sewer_alchemy_2"
+            }
+          }
+        },
+        "condition": "q.block_state('spd:vis') == 2"
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "animations": {
+        "pulse": "animation.spd.reticle.pulse"
+      },
+      "geometry": {
+        "default": "geometry.spd.target_reticle"
+      },
+      "identifier": "spd:target_reticle",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "render_controllers": [
+        "controller.render.spd.target_reticle"
+      ],
+      "scripts": {
+        "animate": [
+          "pulse"
+        ]
+      },
+      "textures": {
+        "default": "textures/entity/spd/target_reticle"
+      }
+    }
+  }
+}

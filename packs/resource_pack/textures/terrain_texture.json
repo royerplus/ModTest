@@ -1,0 +1,374 @@
+{
+  "num_mip_levels": 4,
+  "padding": 8,
+  "resource_pack_name": "spd_bedrock",
+  "texture_data": {
+    "spd_ceiling_void": {
+      "textures": "textures/blocks/spd_ceiling_void"
+    },
+    "spd_door_frame_0": {
+      "textures": "textures/blocks/spd_door_frame_0"
+    },
+    "spd_door_frame_1": {
+      "textures": "textures/blocks/spd_door_frame_1"
+    },
+    "spd_door_frame_2": {
+      "textures": "textures/blocks/spd_door_frame_2"
+    },
+    "spd_sewer_alchemy_0": {
+      "textures": "textures/blocks/spd_sewer_alchemy_0"
+    },
+    "spd_sewer_alchemy_1": {
+      "textures": "textures/blocks/spd_sewer_alchemy_1"
+    },
+    "spd_sewer_alchemy_2": {
+      "textures": "textures/blocks/spd_sewer_alchemy_2"
+    },
+    "spd_sewer_barricade_0": {
+      "textures": "textures/blocks/spd_sewer_barricade_0"
+    },
+    "spd_sewer_barricade_1": {
+      "textures": "textures/blocks/spd_sewer_barricade_1"
+    },
+    "spd_sewer_barricade_2": {
+      "textures": "textures/blocks/spd_sewer_barricade_2"
+    },
+    "spd_sewer_bookshelf_v0_0": {
+      "textures": "textures/blocks/spd_sewer_bookshelf_v0_0"
+    },
+    "spd_sewer_bookshelf_v0_1": {
+      "textures": "textures/blocks/spd_sewer_bookshelf_v0_1"
+    },
+    "spd_sewer_bookshelf_v0_2": {
+      "textures": "textures/blocks/spd_sewer_bookshelf_v0_2"
+    },
+    "spd_sewer_bookshelf_v1_0": {
+      "textures": "textures/blocks/spd_sewer_bookshelf_v1_0"
+    },
+    "spd_sewer_bookshelf_v1_1": {
+      "textures": "textures/blocks/spd_sewer_bookshelf_v1_1"
+    },
+    "spd_sewer_bookshelf_v1_2": {
+      "textures": "textures/blocks/spd_sewer_bookshelf_v1_2"
+    },
+    "spd_sewer_chasm_v0_0": {
+      "textures": "textures/blocks/spd_sewer_chasm_v0_0"
+    },
+    "spd_sewer_chasm_v0_1": {
+      "textures": "textures/blocks/spd_sewer_chasm_v0_1"
+    },
+    "spd_sewer_chasm_v0_2": {
+      "textures": "textures/blocks/spd_sewer_chasm_v0_2"
+    },
+    "spd_sewer_chasm_v1_0": {
+      "textures": "textures/blocks/spd_sewer_chasm_v1_0"
+    },
+    "spd_sewer_chasm_v1_1": {
+      "textures": "textures/blocks/spd_sewer_chasm_v1_1"
+    },
+    "spd_sewer_chasm_v1_2": {
+      "textures": "textures/blocks/spd_sewer_chasm_v1_2"
+    },
+    "spd_sewer_chasm_v2_0": {
+      "textures": "textures/blocks/spd_sewer_chasm_v2_0"
+    },
+    "spd_sewer_chasm_v2_1": {
+      "textures": "textures/blocks/spd_sewer_chasm_v2_1"
+    },
+    "spd_sewer_chasm_v2_2": {
+      "textures": "textures/blocks/spd_sewer_chasm_v2_2"
+    },
+    "spd_sewer_chasm_v3_0": {
+      "textures": "textures/blocks/spd_sewer_chasm_v3_0"
+    },
+    "spd_sewer_chasm_v3_1": {
+      "textures": "textures/blocks/spd_sewer_chasm_v3_1"
+    },
+    "spd_sewer_chasm_v3_2": {
+      "textures": "textures/blocks/spd_sewer_chasm_v3_2"
+    },
+    "spd_sewer_floor_v0_0": {
+      "textures": "textures/blocks/spd_sewer_floor_v0_0"
+    },
+    "spd_sewer_floor_v0_1": {
+      "textures": "textures/blocks/spd_sewer_floor_v0_1"
+    },
+    "spd_sewer_floor_v0_2": {
+      "textures": "textures/blocks/spd_sewer_floor_v0_2"
+    },
+    "spd_sewer_floor_v1_0": {
+      "textures": "textures/blocks/spd_sewer_floor_v1_0"
+    },
+    "spd_sewer_floor_v1_1": {
+      "textures": "textures/blocks/spd_sewer_floor_v1_1"
+    },
+    "spd_sewer_floor_v1_2": {
+      "textures": "textures/blocks/spd_sewer_floor_v1_2"
+    },
+    "spd_sewer_floor_v2_0": {
+      "textures": "textures/blocks/spd_sewer_floor_v2_0"
+    },
+    "spd_sewer_floor_v2_1": {
+      "textures": "textures/blocks/spd_sewer_floor_v2_1"
+    },
+    "spd_sewer_floor_v2_2": {
+      "textures": "textures/blocks/spd_sewer_floor_v2_2"
+    },
+    "spd_sewer_floor_v3_0": {
+      "textures": "textures/blocks/spd_sewer_floor_v3_0"
+    },
+    "spd_sewer_floor_v3_1": {
+      "textures": "textures/blocks/spd_sewer_floor_v3_1"
+    },
+    "spd_sewer_floor_v3_2": {
+      "textures": "textures/blocks/spd_sewer_floor_v3_2"
+    },
+    "spd_sewer_furrowed_grass_v0_0": {
+      "textures": "textures/blocks/spd_sewer_furrowed_grass_v0_0"
+    },
+    "spd_sewer_furrowed_grass_v0_1": {
+      "textures": "textures/blocks/spd_sewer_furrowed_grass_v0_1"
+    },
+    "spd_sewer_furrowed_grass_v0_2": {
+      "textures": "textures/blocks/spd_sewer_furrowed_grass_v0_2"
+    },
+    "spd_sewer_furrowed_grass_v1_0": {
+      "textures": "textures/blocks/spd_sewer_furrowed_grass_v1_0"
+    },
+    "spd_sewer_furrowed_grass_v1_1": {
+      "textures": "textures/blocks/spd_sewer_furrowed_grass_v1_1"
+    },
+    "spd_sewer_furrowed_grass_v1_2": {
+      "textures": "textures/blocks/spd_sewer_furrowed_grass_v1_2"
+    },
+    "spd_sewer_grass_v0_0": {
+      "textures": "textures/blocks/spd_sewer_grass_v0_0"
+    },
+    "spd_sewer_grass_v0_1": {
+      "textures": "textures/blocks/spd_sewer_grass_v0_1"
+    },
+    "spd_sewer_grass_v0_2": {
+      "textures": "textures/blocks/spd_sewer_grass_v0_2"
+    },
+    "spd_sewer_grass_v1_0": {
+      "textures": "textures/blocks/spd_sewer_grass_v1_0"
+    },
+    "spd_sewer_grass_v1_1": {
+      "textures": "textures/blocks/spd_sewer_grass_v1_1"
+    },
+    "spd_sewer_grass_v1_2": {
+      "textures": "textures/blocks/spd_sewer_grass_v1_2"
+    },
+    "spd_sewer_high_grass_v0_0": {
+      "textures": "textures/blocks/spd_sewer_high_grass_v0_0"
+    },
+    "spd_sewer_high_grass_v0_1": {
+      "textures": "textures/blocks/spd_sewer_high_grass_v0_1"
+    },
+    "spd_sewer_high_grass_v0_2": {
+      "textures": "textures/blocks/spd_sewer_high_grass_v0_2"
+    },
+    "spd_sewer_high_grass_v1_0": {
+      "textures": "textures/blocks/spd_sewer_high_grass_v1_0"
+    },
+    "spd_sewer_high_grass_v1_1": {
+      "textures": "textures/blocks/spd_sewer_high_grass_v1_1"
+    },
+    "spd_sewer_high_grass_v1_2": {
+      "textures": "textures/blocks/spd_sewer_high_grass_v1_2"
+    },
+    "spd_sewer_pedestal_0": {
+      "textures": "textures/blocks/spd_sewer_pedestal_0"
+    },
+    "spd_sewer_pedestal_1": {
+      "textures": "textures/blocks/spd_sewer_pedestal_1"
+    },
+    "spd_sewer_pedestal_2": {
+      "textures": "textures/blocks/spd_sewer_pedestal_2"
+    },
+    "spd_sewer_statue_v0_0": {
+      "textures": "textures/blocks/spd_sewer_statue_v0_0"
+    },
+    "spd_sewer_statue_v0_1": {
+      "textures": "textures/blocks/spd_sewer_statue_v0_1"
+    },
+    "spd_sewer_statue_v0_2": {
+      "textures": "textures/blocks/spd_sewer_statue_v0_2"
+    },
+    "spd_sewer_statue_v1_0": {
+      "textures": "textures/blocks/spd_sewer_statue_v1_0"
+    },
+    "spd_sewer_statue_v1_1": {
+      "textures": "textures/blocks/spd_sewer_statue_v1_1"
+    },
+    "spd_sewer_statue_v1_2": {
+      "textures": "textures/blocks/spd_sewer_statue_v1_2"
+    },
+    "spd_sewer_trap_a0_0": {
+      "textures": "textures/blocks/spd_sewer_trap_a0_0"
+    },
+    "spd_sewer_trap_a0_1": {
+      "textures": "textures/blocks/spd_sewer_trap_a0_1"
+    },
+    "spd_sewer_trap_a0_2": {
+      "textures": "textures/blocks/spd_sewer_trap_a0_2"
+    },
+    "spd_sewer_trap_a1_0": {
+      "textures": "textures/blocks/spd_sewer_trap_a1_0"
+    },
+    "spd_sewer_trap_a1_1": {
+      "textures": "textures/blocks/spd_sewer_trap_a1_1"
+    },
+    "spd_sewer_trap_a1_2": {
+      "textures": "textures/blocks/spd_sewer_trap_a1_2"
+    },
+    "spd_sewer_trap_a2_0": {
+      "textures": "textures/blocks/spd_sewer_trap_a2_0"
+    },
+    "spd_sewer_trap_a2_1": {
+      "textures": "textures/blocks/spd_sewer_trap_a2_1"
+    },
+    "spd_sewer_trap_a2_2": {
+      "textures": "textures/blocks/spd_sewer_trap_a2_2"
+    },
+    "spd_sewer_trap_a3_0": {
+      "textures": "textures/blocks/spd_sewer_trap_a3_0"
+    },
+    "spd_sewer_trap_a3_1": {
+      "textures": "textures/blocks/spd_sewer_trap_a3_1"
+    },
+    "spd_sewer_trap_a3_2": {
+      "textures": "textures/blocks/spd_sewer_trap_a3_2"
+    },
+    "spd_sewer_trap_a4_0": {
+      "textures": "textures/blocks/spd_sewer_trap_a4_0"
+    },
+    "spd_sewer_trap_a4_1": {
+      "textures": "textures/blocks/spd_sewer_trap_a4_1"
+    },
+    "spd_sewer_trap_a4_2": {
+      "textures": "textures/blocks/spd_sewer_trap_a4_2"
+    },
+    "spd_sewer_trap_a5_0": {
+      "textures": "textures/blocks/spd_sewer_trap_a5_0"
+    },
+    "spd_sewer_trap_a5_1": {
+      "textures": "textures/blocks/spd_sewer_trap_a5_1"
+    },
+    "spd_sewer_trap_a5_2": {
+      "textures": "textures/blocks/spd_sewer_trap_a5_2"
+    },
+    "spd_sewer_trap_a6_0": {
+      "textures": "textures/blocks/spd_sewer_trap_a6_0"
+    },
+    "spd_sewer_trap_a6_1": {
+      "textures": "textures/blocks/spd_sewer_trap_a6_1"
+    },
+    "spd_sewer_trap_a6_2": {
+      "textures": "textures/blocks/spd_sewer_trap_a6_2"
+    },
+    "spd_sewer_trap_spent_0": {
+      "textures": "textures/blocks/spd_sewer_trap_spent_0"
+    },
+    "spd_sewer_trap_spent_1": {
+      "textures": "textures/blocks/spd_sewer_trap_spent_1"
+    },
+    "spd_sewer_trap_spent_2": {
+      "textures": "textures/blocks/spd_sewer_trap_spent_2"
+    },
+    "spd_sewer_wall_deco_v0_0": {
+      "textures": "textures/blocks/spd_sewer_wall_deco_v0_0"
+    },
+    "spd_sewer_wall_deco_v0_1": {
+      "textures": "textures/blocks/spd_sewer_wall_deco_v0_1"
+    },
+    "spd_sewer_wall_deco_v0_2": {
+      "textures": "textures/blocks/spd_sewer_wall_deco_v0_2"
+    },
+    "spd_sewer_wall_deco_v1_0": {
+      "textures": "textures/blocks/spd_sewer_wall_deco_v1_0"
+    },
+    "spd_sewer_wall_deco_v1_1": {
+      "textures": "textures/blocks/spd_sewer_wall_deco_v1_1"
+    },
+    "spd_sewer_wall_deco_v1_2": {
+      "textures": "textures/blocks/spd_sewer_wall_deco_v1_2"
+    },
+    "spd_sewer_wall_v0_0": {
+      "textures": "textures/blocks/spd_sewer_wall_v0_0"
+    },
+    "spd_sewer_wall_v0_1": {
+      "textures": "textures/blocks/spd_sewer_wall_v0_1"
+    },
+    "spd_sewer_wall_v0_2": {
+      "textures": "textures/blocks/spd_sewer_wall_v0_2"
+    },
+    "spd_sewer_wall_v1_0": {
+      "textures": "textures/blocks/spd_sewer_wall_v1_0"
+    },
+    "spd_sewer_wall_v1_1": {
+      "textures": "textures/blocks/spd_sewer_wall_v1_1"
+    },
+    "spd_sewer_wall_v1_2": {
+      "textures": "textures/blocks/spd_sewer_wall_v1_2"
+    },
+    "spd_sewer_water_0": {
+      "textures": "textures/blocks/spd_sewer_water_0"
+    },
+    "spd_sewer_water_1": {
+      "textures": "textures/blocks/spd_sewer_water_1"
+    },
+    "spd_sewer_water_2": {
+      "textures": "textures/blocks/spd_sewer_water_2"
+    },
+    "spd_sewer_well_active_0": {
+      "textures": "textures/blocks/spd_sewer_well_active_0"
+    },
+    "spd_sewer_well_active_1": {
+      "textures": "textures/blocks/spd_sewer_well_active_1"
+    },
+    "spd_sewer_well_active_2": {
+      "textures": "textures/blocks/spd_sewer_well_active_2"
+    },
+    "spd_sewer_well_empty_0": {
+      "textures": "textures/blocks/spd_sewer_well_empty_0"
+    },
+    "spd_sewer_well_empty_1": {
+      "textures": "textures/blocks/spd_sewer_well_empty_1"
+    },
+    "spd_sewer_well_empty_2": {
+      "textures": "textures/blocks/spd_sewer_well_empty_2"
+    },
+    "spd_stairs_entrance_0": {
+      "textures": "textures/blocks/spd_stairs_entrance_0"
+    },
+    "spd_stairs_entrance_1": {
+      "textures": "textures/blocks/spd_stairs_entrance_1"
+    },
+    "spd_stairs_entrance_2": {
+      "textures": "textures/blocks/spd_stairs_entrance_2"
+    },
+    "spd_stairs_exit_0": {
+      "textures": "textures/blocks/spd_stairs_exit_0"
+    },
+    "spd_stairs_exit_1": {
+      "textures": "textures/blocks/spd_stairs_exit_1"
+    },
+    "spd_stairs_exit_2": {
+      "textures": "textures/blocks/spd_stairs_exit_2"
+    },
+    "spd_stairs_locked_0": {
+      "textures": "textures/blocks/spd_stairs_locked_0"
+    },
+    "spd_stairs_locked_1": {
+      "textures": "textures/blocks/spd_stairs_locked_1"
+    },
+    "spd_stairs_locked_2": {
+      "textures": "textures/blocks/spd_stairs_locked_2"
+    },
+    "spd_void_black": {
+      "textures": "textures/blocks/spd_void_black"
+    }
+  },
+  "texture_name": "atlas.terrain"
+}

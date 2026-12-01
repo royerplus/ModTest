@@ -1,0 +1,32 @@
+{
+  "animation_controllers": {
+    "controller.animation.spd.door": {
+      "initial_state": "closed",
+      "states": {
+        "closed": {
+          "animations": [
+            "door_closed"
+          ],
+          "blend_transition": 0.15,
+          "transitions": [
+            {
+              "open": "query.property('spd:door_open')"
+            }
+          ]
+        },
+        "open": {
+          "animations": [
+            "door_open"
+          ],
+          "blend_transition": 0.15,
+          "transitions": [
+            {
+              "closed": "!query.property('spd:door_open')"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "format_version": "1.10.0"
+}

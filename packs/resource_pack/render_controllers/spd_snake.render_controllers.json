@@ -1,0 +1,98 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.spd.snake": {
+      "arrays": {
+        "geometries": {
+          "Array.attack": [
+            "Geometry.frame_8",
+            "Geometry.frame_9",
+            "Geometry.frame_10",
+            "Geometry.frame_9",
+            "Geometry.frame_0"
+          ],
+          "Array.die": [
+            "Geometry.frame_11",
+            "Geometry.frame_12",
+            "Geometry.frame_13"
+          ],
+          "Array.idle": [
+            "Geometry.frame_0",
+            "Geometry.frame_0",
+            "Geometry.frame_0",
+            "Geometry.frame_0",
+            "Geometry.frame_0",
+            "Geometry.frame_0",
+            "Geometry.frame_0",
+            "Geometry.frame_0",
+            "Geometry.frame_0",
+            "Geometry.frame_0",
+            "Geometry.frame_0",
+            "Geometry.frame_0",
+            "Geometry.frame_0",
+            "Geometry.frame_0",
+            "Geometry.frame_0",
+            "Geometry.frame_1",
+            "Geometry.frame_1",
+            "Geometry.frame_1",
+            "Geometry.frame_1",
+            "Geometry.frame_1",
+            "Geometry.frame_1",
+            "Geometry.frame_1",
+            "Geometry.frame_1",
+            "Geometry.frame_1",
+            "Geometry.frame_1",
+            "Geometry.frame_2",
+            "Geometry.frame_3",
+            "Geometry.frame_2",
+            "Geometry.frame_1",
+            "Geometry.frame_1"
+          ],
+          "Array.pump": [
+            "Geometry.frame_0",
+            "Geometry.frame_1"
+          ],
+          "Array.run": [
+            "Geometry.frame_4",
+            "Geometry.frame_5",
+            "Geometry.frame_6",
+            "Geometry.frame_7"
+          ],
+          "Array.sleep": [
+            "Geometry.frame_0",
+            "Geometry.frame_0",
+            "Geometry.frame_1",
+            "Geometry.frame_1"
+          ],
+          "Array.zap": [
+            "Geometry.frame_8",
+            "Geometry.frame_9",
+            "Geometry.frame_10",
+            "Geometry.frame_9",
+            "Geometry.frame_0"
+          ]
+        }
+      },
+      "geometry": "(v.st == 1) ? Array.run[v.spd_frame] : ((v.st == 2) ? Array.attack[v.spd_frame] : ((v.st == 3) ? Array.die[v.spd_frame] : ((v.st == 4) ? Array.sleep[v.spd_frame] : ((v.st == 5) ? Array.zap[v.spd_frame] : ((v.st == 6) ? Array.pump[v.spd_frame] : Array.idle[v.spd_frame])))))",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "overlay_color": {
+        "a": "(query.property('spd:flash_state') != 'none') ? 0.55 : (query.property('spd:hovered') ? 0.22 : 0.0)",
+        "b": "(query.property('spd:flash_state') == 'hit' || query.property('spd:flash_state') == 'chill') ? 1.0 : ((query.property('spd:flash_state') == 'none' && query.property('spd:hovered')) ? 0.25 : 0.1)",
+        "g": "(query.property('spd:flash_state') == 'hit') ? 1.0 : ((query.property('spd:flash_state') == 'burn') ? 0.45 : ((query.property('spd:flash_state') == 'chill') ? 0.85 : ((query.property('spd:flash_state') == 'ooze') ? 0.75 : ((query.property('spd:flash_state') == 'none' && query.property('spd:hovered')) ? 0.85 : 0.1))))",
+        "r": "(query.property('spd:flash_state') == 'hit' || query.property('spd:flash_state') == 'burn' || query.property('spd:flash_state') == 'bleed') ? 1.0 : ((query.property('spd:flash_state') == 'chill') ? 0.3 : ((query.property('spd:flash_state') == 'none' && query.property('spd:hovered')) ? 1.0 : 0.1))"
+      },
+      "part_visibility": [
+        {
+          "*": "query.property('spd:in_fov')"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    }
+  }
+}

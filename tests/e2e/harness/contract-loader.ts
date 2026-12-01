@@ -197,48 +197,155 @@ export interface RayPlaneHit {
   v: number;
 }
 
+export type LevelFeeling =
+  | 'none'
+  | 'chasm'
+  | 'water'
+  | 'grass'
+  | 'dark'
+  | 'large'
+  | 'traps'
+  | 'secrets';
+
+export type HungerState = 'fed' | 'hungry' | 'starving';
+
+export type QuickslotKind =
+  | 'empty'
+  | 'depleted'
+  | 'weapon'
+  | 'missile'
+  | 'wand'
+  | 'artifact'
+  | 'potion'
+  | 'scroll'
+  | 'seed'
+  | 'food'
+  | 'item';
+
+export interface BuffSnapshot {
+  id: string;
+  nameKey: string;
+  iconId?: string;
+  turnsRemaining?: number;
+  tint?: 'positive' | 'negative' | 'neutral';
+}
+
+export interface KeyCounts {
+  iron: number;
+  golden: number;
+  crystal: number;
+  worn: number;
+}
+
+export interface QuickslotSnapshot {
+  slotIndex: number;
+  itemId: string | null;
+  spriteId: string | null;
+  kind: QuickslotKind;
+  count?: number;
+  charges?: number;
+  maxCharges?: number;
+  selected: boolean;
+}
+
 export interface MobSnapshot {
   id: string;
-  kind: string;
+  kind?: string;
+  entityTypeId?: string;
+  nameKey?: string;
+  descKey?: string;
   pos: GridPos;
   hp: number;
   maxHp: number;
-  state: string;
+  shield?: number;
+  state?: string;
+  aiState?: string;
   anim?: MobAnimState;
   inFov?: boolean;
+  hostile?: boolean;
   isBoss?: boolean;
+  enraged?: boolean;
   isNpc?: boolean;
-  buffs?: string[];
+  buffs?: Array<BuffSnapshot | string>;
 }
 
 export interface WindowDescriptor {
   kind: string;
   titleKey?: string;
   bodyKey?: string;
+  messageKey?: string;
   params?: Record<string, string | number>;
-  options?: Array<{ id?: string; labelKey: string; disabled?: boolean }>;
+  messageParams?: Record<string, string | number>;
+  options?: Array<{ id?: string; labelKey: string; disabled?: boolean; enabled?: boolean }>;
   guardMs?: number;
+  guardSeconds?: number;
   targetMobId?: string;
   targetPos?: GridPos;
   [key: string]: unknown;
 }
 
 export interface HudSnapshot {
+  heroClass: HeroClassId;
   hp: number;
   maxHp: number;
   shield: number;
   exp: number;
   maxExp: number;
   level: number;
+  strength: number;
   depth: number;
   gold: number;
   dangerCount: number;
-  keys: { iron?: number; golden?: number; crystal?: number; worn?: number } | number;
-  feeling?: string;
-  buffs?: string[];
-  quickslots?: Array<{ itemId?: string | null; charges?: number; qty?: number } | string | null>;
+  keys: KeyCounts;
+  feeling: LevelFeeling;
+  hungerState: HungerState;
+  hasTorch: boolean;
+  isBlind: boolean;
+  bossVisible: boolean;
+  bossEnraged: boolean;
+  floorLocked: boolean;
+  buffs: BuffSnapshot[];
+  quickslots: QuickslotSnapshot[];
+  subtitleText?: string;
   locale?: LocaleCode;
   [key: string]: unknown;
+}
+
+/**
+ * Pure test-data factory constructing a valid Lv1 Warrior baseline HudSnapshot
+ * conforming to the public `packages/shared` HudSnapshot contract.
+ */
+export function createBaselineHudSnapshot(overrides: Partial<HudSnapshot> = {}): HudSnapshot {
+  return {
+    heroClass: 'warrior',
+    hp: 20,
+    maxHp: 20,
+    shield: 0,
+    exp: 0,
+    maxExp: 10,
+    level: 1,
+    strength: 10,
+    depth: 1,
+    gold: 0,
+    dangerCount: 0,
+    keys: { iron: 0, golden: 0, crystal: 0, worn: 0 },
+    feeling: 'none',
+    hungerState: 'fed',
+    hasTorch: false,
+    isBlind: false,
+    bossVisible: false,
+    bossEnraged: false,
+    floorLocked: false,
+    buffs: [],
+    quickslots: Array.from({ length: 6 }, (_, slotIndex) => ({
+      slotIndex,
+      itemId: null,
+      spriteId: null,
+      kind: 'empty' as const,
+      selected: false,
+    })),
+    ...overrides,
+  };
 }
 
 export type PlayerCommand =
@@ -254,7 +361,12 @@ export type PlayerCommand =
   | { type: 'descend_stairs' }
   | { type: 'ascend_stairs' }
   | { type: 'quest_choice'; npcId: string; choiceIndex: number }
-  | { type: 'set_locale'; locale: LocaleCode };
+  | { type: 'set_locale'; locale: LocaleCode }
+  | { type: 'assign_quickslot'; slotIndex: number; itemId: string | null }
+  | { type: 'cast_cleric_spell'; spellId: string; targetCell?: GridPos }
+  | { type: 'use_weapon_ability'; targetCell?: GridPos }
+  | { type: 'inspect_mob'; mobId: string }
+  | { type: 'inspect_tile'; pos: GridPos };
 
 export type DomainEvent =
   | {
@@ -328,23 +440,81 @@ export interface SpatialContractModule extends Record<string, unknown> {
     width: number,
     height: number,
   ): RayPlaneHit;
+  tileToWorldBounds?: (arenaOrigin: Vec3, tx: number, ty: number) => { min: Vec3; max: Vec3 };
+  worldToTile?: (arenaOrigin: Vec3, pos: Vec3) => GridPos;
+  direction8ToYawDeg?: (dir: Direction8) => number;
+  createPanelBasis?: (playerForwardHoriz: Vec3) => { normal: Vec3; right: Vec3; up: Vec3 };
 }
 
 export interface HudProtocolContractModule extends Record<string, unknown> {
   encodeHudTitle(hud: HudSnapshot): string;
-  decodeHudTitle?: (encoded: string) => Record<string, unknown>;
+  decodeHudTitle?: (encoded: string) => Record<string, unknown> | null;
+  encodeHudSubtitle?: (input: string | Record<string, unknown>, maxLength?: number) => string;
+  HUD_TITLE_PREFIX?: string;
+  HUD_TITLE_LENGTH?: number;
+  HUD_TITLE_FIELD_OFFSETS?: Readonly<Record<string, { offset: number; length: number; end: number }>>;
+  HUD_FLAG_BITS?: Readonly<Record<string, number>>;
+}
+
+export type I18nParams = ReadonlyArray<string | number> | Readonly<Record<string, string | number>>;
+
+export interface I18nInstanceLike {
+  getLocale(): LocaleCode;
+  setLocale(locale: LocaleCode): LocaleCode;
+  hasKey(key: string, locale?: LocaleCode): boolean;
+  t(key: string, paramsOrArgs?: I18nParams, locale?: LocaleCode): string;
+  capitalize?(str: string, locale?: LocaleCode): string;
+  titleCase?(str: string, locale?: LocaleCode): string;
+}
+
+export interface I18nContractModule extends Record<string, unknown> {
+  DEFAULT_LOCALE?: LocaleCode;
+  AVAILABLE_LOCALES?: readonly LocaleCode[];
+  isLocaleCode?: (value: string) => value is LocaleCode;
+  getAvailableLocales?: () => readonly LocaleCode[];
+  getLocaleDisplayName?: (locale: LocaleCode) => string;
+  getLocale(): LocaleCode;
+  setLocale(locale: LocaleCode): LocaleCode;
+  hasTranslationKey?: (key: string, locale?: LocaleCode) => boolean;
+  t(key: string, paramsOrArgs?: I18nParams, locale?: LocaleCode): string;
+  createI18n(initialLocale?: LocaleCode): I18nInstanceLike;
+}
+
+export interface IdsContractModule extends Record<string, unknown> {
+  BLOCK_IDS: Readonly<Record<string, string>>;
+  ENTITY_IDS: Readonly<Record<string, string>>;
+  SOUND_IDS: Readonly<Record<string, string>>;
+  FOG_IDS: Readonly<Record<string, string>>;
+  CAMERA_PRESET_IDS: Readonly<Record<string, string>>;
+  MUSIC_IDS?: Readonly<Record<string, string>>;
+  PHASE1_MUSIC_IDS?: Readonly<Record<string, string>>;
+  UPSTREAM_SOUND_IDS?: Readonly<Record<string, string>>;
+  UI_SOUND_IDS?: Readonly<Record<string, string>>;
+  PARTICLE_IDS?: Readonly<Record<string, string>>;
+  ENTITY_PROPERTY_IDS?: Readonly<Record<string, string>>;
+  BLOCK_STATE_IDS?: Readonly<Record<string, string>>;
+  TERRAIN_IDS?: Readonly<Record<string, number>>;
+  TERRAIN_FLAGS?: Readonly<Record<string, number>>;
+  TERRAIN_FLAG_TABLE?: readonly number[];
+  getTerrainFlags?: (terrainId: number) => number;
+  discoverTerrain?: (terrainId: number) => number;
+  SPATIAL_CONSTANTS?: Readonly<Record<string, unknown>>;
 }
 
 export interface CommandDispatchResult {
   ok: boolean;
   reasonKey?: string;
+  reasonParams?: Record<string, string | number>;
   events: DomainEvent[];
+  turnAdvanced?: boolean;
 }
 
 export interface SpdGameSessionLike {
   dispatch(cmd: PlayerCommand): CommandDispatchResult;
   getState?: () => unknown;
   getSnapshot?: () => unknown;
+  getHudSnapshot?: () => HudSnapshot;
+  serialize?: () => string;
   [key: string]: unknown;
 }
 
@@ -379,9 +549,9 @@ export async function loadHudProtocolContract(): Promise<HudProtocolContractModu
 }
 
 export async function loadI18nContract(
-  requiredExports?: readonly string[],
-): Promise<Record<string, unknown>> {
-  return importPreferredOrBarrel(
+  requiredExports: readonly string[] = ['t', 'setLocale', 'getLocale', 'createI18n'],
+): Promise<I18nContractModule> {
+  return importPreferredOrBarrel<I18nContractModule>(
     'packages/shared/i18n',
     CONTRACT_PATHS.sharedI18n,
     CONTRACT_PATHS.sharedIndex,
@@ -391,9 +561,15 @@ export async function loadI18nContract(
 }
 
 export async function loadIdsContract(
-  requiredExports?: readonly string[],
-): Promise<Record<string, unknown>> {
-  return importPreferredOrBarrel(
+  requiredExports: readonly string[] = [
+    'BLOCK_IDS',
+    'ENTITY_IDS',
+    'SOUND_IDS',
+    'FOG_IDS',
+    'CAMERA_PRESET_IDS',
+  ],
+): Promise<IdsContractModule> {
+  return importPreferredOrBarrel<IdsContractModule>(
     'packages/shared/ids',
     CONTRACT_PATHS.sharedIds,
     CONTRACT_PATHS.sharedIndex,
@@ -523,6 +699,21 @@ export const TERRAIN_ORACLES: readonly TerrainOracle[] = [
 export const TERRAIN_BY_NAME: Readonly<Record<string, TerrainOracle>> = Object.freeze(
   Object.fromEntries(TERRAIN_ORACLES.map((t) => [t.name, t])),
 );
+
+/** Returns authoritative SPD v4.0.3 Terrain.flags[id] bitmask (0 for unknown IDs). */
+export function expectedTerrainMask(terrainId: number): number {
+  if (!Number.isInteger(terrainId) || terrainId < 0 || terrainId >= TERRAIN_ORACLES.length) {
+    return 0;
+  }
+  return TERRAIN_ORACLES[terrainId]!.mask;
+}
+
+/** Returns authoritative SPD v4.0.3 Terrain.discover(terr) target ID (16->5, 17->18, else identity). */
+export function expectedDiscoverTerrain(terrainId: number): number {
+  if (terrainId === 16) return 5;
+  if (terrainId === 17) return 18;
+  return terrainId;
+}
 
 export const HERO_BASE_STATS = {
   lvl: 1,

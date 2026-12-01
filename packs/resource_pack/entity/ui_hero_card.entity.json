@@ -1,0 +1,26 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "geometry": {
+        "default": "geometry.spd.ui_hero_card"
+      },
+      "identifier": "spd:ui_hero_card",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "render_controllers": [
+        "controller.render.spd.ui_hero_card"
+      ],
+      "textures": {
+        "cleric": "textures/entity/spd/ui_hero_card_cleric",
+        "default": "textures/entity/spd/ui_hero_card_warrior",
+        "duelist": "textures/entity/spd/ui_hero_card_duelist",
+        "huntress": "textures/entity/spd/ui_hero_card_huntress",
+        "mage": "textures/entity/spd/ui_hero_card_mage",
+        "rogue": "textures/entity/spd/ui_hero_card_rogue",
+        "warrior": "textures/entity/spd/ui_hero_card_warrior"
+      }
+    }
+  }
+}

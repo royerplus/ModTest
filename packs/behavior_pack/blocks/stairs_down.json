@@ -1,0 +1,323 @@
+{
+  "format_version": "1.26.60",
+  "minecraft:block": {
+    "components": {
+      "minecraft:collision_box": [
+        {
+          "max": [
+            16,
+            13,
+            16
+          ],
+          "min": [
+            0,
+            0,
+            12
+          ]
+        },
+        {
+          "max": [
+            16,
+            10,
+            12
+          ],
+          "min": [
+            0,
+            0,
+            8
+          ]
+        },
+        {
+          "max": [
+            16,
+            7,
+            8
+          ],
+          "min": [
+            0,
+            0,
+            4
+          ]
+        },
+        {
+          "max": [
+            16,
+            4,
+            4
+          ],
+          "min": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "max": [
+            16,
+            20,
+            2
+          ],
+          "min": [
+            0,
+            4,
+            0
+          ]
+        }
+      ],
+      "minecraft:destructible_by_explosion": false,
+      "minecraft:destructible_by_mining": false,
+      "minecraft:flammable": false,
+      "minecraft:friction": 0.4,
+      "minecraft:geometry": {
+        "bone_visibility": {
+          "curb_back": true,
+          "curb_left": "q.block_state('spd:variant') == 0 || q.block_state('spd:variant') == 1",
+          "curb_right": "q.block_state('spd:variant') == 0 || q.block_state('spd:variant') == 2",
+          "locked_grate": "q.block_state('spd:locked') == 1",
+          "steps": true
+        },
+        "identifier": "geometry.spd.stairs_down"
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:light_emission": 0,
+      "minecraft:map_color": "#4c5953",
+      "minecraft:material_instances": {
+        "*": {
+          "ambient_occlusion": 0.0,
+          "face_dimming": false,
+          "render_method": "opaque",
+          "texture": "spd_sewer_wall_v0_0"
+        },
+        "grate": {
+          "ambient_occlusion": 0.0,
+          "face_dimming": false,
+          "render_method": "opaque",
+          "texture": "spd_stairs_locked_0"
+        },
+        "riser": {
+          "ambient_occlusion": 0.0,
+          "face_dimming": false,
+          "render_method": "opaque",
+          "texture": "spd_sewer_wall_v0_0"
+        },
+        "tread": {
+          "ambient_occlusion": 0.0,
+          "face_dimming": false,
+          "render_method": "opaque",
+          "texture": "spd_stairs_exit_0"
+        }
+      },
+      "minecraft:redstone_conductivity": {
+        "redstone_conductor": false
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -8,
+          0,
+          -8
+        ],
+        "size": [
+          16,
+          16,
+          16
+        ]
+      },
+      "minecraft:sound": {
+        "sound": "spd_silent"
+      },
+      "minecraft:tags": [
+        "spd:stairs",
+        "spd:floor",
+        "spd:silent"
+      ]
+    },
+    "description": {
+      "identifier": "spd:stairs_down",
+      "menu_category": {
+        "category": "construction",
+        "is_hidden_in_commands": false
+      },
+      "states": {
+        "spd:locked": {
+          "values": {
+            "max": 1,
+            "min": 0
+          }
+        },
+        "spd:variant": {
+          "values": {
+            "max": 3,
+            "min": 0
+          }
+        },
+        "spd:vis": {
+          "values": {
+            "max": 2,
+            "min": 0
+          }
+        }
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "enabled_states": [
+            "minecraft:cardinal_direction"
+          ],
+          "y_rotation_offset": 180
+        }
+      }
+    },
+    "permutations": [
+      {
+        "components": {
+          "minecraft:light_emission": 0,
+          "minecraft:material_instances": {
+            "*": {
+              "ambient_occlusion": 0.0,
+              "face_dimming": false,
+              "render_method": "opaque",
+              "texture": "spd_sewer_wall_v0_0"
+            },
+            "grate": {
+              "ambient_occlusion": 0.0,
+              "face_dimming": false,
+              "render_method": "opaque",
+              "texture": "spd_stairs_locked_0"
+            },
+            "riser": {
+              "ambient_occlusion": 0.0,
+              "face_dimming": false,
+              "render_method": "opaque",
+              "texture": "spd_sewer_wall_v0_0"
+            },
+            "tread": {
+              "ambient_occlusion": 0.0,
+              "face_dimming": false,
+              "render_method": "opaque",
+              "texture": "spd_stairs_exit_0"
+            }
+          }
+        },
+        "condition": "q.block_state('spd:vis') == 0"
+      },
+      {
+        "components": {
+          "minecraft:light_emission": 3,
+          "minecraft:material_instances": {
+            "*": {
+              "ambient_occlusion": 0.5,
+              "face_dimming": true,
+              "render_method": "opaque",
+              "texture": "spd_sewer_wall_v0_1"
+            },
+            "grate": {
+              "ambient_occlusion": 0.5,
+              "face_dimming": true,
+              "render_method": "opaque",
+              "texture": "spd_stairs_locked_1"
+            },
+            "riser": {
+              "ambient_occlusion": 0.5,
+              "face_dimming": true,
+              "render_method": "opaque",
+              "texture": "spd_sewer_wall_v0_1"
+            },
+            "tread": {
+              "ambient_occlusion": 0.5,
+              "face_dimming": true,
+              "render_method": "opaque",
+              "texture": "spd_stairs_exit_1"
+            }
+          }
+        },
+        "condition": "q.block_state('spd:vis') == 1"
+      },
+      {
+        "components": {
+          "minecraft:light_emission": 10,
+          "minecraft:material_instances": {
+            "*": {
+              "ambient_occlusion": 1.0,
+              "face_dimming": true,
+              "render_method": "opaque",
+              "texture": "spd_sewer_wall_v0_2"
+            },
+            "grate": {
+              "ambient_occlusion": 1.0,
+              "face_dimming": true,
+              "render_method": "opaque",
+              "texture": "spd_stairs_locked_2"
+            },
+            "riser": {
+              "ambient_occlusion": 1.0,
+              "face_dimming": true,
+              "render_method": "opaque",
+              "texture": "spd_sewer_wall_v0_2"
+            },
+            "tread": {
+              "ambient_occlusion": 1.0,
+              "face_dimming": true,
+              "render_method": "opaque",
+              "texture": "spd_stairs_exit_2"
+            }
+          }
+        },
+        "condition": "q.block_state('spd:vis') == 2"
+      },
+      {
+        "components": {
+          "minecraft:collision_box": [
+            {
+              "max": [
+                16,
+                16,
+                16
+              ],
+              "min": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "condition": "q.block_state('spd:locked') == 1"
+      },
+      {
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          }
+        },
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'south'"
+      },
+      {
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        },
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'west'"
+      },
+      {
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              270,
+              0
+            ]
+          }
+        },
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'east'"
+      }
+    ]
+  }
+}
