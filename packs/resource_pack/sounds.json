@@ -1,0 +1,99 @@
+{
+  "block_sounds": {
+    "spd_silent": {
+      "events": {
+        "break": {
+          "pitch": 1.0,
+          "sound": "spd.silent",
+          "volume": 0.0
+        },
+        "default": {
+          "pitch": 1.0,
+          "sound": "spd.silent",
+          "volume": 0.0
+        },
+        "fall": {
+          "pitch": 1.0,
+          "sound": "spd.silent",
+          "volume": 0.0
+        },
+        "hit": {
+          "pitch": 1.0,
+          "sound": "spd.silent",
+          "volume": 0.0
+        },
+        "item.use.on": {
+          "pitch": 1.0,
+          "sound": "spd.silent",
+          "volume": 0.0
+        },
+        "jump": {
+          "pitch": 1.0,
+          "sound": "spd.silent",
+          "volume": 0.0
+        },
+        "land": {
+          "pitch": 1.0,
+          "sound": "spd.silent",
+          "volume": 0.0
+        },
+        "place": {
+          "pitch": 1.0,
+          "sound": "spd.silent",
+          "volume": 0.0
+        },
+        "step": {
+          "pitch": 1.0,
+          "sound": "spd.silent",
+          "volume": 0.0
+        }
+      },
+      "pitch": 1.0,
+      "volume": 0.0
+    }
+  },
+  "individual_event_sounds": {
+    "events": {
+      "ambient.cave": {
+        "pitch": 1.0,
+        "sound": "spd.silent",
+        "volume": 0.0
+      },
+      "attack.nodamage": {
+        "pitch": 1.0,
+        "sound": "spd.silent",
+        "volume": 0.0
+      },
+      "attack.strong": {
+        "pitch": 1.0,
+        "sound": "spd.silent",
+        "volume": 0.0
+      },
+      "hit": {
+        "pitch": 1.0,
+        "sound": "spd.silent",
+        "volume": 0.0
+      },
+      "music.game": {
+        "pitch": 1.0,
+        "sound": "spd.silent",
+        "volume": 0.0
+      },
+      "music.game.creative": {
+        "pitch": 1.0,
+        "sound": "spd.silent",
+        "volume": 0.0
+      },
+      "music.game.water": {
+        "pitch": 1.0,
+        "sound": "spd.silent",
+        "volume": 0.0
+      },
+      "music.menu": {
+        "pitch": 1.0,
+        "sound": "spd.silent",
+        "volume": 0.0
+      }
+    }
+  }
+}

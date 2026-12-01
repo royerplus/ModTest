@@ -2182,25 +2182,65 @@ export function resolveRpSoundFile(
 }
 
 /**
- * Validates BP `sounds/sound_definitions.json` against Bedrock 1.26.60
- * `Server Sound Definition Document.json` (top-level JSON array).
+ * Validates BP `sounds/sound_definitions.json` against Bedrock 1.26.60.5.
+ * Empirically verified on BDS 1.26.65.1: requires `{ format_version, "minecraft:server_sound_definitions": [...] }`
+ * with colon-namespaced `sound_event_name` (`namespace:value`). Also tolerates legacy bare-array inputs
+ * in synthetic schema tests if `allowBareArray` is enabled.
  */
-export function validateSoundDefinitionsBP(serverSoundDefsJson: unknown): ValidationResult {
+export function validateSoundDefinitionsBP(
+  serverSoundDefsJson: unknown,
+  opts: { allowBareArray?: boolean } = {},
+): ValidationResult {
   const errors: string[] = [];
-  if (!Array.isArray(serverSoundDefsJson)) {
+  let entries: unknown[];
+  let requireNamespaceColon = false;
+
+  if (Array.isArray(serverSoundDefsJson)) {
+    if (opts.allowBareArray === false) {
+      return {
+        valid: false,
+        errors: [
+          'BP sounds/sound_definitions.json must wrap entries in { format_version, "minecraft:server_sound_definitions": [...] } for BDS 1.26.60+',
+        ],
+      };
+    }
+    entries = serverSoundDefsJson;
+  } else if (isRecord(serverSoundDefsJson)) {
+    if (typeof serverSoundDefsJson.format_version !== 'string' || !serverSoundDefsJson.format_version.trim()) {
+      errors.push('BP sounds/sound_definitions.json missing string format_version');
+    }
+    const defs = serverSoundDefsJson['minecraft:server_sound_definitions'];
+    if (!Array.isArray(defs)) {
+      return {
+        valid: false,
+        errors: [
+          ...errors,
+          'BP sounds/sound_definitions.json missing "minecraft:server_sound_definitions" array',
+        ],
+      };
+    }
+    entries = defs;
+    requireNamespaceColon = true;
+  } else {
     return {
       valid: false,
-      errors: ['BP sounds/sound_definitions.json MUST be a top-level JSON array in Bedrock 1.26.60'],
+      errors: [
+        'BP sounds/sound_definitions.json must be a { format_version, "minecraft:server_sound_definitions": [...] } document',
+      ],
     };
   }
 
-  serverSoundDefsJson.forEach((item, idx) => {
+  entries.forEach((item, idx) => {
     if (!isRecord(item)) {
       errors.push(`BP sound_definitions[${idx}] must be an object`);
       return;
     }
     if (typeof item.sound_event_name !== 'string' || !/^\S+$/.test(item.sound_event_name)) {
       errors.push(`BP sound_definitions[${idx}].sound_event_name must be a non-whitespace string`);
+    } else if (requireNamespaceColon && !/^[a-z0-9_.-]+:\S+$/.test(item.sound_event_name)) {
+      errors.push(
+        `BP sound_definitions[${idx}].sound_event_name '${item.sound_event_name}' must be prefixed with a namespace (eg. namespace:value)`,
+      );
     }
     if (item.duration_info !== undefined) {
       if (!isRecord(item.duration_info)) {

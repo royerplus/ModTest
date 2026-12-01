@@ -1,0 +1,60 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "components": {
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 0.05
+      },
+      "minecraft:emitter_rate_instant": {
+        "num_particles": 1
+      },
+      "minecraft:emitter_shape_point": {},
+      "minecraft:particle_appearance_billboard": {
+        "facing_camera_mode": "lookat_xyz",
+        "size": [
+          0.21,
+          0.24
+        ],
+        "uv": {
+          "texture_height": 64,
+          "texture_width": 128,
+          "uv": [
+            "(v.icon_id > 0 ? math.mod(math.floor(v.icon_id), 18) : math.clamp(math.floor(v.icon_u), 0, 17)) * 7",
+            "(v.icon_id > 0 ? math.floor(v.icon_id / 18) : math.clamp(math.floor(v.icon_v), 0, 7)) * 8"
+          ],
+          "uv_size": [
+            7,
+            8
+          ]
+        }
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          "1.0 - math.pow(v.particle_age / v.particle_lifetime, 3.0)"
+        ]
+      },
+      "minecraft:particle_initial_speed": 0.65,
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": 0.95
+      },
+      "minecraft:particle_motion_dynamic": {
+        "linear_acceleration": [
+          0.0,
+          0.35,
+          0.0
+        ],
+        "linear_drag_coefficient": 2.2
+      }
+    },
+    "description": {
+      "basic_render_parameters": {
+        "material": "particles_alpha",
+        "texture": "textures/particle/spd/damage_icons"
+      },
+      "identifier": "spd:damage_icon"
+    }
+  }
+}

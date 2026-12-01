@@ -1,0 +1,1410 @@
+{
+  "format_version": "1.26.60",
+  "minecraft:server_sound_definitions": [
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 2.482
+      },
+      "sound_event_name": "spd:alert"
+    },
+    {
+      "broadcast_range": 28.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 0.406
+      },
+      "sound_event_name": "spd:atk_crossbow"
+    },
+    {
+      "broadcast_range": 28.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 0.414
+      },
+      "sound_event_name": "spd:atk_spiritbow"
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 0.993
+      },
+      "sound_event_name": "spd:badge"
+    },
+    {
+      "broadcast_range": 28.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 0.888
+      },
+      "sound_event_name": "spd:beacon"
+    },
+    {
+      "broadcast_range": 28.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 1.097
+      },
+      "sound_event_name": "spd:bee"
+    },
+    {
+      "broadcast_range": 28.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 1.045
+      },
+      "sound_event_name": "spd:blast"
+    },
+    {
+      "broadcast_range": 28.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 0.862
+      },
+      "sound_event_name": "spd:bones"
+    },
+    {
+      "broadcast_range": 28.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 3.344
+      },
+      "sound_event_name": "spd:boss"
+    },
+    {
+      "broadcast_range": 28.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 0.784
+      },
+      "sound_event_name": "spd:burning"
+    },
+    {
+      "broadcast_range": 28.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 0.675
+      },
+      "sound_event_name": "spd:chains"
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 3.6
+      },
+      "sound_event_name": "spd:challenge"
+    },
+    {
+      "broadcast_range": 28.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 1.193
+      },
+      "sound_event_name": "spd:chargeup"
+    },
+    {
+      "broadcast_range": 28.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 0.705
+      },
+      "sound_event_name": "spd:charms"
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 0.104
+      },
+      "sound_event_name": "spd:click"
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 0.552
+      },
+      "sound_event_name": "spd:cursed"
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 2.088
+      },
+      "sound_event_name": "spd:death"
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 1.176
+      },
+      "sound_event_name": "spd:debuff"
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 2.09
+      },
+      "sound_event_name": "spd:degrade"
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 4.824
+      },
+      "sound_event_name": "spd:descend"
+    },
+    {
+      "broadcast_range": 28.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 0.481
+      },
+      "sound_event_name": "spd:dewdrop"
+    },
+    {
+      "broadcast_range": 28.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 0.392
+      },
+      "sound_event_name": "spd:door_open"
+    },
+    {
+      "broadcast_range": 28.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 0.601
+      },
+      "sound_event_name": "spd:drink"
+    },
+    {
+      "broadcast_range": 28.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 0.888
+      },
+      "sound_event_name": "spd:eat"
+    },
+    {
+      "broadcast_range": 28.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 0.912
+      },
+      "sound_event_name": "spd:evoke"
+    },
+    {
+      "broadcast_range": 28.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 1.411
+      },
+      "sound_event_name": "spd:falling"
+    },
+    {
+      "broadcast_range": 28.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 1.59
+      },
+      "sound_event_name": "spd:gas"
+    },
+    {
+      "broadcast_range": 28.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 2.064
+      },
+      "sound_event_name": "spd:ghost"
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 0.287
+      },
+      "sound_event_name": "spd:gold"
+    },
+    {
+      "broadcast_range": 28.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 0.177
+      },
+      "sound_event_name": "spd:grass"
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 1.019
+      },
+      "sound_event_name": "spd:health_critical"
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 0.875
+      },
+      "sound_event_name": "spd:health_warn"
+    },
+    {
+      "broadcast_range": 28.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 0.299
+      },
+      "sound_event_name": "spd:hit"
+    },
+    {
+      "broadcast_range": 28.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 0.365
+      },
+      "sound_event_name": "spd:hit_arrow"
+    },
+    {
+      "broadcast_range": 28.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 0.335
+      },
+      "sound_event_name": "spd:hit_crush"
+    },
+    {
+      "broadcast_range": 28.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 0.539
+      },
+      "sound_event_name": "spd:hit_magic"
+    },
+    {
+      "broadcast_range": 28.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 0.441
+      },
+      "sound_event_name": "spd:hit_parry"
+    },
+    {
+      "broadcast_range": 28.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 0.306
+      },
+      "sound_event_name": "spd:hit_slash"
+    },
+    {
+      "broadcast_range": 28.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 0.248
+      },
+      "sound_event_name": "spd:hit_stab"
+    },
+    {
+      "broadcast_range": 28.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 0.671
+      },
+      "sound_event_name": "spd:hit_strong"
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 0.462
+      },
+      "sound_event_name": "spd:item"
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 1.512
+      },
+      "sound_event_name": "spd:levelup"
+    },
+    {
+      "broadcast_range": 28.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 0.418
+      },
+      "sound_event_name": "spd:lightning"
+    },
+    {
+      "broadcast_range": 28.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 1.92
+      },
+      "sound_event_name": "spd:lullaby"
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 0.705
+      },
+      "sound_event_name": "spd:mastery"
+    },
+    {
+      "broadcast_range": 28.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 0.522
+      },
+      "sound_event_name": "spd:meld"
+    },
+    {
+      "broadcast_range": 28.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 0.888
+      },
+      "sound_event_name": "spd:mimic"
+    },
+    {
+      "broadcast_range": 28.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 0.816
+      },
+      "sound_event_name": "spd:mine"
+    },
+    {
+      "broadcast_range": 28.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 0.418
+      },
+      "sound_event_name": "spd:miss"
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 43.5
+      },
+      "music_info": {
+        "artist": "Kristjan Haaristo & Cube Code (SPD)",
+        "genres": [
+          "Chiptune",
+          "Dungeon"
+        ],
+        "moods": [
+          "Exploration"
+        ],
+        "title": "Caves 1"
+      },
+      "sound_event_name": "spd:music.caves_1",
+      "tags": {
+        "kind": [
+          "music"
+        ],
+        "region": [
+          "caves"
+        ]
+      }
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 76.5
+      },
+      "music_info": {
+        "artist": "Kristjan Haaristo & Cube Code (SPD)",
+        "genres": [
+          "Chiptune",
+          "Dungeon"
+        ],
+        "moods": [
+          "Exploration"
+        ],
+        "title": "Caves 2"
+      },
+      "sound_event_name": "spd:music.caves_2",
+      "tags": {
+        "kind": [
+          "music"
+        ],
+        "region": [
+          "caves"
+        ]
+      }
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 60.583
+      },
+      "music_info": {
+        "artist": "Kristjan Haaristo & Cube Code (SPD)",
+        "genres": [
+          "Chiptune",
+          "Dungeon"
+        ],
+        "moods": [
+          "Exploration"
+        ],
+        "title": "Caves 3"
+      },
+      "sound_event_name": "spd:music.caves_3",
+      "tags": {
+        "kind": [
+          "music"
+        ],
+        "region": [
+          "caves"
+        ]
+      }
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 99.239
+      },
+      "music_info": {
+        "artist": "Kristjan Haaristo & Cube Code (SPD)",
+        "genres": [
+          "Chiptune",
+          "Dungeon"
+        ],
+        "moods": [
+          "Boss"
+        ],
+        "title": "Caves Boss"
+      },
+      "sound_event_name": "spd:music.caves_boss",
+      "tags": {
+        "kind": [
+          "music"
+        ],
+        "region": [
+          "caves"
+        ]
+      }
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 92.975
+      },
+      "music_info": {
+        "artist": "Kristjan Haaristo & Cube Code (SPD)",
+        "genres": [
+          "Chiptune",
+          "Dungeon"
+        ],
+        "moods": [
+          "Boss"
+        ],
+        "title": "Caves Boss Finale"
+      },
+      "sound_event_name": "spd:music.caves_boss_finale",
+      "tags": {
+        "kind": [
+          "music"
+        ],
+        "region": [
+          "caves"
+        ]
+      }
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 114.857
+      },
+      "music_info": {
+        "artist": "Kristjan Haaristo & Cube Code (SPD)",
+        "genres": [
+          "Chiptune",
+          "Dungeon"
+        ],
+        "moods": [
+          "Tense"
+        ],
+        "title": "Caves Tense"
+      },
+      "sound_event_name": "spd:music.caves_tense",
+      "tags": {
+        "kind": [
+          "music"
+        ],
+        "region": [
+          "caves"
+        ]
+      }
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 30.8
+      },
+      "music_info": {
+        "artist": "Kristjan Haaristo & Cube Code (SPD)",
+        "genres": [
+          "Chiptune",
+          "Dungeon"
+        ],
+        "moods": [
+          "Exploration"
+        ],
+        "title": "City 1"
+      },
+      "sound_event_name": "spd:music.city_1",
+      "tags": {
+        "kind": [
+          "music"
+        ],
+        "region": [
+          "city"
+        ]
+      }
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 59.95
+      },
+      "music_info": {
+        "artist": "Kristjan Haaristo & Cube Code (SPD)",
+        "genres": [
+          "Chiptune",
+          "Dungeon"
+        ],
+        "moods": [
+          "Exploration"
+        ],
+        "title": "City 2"
+      },
+      "sound_event_name": "spd:music.city_2",
+      "tags": {
+        "kind": [
+          "music"
+        ],
+        "region": [
+          "city"
+        ]
+      }
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 61.25
+      },
+      "music_info": {
+        "artist": "Kristjan Haaristo & Cube Code (SPD)",
+        "genres": [
+          "Chiptune",
+          "Dungeon"
+        ],
+        "moods": [
+          "Exploration"
+        ],
+        "title": "City 3"
+      },
+      "sound_event_name": "spd:music.city_3",
+      "tags": {
+        "kind": [
+          "music"
+        ],
+        "region": [
+          "city"
+        ]
+      }
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 102.034
+      },
+      "music_info": {
+        "artist": "Kristjan Haaristo & Cube Code (SPD)",
+        "genres": [
+          "Chiptune",
+          "Dungeon"
+        ],
+        "moods": [
+          "Boss"
+        ],
+        "title": "City Boss"
+      },
+      "sound_event_name": "spd:music.city_boss",
+      "tags": {
+        "kind": [
+          "music"
+        ],
+        "region": [
+          "city"
+        ]
+      }
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 97.873
+      },
+      "music_info": {
+        "artist": "Kristjan Haaristo & Cube Code (SPD)",
+        "genres": [
+          "Chiptune",
+          "Dungeon"
+        ],
+        "moods": [
+          "Boss"
+        ],
+        "title": "City Boss Finale"
+      },
+      "sound_event_name": "spd:music.city_boss_finale",
+      "tags": {
+        "kind": [
+          "music"
+        ],
+        "region": [
+          "city"
+        ]
+      }
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 121.846
+      },
+      "music_info": {
+        "artist": "Kristjan Haaristo & Cube Code (SPD)",
+        "genres": [
+          "Chiptune",
+          "Dungeon"
+        ],
+        "moods": [
+          "Tense"
+        ],
+        "title": "City Tense"
+      },
+      "sound_event_name": "spd:music.city_tense",
+      "tags": {
+        "kind": [
+          "music"
+        ],
+        "region": [
+          "city"
+        ]
+      }
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 61.0
+      },
+      "music_info": {
+        "artist": "Kristjan Haaristo & Cube Code (SPD)",
+        "genres": [
+          "Chiptune",
+          "Dungeon"
+        ],
+        "moods": [
+          "Exploration"
+        ],
+        "title": "Halls 1"
+      },
+      "sound_event_name": "spd:music.halls_1",
+      "tags": {
+        "kind": [
+          "music"
+        ],
+        "region": [
+          "halls"
+        ]
+      }
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 90.25
+      },
+      "music_info": {
+        "artist": "Kristjan Haaristo & Cube Code (SPD)",
+        "genres": [
+          "Chiptune",
+          "Dungeon"
+        ],
+        "moods": [
+          "Exploration"
+        ],
+        "title": "Halls 2"
+      },
+      "sound_event_name": "spd:music.halls_2",
+      "tags": {
+        "kind": [
+          "music"
+        ],
+        "region": [
+          "halls"
+        ]
+      }
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 76.75
+      },
+      "music_info": {
+        "artist": "Kristjan Haaristo & Cube Code (SPD)",
+        "genres": [
+          "Chiptune",
+          "Dungeon"
+        ],
+        "moods": [
+          "Exploration"
+        ],
+        "title": "Halls 3"
+      },
+      "sound_event_name": "spd:music.halls_3",
+      "tags": {
+        "kind": [
+          "music"
+        ],
+        "region": [
+          "halls"
+        ]
+      }
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 139.833
+      },
+      "music_info": {
+        "artist": "Kristjan Haaristo & Cube Code (SPD)",
+        "genres": [
+          "Chiptune",
+          "Dungeon"
+        ],
+        "moods": [
+          "Boss"
+        ],
+        "title": "Halls Boss"
+      },
+      "sound_event_name": "spd:music.halls_boss",
+      "tags": {
+        "kind": [
+          "music"
+        ],
+        "region": [
+          "halls"
+        ]
+      }
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 118.628
+      },
+      "music_info": {
+        "artist": "Kristjan Haaristo & Cube Code (SPD)",
+        "genres": [
+          "Chiptune",
+          "Dungeon"
+        ],
+        "moods": [
+          "Boss"
+        ],
+        "title": "Halls Boss Finale"
+      },
+      "sound_event_name": "spd:music.halls_boss_finale",
+      "tags": {
+        "kind": [
+          "music"
+        ],
+        "region": [
+          "halls"
+        ]
+      }
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 138.462
+      },
+      "music_info": {
+        "artist": "Kristjan Haaristo & Cube Code (SPD)",
+        "genres": [
+          "Chiptune",
+          "Dungeon"
+        ],
+        "moods": [
+          "Tense"
+        ],
+        "title": "Halls Tense"
+      },
+      "sound_event_name": "spd:music.halls_tense",
+      "tags": {
+        "kind": [
+          "music"
+        ],
+        "region": [
+          "halls"
+        ]
+      }
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 51.0
+      },
+      "music_info": {
+        "artist": "Kristjan Haaristo & Cube Code (SPD)",
+        "genres": [
+          "Chiptune",
+          "Dungeon"
+        ],
+        "moods": [
+          "Exploration"
+        ],
+        "title": "Prison 1"
+      },
+      "sound_event_name": "spd:music.prison_1",
+      "tags": {
+        "kind": [
+          "music"
+        ],
+        "region": [
+          "prison"
+        ]
+      }
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 68.0
+      },
+      "music_info": {
+        "artist": "Kristjan Haaristo & Cube Code (SPD)",
+        "genres": [
+          "Chiptune",
+          "Dungeon"
+        ],
+        "moods": [
+          "Exploration"
+        ],
+        "title": "Prison 2"
+      },
+      "sound_event_name": "spd:music.prison_2",
+      "tags": {
+        "kind": [
+          "music"
+        ],
+        "region": [
+          "prison"
+        ]
+      }
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 70.0
+      },
+      "music_info": {
+        "artist": "Kristjan Haaristo & Cube Code (SPD)",
+        "genres": [
+          "Chiptune",
+          "Dungeon"
+        ],
+        "moods": [
+          "Exploration"
+        ],
+        "title": "Prison 3"
+      },
+      "sound_event_name": "spd:music.prison_3",
+      "tags": {
+        "kind": [
+          "music"
+        ],
+        "region": [
+          "prison"
+        ]
+      }
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 48.5
+      },
+      "music_info": {
+        "artist": "Kristjan Haaristo & Cube Code (SPD)",
+        "genres": [
+          "Chiptune",
+          "Dungeon"
+        ],
+        "moods": [
+          "Boss"
+        ],
+        "title": "Prison Boss"
+      },
+      "sound_event_name": "spd:music.prison_boss",
+      "tags": {
+        "kind": [
+          "music"
+        ],
+        "region": [
+          "prison"
+        ]
+      }
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 121.846
+      },
+      "music_info": {
+        "artist": "Kristjan Haaristo & Cube Code (SPD)",
+        "genres": [
+          "Chiptune",
+          "Dungeon"
+        ],
+        "moods": [
+          "Tense"
+        ],
+        "title": "Prison Tense"
+      },
+      "sound_event_name": "spd:music.prison_tense",
+      "tags": {
+        "kind": [
+          "music"
+        ],
+        "region": [
+          "prison"
+        ]
+      }
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 26.5
+      },
+      "music_info": {
+        "artist": "Kristjan Haaristo & Cube Code (SPD)",
+        "genres": [
+          "Chiptune",
+          "Dungeon"
+        ],
+        "moods": [
+          "Exploration"
+        ],
+        "title": "Sewers 1"
+      },
+      "sound_event_name": "spd:music.sewers_1",
+      "tags": {
+        "kind": [
+          "music"
+        ],
+        "region": [
+          "sewers"
+        ]
+      }
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 61.0
+      },
+      "music_info": {
+        "artist": "Kristjan Haaristo & Cube Code (SPD)",
+        "genres": [
+          "Chiptune",
+          "Dungeon"
+        ],
+        "moods": [
+          "Exploration"
+        ],
+        "title": "Sewers 2"
+      },
+      "sound_event_name": "spd:music.sewers_2",
+      "tags": {
+        "kind": [
+          "music"
+        ],
+        "region": [
+          "sewers"
+        ]
+      }
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 60.8
+      },
+      "music_info": {
+        "artist": "Kristjan Haaristo & Cube Code (SPD)",
+        "genres": [
+          "Chiptune",
+          "Dungeon"
+        ],
+        "moods": [
+          "Exploration"
+        ],
+        "title": "Sewers 3"
+      },
+      "sound_event_name": "spd:music.sewers_3",
+      "tags": {
+        "kind": [
+          "music"
+        ],
+        "region": [
+          "sewers"
+        ]
+      }
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 84.898
+      },
+      "music_info": {
+        "artist": "Kristjan Haaristo & Cube Code (SPD)",
+        "genres": [
+          "Chiptune",
+          "Dungeon"
+        ],
+        "moods": [
+          "Boss"
+        ],
+        "title": "Sewers Boss"
+      },
+      "sound_event_name": "spd:music.sewers_boss",
+      "tags": {
+        "kind": [
+          "music"
+        ],
+        "region": [
+          "sewers"
+        ]
+      }
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 125.739
+      },
+      "music_info": {
+        "artist": "Kristjan Haaristo & Cube Code (SPD)",
+        "genres": [
+          "Chiptune",
+          "Dungeon"
+        ],
+        "moods": [
+          "Tense"
+        ],
+        "title": "Sewers Tense"
+      },
+      "sound_event_name": "spd:music.sewers_tense",
+      "tags": {
+        "kind": [
+          "music"
+        ],
+        "region": [
+          "sewers"
+        ]
+      }
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 57.567
+      },
+      "music_info": {
+        "artist": "Kristjan Haaristo & Cube Code (SPD)",
+        "genres": [
+          "Chiptune",
+          "Dungeon"
+        ],
+        "moods": [
+          "Exploration"
+        ],
+        "title": "Theme 1"
+      },
+      "sound_event_name": "spd:music.theme_1",
+      "tags": {
+        "kind": [
+          "music"
+        ],
+        "region": [
+          "theme"
+        ]
+      }
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 56.02
+      },
+      "music_info": {
+        "artist": "Kristjan Haaristo & Cube Code (SPD)",
+        "genres": [
+          "Chiptune",
+          "Dungeon"
+        ],
+        "moods": [
+          "Exploration"
+        ],
+        "title": "Theme 2"
+      },
+      "sound_event_name": "spd:music.theme_2",
+      "tags": {
+        "kind": [
+          "music"
+        ],
+        "region": [
+          "theme"
+        ]
+      }
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 109.091
+      },
+      "music_info": {
+        "artist": "Kristjan Haaristo & Cube Code (SPD)",
+        "genres": [
+          "Chiptune",
+          "Dungeon"
+        ],
+        "moods": [
+          "Exploration"
+        ],
+        "title": "Theme Finale"
+      },
+      "sound_event_name": "spd:music.theme_finale",
+      "tags": {
+        "kind": [
+          "music"
+        ],
+        "region": [
+          "theme"
+        ]
+      }
+    },
+    {
+      "broadcast_range": 28.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 0.261
+      },
+      "sound_event_name": "spd:plant"
+    },
+    {
+      "broadcast_range": 28.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 0.444
+      },
+      "sound_event_name": "spd:puff"
+    },
+    {
+      "broadcast_range": 28.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 1.097
+      },
+      "sound_event_name": "spd:ray"
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 0.418
+      },
+      "sound_event_name": "spd:read"
+    },
+    {
+      "broadcast_range": 28.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 1.296
+      },
+      "sound_event_name": "spd:rocks"
+    },
+    {
+      "broadcast_range": 28.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 1.909
+      },
+      "sound_event_name": "spd:scan"
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 1.776
+      },
+      "sound_event_name": "spd:secret"
+    },
+    {
+      "broadcast_range": 28.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 0.549
+      },
+      "sound_event_name": "spd:shatter"
+    },
+    {
+      "broadcast_range": 28.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 0.529
+      },
+      "sound_event_name": "spd:sheep"
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 0.05
+      },
+      "sound_event_name": "spd:silent"
+    },
+    {
+      "broadcast_range": 28.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 0.183
+      },
+      "sound_event_name": "spd:step"
+    },
+    {
+      "broadcast_range": 28.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 0.154
+      },
+      "sound_event_name": "spd:sturdy"
+    },
+    {
+      "broadcast_range": 28.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 1.306
+      },
+      "sound_event_name": "spd:teleport"
+    },
+    {
+      "broadcast_range": 28.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 0.287
+      },
+      "sound_event_name": "spd:tomb"
+    },
+    {
+      "broadcast_range": 28.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 0.212
+      },
+      "sound_event_name": "spd:trample"
+    },
+    {
+      "broadcast_range": 28.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 0.131
+      },
+      "sound_event_name": "spd:trap"
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 0.12
+      },
+      "sound_event_name": "spd:ui.close"
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 0.055
+      },
+      "sound_event_name": "spd:ui.hover"
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 0.14
+      },
+      "sound_event_name": "spd:ui.open"
+    },
+    {
+      "broadcast_range": 0.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 0.549
+      },
+      "sound_event_name": "spd:unlock"
+    },
+    {
+      "broadcast_range": 28.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 0.209
+      },
+      "sound_event_name": "spd:water"
+    },
+    {
+      "broadcast_range": 28.0,
+      "duration_info": {
+        "mode": "real_time",
+        "seconds": 0.705
+      },
+      "sound_event_name": "spd:zap"
+    }
+  ]
+}

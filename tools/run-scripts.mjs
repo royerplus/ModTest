@@ -91,6 +91,28 @@ if (cmd === 'build') {
     ]);
   }
 
+  // Typecheck tools & live probe
+  const extraTsTargets = [
+    path.join(REPO_ROOT, 'tools', 'live-probe', 'probe_main.ts'),
+    path.join(REPO_ROOT, 'tools', 'validate-pack.ts'),
+    path.join(REPO_ROOT, 'tools', 'package-addon.ts'),
+    path.join(REPO_ROOT, 'tools', 'asset-pipeline', 'build_all.ts'),
+  ].filter((p) => fs.existsSync(p));
+  if (extraTsTargets.length > 0) {
+    runNodeTool('node_modules/typescript/bin/tsc', [
+      '--noEmit',
+      '--target', 'ES2022',
+      '--module', 'ESNext',
+      '--moduleResolution', 'bundler',
+      '--lib', 'ES2022',
+      '--strict',
+      '--skipLibCheck',
+      '--allowImportingTsExtensions',
+      '--resolveJsonModule',
+      ...extraTsTargets,
+    ]);
+  }
+
   // Bundle BP script: prefer packages/bedrock-adapter/src/main.ts, else tools/live-probe/probe_main.ts
   const adapterEntry = path.join(REPO_ROOT, 'packages', 'bedrock-adapter', 'src', 'main.ts');
   const probeEntry = path.join(REPO_ROOT, 'tools', 'live-probe', 'probe_main.ts');

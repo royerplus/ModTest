@@ -1,0 +1,2773 @@
+{
+  "format_version": "1.26.60",
+  "sound_definitions": {
+    "spd.alert": {
+      "category": "ui",
+      "sounds": [
+        {
+          "is3D": false,
+          "name": "sounds/spd/sfx/alert",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.atk_crossbow": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/atk_crossbow",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.atk_spiritbow": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/atk_spiritbow",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.badge": {
+      "category": "ui",
+      "sounds": [
+        {
+          "is3D": false,
+          "name": "sounds/spd/sfx/badge",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.beacon": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/beacon",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.bee": {
+      "category": "hostile",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/bee",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.blast": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/blast",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.bones": {
+      "category": "hostile",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/bones",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.boss": {
+      "category": "hostile",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/boss",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.burning": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/burning",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.chains": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/chains",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.challenge": {
+      "category": "ui",
+      "sounds": [
+        {
+          "is3D": false,
+          "name": "sounds/spd/sfx/challenge",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.chargeup": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/chargeup",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.charms": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/charms",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.click": {
+      "category": "ui",
+      "sounds": [
+        {
+          "is3D": false,
+          "name": "sounds/spd/sfx/click",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.cursed": {
+      "category": "ui",
+      "sounds": [
+        {
+          "is3D": false,
+          "name": "sounds/spd/sfx/cursed",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.death": {
+      "category": "ui",
+      "sounds": [
+        {
+          "is3D": false,
+          "name": "sounds/spd/sfx/death",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.debuff": {
+      "category": "ui",
+      "sounds": [
+        {
+          "is3D": false,
+          "name": "sounds/spd/sfx/debuff",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.degrade": {
+      "category": "ui",
+      "sounds": [
+        {
+          "is3D": false,
+          "name": "sounds/spd/sfx/degrade",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.descend": {
+      "category": "ui",
+      "sounds": [
+        {
+          "is3D": false,
+          "name": "sounds/spd/sfx/descend",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.dewdrop": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/dewdrop",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.door_open": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/door_open",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.drink": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/drink",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.eat": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/eat",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.evoke": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/evoke",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.falling": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/falling",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.gas": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/gas",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.ghost": {
+      "category": "hostile",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/ghost",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.gold": {
+      "category": "ui",
+      "sounds": [
+        {
+          "is3D": false,
+          "name": "sounds/spd/sfx/gold",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.grass": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/grass",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.health_critical": {
+      "category": "ui",
+      "sounds": [
+        {
+          "is3D": false,
+          "name": "sounds/spd/sfx/health_critical",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.health_warn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "is3D": false,
+          "name": "sounds/spd/sfx/health_warn",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.hit": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/hit",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.hit_arrow": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/hit_arrow",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.hit_crush": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/hit_crush",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.hit_magic": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/hit_magic",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.hit_parry": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/hit_parry",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.hit_slash": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/hit_slash",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.hit_stab": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/hit_stab",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.hit_strong": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/hit_strong",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.item": {
+      "category": "ui",
+      "sounds": [
+        {
+          "is3D": false,
+          "name": "sounds/spd/sfx/item",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.levelup": {
+      "category": "ui",
+      "sounds": [
+        {
+          "is3D": false,
+          "name": "sounds/spd/sfx/levelup",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.lightning": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/lightning",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.lullaby": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/lullaby",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.mastery": {
+      "category": "ui",
+      "sounds": [
+        {
+          "is3D": false,
+          "name": "sounds/spd/sfx/mastery",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.meld": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/meld",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.mimic": {
+      "category": "hostile",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/mimic",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.mine": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/mine",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.miss": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/miss",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.music.caves_1": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/caves_1",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd.music.caves_2": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/caves_2",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd.music.caves_3": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/caves_3",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd.music.caves_boss": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/caves_boss",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd.music.caves_boss_finale": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/caves_boss_finale",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd.music.caves_tense": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/caves_tense",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd.music.city_1": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/city_1",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd.music.city_2": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/city_2",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd.music.city_3": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/city_3",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd.music.city_boss": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/city_boss",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd.music.city_boss_finale": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/city_boss_finale",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd.music.city_tense": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/city_tense",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd.music.halls_1": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/halls_1",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd.music.halls_2": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/halls_2",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd.music.halls_3": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/halls_3",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd.music.halls_boss": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/halls_boss",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd.music.halls_boss_finale": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/halls_boss_finale",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd.music.halls_tense": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/halls_tense",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd.music.prison_1": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/prison_1",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd.music.prison_2": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/prison_2",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd.music.prison_3": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/prison_3",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd.music.prison_boss": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/prison_boss",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd.music.prison_tense": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/prison_tense",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd.music.sewers_1": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/sewers_1",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd.music.sewers_2": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/sewers_2",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd.music.sewers_3": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/sewers_3",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd.music.sewers_boss": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/sewers_boss",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd.music.sewers_tense": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/sewers_tense",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd.music.theme_1": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/theme_1",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd.music.theme_2": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/theme_2",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd.music.theme_finale": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/theme_finale",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd.plant": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/plant",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.puff": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/puff",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.ray": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/ray",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.read": {
+      "category": "ui",
+      "sounds": [
+        {
+          "is3D": false,
+          "name": "sounds/spd/sfx/read",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.rocks": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/rocks",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.scan": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/scan",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.secret": {
+      "category": "ui",
+      "sounds": [
+        {
+          "is3D": false,
+          "name": "sounds/spd/sfx/secret",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.shatter": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/shatter",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.sheep": {
+      "category": "hostile",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/sheep",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.silent": {
+      "category": "block",
+      "sounds": [
+        {
+          "is3D": false,
+          "name": "sounds/spd/sfx/spd_silent",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 0.0
+        }
+      ]
+    },
+    "spd.step": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/step",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.sturdy": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/sturdy",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.teleport": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/teleport",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.tomb": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/tomb",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.trample": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/trample",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.trap": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/trap",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.ui.close": {
+      "category": "ui",
+      "sounds": [
+        {
+          "is3D": false,
+          "name": "sounds/spd/sfx/ui_close",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.ui.hover": {
+      "category": "ui",
+      "sounds": [
+        {
+          "is3D": false,
+          "name": "sounds/spd/sfx/ui_hover",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.ui.open": {
+      "category": "ui",
+      "sounds": [
+        {
+          "is3D": false,
+          "name": "sounds/spd/sfx/ui_open",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.unlock": {
+      "category": "ui",
+      "sounds": [
+        {
+          "is3D": false,
+          "name": "sounds/spd/sfx/unlock",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.water": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/water",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd.zap": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/zap",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:alert": {
+      "category": "ui",
+      "sounds": [
+        {
+          "is3D": false,
+          "name": "sounds/spd/sfx/alert",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:atk_crossbow": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/atk_crossbow",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:atk_spiritbow": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/atk_spiritbow",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:badge": {
+      "category": "ui",
+      "sounds": [
+        {
+          "is3D": false,
+          "name": "sounds/spd/sfx/badge",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:beacon": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/beacon",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:bee": {
+      "category": "hostile",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/bee",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:blast": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/blast",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:bones": {
+      "category": "hostile",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/bones",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:boss": {
+      "category": "hostile",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/boss",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:burning": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/burning",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:chains": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/chains",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:challenge": {
+      "category": "ui",
+      "sounds": [
+        {
+          "is3D": false,
+          "name": "sounds/spd/sfx/challenge",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:chargeup": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/chargeup",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:charms": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/charms",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:click": {
+      "category": "ui",
+      "sounds": [
+        {
+          "is3D": false,
+          "name": "sounds/spd/sfx/click",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:cursed": {
+      "category": "ui",
+      "sounds": [
+        {
+          "is3D": false,
+          "name": "sounds/spd/sfx/cursed",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:death": {
+      "category": "ui",
+      "sounds": [
+        {
+          "is3D": false,
+          "name": "sounds/spd/sfx/death",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:debuff": {
+      "category": "ui",
+      "sounds": [
+        {
+          "is3D": false,
+          "name": "sounds/spd/sfx/debuff",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:degrade": {
+      "category": "ui",
+      "sounds": [
+        {
+          "is3D": false,
+          "name": "sounds/spd/sfx/degrade",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:descend": {
+      "category": "ui",
+      "sounds": [
+        {
+          "is3D": false,
+          "name": "sounds/spd/sfx/descend",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:dewdrop": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/dewdrop",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:door_open": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/door_open",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:drink": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/drink",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:eat": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/eat",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:evoke": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/evoke",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:falling": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/falling",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:gas": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/gas",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:ghost": {
+      "category": "hostile",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/ghost",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:gold": {
+      "category": "ui",
+      "sounds": [
+        {
+          "is3D": false,
+          "name": "sounds/spd/sfx/gold",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:grass": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/grass",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:health_critical": {
+      "category": "ui",
+      "sounds": [
+        {
+          "is3D": false,
+          "name": "sounds/spd/sfx/health_critical",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:health_warn": {
+      "category": "ui",
+      "sounds": [
+        {
+          "is3D": false,
+          "name": "sounds/spd/sfx/health_warn",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:hit": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/hit",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:hit_arrow": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/hit_arrow",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:hit_crush": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/hit_crush",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:hit_magic": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/hit_magic",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:hit_parry": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/hit_parry",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:hit_slash": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/hit_slash",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:hit_stab": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/hit_stab",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:hit_strong": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/hit_strong",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:item": {
+      "category": "ui",
+      "sounds": [
+        {
+          "is3D": false,
+          "name": "sounds/spd/sfx/item",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:levelup": {
+      "category": "ui",
+      "sounds": [
+        {
+          "is3D": false,
+          "name": "sounds/spd/sfx/levelup",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:lightning": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/lightning",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:lullaby": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/lullaby",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:mastery": {
+      "category": "ui",
+      "sounds": [
+        {
+          "is3D": false,
+          "name": "sounds/spd/sfx/mastery",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:meld": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/meld",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:mimic": {
+      "category": "hostile",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/mimic",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:mine": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/mine",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:miss": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/miss",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:music.caves_1": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/caves_1",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd:music.caves_2": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/caves_2",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd:music.caves_3": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/caves_3",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd:music.caves_boss": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/caves_boss",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd:music.caves_boss_finale": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/caves_boss_finale",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd:music.caves_tense": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/caves_tense",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd:music.city_1": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/city_1",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd:music.city_2": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/city_2",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd:music.city_3": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/city_3",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd:music.city_boss": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/city_boss",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd:music.city_boss_finale": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/city_boss_finale",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd:music.city_tense": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/city_tense",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd:music.halls_1": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/halls_1",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd:music.halls_2": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/halls_2",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd:music.halls_3": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/halls_3",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd:music.halls_boss": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/halls_boss",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd:music.halls_boss_finale": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/halls_boss_finale",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd:music.halls_tense": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/halls_tense",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd:music.prison_1": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/prison_1",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd:music.prison_2": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/prison_2",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd:music.prison_3": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/prison_3",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd:music.prison_boss": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/prison_boss",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd:music.prison_tense": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/prison_tense",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd:music.sewers_1": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/sewers_1",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd:music.sewers_2": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/sewers_2",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd:music.sewers_3": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/sewers_3",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd:music.sewers_boss": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/sewers_boss",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd:music.sewers_tense": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/sewers_tense",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd:music.theme_1": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/theme_1",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd:music.theme_2": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/theme_2",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd:music.theme_finale": {
+      "allow_concurrent_streaming": false,
+      "category": "music",
+      "sounds": [
+        {
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/spd/music/theme_finale",
+          "pitch": 1.0,
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "spd:plant": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/plant",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:puff": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/puff",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:ray": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/ray",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:read": {
+      "category": "ui",
+      "sounds": [
+        {
+          "is3D": false,
+          "name": "sounds/spd/sfx/read",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:rocks": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/rocks",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:scan": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/scan",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:secret": {
+      "category": "ui",
+      "sounds": [
+        {
+          "is3D": false,
+          "name": "sounds/spd/sfx/secret",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:shatter": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/shatter",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:sheep": {
+      "category": "hostile",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/sheep",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:silent": {
+      "category": "block",
+      "sounds": [
+        {
+          "is3D": false,
+          "name": "sounds/spd/sfx/spd_silent",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 0.0
+        }
+      ]
+    },
+    "spd:step": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/step",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:sturdy": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/sturdy",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:teleport": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/teleport",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:tomb": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/tomb",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:trample": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/trample",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:trap": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/trap",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:ui.close": {
+      "category": "ui",
+      "sounds": [
+        {
+          "is3D": false,
+          "name": "sounds/spd/sfx/ui_close",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:ui.hover": {
+      "category": "ui",
+      "sounds": [
+        {
+          "is3D": false,
+          "name": "sounds/spd/sfx/ui_hover",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:ui.open": {
+      "category": "ui",
+      "sounds": [
+        {
+          "is3D": false,
+          "name": "sounds/spd/sfx/ui_open",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:unlock": {
+      "category": "ui",
+      "sounds": [
+        {
+          "is3D": false,
+          "name": "sounds/spd/sfx/unlock",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:water": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/water",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    },
+    "spd:zap": {
+      "category": "player",
+      "max_distance": 28.0,
+      "min_distance": 4.0,
+      "sounds": [
+        {
+          "is3D": true,
+          "name": "sounds/spd/sfx/zap",
+          "pitch": 1.0,
+          "stream": false,
+          "volume": 1.0
+        }
+      ]
+    }
+  }
+}

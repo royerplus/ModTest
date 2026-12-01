@@ -1,0 +1,38 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:fog_settings": {
+    "description": {
+      "identifier": "spd:fog_title_void"
+    },
+    "distance": {
+      "air": {
+        "fog_color": "#000000",
+        "fog_end": 11.0,
+        "fog_start": 4.5,
+        "render_distance_type": "fixed"
+      }
+    },
+    "volumetric": {
+      "density": {
+        "air": {
+          "max_density": 0.18,
+          "uniform": true
+        }
+      },
+      "media_coefficients": {
+        "air": {
+          "absorption": [
+            0.22,
+            0.22,
+            0.22
+          ],
+          "scattering": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  }
+}
