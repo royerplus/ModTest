@@ -1,0 +1,60 @@
+{
+  "name": "@spd/spd-core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "license": "GPL-3.0-only",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "dependencies": {
+    "@spd/shared": "*"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./rng": {
+      "types": "./src/rng/seeded-rng.ts",
+      "import": "./src/rng/seeded-rng.ts",
+      "default": "./src/rng/seeded-rng.ts"
+    },
+    "./level": {
+      "types": "./src/level/index.ts",
+      "import": "./src/level/index.ts",
+      "default": "./src/level/index.ts"
+    },
+    "./mechanics": {
+      "types": "./src/mechanics/index.ts",
+      "import": "./src/mechanics/index.ts",
+      "default": "./src/mechanics/index.ts"
+    },
+    "./items": {
+      "types": "./src/items/index.ts",
+      "import": "./src/items/index.ts",
+      "default": "./src/items/index.ts"
+    },
+    "./actors": {
+      "types": "./src/actors/index.ts",
+      "import": "./src/actors/index.ts",
+      "default": "./src/actors/index.ts"
+    },
+    "./combat": {
+      "types": "./src/combat/combat.ts",
+      "import": "./src/combat/combat.ts",
+      "default": "./src/combat/combat.ts"
+    },
+    "./dungeon": {
+      "types": "./src/dungeon/dungeon.ts",
+      "import": "./src/dungeon/dungeon.ts",
+      "default": "./src/dungeon/dungeon.ts"
+    },
+    "./engine": {
+      "types": "./src/engine/game-session.ts",
+      "import": "./src/engine/game-session.ts",
+      "default": "./src/engine/game-session.ts"
+    }
+  }
+}

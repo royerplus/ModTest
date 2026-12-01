@@ -17,7 +17,7 @@ Este documento resume todo el conocimiento técnico, avances, correcciones y **r
   - [`docs/SURVEY_ARCHITECTURE_25D.md`](SURVEY_ARCHITECTURE_25D.md)
 - Scopes detallados:
   - [`docs/scopes/M1_SCOPE.md`](scopes/M1_SCOPE.md) (**100 % completado**)
-  - [`docs/scopes/M2_SCOPE.md`](scopes/M2_SCOPE.md) (**Siguiente paso inmediato**)
+  - [`docs/scopes/M2_SCOPE.md`](scopes/M2_SCOPE.md) (**100 % completado — `packages/spd-core/`, 82/82 pruebas + fuzz 500 semillas / 2,500 pisos, 0 imports `@minecraft/*`**)
   - [`docs/scopes/E2E_SCOPE.md`](scopes/E2E_SCOPE.md)
 
 ---
@@ -78,10 +78,8 @@ Este documento resume todo el conocimiento técnico, avances, correcciones y **r
 
 ---
 
-## 4. Orden Recomendado para Continuar (Desde M2)
+## 4. Orden Recomendado para Continuar (Desde M3)
 
-1. *(Recomendado, 2 min)* Correr `/scriptevent spd:probe_gallery` y `/scriptevent spd:probe_input` en Minecraft Bedrock PC/móvil para confirmar el signo de `inputInfo.getMovementVector().x` (`DEFAULT_STRAFE_LEFT_SIGN` en `packages/shared/src/spatial.ts`) y el comportamiento visual de los bloques/entidades M1.
-2. **`M2` (`F08`–`F13`)**: `packages/spd-core/` completo (ver `docs/scopes/M2_SCOPE.md`) + pruebas unitarias y fuzzing de semillas.
-3. **`M3` (`F14`–`F18`)**: `packages/bedrock-adapter/` (Lobby negro + Arenas Ping-Pong A/B, sync 2.5D, daño flotante 1ª persona, niebla 3 estados, `AudioDirector`, cinemáticas 3ª persona escaleras/abismo).
-4. **`M4` (`F19`–`F23`)**: Controles 8-dir + doble click enemigos, Title Screen negro + selector idioma + 6 clases, ventanas 2D fijas (`WndBag` incluida con `ui_icon` `variant=1`) + `spd.ui.open`, `RP/ui/hud_screen.json` (sin corazones/hotbar, con skin real), `GameRuntimeController` + bundle `esbuild`.
-5. **`M5` (`F24`–`F25`)**: Suites E2E (`Tiers 1–4`), `npm run validate`, `npm run pack`, `python tools/bds_smoke_test.py` → **detenerse al completar Fase 1** para revisión con el usuario.
+1. **`M3` (`F14`–`F18`)**: `packages/bedrock-adapter/` (Lobby negro + Arenas Ping-Pong A/B, sync 2.5D, daño flotante 1ª persona, niebla 3 estados, `AudioDirector`, cinemáticas 3ª persona escaleras/abismo).
+2. **`M4` (`F19`–`F23`)**: Controles 8-dir + doble click enemigos, Title Screen negro + selector idioma + 6 clases, ventanas 2D fijas (`WndBag` incluida con `ui_icon` `variant=1`) + `spd.ui.open`, `RP/ui/hud_screen.json` (sin corazones/hotbar, con skin real), `GameRuntimeController` + bundle `esbuild`.
+3. **`M5` (`F24`–`F25`)**: Suites E2E (`Tiers 1–4`), `npm run validate`, `npm run pack`, `python tools/bds_smoke_test.py` → **detenerse al completar Fase 1** para revisión con el usuario.
