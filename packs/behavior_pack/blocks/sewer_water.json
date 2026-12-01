@@ -4,15 +4,15 @@
     "components": {
       "minecraft:collision_box": [
         {
-          "max": [
+          "origin": [
+            -8,
+            0,
+            -8
+          ],
+          "size": [
             16,
             14,
             16
-          ],
-          "min": [
-            0,
-            0,
-            0
           ]
         }
       ],
@@ -28,13 +28,13 @@
         "*": {
           "ambient_occlusion": 0.0,
           "face_dimming": false,
-          "render_method": "blend",
+          "render_method": "opaque",
           "texture": "spd_sewer_floor_v0_0"
         },
         "water": {
           "ambient_occlusion": 0.0,
           "face_dimming": false,
-          "render_method": "blend",
+          "render_method": "opaque",
           "texture": "spd_sewer_water_0"
         }
       },
@@ -85,13 +85,13 @@
             "*": {
               "ambient_occlusion": 0.0,
               "face_dimming": false,
-              "render_method": "blend",
+              "render_method": "opaque",
               "texture": "spd_sewer_floor_v0_0"
             },
             "water": {
               "ambient_occlusion": 0.0,
               "face_dimming": false,
-              "render_method": "blend",
+              "render_method": "opaque",
               "texture": "spd_sewer_water_0"
             }
           }
@@ -100,18 +100,18 @@
       },
       {
         "components": {
-          "minecraft:light_emission": 3,
+          "minecraft:light_emission": 2,
           "minecraft:material_instances": {
             "*": {
               "ambient_occlusion": 0.5,
               "face_dimming": true,
-              "render_method": "blend",
+              "render_method": "opaque",
               "texture": "spd_sewer_floor_v0_1"
             },
             "water": {
               "ambient_occlusion": 0.5,
               "face_dimming": true,
-              "render_method": "blend",
+              "render_method": "opaque",
               "texture": "spd_sewer_water_1"
             }
           }
@@ -120,18 +120,18 @@
       },
       {
         "components": {
-          "minecraft:light_emission": 10,
+          "minecraft:light_emission": 7,
           "minecraft:material_instances": {
             "*": {
               "ambient_occlusion": 1.0,
               "face_dimming": true,
-              "render_method": "blend",
+              "render_method": "opaque",
               "texture": "spd_sewer_floor_v0_2"
             },
             "water": {
               "ambient_occlusion": 1.0,
               "face_dimming": true,
-              "render_method": "blend",
+              "render_method": "opaque",
               "texture": "spd_sewer_water_2"
             }
           }

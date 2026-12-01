@@ -2,20 +2,7 @@
   "format_version": "1.26.60",
   "minecraft:block": {
     "components": {
-      "minecraft:collision_box": [
-        {
-          "max": [
-            16,
-            16,
-            16
-          ],
-          "min": [
-            0,
-            0,
-            0
-          ]
-        }
-      ],
+      "minecraft:collision_box": true,
       "minecraft:destructible_by_explosion": false,
       "minecraft:destructible_by_mining": false,
       "minecraft:flammable": false,
@@ -101,7 +88,7 @@
       },
       {
         "components": {
-          "minecraft:light_emission": 3,
+          "minecraft:light_emission": 0,
           "minecraft:material_instances": {
             "*": {
               "ambient_occlusion": 0.5,
@@ -115,7 +102,7 @@
       },
       {
         "components": {
-          "minecraft:light_emission": 10,
+          "minecraft:light_emission": 0,
           "minecraft:material_instances": {
             "*": {
               "ambient_occlusion": 1.0,
@@ -143,7 +130,7 @@
       },
       {
         "components": {
-          "minecraft:light_emission": 3,
+          "minecraft:light_emission": 0,
           "minecraft:material_instances": {
             "*": {
               "ambient_occlusion": 0.5,
@@ -157,7 +144,7 @@
       },
       {
         "components": {
-          "minecraft:light_emission": 10,
+          "minecraft:light_emission": 0,
           "minecraft:material_instances": {
             "*": {
               "ambient_occlusion": 1.0,
@@ -185,7 +172,7 @@
       },
       {
         "components": {
-          "minecraft:light_emission": 3,
+          "minecraft:light_emission": 0,
           "minecraft:material_instances": {
             "*": {
               "ambient_occlusion": 0.5,
@@ -199,7 +186,7 @@
       },
       {
         "components": {
-          "minecraft:light_emission": 10,
+          "minecraft:light_emission": 0,
           "minecraft:material_instances": {
             "*": {
               "ambient_occlusion": 1.0,
@@ -227,7 +214,7 @@
       },
       {
         "components": {
-          "minecraft:light_emission": 3,
+          "minecraft:light_emission": 0,
           "minecraft:material_instances": {
             "*": {
               "ambient_occlusion": 0.5,
@@ -241,7 +228,7 @@
       },
       {
         "components": {
-          "minecraft:light_emission": 10,
+          "minecraft:light_emission": 0,
           "minecraft:material_instances": {
             "*": {
               "ambient_occlusion": 1.0,

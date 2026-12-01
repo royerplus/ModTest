@@ -61,10 +61,10 @@
         }
       ],
       "overlay_color": {
-        "a": "(query.property('spd:flash_state') != 'none') ? 0.55 : (query.property('spd:hovered') ? 0.22 : 0.0)",
-        "b": "(query.property('spd:flash_state') == 'hit' || query.property('spd:flash_state') == 'chill') ? 1.0 : ((query.property('spd:flash_state') == 'none' && query.property('spd:hovered')) ? 0.25 : 0.1)",
-        "g": "(query.property('spd:flash_state') == 'hit') ? 1.0 : ((query.property('spd:flash_state') == 'burn') ? 0.45 : ((query.property('spd:flash_state') == 'chill') ? 0.85 : ((query.property('spd:flash_state') == 'ooze') ? 0.75 : ((query.property('spd:flash_state') == 'none' && query.property('spd:hovered')) ? 0.85 : 0.1))))",
-        "r": "(query.property('spd:flash_state') == 'hit' || query.property('spd:flash_state') == 'burn' || query.property('spd:flash_state') == 'bleed') ? 1.0 : ((query.property('spd:flash_state') == 'chill') ? 0.3 : ((query.property('spd:flash_state') == 'none' && query.property('spd:hovered')) ? 1.0 : 0.1))"
+        "a": "(v.flash_id != 0) ? 0.55 : (query.property('spd:hovered') ? 0.22 : 0.0)",
+        "b": "(v.flash_id == 1 || v.flash_id == 3) ? 1.0 : ((v.flash_id == 0 && query.property('spd:hovered')) ? 0.25 : 0.1)",
+        "g": "(v.flash_id == 1) ? 1.0 : ((v.flash_id == 2) ? 0.45 : ((v.flash_id == 3) ? 0.85 : ((v.flash_id == 4) ? 0.75 : ((v.flash_id == 0 && query.property('spd:hovered')) ? 0.85 : 0.1))))",
+        "r": "(v.flash_id == 1 || v.flash_id == 2 || v.flash_id == 5) ? 1.0 : ((v.flash_id == 3) ? 0.3 : ((v.flash_id == 0 && query.property('spd:hovered')) ? 1.0 : 0.1))"
       },
       "part_visibility": [
         {

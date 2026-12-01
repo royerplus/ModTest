@@ -3,13 +3,6 @@
     "animation.spd.player_chasm_fall": {
       "animation_length": 0.6,
       "bones": {
-        "body": {
-          "rotation": [
-            10,
-            0,
-            0
-          ]
-        },
         "head": {
           "rotation": [
             28,
@@ -99,6 +92,13 @@
             0,
             0
           ]
+        },
+        "waist": {
+          "rotation": [
+            10,
+            0,
+            0
+          ]
         }
       },
       "loop": true,
@@ -107,13 +107,6 @@
     "animation.spd.player_stair_climb": {
       "animation_length": 0.8,
       "bones": {
-        "body": {
-          "rotation": [
-            14,
-            0,
-            0
-          ]
-        },
         "head": {
           "rotation": [
             -16,
@@ -225,6 +218,13 @@
               0
             ]
           }
+        },
+        "waist": {
+          "rotation": [
+            14,
+            0,
+            0
+          ]
         }
       },
       "loop": true,
@@ -233,13 +233,6 @@
     "animation.spd.player_stair_walk": {
       "animation_length": 0.8,
       "bones": {
-        "body": {
-          "rotation": [
-            8,
-            0,
-            0
-          ]
-        },
         "head": {
           "rotation": [
             18,
@@ -351,6 +344,13 @@
               0
             ]
           }
+        },
+        "waist": {
+          "rotation": [
+            8,
+            0,
+            0
+          ]
         }
       },
       "loop": true,

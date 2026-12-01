@@ -4,63 +4,63 @@
     "components": {
       "minecraft:collision_box": [
         {
-          "max": [
+          "origin": [
+            -8,
+            0,
+            4
+          ],
+          "size": [
             16,
             13,
-            16
-          ],
-          "min": [
-            0,
-            0,
-            12
+            4
           ]
         },
         {
-          "max": [
+          "origin": [
+            -8,
+            0,
+            0
+          ],
+          "size": [
             16,
             10,
-            12
-          ],
-          "min": [
-            0,
-            0,
-            8
+            4
           ]
         },
         {
-          "max": [
+          "origin": [
+            -8,
+            0,
+            -4
+          ],
+          "size": [
             16,
             7,
-            8
-          ],
-          "min": [
-            0,
-            0,
             4
           ]
         },
         {
-          "max": [
+          "origin": [
+            -8,
+            0,
+            -8
+          ],
+          "size": [
             16,
             4,
             4
-          ],
-          "min": [
-            0,
-            0,
-            0
           ]
         },
         {
-          "max": [
+          "origin": [
+            -8,
+            4,
+            -8
+          ],
+          "size": [
             16,
-            20,
+            16,
             2
-          ],
-          "min": [
-            0,
-            4,
-            0
           ]
         }
       ],
@@ -70,7 +70,7 @@
       "minecraft:friction": 0.4,
       "minecraft:geometry": {
         "bone_visibility": {
-          "curb_back": true,
+          "curb_back": "q.block_state('spd:variant') != 3",
           "curb_left": "q.block_state('spd:variant') == 0 || q.block_state('spd:variant') == 1",
           "curb_right": "q.block_state('spd:variant') == 0 || q.block_state('spd:variant') == 2",
           "locked_grate": "q.block_state('spd:locked') == 1",
@@ -201,7 +201,7 @@
       },
       {
         "components": {
-          "minecraft:light_emission": 3,
+          "minecraft:light_emission": 2,
           "minecraft:material_instances": {
             "*": {
               "ambient_occlusion": 0.5,
@@ -233,7 +233,7 @@
       },
       {
         "components": {
-          "minecraft:light_emission": 10,
+          "minecraft:light_emission": 7,
           "minecraft:material_instances": {
             "*": {
               "ambient_occlusion": 1.0,
@@ -265,20 +265,7 @@
       },
       {
         "components": {
-          "minecraft:collision_box": [
-            {
-              "max": [
-                16,
-                16,
-                16
-              ],
-              "min": [
-                0,
-                0,
-                0
-              ]
-            }
-          ]
+          "minecraft:collision_box": true
         },
         "condition": "q.block_state('spd:locked') == 1"
       },

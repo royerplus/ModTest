@@ -1,0 +1,11 @@
+{
+  "materials": {
+    "spd_entity_alphablend:entity_alphablend": {},
+    "spd_entity_alphatest_uv:entity_alphatest": {
+      "+defines": [
+        "USE_UV_ANIM"
+      ]
+    },
+    "version": "1.0.0"
+  }
+}

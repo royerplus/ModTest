@@ -55,9 +55,35 @@ function dot3(a: Vec3, b: Vec3): number {
   return a.x * b.x + a.y * b.y + a.z * b.z;
 }
 
-function len3(v: Vec3): number {
-  return Math.hypot(v.x, v.y, v.z);
+function safeNormalize3(v: Vec3): { unit: Vec3; len: number } | null {
+  const maxAbs = Math.max(Math.abs(v.x), Math.abs(v.y), Math.abs(v.z));
+  if (!Number.isFinite(maxAbs) || maxAbs === 0) {
+    return null;
+  }
+  const sx = v.x / maxAbs;
+  const sy = v.y / maxAbs;
+  const sz = v.z / maxAbs;
+  const scaledLen = Math.hypot(sx, sy, sz); // guaranteed in [1, sqrt(3)]
+  const len = maxAbs * scaledLen;
+  if (len < RAY_EPS) {
+    return null;
+  }
+  return {
+    unit: {
+      x: sx / scaledLen,
+      y: sy / scaledLen,
+      z: sz / scaledLen,
+    },
+    len,
+  };
 }
+
+/**
+ * Default horizontal strafe sign for `InputInfo.getMovementVector().x`:
+ * `+1` assumes `x > 0 = Strafe Left (A)`. Marked `PENDING_LIVE_PROBE`: verify live on
+ * PC + mobile via `spd:probe_start` and flip to `-1` if live Bedrock reports `x < 0 = Left`.
+ */
+export const DEFAULT_STRAFE_LEFT_SIGN: 1 | -1 = 1;
 
 function normalizeZero(n: number): number {
   return n === 0 ? 0 : n;
@@ -141,6 +167,7 @@ export function quantizeInputToDirection8(
   moveVec: Vec2,
   cameraYawDeg: number,
   deadzone: number = SPATIAL_CONSTANTS.DEFAULT_DEADZONE,
+  strafeLeftSign: 1 | -1 = DEFAULT_STRAFE_LEFT_SIGN,
 ): Direction8 | null {
   if (
     !Number.isFinite(moveVec.x) ||
@@ -154,12 +181,13 @@ export function quantizeInputToDirection8(
     ? Math.max(0, deadzone)
     : SPATIAL_CONSTANTS.DEFAULT_DEADZONE;
 
-  const maxAbs = Math.max(Math.abs(moveVec.x), Math.abs(moveVec.y));
+  const signedX = moveVec.x * strafeLeftSign;
+  const maxAbs = Math.max(Math.abs(signedX), Math.abs(moveVec.y));
   if (maxAbs === 0) {
     return null;
   }
 
-  const sx = moveVec.x / maxAbs;
+  const sx = signedX / maxAbs;
   const sy = moveVec.y / maxAbs;
   const unitLen = Math.hypot(sx, sy); // guaranteed in [1, Math.SQRT2]
   if (maxAbs < effectiveDeadzone && maxAbs * unitLen < effectiveDeadzone) {
@@ -275,35 +303,19 @@ export function intersectRayPlane(
     return missZero;
   }
 
-  const rayLen = len3(rayDir);
-  const normLen = len3(planeNormal);
-  const rightLen = len3(planeRight);
-  const upLen = len3(planeUp);
+  const rayNorm = safeNormalize3(rayDir);
+  const planeNorm = safeNormalize3(planeNormal);
+  const rightNorm = safeNormalize3(planeRight);
+  const upNorm = safeNormalize3(planeUp);
 
-  if (rayLen < RAY_EPS || normLen < RAY_EPS || rightLen < RAY_EPS || upLen < RAY_EPS) {
+  if (!rayNorm || !planeNorm || !rightNorm || !upNorm) {
     return missZero;
   }
 
-  const n: Vec3 = {
-    x: planeNormal.x / normLen,
-    y: planeNormal.y / normLen,
-    z: planeNormal.z / normLen,
-  };
-  const r: Vec3 = {
-    x: planeRight.x / rightLen,
-    y: planeRight.y / rightLen,
-    z: planeRight.z / rightLen,
-  };
-  const up: Vec3 = {
-    x: planeUp.x / upLen,
-    y: planeUp.y / upLen,
-    z: planeUp.z / upLen,
-  };
-  const dUnit: Vec3 = {
-    x: rayDir.x / rayLen,
-    y: rayDir.y / rayLen,
-    z: rayDir.z / rayLen,
-  };
+  const n = planeNorm.unit;
+  const r = rightNorm.unit;
+  const up = upNorm.unit;
+  const dUnit = rayNorm.unit;
 
   // Reject parallel rays AND back-facing rays (viewer must face front of planeNormal).
   const cosAngle = dot3(dUnit, n);
@@ -311,21 +323,22 @@ export function intersectRayPlane(
     return missZero;
   }
 
-  const denom = dot3(rayDir, n);
   const toPlane: Vec3 = {
     x: planeCenter.x - rayOrigin.x,
     y: planeCenter.y - rayOrigin.y,
     z: planeCenter.z - rayOrigin.z,
   };
-  const t = dot3(toPlane, n) / denom;
-  if (!Number.isFinite(t) || t <= 0) {
+  // Compute t in rayDir units using overflow-safe unit direction first, then divide by rayLen.
+  const tUnit = dot3(toPlane, n) / cosAngle;
+  const t = Number.isFinite(rayNorm.len) ? tUnit / rayNorm.len : 0;
+  if (!Number.isFinite(tUnit) || tUnit <= 0 || !Number.isFinite(t) || t <= 0) {
     return missZero;
   }
 
   const hitPoint: Vec3 = {
-    x: rayOrigin.x + t * rayDir.x,
-    y: rayOrigin.y + t * rayDir.y,
-    z: rayOrigin.z + t * rayDir.z,
+    x: rayOrigin.x + tUnit * dUnit.x,
+    y: rayOrigin.y + tUnit * dUnit.y,
+    z: rayOrigin.z + tUnit * dUnit.z,
   };
   if (!isFiniteVec3(hitPoint)) {
     return missZero;
@@ -358,4 +371,46 @@ export function intersectRayPlane(
   }
 
   return { hit: false, t: normalizeZero(t), u: normalizeZero(uRaw), v: normalizeZero(vRaw) };
+}
+
+/**
+ * Computes 3D step waypoints from `from` to `to` in `2×2×4` scale without clipping
+ * the 1st-person camera/AABB (`0.3m` half-width) into adjacent orthogonal solid walls
+ * during diagonal steps (`|dx| == 1 && |dy| == 1`).
+ *
+ * - If cardinal step or both orthogonal neighbors `(from.x + dx, from.y)` and `(from.x, from.y + dy)`
+ *   have identical solidity, returns `[start, end]`.
+ * - If exactly one orthogonal neighbor is solid, inserts a midpoint bowed `0.45m` into the
+ *   open orthogonal tile so the player arcs smoothly around the doorway/wall corner.
+ */
+export function computeStepWaypoints(
+  arenaOrigin: Vec3,
+  from: GridPos,
+  to: GridPos,
+  solidXNeighbor: boolean = false,
+  solidYNeighbor: boolean = false,
+): Vec3[] {
+  const start = tileToWorldCenter(arenaOrigin, from.x, from.y);
+  const end = tileToWorldCenter(arenaOrigin, to.x, to.y);
+  const dx = to.x - from.x;
+  const dy = to.y - from.y;
+  if (Math.abs(dx) !== 1 || Math.abs(dy) !== 1 || solidXNeighbor === solidYNeighbor) {
+    return [start, end];
+  }
+  // Midpoint right at the tile corner vertex, shifted 0.45m toward the open orthogonal neighbor.
+  const midX = (start.x + end.x) / 2;
+  const midZ = (start.z + end.z) / 2;
+  const offset = 0.45;
+  // If (from.x + dx, from.y) is solid, bow toward (from.x, from.y + dy): (-dx, +dy)
+  const shiftX = solidXNeighbor ? -dx * offset : dx * offset;
+  const shiftZ = solidXNeighbor ? dy * offset : -dy * offset;
+  return [
+    start,
+    {
+      x: normalizeZero(midX + shiftX),
+      y: normalizeZero(start.y),
+      z: normalizeZero(midZ + shiftZ),
+    },
+    end,
+  ];
 }

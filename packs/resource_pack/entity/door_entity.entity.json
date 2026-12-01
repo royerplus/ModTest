@@ -12,6 +12,7 @@
       },
       "identifier": "spd:door_entity",
       "materials": {
+        "crystal": "spd_entity_alphablend",
         "default": "entity_alphatest"
       },
       "render_controllers": [

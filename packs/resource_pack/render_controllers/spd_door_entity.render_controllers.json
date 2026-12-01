@@ -3,6 +3,12 @@
   "render_controllers": {
     "controller.render.spd.door_entity": {
       "arrays": {
+        "materials": {
+          "Array.mats": [
+            "Material.default",
+            "Material.crystal"
+          ]
+        },
         "textures": {
           "Array.door": [
             "Texture.default",
@@ -14,7 +20,7 @@
       "geometry": "Geometry.default",
       "materials": [
         {
-          "*": "Material.default"
+          "*": "Array.mats[(query.property('spd:variant') == 2) ? 1 : 0]"
         }
       ],
       "part_visibility": [

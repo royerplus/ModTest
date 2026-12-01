@@ -203,17 +203,31 @@ function encodeBuffs(hud: HudSnapshot): string {
     pushUnique(buff.id);
   }
 
-  // Ensure implicit HUD status flags are always represented in BUF8 if not already listed.
+  // Ensure implicit HUD status flags are represented in BUF8 if not already listed,
+  // and if total buffs exceed 8, guarantee critical implicit states (blindness/starving/hungry/light)
+  // are never silently truncated off the end.
+  const implicitIds: string[] = [];
   if (hud.hungerState === 'starving') {
-    pushUnique('starving');
+    implicitIds.push('starving');
   } else if (hud.hungerState === 'hungry') {
-    pushUnique('hungry');
+    implicitIds.push('hungry');
   }
   if (hud.hasTorch) {
-    pushUnique('light');
+    implicitIds.push('light');
   }
   if (hud.isBlind) {
-    pushUnique('blindness');
+    implicitIds.push('blindness');
+  }
+  for (const imp of implicitIds) {
+    pushUnique(imp);
+  }
+  if (orderedIds.length > 8) {
+    const missingCritical = implicitIds.filter((imp) => orderedIds.indexOf(imp) >= 8);
+    if (missingCritical.length > 0) {
+      const kept = orderedIds.slice(0, 8 - missingCritical.length);
+      orderedIds.length = 0;
+      orderedIds.push(...kept, ...missingCritical);
+    }
   }
 
   let encoded = '';
@@ -452,15 +466,48 @@ export function encodeHudSubtitle(input: string | HudSubtitleInput, maxLength: n
     return sanitized;
   }
 
-  // Never split a UTF-16 surrogate pair by stopping on a trailing high surrogate (0xD800..0xDBFF).
+  // Never split a UTF-16 surrogate pair or leave a dangling Bedrock `§` formatting prefix.
   let end = limit;
   while (end > 0) {
     const code = sanitized.charCodeAt(end - 1);
     if (code >= 0xd800 && code <= 0xdbff) {
+      end -= 1;
+    } else if (code === 0x00a7) {
       end -= 1;
     } else {
       break;
     }
   }
   return sanitized.slice(0, end).trimEnd();
+}
+
+/**
+ * Quantizes any `current / max` ratio into a fixed integer step `[0..steps]`
+ * for Bedrock JSON UI bar fill textures (HP, Shield, EXP, BossHealthBar) without
+ * requiring floating-point division inside `hud_screen.json`.
+ */
+export function quantizeBarSteps(current: number, max: number, steps: number = 20): number {
+  if (!Number.isFinite(current) || !Number.isFinite(max) || !Number.isFinite(steps)) {
+    return 0;
+  }
+  const maxSteps = Math.max(1, Math.floor(steps));
+  if (max <= 0 || current <= 0) {
+    return 0;
+  }
+  if (current >= max) {
+    return maxSteps;
+  }
+  return Math.max(1, Math.min(maxSteps, Math.round((current / max) * maxSteps)));
+}
+
+/**
+ * Encodes a compact 12-byte 7-bit ASCII BossHealthBar token (`B:HHHMMMSSS` + rage flag)
+ * for graphical boss bar rendering alongside the 49-byte main HUD title.
+ */
+export function encodeBossBarToken(hud: Pick<HudSnapshot, 'bossVisible' | 'bossEnraged' | 'bossHp' | 'bossMaxHp' | 'bossShield'>): string {
+  const flag = hud.bossVisible ? (hud.bossEnraged ? '2' : '1') : '0';
+  const hp = padDigits(hud.bossHp ?? 0, 3, 999);
+  const maxHp = padDigits(hud.bossMaxHp ?? 0, 3, 999);
+  const sh = padDigits(hud.bossShield ?? 0, 3, 999);
+  return `B:${flag}${hp}${maxHp}${sh}`;
 }

@@ -1,12 +1,14 @@
+import { spawnSync } from 'node:child_process';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 // ============================================================================
 // 1. Repository Paths & Public Contract Surface (ZERO static imports of repo)
 // ============================================================================
 
-export const REPO_ROOT = path.resolve(import.meta.dir, '../../..');
+const MODULE_DIR = path.dirname(fileURLToPath(import.meta.url));
+export const REPO_ROOT = path.resolve(MODULE_DIR, '../../..');
 
 export type MilestoneId = 'M1' | 'M2' | 'M3' | 'M4';
 
@@ -612,20 +614,24 @@ export function runToolScript(
   milestone: MilestoneId = 'M1',
 ): ToolRunResult {
   const absPath = requireExistingFile(contract, relPath, milestone);
-  const cmd = absPath.endsWith('.py')
-    ? ['python3', absPath, ...args]
-    : [process.execPath, 'run', absPath, ...args];
+  const pyBin = process.platform === 'win32' ? 'python' : 'python3';
+  const isBun = typeof (globalThis as { Bun?: unknown }).Bun !== 'undefined';
+  const [bin, cmdArgs] = absPath.endsWith('.py')
+    ? [pyBin, [absPath, ...args]]
+    : isBun
+      ? [process.execPath, ['run', absPath, ...args]]
+      : [process.execPath, [absPath, ...args]];
 
-  const proc = Bun.spawnSync(cmd, {
+  const proc = spawnSync(bin, cmdArgs, {
     cwd: REPO_ROOT,
-    stdout: 'pipe',
-    stderr: 'pipe',
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'pipe'],
   });
 
   return {
-    exitCode: proc.exitCode,
-    stdout: Buffer.from(proc.stdout).toString('utf8'),
-    stderr: Buffer.from(proc.stderr).toString('utf8'),
+    exitCode: proc.status ?? 1,
+    stdout: proc.stdout ?? '',
+    stderr: proc.stderr ?? '',
   };
 }
 

@@ -4,15 +4,15 @@
     "components": {
       "minecraft:collision_box": [
         {
-          "max": [
-            15,
-            24,
-            15
-          ],
-          "min": [
-            1,
+          "origin": [
+            -7,
             0,
-            1
+            -7
+          ],
+          "size": [
+            14,
+            24,
+            14
           ]
         }
       ],
@@ -113,7 +113,7 @@
       },
       {
         "components": {
-          "minecraft:light_emission": 3,
+          "minecraft:light_emission": 0,
           "minecraft:material_instances": {
             "*": {
               "ambient_occlusion": 0.5,
@@ -133,7 +133,7 @@
       },
       {
         "components": {
-          "minecraft:light_emission": 10,
+          "minecraft:light_emission": 0,
           "minecraft:material_instances": {
             "*": {
               "ambient_occlusion": 1.0,
@@ -173,7 +173,7 @@
       },
       {
         "components": {
-          "minecraft:light_emission": 3,
+          "minecraft:light_emission": 0,
           "minecraft:material_instances": {
             "*": {
               "ambient_occlusion": 0.5,
@@ -193,7 +193,7 @@
       },
       {
         "components": {
-          "minecraft:light_emission": 10,
+          "minecraft:light_emission": 0,
           "minecraft:material_instances": {
             "*": {
               "ambient_occlusion": 1.0,

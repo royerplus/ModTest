@@ -202,13 +202,13 @@ function interpolateTemplate(
   locale: LocaleCode,
 ): string {
   if (paramsOrArgs === undefined) {
-    // Matches Messages.java: no-arg calls return the string verbatim (preserves single `%`).
-    return template;
+    // Matches Messages.java: preserves literal single `%` while unescaping Java printf `%%` -> `%`
+    return template.includes('%%') ? template.replace(/%%/g, '%') : template;
   }
 
   if (Array.isArray(paramsOrArgs)) {
     if (paramsOrArgs.length === 0) {
-      return template;
+      return template.includes('%%') ? template.replace(/%%/g, '%') : template;
     }
     return formatPrintf(template, paramsOrArgs, locale);
   }
@@ -216,7 +216,7 @@ function interpolateTemplate(
   const record = paramsOrArgs as Readonly<Record<string, string | number>>;
   const keys = Object.keys(record);
   if (keys.length === 0) {
-    return template;
+    return template.includes('%%') ? template.replace(/%%/g, '%') : template;
   }
 
   let usedNamed = false;

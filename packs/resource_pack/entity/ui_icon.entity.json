@@ -3,17 +3,19 @@
   "minecraft:client_entity": {
     "description": {
       "geometry": {
-        "default": "geometry.spd.ui_icon"
+        "default": "geometry.spd.ui_icon",
+        "items": "geometry.spd.ui_icon_item"
       },
       "identifier": "spd:ui_icon",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "spd_entity_alphatest_uv"
       },
       "render_controllers": [
         "controller.render.spd.ui_icon"
       ],
       "textures": {
-        "default": "textures/entity/spd/ui_icon"
+        "default": "textures/entity/spd/ui_icon",
+        "items": "textures/entity/spd/ui_items"
       }
     }
   }

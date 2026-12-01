@@ -61,6 +61,8 @@ export type TileVisState = 0 | 1 | 2;
 
 export type MobAnimState = 'idle' | 'run' | 'attack' | 'die' | 'sleep' | 'zap' | 'pump';
 
+export type MobFlashState = 'none' | 'hit' | 'burn' | 'chill' | 'ooze' | 'bleed';
+
 export type MobAiState =
   | 'sleeping'
   | 'wandering'
@@ -173,6 +175,7 @@ export interface MobSnapshot {
   maxHp: number;
   shield?: number;
   anim: MobAnimState;
+  flashState?: MobFlashState;
   aiState: MobAiState;
   inFov: boolean;
   hostile: boolean;
@@ -200,6 +203,9 @@ export interface HudSnapshot {
   isBlind: boolean;
   bossVisible: boolean;
   bossEnraged: boolean;
+  bossHp?: number;
+  bossMaxHp?: number;
+  bossShield?: number;
   floorLocked: boolean;
   buffs: BuffSnapshot[];
   quickslots: QuickslotSnapshot[];
@@ -354,7 +360,7 @@ export type DomainEvent =
       mode: 'descend' | 'ascend' | 'fall' | 'start';
       width: number;
       height: number;
-      feeling: string;
+      feeling: LevelFeeling;
     }
   | { type: 'tile_updated'; pos: GridPos; terrain: number; vis: TileVisState }
   | {
@@ -377,14 +383,14 @@ export type DomainEvent =
       pos: GridPos;
       topItemSpriteId: string | null;
       count: number;
-      heapType: string;
+      heapType: HeapType;
     }
   | {
       type: 'floating_text';
       pos: GridPos;
       text: string;
       color: FloatingTextColor;
-      iconId?: string;
+      iconId?: number | string;
     }
   | { type: 'sound'; soundId: string; pos?: GridPos; pitch?: number; volume?: number }
   | { type: 'music'; trackId: string; fadeSeconds?: number }

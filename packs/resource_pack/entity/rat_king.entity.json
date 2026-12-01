@@ -38,11 +38,12 @@
           "v.state_t0 = 0.0;",
           "v.state_t = 0.0;",
           "v.st = 0;",
+          "v.flash_id = 0;",
           "v.spd_frame = 0;"
         ],
         "pre_animation": [
-          "t.st_str = query.property('spd:anim_state');",
-          "v.st = (t.st_str == 'run') ? 1 : ((t.st_str == 'attack') ? 2 : ((t.st_str == 'die') ? 3 : ((t.st_str == 'sleep') ? 4 : ((t.st_str == 'zap') ? 5 : ((t.st_str == 'pump') ? 6 : 0)))));",
+          "v.st = (query.property('spd:anim_state') == 'run') ? 1 : ((query.property('spd:anim_state') == 'attack') ? 2 : ((query.property('spd:anim_state') == 'die') ? 3 : ((query.property('spd:anim_state') == 'sleep') ? 4 : ((query.property('spd:anim_state') == 'zap') ? 5 : ((query.property('spd:anim_state') == 'pump') ? 6 : 0)))));",
+          "v.flash_id = (query.property('spd:flash_state') == 'hit') ? 1 : ((query.property('spd:flash_state') == 'burn') ? 2 : ((query.property('spd:flash_state') == 'chill') ? 3 : ((query.property('spd:flash_state') == 'ooze') ? 4 : ((query.property('spd:flash_state') == 'bleed') ? 5 : 0))));",
           "v.state_t0 = (v.st != v.prev_st) ? query.life_time : v.state_t0;",
           "v.prev_st = v.st;",
           "v.state_t = math.max(0.0, query.life_time - v.state_t0);",

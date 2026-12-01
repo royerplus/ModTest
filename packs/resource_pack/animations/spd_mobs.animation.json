@@ -137,13 +137,13 @@
         "body": {
           "position": [
             0,
-            "math.abs(math.sin(query.anim_time * 450.0)) * 2.2",
+            "math.abs(math.sin(query.anim_time * 900.0)) * 2.2",
             0
           ],
           "rotation": [
             0,
-            "math.sin(query.anim_time * 450.0) * 8.0",
-            "math.sin(query.anim_time * 450.0) * 10.0"
+            "math.sin(query.anim_time * 900.0) * 8.0",
+            "math.sin(query.anim_time * 900.0) * 10.0"
           ]
         }
       },

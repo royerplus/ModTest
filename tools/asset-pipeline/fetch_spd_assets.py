@@ -13,6 +13,7 @@ import argparse
 import hashlib
 import os
 import shutil
+import stat
 import subprocess
 import sys
 from pathlib import Path
@@ -65,6 +66,32 @@ def repo_root() -> Path:
     return Path(__file__).resolve().parents[2]
 
 
+def _handle_remove_readonly(func, path, exc_info) -> None:
+    """Clear read-only attribute on Windows (.git/objects/pack/*) before retrying unlink."""
+    try:
+        os.chmod(path, stat.S_IWRITE | stat.S_IREAD)
+        func(path)
+    except OSError:
+        raise
+
+
+def rmtree_force(path: Path, ignore_errors: bool = False) -> None:
+    if not path.exists():
+        return
+    if sys.version_info >= (3, 12):
+        shutil.rmtree(
+            path,
+            ignore_errors=ignore_errors,
+            onexc=None if ignore_errors else _handle_remove_readonly,
+        )
+    else:
+        shutil.rmtree(
+            path,
+            ignore_errors=ignore_errors,
+            onerror=None if ignore_errors else _handle_remove_readonly,
+        )
+
+
 def run_git(
     args: list[str], cwd: Path, check: bool = True
 ) -> subprocess.CompletedProcess[str]:
@@ -72,6 +99,8 @@ def run_git(
         ["git", *args],
         cwd=str(cwd),
         text=True,
+        encoding="utf-8",
+        errors="replace",
         capture_output=True,
         check=check,
     )
@@ -140,11 +169,14 @@ def fetch_fresh(cache_dir: Path) -> None:
     cache_dir.parent.mkdir(parents=True, exist_ok=True)
     staging_dir = cache_dir.parent / f".{cache_dir.name}.staging.{os.getpid()}"
     if staging_dir.exists():
-        shutil.rmtree(staging_dir)
+        rmtree_force(staging_dir)
     staging_dir.mkdir(parents=True, exist_ok=True)
 
     try:
         run_git(["init", "-q"], cwd=staging_dir)
+        # Keep upstream LF line endings byte-identical across Windows/macOS/Linux
+        run_git(["config", "core.autocrlf", "false"], cwd=staging_dir)
+        run_git(["config", "core.eol", "lf"], cwd=staging_dir)
         run_git(["remote", "add", "origin", UPSTREAM_URL], cwd=staging_dir)
         run_git(["sparse-checkout", "init", "--no-cone"], cwd=staging_dir)
         run_git(["sparse-checkout", "set", *SPARSE_PATTERNS], cwd=staging_dir)
@@ -169,11 +201,11 @@ def fetch_fresh(cache_dir: Path) -> None:
             )
 
         if cache_dir.exists():
-            shutil.rmtree(cache_dir)
+            rmtree_force(cache_dir)
         staging_dir.rename(cache_dir)
     except Exception:
         if staging_dir.exists():
-            shutil.rmtree(staging_dir, ignore_errors=True)
+            rmtree_force(staging_dir, ignore_errors=True)
         raise
 
 

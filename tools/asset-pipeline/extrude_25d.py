@@ -139,9 +139,12 @@ def load_rgba(path: Path) -> Image.Image:
         return img.convert("RGBA")
 
 
-def write_json_deterministic(path: Path, data: Any) -> None:
+def write_json_deterministic(path: Path, data: Any, compact: bool = False) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    text = json.dumps(data, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+    if compact:
+        text = json.dumps(data, separators=(",", ":"), sort_keys=True, ensure_ascii=False) + "\n"
+    else:
+        text = json.dumps(data, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
     path.write_text(text, encoding="utf-8", newline="\n")
 
 
@@ -384,8 +387,13 @@ def make_extruded_cube(
     scale: float,
     sheet_w: int,
     lift_y: float = BODY_LIFT_Y,
+    depth_grid: list[list[float]] | None = None,
 ) -> dict[str, Any]:
-    """Build one Bedrock 1.21.0 per-face UV cube for a greedy-meshed sprite rectangle."""
+    """Build one Bedrock 1.21.0 per-face UV cube for a greedy-meshed sprite rectangle.
+
+    - Corrects east (+X, right edge u0+rw-1) vs west (-X, left edge u0) bevel mapping.
+    - Losslessly omits side faces 100% occluded by adjacent pixels of depth >= tz.
+    """
     u0 = fx + rx
     v0 = fy + ry
     origin = [
@@ -398,17 +406,43 @@ def make_extruded_cube(
         round(rh * scale, 4),
         round(tz, 4),
     ]
+    uv: dict[str, Any] = {
+        "north": {"uv": [u0, v0], "uv_size": [rw, rh]},
+        "south": {"uv": [u0 + rw, v0], "uv_size": [-rw, rh]},
+    }
+    # West (-X) faces pixel column rx; East (+X) faces pixel column rx + rw - 1.
+    west_occluded = (
+        depth_grid is not None
+        and rx > 0
+        and all(depth_grid[y][rx - 1] >= tz for y in range(ry, ry + rh))
+    )
+    east_occluded = (
+        depth_grid is not None
+        and rx + rw < fw
+        and all(depth_grid[y][rx + rw] >= tz for y in range(ry, ry + rh))
+    )
+    up_occluded = (
+        depth_grid is not None
+        and ry > 0
+        and all(depth_grid[ry - 1][x] >= tz for x in range(rx, rx + rw))
+    )
+    down_occluded = (
+        depth_grid is not None
+        and ry + rh < fh
+        and all(depth_grid[ry + rh][x] >= tz for x in range(rx, rx + rw))
+    )
+    if not east_occluded:
+        uv["east"] = {"uv": [sheet_w + u0 + rw - 1, v0], "uv_size": [1, rh]}
+    if not west_occluded:
+        uv["west"] = {"uv": [sheet_w + u0, v0], "uv_size": [1, rh]}
+    if not up_occluded:
+        uv["up"] = {"uv": [sheet_w + u0, v0], "uv_size": [rw, 1]}
+    if not down_occluded:
+        uv["down"] = {"uv": [sheet_w + u0, v0 + rh], "uv_size": [rw, -1]}
     return {
         "origin": origin,
         "size": size,
-        "uv": {
-            "north": {"uv": [u0, v0], "uv_size": [rw, rh]},
-            "south": {"uv": [u0 + rw, v0], "uv_size": [-rw, rh]},
-            "east": {"uv": [sheet_w + u0, v0], "uv_size": [1, rh]},
-            "west": {"uv": [sheet_w + u0 + rw - 1, v0], "uv_size": [1, rh]},
-            "up": {"uv": [sheet_w + u0, v0], "uv_size": [rw, 1]},
-            "down": {"uv": [sheet_w + u0, v0 + rh], "uv_size": [rw, -1]},
-        },
+        "uv": uv,
     }
 
 
@@ -424,6 +458,7 @@ def extrude_frame_to_geo(
     include_shadow: bool,
     fallback_origin: tuple[int, int] | None = None,
     lift_y: float = BODY_LIFT_Y,
+    body_pivot: list[float] | None = None,
 ) -> tuple[dict[str, Any], int, int]:
     """Extrude a single sprite frame into a Bedrock 1.21.0 geometry definition.
 
@@ -455,6 +490,19 @@ def extrude_frame_to_geo(
         )
 
     dist = compute_manhattan_distance(mask)
+    depth_grid: list[list[float]] = [
+        [
+            0.0
+            if dist[y][x] == 0
+            else (
+                LAYER_DEPTHS[0][1]
+                if dist[y][x] == 1
+                else (LAYER_DEPTHS[1][1] if dist[y][x] == 2 else LAYER_DEPTHS[2][1])
+            )
+            for x in range(fw)
+        ]
+        for y in range(fh)
+    ]
 
     layer_masks: list[tuple[list[list[bool]], float]] = [
         ([[dist[y][x] == 1 for x in range(fw)] for y in range(fh)], LAYER_DEPTHS[0][1]),
@@ -480,6 +528,7 @@ def extrude_frame_to_geo(
                     scale=scale,
                     sheet_w=sheet_w,
                     lift_y=lift_y,
+                    depth_grid=depth_grid,
                 )
             )
 
@@ -497,7 +546,7 @@ def extrude_frame_to_geo(
         {
             "name": "body",
             "parent": "root",
-            "pivot": [0, 0, 0],
+            "pivot": body_pivot if body_pivot is not None else [0, 0, 0],
             "cubes": body_cubes,
         },
     ]
@@ -553,6 +602,7 @@ def make_beveled_slab_geo(
     bounds_y: float = 1.5,
     side_offset_x: int | None = None,
     uv_rect: tuple[int, int, int, int] | None = None,
+    include_sides: bool = True,
 ) -> dict[str, Any]:
     """Build a thin beveled 2.5D world-space slab geometry (`1.21.0` per-face UV)."""
     if uv_rect is None:
@@ -561,17 +611,20 @@ def make_beveled_slab_geo(
         u0, v0, uw, vh = uv_rect
     so = front_w if side_offset_x is None else side_offset_x
     edge_t = 1
+    uv: dict[str, Any] = {
+        "north": {"uv": [u0, v0], "uv_size": [uw, vh]},
+        "south": {"uv": [u0 + uw, v0], "uv_size": [-uw, vh]},
+    }
+    if include_sides:
+        # West (-X) maps left edge u0; East (+X) maps right edge u0 + uw - edge_t
+        uv["east"] = {"uv": [so + u0 + uw - edge_t, v0], "uv_size": [edge_t, vh]}
+        uv["west"] = {"uv": [so + u0, v0], "uv_size": [edge_t, vh]}
+        uv["up"] = {"uv": [so + u0, v0], "uv_size": [uw, edge_t]}
+        uv["down"] = {"uv": [so + u0, v0 + vh], "uv_size": [uw, -edge_t]}
     cube = {
         "origin": [round(-size_w / 2.0, 4), 0.0, round(-depth / 2.0, 4)],
         "size": [round(size_w, 4), round(size_h, 4), round(depth, 4)],
-        "uv": {
-            "north": {"uv": [u0, v0], "uv_size": [uw, vh]},
-            "south": {"uv": [u0 + uw, v0], "uv_size": [-uw, vh]},
-            "east": {"uv": [so + u0, v0], "uv_size": [edge_t, vh]},
-            "west": {"uv": [so + u0 + uw - edge_t, v0], "uv_size": [edge_t, vh]},
-            "up": {"uv": [so + u0, v0], "uv_size": [uw, edge_t]},
-            "down": {"uv": [so + u0, v0 + vh], "uv_size": [uw, -edge_t]},
-        },
+        "uv": uv,
     }
     return {
         "format_version": "1.21.0",
@@ -607,8 +660,9 @@ def make_door_geo() -> dict[str, Any]:
         "uv": {
             "north": {"uv": [0, 0], "uv_size": [32, 40]},
             "south": {"uv": [32, 0], "uv_size": [-32, 40]},
-            "east": {"uv": [32, 0], "uv_size": [3, 40]},
-            "west": {"uv": [61, 0], "uv_size": [3, 40]},
+            # West (-X, hinge side) = left bevel [32..35]; East (+X, latch side) = right bevel [61..64]
+            "east": {"uv": [61, 0], "uv_size": [3, 40]},
+            "west": {"uv": [32, 0], "uv_size": [3, 40]},
             "up": {"uv": [32, 0], "uv_size": [32, 3]},
             "down": {"uv": [32, 40], "uv_size": [32, -3]},
         },
@@ -976,7 +1030,7 @@ def build_living_specs() -> list[LivingSpriteSpec]:
                 row_offset=0,
                 scale=1.45,
                 collision_w=1.2,
-                collision_h=1.4,
+                collision_h=0.9,
                 alpha_threshold=128,
                 anims={
                     "idle": AnimClip(10.0, True, (2, 1, 0, 0, 1)),
@@ -987,7 +1041,7 @@ def build_living_specs() -> list[LivingSpriteSpec]:
                     "zap": AnimClip(20.0, False, (4, 3, 2, 1, 0, 7)),  # GooSprite.pumpAttack
                     "pump": AnimClip(20.0, True, (4, 3, 2, 1, 0)),  # GooSprite.pump
                 },
-                custom_hit_box=(1.5, 1.6),
+                custom_hit_box=(1.5, 0.95),
             ),
             # 2 Sewers NPCs
             LivingSpriteSpec(
@@ -1103,6 +1157,8 @@ def build_bp_entity(
     collision_h: float,
     custom_hit_box: tuple[float, float] | None = None,
     cannot_be_attacked: bool = False,
+    component_groups: dict[str, Any] | None = None,
+    events: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Emit a strict Bedrock 1.26.60 BP entity JSON (ZERO legacy `minecraft:pushable`!)."""
     components: dict[str, Any] = {
@@ -1136,19 +1192,25 @@ def build_bp_entity(
     if cannot_be_attacked:
         components["minecraft:cannot_be_attacked"] = {}
 
+    entity_body: dict[str, Any] = {
+        "description": {
+            "identifier": identifier,
+            "spawn_category": spawn_category,
+            "is_spawnable": False,
+            "is_summonable": True,
+            "is_experimental": False,
+            "properties": properties,
+        },
+        "components": components,
+    }
+    if component_groups:
+        entity_body["component_groups"] = component_groups
+    if events:
+        entity_body["events"] = events
+
     return {
         "format_version": "1.26.60",
-        "minecraft:entity": {
-            "description": {
-                "identifier": identifier,
-                "spawn_category": spawn_category,
-                "is_spawnable": False,
-                "is_summonable": True,
-                "is_experimental": False,
-                "properties": properties,
-            },
-            "components": components,
-        },
+        "minecraft:entity": entity_body,
     }
 
 
@@ -1179,19 +1241,36 @@ def make_frame_step_molang(anims: dict[str, AnimClip]) -> str:
 
 
 def build_living_overlay_color(is_goo: bool) -> dict[str, str]:
+    """Use pre-computed numeric `v.flash_id` (0=none,1=hit,2=burn,3=chill,4=ooze,5=bleed)."""
     if is_goo:
         return {
-            "r": "(query.property('spd:flash_state') == 'hit' || query.property('spd:flash_state') == 'burn' || query.property('spd:flash_state') == 'bleed') ? 1.0 : ((query.property('spd:flash_state') == 'chill') ? 0.3 : ((query.property('spd:flash_state') == 'none' && query.property('spd:enraged')) ? 0.85 : ((query.property('spd:flash_state') == 'none' && query.property('spd:hovered')) ? 1.0 : 0.1)))",
-            "g": "(query.property('spd:flash_state') == 'hit') ? 1.0 : ((query.property('spd:flash_state') == 'burn') ? 0.45 : ((query.property('spd:flash_state') == 'chill') ? 0.85 : ((query.property('spd:flash_state') == 'ooze') ? 0.75 : ((query.property('spd:flash_state') == 'none' && query.property('spd:enraged')) ? 0.12 : ((query.property('spd:flash_state') == 'none' && query.property('spd:hovered')) ? 0.85 : 0.1)))))",
-            "b": "(query.property('spd:flash_state') == 'hit' || query.property('spd:flash_state') == 'chill') ? 1.0 : ((query.property('spd:flash_state') == 'none' && query.property('spd:enraged')) ? 0.35 : ((query.property('spd:flash_state') == 'none' && query.property('spd:hovered')) ? 0.25 : 0.1))",
-            "a": "(query.property('spd:flash_state') != 'none') ? 0.55 : (query.property('spd:enraged') ? (0.22 + math.abs(math.sin(query.life_time * 240.0)) * 0.2) : (query.property('spd:hovered') ? 0.22 : 0.0))",
+            "r": "(v.flash_id == 1 || v.flash_id == 2 || v.flash_id == 5) ? 1.0 : ((v.flash_id == 3) ? 0.3 : ((v.flash_id == 0 && query.property('spd:enraged')) ? 0.85 : ((v.flash_id == 0 && query.property('spd:hovered')) ? 1.0 : 0.1)))",
+            "g": "(v.flash_id == 1) ? 1.0 : ((v.flash_id == 2) ? 0.45 : ((v.flash_id == 3) ? 0.85 : ((v.flash_id == 4) ? 0.75 : ((v.flash_id == 0 && query.property('spd:enraged')) ? 0.12 : ((v.flash_id == 0 && query.property('spd:hovered')) ? 0.85 : 0.1)))))",
+            "b": "(v.flash_id == 1 || v.flash_id == 3) ? 1.0 : ((v.flash_id == 0 && query.property('spd:enraged')) ? 0.35 : ((v.flash_id == 0 && query.property('spd:hovered')) ? 0.25 : 0.1))",
+            "a": "(v.flash_id != 0) ? 0.55 : (query.property('spd:enraged') ? (0.22 + math.abs(math.sin(query.life_time * 240.0)) * 0.2) : (query.property('spd:hovered') ? 0.22 : 0.0))",
         }
     return {
-        "r": "(query.property('spd:flash_state') == 'hit' || query.property('spd:flash_state') == 'burn' || query.property('spd:flash_state') == 'bleed') ? 1.0 : ((query.property('spd:flash_state') == 'chill') ? 0.3 : ((query.property('spd:flash_state') == 'none' && query.property('spd:hovered')) ? 1.0 : 0.1))",
-        "g": "(query.property('spd:flash_state') == 'hit') ? 1.0 : ((query.property('spd:flash_state') == 'burn') ? 0.45 : ((query.property('spd:flash_state') == 'chill') ? 0.85 : ((query.property('spd:flash_state') == 'ooze') ? 0.75 : ((query.property('spd:flash_state') == 'none' && query.property('spd:hovered')) ? 0.85 : 0.1))))",
-        "b": "(query.property('spd:flash_state') == 'hit' || query.property('spd:flash_state') == 'chill') ? 1.0 : ((query.property('spd:flash_state') == 'none' && query.property('spd:hovered')) ? 0.25 : 0.1)",
-        "a": "(query.property('spd:flash_state') != 'none') ? 0.55 : (query.property('spd:hovered') ? 0.22 : 0.0)",
+        "r": "(v.flash_id == 1 || v.flash_id == 2 || v.flash_id == 5) ? 1.0 : ((v.flash_id == 3) ? 0.3 : ((v.flash_id == 0 && query.property('spd:hovered')) ? 1.0 : 0.1))",
+        "g": "(v.flash_id == 1) ? 1.0 : ((v.flash_id == 2) ? 0.45 : ((v.flash_id == 3) ? 0.85 : ((v.flash_id == 4) ? 0.75 : ((v.flash_id == 0 && query.property('spd:hovered')) ? 0.85 : 0.1))))",
+        "b": "(v.flash_id == 1 || v.flash_id == 3) ? 1.0 : ((v.flash_id == 0 && query.property('spd:hovered')) ? 0.25 : 0.1)",
+        "a": "(v.flash_id != 0) ? 0.55 : (query.property('spd:hovered') ? 0.22 : 0.0)",
     }
+
+
+def generate_custom_materials(rp_dir: Path) -> None:
+    """Emit custom entity materials required by RenderDragon (`+USE_UV_ANIM` & translucent crystal door)."""
+    write_json_deterministic(
+        rp_dir / "materials" / "entity.material",
+        {
+            "materials": {
+                "version": "1.0.0",
+                "spd_entity_alphatest_uv:entity_alphatest": {
+                    "+defines": ["USE_UV_ANIM"],
+                },
+                "spd_entity_alphablend:entity_alphablend": {},
+            }
+        },
+    )
 
 
 def generate_shared_animations(rp_dir: Path) -> None:
@@ -1278,13 +1357,13 @@ def generate_shared_animations(rp_dir: Path) -> None:
                         "body": {
                             "position": [
                                 0,
-                                "math.abs(math.sin(query.anim_time * 450.0)) * 2.2",
+                                "math.abs(math.sin(query.anim_time * 900.0)) * 2.2",
                                 0,
                             ],
                             "rotation": [
                                 0,
-                                "math.sin(query.anim_time * 450.0) * 8.0",
-                                "math.sin(query.anim_time * 450.0) * 10.0",
+                                "math.sin(query.anim_time * 900.0) * 8.0",
+                                "math.sin(query.anim_time * 900.0) * 10.0",
                             ],
                         }
                     },
@@ -1447,7 +1526,7 @@ def generate_shared_animations(rp_dir: Path) -> None:
                                 "0.8": [0, 0, 0],
                             }
                         },
-                        "body": {"rotation": [8, 0, 0]},
+                        "waist": {"rotation": [8, 0, 0]},
                         "head": {"rotation": [18, 0, 0]},
                         "leftLeg": {
                             "rotation": {
@@ -1493,7 +1572,7 @@ def generate_shared_animations(rp_dir: Path) -> None:
                                 "0.8": [0, 0, 0],
                             }
                         },
-                        "body": {"rotation": [14, 0, 0]},
+                        "waist": {"rotation": [14, 0, 0]},
                         "head": {"rotation": [-16, 0, 0]},
                         "leftLeg": {
                             "rotation": {
@@ -1531,7 +1610,7 @@ def generate_shared_animations(rp_dir: Path) -> None:
                     "animation_length": 0.6,
                     "bones": {
                         "root": {"rotation": [22, 0, 0]},
-                        "body": {"rotation": [10, 0, 0]},
+                        "waist": {"rotation": [10, 0, 0]},
                         "head": {"rotation": [28, 0, 0]},
                         "leftArm": {
                             "rotation": {
@@ -1641,6 +1720,7 @@ def generate_living_entities(
                 "format_version": "1.21.0",
                 "minecraft:geometry": geos,
             },
+            compact=True,
         )
 
         # BP entity JSON (1.26.60)
@@ -1724,11 +1804,13 @@ def generate_living_entities(
                                 "v.state_t0 = 0.0;",
                                 "v.state_t = 0.0;",
                                 "v.st = 0;",
+                                "v.flash_id = 0;",
                                 "v.spd_frame = 0;",
                             ],
                             "pre_animation": [
-                                "t.st_str = query.property('spd:anim_state');",
-                                "v.st = (t.st_str == 'run') ? 1 : ((t.st_str == 'attack') ? 2 : ((t.st_str == 'die') ? 3 : ((t.st_str == 'sleep') ? 4 : ((t.st_str == 'zap') ? 5 : ((t.st_str == 'pump') ? 6 : 0)))));",
+                                # Direct enum comparison (NEVER assign enum string to float Molang temp var!)
+                                "v.st = (query.property('spd:anim_state') == 'run') ? 1 : ((query.property('spd:anim_state') == 'attack') ? 2 : ((query.property('spd:anim_state') == 'die') ? 3 : ((query.property('spd:anim_state') == 'sleep') ? 4 : ((query.property('spd:anim_state') == 'zap') ? 5 : ((query.property('spd:anim_state') == 'pump') ? 6 : 0)))));",
+                                "v.flash_id = (query.property('spd:flash_state') == 'hit') ? 1 : ((query.property('spd:flash_state') == 'burn') ? 2 : ((query.property('spd:flash_state') == 'chill') ? 3 : ((query.property('spd:flash_state') == 'ooze') ? 4 : ((query.property('spd:flash_state') == 'bleed') ? 5 : 0))));",
                                 "v.state_t0 = (v.st != v.prev_st) ? query.life_time : v.state_t0;",
                                 "v.prev_st = v.st;",
                                 "v.state_t = math.max(0.0, query.life_time - v.state_t0);",
@@ -1831,6 +1913,7 @@ def generate_prop_entities(
                 "format_version": "1.21.0",
                 "minecraft:geometry": geos,
             },
+            compact=True,
         )
 
         props: dict[str, Any] = {
@@ -1942,7 +2025,7 @@ def generate_ui_and_door_entities(
         "a": "query.property('spd:hovered') ? 0.25 : 0.0",
     }
 
-    # --- 1. spd:ui_panel (Chrome.WINDOW + Chrome.WINDOW_SILVER 9-slice) ---
+    # --- 1. spd:ui_panel (Chrome.WINDOW + Chrome.WINDOW_SILVER 9-slice, 1.6m x 1.1m corridor-safe) ---
     panel_win = nine_slice_expand(chrome_rgba, (0, 0, 20, 20), 6, 128, 96)
     panel_silver = nine_slice_expand(chrome_rgba, (86, 0, 22, 22), 7, 128, 96)
     save_png_deterministic(
@@ -1961,10 +2044,11 @@ def generate_ui_and_door_entities(
             tex_h=96,
             front_w=128,
             front_h=96,
-            size_w=32.0,
-            size_h=24.0,
+            size_w=25.6,
+            size_h=17.6,
             depth=1.5,
         ),
+        compact=True,
     )
     write_json_deterministic(
         bp_dir / "entities" / "ui_panel.json",
@@ -1988,8 +2072,10 @@ def generate_ui_and_door_entities(
                 },
             },
             families=("spd", "spd_ui"),
-            collision_w=1.6,
-            collision_h=1.1,
+            # Backdrop never engulfs child buttons/icons (analytical ray-plane handles panel bounds)
+            collision_w=0.01,
+            collision_h=0.01,
+            cannot_be_attacked=True,
         ),
     )
     write_json_deterministic(
@@ -2085,6 +2171,7 @@ def generate_ui_and_door_entities(
             bounds_h=4,
             bounds_y=1.5,
         ),
+        compact=True,
     )
     write_json_deterministic(
         bp_dir / "entities" / "ui_title_panel.json",
@@ -2108,8 +2195,10 @@ def generate_ui_and_door_entities(
                 },
             },
             families=("spd", "spd_ui"),
-            collision_w=3.2,
-            collision_h=2.0,
+            # Backdrop never swallows Lobby buttons or class cards placed in front of it
+            collision_w=0.01,
+            collision_h=0.01,
+            cannot_be_attacked=True,
         ),
     )
     write_json_deterministic(
@@ -2187,10 +2276,12 @@ def generate_ui_and_door_entities(
             tex_h=card_h,
             front_w=card_w,
             front_h=card_h,
-            size_w=14.0,
-            size_h=18.0,
+            # Exact 4:3 matching 160x120 cropped class splashes (zero 1.71x squish!)
+            size_w=16.0,
+            size_h=12.0,
             depth=1.5,
         ),
+        compact=True,
     )
     write_json_deterministic(
         bp_dir / "entities" / "ui_hero_card.json",
@@ -2214,8 +2305,8 @@ def generate_ui_and_door_entities(
                 },
             },
             families=("spd", "spd_ui"),
-            collision_w=0.85,
-            collision_h=1.1,
+            collision_w=0.9,
+            collision_h=0.75,
         ),
     )
     write_json_deterministic(
@@ -2277,6 +2368,7 @@ def generate_ui_and_door_entities(
             size_h=5.0,
             depth=1.5,
         ),
+        compact=True,
     )
     write_json_deterministic(
         bp_dir / "entities" / "ui_button.json",
@@ -2339,7 +2431,8 @@ def generate_ui_and_door_entities(
         },
     )
 
-    # --- 5. spd:ui_icon (real interfaces/icons.png 256x128 = 16x8 grid with uv_anim!) ---
+    # --- 5. spd:ui_icon (dual atlas: icons.png 16x8 [variant=0] + items.png 16x32 [variant=1] with +USE_UV_ANIM!) ---
+    items_rgba = load_rgba(assets_dir / "sprites" / "items.png")
     icon_out = Image.new("RGBA", icons_rgba.size, (0, 0, 0, 0))
     ipx = icons_rgba.load()
     opx = icon_out.load()
@@ -2352,21 +2445,56 @@ def generate_ui_and_door_entities(
         icon_out,
         rp_dir / "textures" / "entity" / "spd" / "ui_icon.png",
     )
+
+    items_ui_out = Image.new("RGBA", items_rgba.size, (0, 0, 0, 0))
+    it_src = items_rgba.load()
+    it_dst = items_ui_out.load()
+    for y in range(items_rgba.size[1]):
+        for x in range(items_rgba.size[0]):
+            r, g, b, a = it_src[x, y]
+            if a >= 128:
+                it_dst[x, y] = (r, g, b, 255)
+    save_png_deterministic(
+        items_ui_out,
+        rp_dir / "textures" / "entity" / "spd" / "ui_items.png",
+    )
+
+    icons_geo = make_beveled_slab_geo(
+        geo_identifier="geometry.spd.ui_icon",
+        tex_w=icons_rgba.size[0],
+        tex_h=icons_rgba.size[1],
+        front_w=icons_rgba.size[0],
+        front_h=icons_rgba.size[1],
+        size_w=8.0,
+        size_h=8.0,
+        depth=0.25,
+        side_offset_x=0,
+        uv_rect=(0, 0, 16, 16),
+        include_sides=False,
+    )["minecraft:geometry"][0]
+    items_geo = make_beveled_slab_geo(
+        geo_identifier="geometry.spd.ui_icon_item",
+        tex_w=items_rgba.size[0],
+        tex_h=items_rgba.size[1],
+        front_w=items_rgba.size[0],
+        front_h=items_rgba.size[1],
+        size_w=8.0,
+        size_h=8.0,
+        depth=0.25,
+        side_offset_x=0,
+        uv_rect=(0, 0, 16, 16),
+        include_sides=False,
+    )["minecraft:geometry"][0]
     write_json_deterministic(
         rp_dir / "models" / "entity" / "spd_ui_icon.geo.json",
-        make_beveled_slab_geo(
-            geo_identifier="geometry.spd.ui_icon",
-            tex_w=256,
-            tex_h=128,
-            front_w=256,
-            front_h=128,
-            size_w=8.0,
-            size_h=8.0,
-            depth=1.0,
-            side_offset_x=0,
-            uv_rect=(0, 0, 16, 16),
-        ),
+        {
+            "format_version": "1.21.0",
+            "minecraft:geometry": [icons_geo, items_geo],
+        },
+        compact=True,
     )
+    items_rows = max(1, items_rgba.size[1] // 16)
+    icons_rows = max(1, icons_rgba.size[1] // 16)
     write_json_deterministic(
         bp_dir / "entities" / "ui_icon.json",
         build_bp_entity(
@@ -2389,7 +2517,7 @@ def generate_ui_and_door_entities(
                 },
                 "spd:icon_v": {
                     "type": "int",
-                    "range": [0, 7],
+                    "range": [0, max(31, items_rows - 1)],
                     "default": 0,
                     "client_sync": True,
                 },
@@ -2406,9 +2534,15 @@ def generate_ui_and_door_entities(
             "minecraft:client_entity": {
                 "description": {
                     "identifier": "spd:ui_icon",
-                    "materials": {"default": "entity_alphatest"},
-                    "textures": {"default": "textures/entity/spd/ui_icon"},
-                    "geometry": {"default": "geometry.spd.ui_icon"},
+                    "materials": {"default": "spd_entity_alphatest_uv"},
+                    "textures": {
+                        "default": "textures/entity/spd/ui_icon",
+                        "items": "textures/entity/spd/ui_items",
+                    },
+                    "geometry": {
+                        "default": "geometry.spd.ui_icon",
+                        "items": "geometry.spd.ui_icon_item",
+                    },
                     "render_controllers": ["controller.render.spd.ui_icon"],
                 }
             },
@@ -2420,15 +2554,23 @@ def generate_ui_and_door_entities(
             "format_version": "1.10.0",
             "render_controllers": {
                 "controller.render.spd.ui_icon": {
-                    "geometry": "Geometry.default",
+                    "arrays": {
+                        "geometries": {
+                            "Array.geos": ["Geometry.default", "Geometry.items"]
+                        },
+                        "textures": {
+                            "Array.tex": ["Texture.default", "Texture.items"]
+                        },
+                    },
+                    "geometry": "Array.geos[(query.property('spd:variant') == 1) ? 1 : 0]",
                     "materials": [{"*": "Material.default"}],
-                    "textures": ["Texture.default"],
+                    "textures": ["Array.tex[(query.property('spd:variant') == 1) ? 1 : 0]"],
                     "ignore_lighting": True,
                     "part_visibility": [{"*": "query.property('spd:in_fov')"}],
                     "uv_anim": {
                         "offset": [
                             "query.property('spd:icon_u') / 16.0",
-                            "query.property('spd:icon_v') / 8.0",
+                            f"(query.property('spd:variant') == 1) ? (query.property('spd:icon_v') / {float(items_rows):.1f}) : (query.property('spd:icon_v') / {float(icons_rows):.1f})",
                         ],
                         "scale": [1.0, 1.0],
                     },
@@ -2438,7 +2580,7 @@ def generate_ui_and_door_entities(
         },
     )
 
-    # --- 6. spd:target_reticle (2.5D extruded gold reticle from icons.png (0,32,16,16)) ---
+    # --- 6. spd:target_reticle (2.5D extruded gold reticle, centered pivot for radial pulse!) ---
     reticle_crop = icons_rgba.crop((0, 32, 16, 48))
     save_png_deterministic(
         build_double_width_bevel_atlas(reticle_crop),
@@ -2455,6 +2597,7 @@ def generate_ui_and_door_entities(
         alpha_threshold=128,
         include_shadow=False,
         lift_y=0.0,
+        body_pivot=[0, 8.8, 0],
     )
     write_json_deterministic(
         rp_dir / "models" / "entity" / "spd_target_reticle.geo.json",
@@ -2462,6 +2605,7 @@ def generate_ui_and_door_entities(
             "format_version": "1.21.0",
             "minecraft:geometry": [reticle_geo],
         },
+        compact=True,
     )
     write_json_deterministic(
         bp_dir / "entities" / "target_reticle.json",
@@ -2527,6 +2671,7 @@ def generate_ui_and_door_entities(
     write_json_deterministic(
         rp_dir / "models" / "entity" / "spd_door_entity.geo.json",
         make_door_geo(),
+        compact=True,
     )
     write_json_deterministic(
         bp_dir / "entities" / "door_entity.json",
@@ -2553,6 +2698,34 @@ def generate_ui_and_door_entities(
             collision_w=1.8,
             collision_h=2.5,
             custom_hit_box=(2.0, 2.5),
+            # Dynamic open/closed hitbox so open doors NEVER block doorway surprise attacks!
+            component_groups={
+                "spd:door_closed_hit": {
+                    "minecraft:collision_box": {"width": 1.8, "height": 2.5},
+                    "minecraft:custom_hit_test": {
+                        "hitboxes": [{"width": 2.0, "height": 2.5, "pivot": [0.0, 1.25, 0.0]}]
+                    },
+                },
+                "spd:door_open_hit": {
+                    "minecraft:collision_box": {"width": 0.01, "height": 0.01},
+                    "minecraft:custom_hit_test": {
+                        "hitboxes": [{"width": 0.01, "height": 0.01, "pivot": [0.0, 0.005, 0.0]}]
+                    },
+                    "minecraft:cannot_be_attacked": {},
+                },
+            },
+            events={
+                "spd:open_door": {
+                    "remove": {"component_groups": ["spd:door_closed_hit"]},
+                    "add": {"component_groups": ["spd:door_open_hit"]},
+                    "set_property": {"spd:door_open": True},
+                },
+                "spd:close_door": {
+                    "remove": {"component_groups": ["spd:door_open_hit"]},
+                    "add": {"component_groups": ["spd:door_closed_hit"]},
+                    "set_property": {"spd:door_open": False},
+                },
+            },
         ),
     )
     write_json_deterministic(
@@ -2562,7 +2735,10 @@ def generate_ui_and_door_entities(
             "minecraft:client_entity": {
                 "description": {
                     "identifier": "spd:door_entity",
-                    "materials": {"default": "entity_alphatest"},
+                    "materials": {
+                        "default": "entity_alphatest",
+                        "crystal": "spd_entity_alphablend",
+                    },
                     "textures": {
                         "default": "textures/entity/spd/door_wood",
                         "locked": "textures/entity/spd/door_locked",
@@ -2587,16 +2763,21 @@ def generate_ui_and_door_entities(
             "render_controllers": {
                 "controller.render.spd.door_entity": {
                     "arrays": {
+                        "materials": {
+                            "Array.mats": ["Material.default", "Material.crystal"]
+                        },
                         "textures": {
                             "Array.door": [
                                 "Texture.default",
                                 "Texture.locked",
                                 "Texture.crystal",
                             ]
-                        }
+                        },
                     },
                     "geometry": "Geometry.default",
-                    "materials": [{"*": "Material.default"}],
+                    "materials": [
+                        {"*": "Array.mats[(query.property('spd:variant') == 2) ? 1 : 0]"}
+                    ],
                     "textures": [
                         "Array.door[(query.property('spd:variant') == 2) ? 2 : ((query.property('spd:door_locked') || query.property('spd:variant') == 1) ? 1 : 0)]"
                     ],
@@ -2636,10 +2817,39 @@ def main(argv: list[str] | None = None) -> int:
     bp_dir = args.packs_dir.resolve() / "behavior_pack"
     rp_dir = args.packs_dir.resolve() / "resource_pack"
 
+    generate_custom_materials(rp_dir)
     generate_shared_animations(rp_dir)
     living_stats = generate_living_entities(assets_dir, bp_dir, rp_dir)
     prop_stats = generate_prop_entities(assets_dir, bp_dir, rp_dir)
     ui_stats = generate_ui_and_door_entities(assets_dir, bp_dir, rp_dir)
+
+    # Prune stale entity output files deterministically
+    living_names = {s.short_name for s in build_living_specs()}
+    prop_names = {s.short_name for s in build_prop_specs()}
+    ui_door_names = {
+        "ui_panel",
+        "ui_title_panel",
+        "ui_hero_card",
+        "ui_button",
+        "ui_icon",
+        "target_reticle",
+        "door_entity",
+    }
+    all_short = living_names | prop_names | ui_door_names
+    expected_bp = {f"{n}.json" for n in all_short}
+    expected_rp_ent = {f"{n}.entity.json" for n in all_short}
+    expected_geo = {f"spd_{n}.geo.json" for n in all_short}
+    expected_rc = {f"spd_{n}.render_controllers.json" for n in all_short}
+    for out_dir, expected_names in (
+        (bp_dir / "entities", expected_bp),
+        (rp_dir / "entity", expected_rp_ent),
+        (rp_dir / "models" / "entity", expected_geo),
+        (rp_dir / "render_controllers", expected_rc),
+    ):
+        if out_dir.is_dir():
+            for existing in sorted(out_dir.iterdir()):
+                if existing.is_file() and existing.name not in expected_names:
+                    existing.unlink()
 
     total_entities = (
         living_stats["living_entities"]

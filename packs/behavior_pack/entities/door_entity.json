@@ -1,6 +1,47 @@
 {
   "format_version": "1.26.60",
   "minecraft:entity": {
+    "component_groups": {
+      "spd:door_closed_hit": {
+        "minecraft:collision_box": {
+          "height": 2.5,
+          "width": 1.8
+        },
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "height": 2.5,
+              "pivot": [
+                0.0,
+                1.25,
+                0.0
+              ],
+              "width": 2.0
+            }
+          ]
+        }
+      },
+      "spd:door_open_hit": {
+        "minecraft:cannot_be_attacked": {},
+        "minecraft:collision_box": {
+          "height": 0.01,
+          "width": 0.01
+        },
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "height": 0.01,
+              "pivot": [
+                0.0,
+                0.005,
+                0.0
+              ],
+              "width": 0.01
+            }
+          ]
+        }
+      }
+    },
     "components": {
       "minecraft:collision_box": {
         "height": 2.5,
@@ -90,6 +131,38 @@
         }
       },
       "spawn_category": "misc"
+    },
+    "events": {
+      "spd:close_door": {
+        "add": {
+          "component_groups": [
+            "spd:door_closed_hit"
+          ]
+        },
+        "remove": {
+          "component_groups": [
+            "spd:door_open_hit"
+          ]
+        },
+        "set_property": {
+          "spd:door_open": false
+        }
+      },
+      "spd:open_door": {
+        "add": {
+          "component_groups": [
+            "spd:door_open_hit"
+          ]
+        },
+        "remove": {
+          "component_groups": [
+            "spd:door_closed_hit"
+          ]
+        },
+        "set_property": {
+          "spd:door_open": true
+        }
+      }
     }
   }
 }

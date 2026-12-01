@@ -2,7 +2,21 @@
   "format_version": "1.10.0",
   "render_controllers": {
     "controller.render.spd.ui_icon": {
-      "geometry": "Geometry.default",
+      "arrays": {
+        "geometries": {
+          "Array.geos": [
+            "Geometry.default",
+            "Geometry.items"
+          ]
+        },
+        "textures": {
+          "Array.tex": [
+            "Texture.default",
+            "Texture.items"
+          ]
+        }
+      },
+      "geometry": "Array.geos[(query.property('spd:variant') == 1) ? 1 : 0]",
       "ignore_lighting": true,
       "materials": [
         {
@@ -21,12 +35,12 @@
         }
       ],
       "textures": [
-        "Texture.default"
+        "Array.tex[(query.property('spd:variant') == 1) ? 1 : 0]"
       ],
       "uv_anim": {
         "offset": [
           "query.property('spd:icon_u') / 16.0",
-          "query.property('spd:icon_v') / 8.0"
+          "(query.property('spd:variant') == 1) ? (query.property('spd:icon_v') / 32.0) : (query.property('spd:icon_v') / 8.0)"
         ],
         "scale": [
           1.0,

@@ -12,9 +12,10 @@ and deterministically generates:
   - packs/resource_pack/textures/flipbook_textures.json
   - packs/resource_pack/blocks.json                (format_version 1.21.40, all 19 -> spd_silent)
 
-Strict Bedrock 1.26.60.5 schema invariants enforced:
+Strict Bedrock 1.26.60.5 (ZERO experimental toggles) invariants enforced:
   - `description.states` ALWAYS uses Mojang Range syntax `{"values": {"min": M, "max": N}}`.
-  - `minecraft:collision_box` is `false` or non-empty array (1..16) of `{min,max}` in `[0,0,0]..[16,24,16]`.
+  - `minecraft:collision_box` is `true`, `false`, `{origin,size}`, or array of `{origin,size}`
+    (NEVER `{min,max}` which requires `Upcoming Creator Features` in real Bedrock 1.26.60+).
   - `minecraft:selection_box` is `false` or single `{origin,size}` in `[-8,0,-8]..[8,16,8]`.
   - `minecraft:tags` is non-empty string array using canonical `BLOCK_TAG_IDS` (ZERO `tag:*`).
   - `minecraft:material_instances` uses float `ambient_occlusion` (0.0..10.0) and uniform `render_method`.
@@ -39,7 +40,10 @@ if str(PIPELINE_DIR) not in sys.path:
 
 import fetch_spd_assets  # noqa: E402
 
-VIS_LIGHT_EMISSION: dict[int, int] = {0: 0, 1: 3, 2: 10}
+# Floor blocks emit soft local light only (no 10-block light bleed across rooms);
+# wall/prop blocks emit 0 light so walls never glow or wash out adjacent vis=0/1 FOV zones.
+VIS_LIGHT_EMISSION_FLOOR: dict[int, int] = {0: 0, 1: 2, 2: 7}
+VIS_LIGHT_EMISSION_WALL: dict[int, int] = {0: 0, 1: 0, 2: 0}
 VIS_AO: dict[int, float] = {0: 0.0, 1: 0.5, 2: 1.0}
 VIS_FACE_DIMMING: dict[int, bool] = {0: False, 1: True, 2: True}
 
@@ -86,10 +90,23 @@ def load_rgba(path: Path) -> Image.Image:
         return img.convert("RGBA")
 
 
-def write_json_deterministic(path: Path, data: Any) -> None:
+def write_json_deterministic(path: Path, data: Any, compact: bool = False) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    text = json.dumps(data, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+    if compact:
+        text = json.dumps(data, separators=(",", ":"), sort_keys=True, ensure_ascii=False) + "\n"
+    else:
+        text = json.dumps(data, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
     path.write_text(text, encoding="utf-8", newline="\n")
+
+
+def box_os(
+    x0: float, y0: float, z0: float, x1: float, y1: float, z1: float
+) -> dict[str, list[float]]:
+    """Convert `[x0,y0,z0]..[x1,y1,z1]` in `0..16` block coords to non-experimental `{origin, size}`."""
+    return {
+        "origin": [x0 - 8, y0, z0 - 8],
+        "size": [x1 - x0, y1 - y0, z1 - z0],
+    }
 
 
 def save_png_deterministic(img: Image.Image, path: Path) -> None:
@@ -137,9 +154,10 @@ def bake_vis_variant(src: Image.Image, vis: int, preserve_alpha: bool = False) -
                 mr = r * 0.55 + lum * 0.45 * 0.90
                 mg = g * 0.55 + lum * 0.45 * 0.94
                 mb = b * 0.55 + lum * 0.45 * 1.06
-                nr = max(0, min(255, int(round(mr * 0.42))))
-                ng = max(0, min(255, int(round(mg * 0.42))))
-                nb = max(0, min(255, int(round(mb * 0.42))))
+                # 58% cool-slate tint avoids double-darkening when light_emission is 0..2
+                nr = max(0, min(255, int(round(mr * 0.58))))
+                ng = max(0, min(255, int(round(mg * 0.58))))
+                nb = max(0, min(255, int(round(mb * 0.58))))
             else:
                 nr, ng, nb = r, g, b
             dpx[x, y] = (nr, ng, nb, out_a)
@@ -176,7 +194,11 @@ class TextureRegistry:
         return keys
 
     def register_water_flipbooks(self, water0_rgba: Image.Image) -> dict[int, str]:
-        """Build seamless 16x256 (16 frames of 16x16) diagonal-scroll water flipbooks."""
+        """Build full-fidelity 32x512 (16 frames of 32x32) opaque diagonal-scroll water flipbooks.
+
+        Preserves 100% of original upstream `water0.png` pixels (no nearest-neighbor 75% pixel drop)
+        and keeps alpha=255 opaque so adjacent 2x2 water blocks never reveal internal stone faces.
+        """
         w, h = water0_rgba.size
         assert (w, h) == (32, 32), f"Expected 32x32 water0.png, got {(w, h)}"
         src_px = water0_rgba.load()
@@ -193,16 +215,16 @@ class TextureRegistry:
                 for x in range(w):
                     sx = (x + dx) % w
                     r, g, b, _ = src_px[sx, sy]
-                    fpx[x, y] = (r, g, b, 230)
-            rolled_frames.append(frame32.resize((16, 16), Image.Resampling.NEAREST))
+                    fpx[x, y] = (r, g, b, 255)
+            rolled_frames.append(frame32)
 
         keys: dict[int, str] = {}
         for vis in (0, 1, 2):
             key = f"spd_sewer_water_{vis}"
-            strip = Image.new("RGBA", (16, 16 * num_frames), (0, 0, 0, 0))
-            for idx, frame16 in enumerate(rolled_frames):
-                baked = bake_vis_variant(frame16, vis, preserve_alpha=True)
-                strip.paste(baked, (0, idx * 16))
+            strip = Image.new("RGBA", (w, h * num_frames), (0, 0, 0, 255))
+            for idx, frame32 in enumerate(rolled_frames):
+                baked = bake_vis_variant(frame32, vis, preserve_alpha=False)
+                strip.paste(baked, (0, idx * h))
             self.register_single(key, strip)
             self.flipbooks.append(
                 {
@@ -353,6 +375,7 @@ def write_block_geo(rp_dir: Path, short_name: str, bones: list[dict[str, Any]]) 
                 }
             ],
         },
+        compact=True,
     )
     return geo_id
 
@@ -389,7 +412,7 @@ def build_all_custom_geometries(rp_dir: Path) -> dict[str, str]:
         ],
     )
 
-    # 2. spd:sewer_water — 2px recessed shallow water slab (`Y in [0, 14]`)
+    # 2. spd:sewer_water — 2px recessed shallow water slab (`Y in [0, 14]`), water on all visible faces
     geos["sewer_water"] = write_block_geo(
         rp_dir,
         "sewer_water",
@@ -402,8 +425,8 @@ def build_all_custom_geometries(rp_dir: Path) -> dict[str, str]:
                         [-8, 0, -8],
                         [16, 14, 16],
                         per_face_uv_box(
-                            mat_all="*",
-                            mat_up="water",
+                            mat_all="water",
+                            mat_down="*",
                             uv_north=(0, 2, 16, 14),
                             uv_south=(0, 2, 16, 14),
                             uv_east=(0, 2, 16, 14),
@@ -745,14 +768,22 @@ def build_all_custom_geometries(rp_dir: Path) -> dict[str, str]:
                 "name": "curb_left",
                 "pivot": [0, 0, 0],
                 "cubes": [
-                    make_cube([-8, 13, -6], [2, 7, 14], per_face_uv_box("*", uv_north=(0, 0, 2, 7), uv_south=(14, 0, 2, 7), uv_east=(2, 0, 14, 7), uv_west=(0, 0, 14, 7), uv_up=(0, 2, 2, 14), uv_down=(0, 16, 2, -14)))
+                    # Solid stepped curb sitting flush on every descending tread (zero air gaps or step overlap)
+                    make_cube([-8, 13, 4], [2, 7, 4], per_face_uv_box("*", uv_north=(0, 0, 2, 7), uv_south=(14, 0, 2, 7), uv_east=(12, 0, 4, 7), uv_west=(0, 0, 4, 7), uv_up=(0, 12, 2, 4), uv_down=(0, 16, 2, -4))),
+                    make_cube([-8, 10, 0], [2, 10, 4], per_face_uv_box("*", uv_north=(0, 0, 2, 10), uv_south=(14, 0, 2, 10), uv_east=(8, 0, 4, 10), uv_west=(4, 0, 4, 10), uv_up=(0, 8, 2, 4), uv_down=(0, 12, 2, -4))),
+                    make_cube([-8, 7, -4], [2, 13, 4], per_face_uv_box("*", uv_north=(0, 0, 2, 13), uv_south=(14, 0, 2, 13), uv_east=(4, 0, 4, 13), uv_west=(8, 0, 4, 13), uv_up=(0, 4, 2, 4), uv_down=(0, 8, 2, -4))),
+                    make_cube([-8, 4, -6], [2, 16, 2], per_face_uv_box("*", uv_north=(0, 0, 2, 16), uv_south=(14, 0, 2, 16), uv_east=(2, 0, 2, 16), uv_west=(12, 0, 2, 16), uv_up=(0, 2, 2, 2), uv_down=(0, 4, 2, -2))),
                 ],
             },
             {
                 "name": "curb_right",
                 "pivot": [0, 0, 0],
                 "cubes": [
-                    make_cube([6, 13, -6], [2, 7, 14], per_face_uv_box("*", uv_north=(14, 0, 2, 7), uv_south=(0, 0, 2, 7), uv_east=(0, 0, 14, 7), uv_west=(2, 0, 14, 7), uv_up=(14, 2, 2, 14), uv_down=(14, 16, 2, -14)))
+                    # Solid stepped curb sitting flush on every descending tread (zero air gaps or step overlap)
+                    make_cube([6, 13, 4], [2, 7, 4], per_face_uv_box("*", uv_north=(14, 0, 2, 7), uv_south=(0, 0, 2, 7), uv_east=(0, 0, 4, 7), uv_west=(12, 0, 4, 7), uv_up=(14, 12, 2, 4), uv_down=(14, 16, 2, -4))),
+                    make_cube([6, 10, 0], [2, 10, 4], per_face_uv_box("*", uv_north=(14, 0, 2, 10), uv_south=(0, 0, 2, 10), uv_east=(4, 0, 4, 10), uv_west=(8, 0, 4, 10), uv_up=(14, 8, 2, 4), uv_down=(14, 12, 2, -4))),
+                    make_cube([6, 7, -4], [2, 13, 4], per_face_uv_box("*", uv_north=(14, 0, 2, 13), uv_south=(0, 0, 2, 13), uv_east=(8, 0, 4, 13), uv_west=(4, 0, 4, 13), uv_up=(14, 4, 2, 4), uv_down=(14, 8, 2, -4))),
+                    make_cube([6, 4, -6], [2, 16, 2], per_face_uv_box("*", uv_north=(14, 0, 2, 16), uv_south=(0, 0, 2, 16), uv_east=(12, 0, 2, 16), uv_west=(2, 0, 2, 16), uv_up=(14, 2, 2, 2), uv_down=(14, 4, 2, -2))),
                 ],
             },
             {
@@ -867,7 +898,7 @@ def make_bp_block(
     identifier: str,
     geometry: str | dict[str, Any],
     material_instances: dict[str, Any],
-    collision_box: bool | list[dict[str, list[float]]],
+    collision_box: bool | dict[str, list[float]] | list[dict[str, list[float]]],
     selection_box: bool | dict[str, list[float]],
     tags: list[str],
     map_color: str,
@@ -928,8 +959,10 @@ def vis_material_permutations(
     mat_fn: Any,
     extra_cond: str = "",
     force_no_ao: bool = False,
+    emit_light: bool = True,
 ) -> list[dict[str, Any]]:
     perms: list[dict[str, Any]] = []
+    light_table = VIS_LIGHT_EMISSION_FLOOR if emit_light else VIS_LIGHT_EMISSION_WALL
     for vis in (0, 1, 2):
         cond = f"q.block_state('spd:vis') == {vis}"
         if extra_cond:
@@ -940,7 +973,7 @@ def vis_material_permutations(
             {
                 "condition": cond,
                 "components": {
-                    "minecraft:light_emission": VIS_LIGHT_EMISSION[vis],
+                    "minecraft:light_emission": light_table[vis],
                     "minecraft:material_instances": mat_fn(vis, ao, dim),
                 },
             }
@@ -1103,7 +1136,7 @@ def generate_all_blocks(
         "spd_stairs_entrance", crop_tile(tiles_sewers, 0, 1)
     )
 
-    full_box = [{"min": [0, 0, 0], "max": [16, 16, 16]}]
+    full_box = True
     full_sel = {"origin": [-8, 0, -8], "size": [16, 16, 16]}
 
     blocks_to_write: list[tuple[str, dict[str, Any]]] = []
@@ -1172,7 +1205,7 @@ def generate_all_blocks(
         )
     )
 
-    # 4. spd:sewer_wall (spd:vis 0..2, spd:variant 0..1)
+    # 4. spd:sewer_wall (spd:vis 0..2, spd:variant 0..1) — walls emit 0 light to prevent FOV light-bleed
     wall_perms: list[dict[str, Any]] = []
     for v_idx in range(2):
         wall_perms.extend(
@@ -1181,6 +1214,7 @@ def generate_all_blocks(
                     "*": mat_inst(t_wall[vi][vis], "opaque", ao, dim)
                 },
                 extra_cond=f"q.block_state('spd:variant') == {v_idx}",
+                emit_light=False,
             )
         )
     blocks_to_write.append(
@@ -1210,6 +1244,7 @@ def generate_all_blocks(
                     "deco": mat_inst(t_wall_deco[vi][vis], "opaque", ao, dim),
                 },
                 extra_cond=f"q.block_state('spd:variant') == {v_idx}",
+                emit_light=False,
             )
         )
     wall_deco_perms.extend(cardinal_rotation_permutations())
@@ -1234,11 +1269,11 @@ def generate_all_blocks(
         )
     )
 
-    # 6. spd:sewer_water (recessed 14px water slab, uniform render_method="blend", flipbook)
+    # 6. spd:sewer_water (recessed 14px opaque flipbook water slab, zero internal stone walls)
     water_perms = vis_material_permutations(
         lambda vis, ao, dim: {
-            "*": mat_inst(t_floor[0][vis], "blend", ao, dim),
-            "water": mat_inst(t_water[vis], "blend", ao, dim),
+            "*": mat_inst(t_floor[0][vis], "opaque", ao, dim),
+            "water": mat_inst(t_water[vis], "opaque", ao, dim),
         }
     )
     blocks_to_write.append(
@@ -1248,10 +1283,10 @@ def generate_all_blocks(
                 identifier="spd:sewer_water",
                 geometry=geos["sewer_water"],
                 material_instances={
-                    "*": mat_inst(t_floor[0][0], "blend", 0.0, False),
-                    "water": mat_inst(t_water[0], "blend", 0.0, False),
+                    "*": mat_inst(t_floor[0][0], "opaque", 0.0, False),
+                    "water": mat_inst(t_water[0], "opaque", 0.0, False),
                 },
-                collision_box=[{"min": [0, 0, 0], "max": [16, 14, 16]}],
+                collision_box=[box_os(0, 0, 0, 16, 14, 16)],
                 selection_box={"origin": [-8, 0, -8], "size": [16, 14, 16]},
                 tags=["spd:floor", "spd:liquid", "spd:silent"],
                 map_color="#3d6c56",
@@ -1274,6 +1309,7 @@ def generate_all_blocks(
                 },
                 extra_cond=f"q.block_state('spd:variant') == {v_idx}",
                 force_no_ao=True,
+                emit_light=False,
             )
         )
     blocks_to_write.append(
@@ -1345,6 +1381,7 @@ def generate_all_blocks(
                     "*": mat_inst(t_chasm[vi][vis], "opaque", ao, dim)
                 },
                 extra_cond=f"q.block_state('spd:variant') == {v_idx}",
+                emit_light=False,
             )
         )
     chasm_perms.extend(cardinal_rotation_permutations())
@@ -1430,7 +1467,7 @@ def generate_all_blocks(
                     "*": mat_inst(t_wall[0][0], "opaque", 0.0, False),
                     "top": mat_inst(t_pedestal[0], "opaque", 0.0, False),
                 },
-                collision_box=[{"min": [1, 0, 1], "max": [15, 16, 15]}],
+                collision_box=[box_os(1, 0, 1, 15, 16, 15)],
                 selection_box={"origin": [-7, 0, -7], "size": [14, 16, 14]},
                 tags=["spd:floor", "spd:silent"],
                 map_color="#79827c",
@@ -1451,6 +1488,7 @@ def generate_all_blocks(
                     "body": mat_inst(t_statue[vi][vis], "opaque", ao, dim),
                 },
                 extra_cond=f"q.block_state('spd:variant') == {v_idx}",
+                emit_light=False,
             )
         )
     statue_perms.extend(cardinal_rotation_permutations())
@@ -1464,7 +1502,7 @@ def generate_all_blocks(
                     "*": mat_inst(t_pedestal[0], "opaque", 0.0, False),
                     "body": mat_inst(t_statue[0][0], "opaque", 0.0, False),
                 },
-                collision_box=[{"min": [1, 0, 1], "max": [15, 24, 15]}],
+                collision_box=[box_os(1, 0, 1, 15, 24, 15)],
                 selection_box={"origin": [-7, 0, -7], "size": [14, 16, 14]},
                 tags=["spd:wall", "spd:silent"],
                 map_color="#6a736e",
@@ -1486,6 +1524,7 @@ def generate_all_blocks(
                     "wood": mat_inst(t_floor[2][vis], "opaque", ao, dim),
                 },
                 extra_cond=f"q.block_state('spd:variant') == {v_idx}",
+                emit_light=False,
             )
         )
     bookshelf_perms.extend(cardinal_rotation_permutations())
@@ -1514,7 +1553,8 @@ def generate_all_blocks(
     barricade_perms = vis_material_permutations(
         lambda vis, ao, dim: {
             "*": mat_inst(t_barricade[vis], "opaque", ao, dim),
-        }
+        },
+        emit_light=False,
     )
     barricade_perms.extend(cardinal_rotation_permutations())
     blocks_to_write.append(
@@ -1540,7 +1580,8 @@ def generate_all_blocks(
         lambda vis, ao, dim: {
             "*": mat_inst(t_wall[0][vis], "opaque", ao, dim),
             "brew": mat_inst(t_alchemy[vis], "opaque", ao, dim),
-        }
+        },
+        emit_light=False,
     )
     blocks_to_write.append(
         (
@@ -1552,7 +1593,7 @@ def generate_all_blocks(
                     "*": mat_inst(t_wall[0][0], "opaque", 0.0, False),
                     "brew": mat_inst(t_alchemy[0], "opaque", 0.0, False),
                 },
-                collision_box=[{"min": [1, 0, 1], "max": [15, 15, 15]}],
+                collision_box=[box_os(1, 0, 1, 15, 15, 15)],
                 selection_box={"origin": [-7, 0, -7], "size": [14, 15, 14]},
                 tags=["spd:wall", "spd:silent"],
                 map_color="#2a6d56",
@@ -1586,7 +1627,7 @@ def generate_all_blocks(
                     "*": mat_inst(t_well_empty[0], "opaque", 0.0, False),
                     "well_water": mat_inst(t_well_active[0], "opaque", 0.0, False),
                 },
-                collision_box=[{"min": [0, 0, 0], "max": [16, 12, 16]}],
+                collision_box=[box_os(0, 0, 0, 16, 12, 16)],
                 selection_box={"origin": [-8, 0, -8], "size": [16, 12, 16]},
                 tags=["spd:floor", "spd:silent"],
                 map_color="#348b99",
@@ -1601,26 +1642,27 @@ def generate_all_blocks(
     door_frame_perms = vis_material_permutations(
         lambda vis, ao, dim: {
             "*": mat_inst(t_door_frame[vis], "opaque", ao, dim),
-        }
+        },
+        emit_light=False,
     )
     door_frame_perms.extend(
         [
             {
                 "condition": "q.block_state('spd:variant') == 0",
                 "components": {
-                    "minecraft:collision_box": [{"min": [0, 0, 0], "max": [3, 16, 16]}]
+                    "minecraft:collision_box": [box_os(0, 0, 0, 3, 16, 16)]
                 },
             },
             {
                 "condition": "q.block_state('spd:variant') == 1",
                 "components": {
-                    "minecraft:collision_box": [{"min": [13, 0, 0], "max": [16, 16, 16]}]
+                    "minecraft:collision_box": [box_os(13, 0, 0, 16, 16, 16)]
                 },
             },
             {
                 "condition": "q.block_state('spd:variant') == 2",
                 "components": {
-                    "minecraft:collision_box": [{"min": [0, 8, 0], "max": [16, 16, 16]}]
+                    "minecraft:collision_box": [box_os(0, 8, 0, 16, 16, 16)]
                 },
             },
         ]
@@ -1640,7 +1682,7 @@ def generate_all_blocks(
                     },
                 },
                 material_instances={"*": mat_inst(t_door_frame[0], "opaque", 0.0, False)},
-                collision_box=[{"min": [0, 0, 0], "max": [3, 16, 16]}],
+                collision_box=[box_os(0, 0, 0, 3, 16, 16)],
                 selection_box=full_sel,
                 tags=["spd:wall", "spd:silent"],
                 map_color="#535c57",
@@ -1656,7 +1698,7 @@ def generate_all_blocks(
         )
     )
 
-    # 18. spd:stairs_down (3D Recessed 4-Step Descending Staircase + Boss locked_grate)
+    # 18. spd:stairs_down (3D Recessed 4-Step Descending Staircase + Boss locked_grate + 2x2 open front variant 3)
     stairs_down_perms = vis_material_permutations(
         lambda vis, ao, dim: {
             "*": mat_inst(t_wall[0][vis], "opaque", ao, dim),
@@ -1669,7 +1711,7 @@ def generate_all_blocks(
         {
             "condition": "q.block_state('spd:locked') == 1",
             "components": {
-                "minecraft:collision_box": [{"min": [0, 0, 0], "max": [16, 16, 16]}]
+                "minecraft:collision_box": True
             },
         }
     )
@@ -1685,7 +1727,7 @@ def generate_all_blocks(
                         "steps": True,
                         "curb_left": "q.block_state('spd:variant') == 0 || q.block_state('spd:variant') == 1",
                         "curb_right": "q.block_state('spd:variant') == 0 || q.block_state('spd:variant') == 2",
-                        "curb_back": True,
+                        "curb_back": "q.block_state('spd:variant') != 3",
                         "locked_grate": "q.block_state('spd:locked') == 1",
                     },
                 },
@@ -1696,11 +1738,11 @@ def generate_all_blocks(
                     "grate": mat_inst(t_stairs_locked[0], "opaque", 0.0, False),
                 },
                 collision_box=[
-                    {"min": [0, 0, 12], "max": [16, 13, 16]},
-                    {"min": [0, 0, 8], "max": [16, 10, 12]},
-                    {"min": [0, 0, 4], "max": [16, 7, 8]},
-                    {"min": [0, 0, 0], "max": [16, 4, 4]},
-                    {"min": [0, 4, 0], "max": [16, 20, 2]},
+                    box_os(0, 0, 12, 16, 13, 16),
+                    box_os(0, 0, 8, 16, 10, 12),
+                    box_os(0, 0, 4, 16, 7, 8),
+                    box_os(0, 0, 0, 16, 4, 4),
+                    box_os(0, 4, 0, 16, 20, 2),
                 ],
                 selection_box=full_sel,
                 tags=["spd:stairs", "spd:floor", "spd:silent"],
@@ -1717,7 +1759,7 @@ def generate_all_blocks(
         )
     )
 
-    # 19. spd:stairs_up (3D Vaulted 4-Step Ascending Staircase)
+    # 19. spd:stairs_up (3D Vaulted 4-Step Ascending Staircase + 2x2 open front variant 3)
     stairs_up_perms = vis_material_permutations(
         lambda vis, ao, dim: {
             "*": mat_inst(t_wall[0][vis], "opaque", ao, dim),
@@ -1738,7 +1780,7 @@ def generate_all_blocks(
                         "steps": True,
                         "arch_left": "q.block_state('spd:variant') == 0 || q.block_state('spd:variant') == 1",
                         "arch_right": "q.block_state('spd:variant') == 0 || q.block_state('spd:variant') == 2",
-                        "arch_vault": True,
+                        "arch_vault": "q.block_state('spd:variant') != 3",
                     },
                 },
                 material_instances={
@@ -1748,10 +1790,10 @@ def generate_all_blocks(
                     "alcove": mat_inst(t_floor[0][0], "opaque", 0.0, False),
                 },
                 collision_box=[
-                    {"min": [0, 0, 12], "max": [16, 4, 16]},
-                    {"min": [0, 0, 8], "max": [16, 8, 12]},
-                    {"min": [0, 0, 4], "max": [16, 12, 8]},
-                    {"min": [0, 0, 0], "max": [16, 16, 4]},
+                    box_os(0, 0, 12, 16, 4, 16),
+                    box_os(0, 0, 8, 16, 8, 12),
+                    box_os(0, 0, 4, 16, 12, 8),
+                    box_os(0, 0, 0, 16, 16, 4),
                 ],
                 selection_box=full_sel,
                 tags=["spd:stairs", "spd:floor", "spd:silent"],

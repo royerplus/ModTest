@@ -1,0 +1,19 @@
+# Enforce deterministic LF line endings across Windows, macOS, and Linux
+* text=auto eol=lf
+LICENSE text eol=lf
+*.json text eol=lf
+*.ts text eol=lf
+*.mjs text eol=lf
+*.js text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.lang text eol=lf
+*.material text eol=lf
+
+*.png binary
+*.jpg binary
+*.ogg binary
+*.mp3 binary
+*.wav binary
+*.mcpack binary
+*.mcaddon binary

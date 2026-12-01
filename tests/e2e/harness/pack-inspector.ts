@@ -1,6 +1,7 @@
 import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
+import * as zlib from 'node:zlib';
 
 // ============================================================================
 // 1. JSONC Parser & Filesystem Utilities (ZERO node_modules dependencies)
@@ -171,45 +172,148 @@ export function escapeUnzipGlob(entryPath: string): string {
   return entryPath.replace(/([[\]*?\\])/g, '\\$1');
 }
 
+interface ParsedZipEntry {
+  name: string;
+  compressionMethod: number;
+  crc32: number;
+  compressedSize: number;
+  uncompressedSize: number;
+  localHeaderOffset: number;
+}
+
+const CRC32_TABLE = (() => {
+  const table = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) {
+    let c = i;
+    for (let k = 0; k < 8; k++) {
+      c = (c & 1) !== 0 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+    }
+    table[i] = c >>> 0;
+  }
+  return table;
+})();
+
+function computeCrc32(buf: Uint8Array): number {
+  let crc = 0xffffffff;
+  for (let i = 0; i < buf.length; i++) {
+    crc = CRC32_TABLE[(crc ^ buf[i]!) & 0xff]! ^ (crc >>> 8);
+  }
+  return (crc ^ 0xffffffff) >>> 0;
+}
+
+function parseZipCentralDirectory(buf: Buffer): ParsedZipEntry[] {
+  // Locate End of Central Directory (EOCD) signature 0x06054b50
+  const minEocd = Math.max(0, buf.length - 65557);
+  let eocdOffset = -1;
+  for (let i = buf.length - 22; i >= minEocd; i--) {
+    if (buf.readUInt32LE(i) === 0x06054b50) {
+      eocdOffset = i;
+      break;
+    }
+  }
+  if (eocdOffset < 0) {
+    throw new Error('Invalid ZIP archive: EOCD signature not found');
+  }
+
+  const totalEntries = buf.readUInt16LE(eocdOffset + 10);
+  const cdSize = buf.readUInt32LE(eocdOffset + 12);
+  const cdOffset = buf.readUInt32LE(eocdOffset + 16);
+  if (cdOffset + cdSize > buf.length) {
+    throw new Error('Invalid ZIP archive: central directory out of bounds');
+  }
+
+  const entries: ParsedZipEntry[] = [];
+  let cursor = cdOffset;
+  for (let i = 0; i < totalEntries; i++) {
+    if (cursor + 46 > buf.length || buf.readUInt32LE(cursor) !== 0x02014b50) {
+      throw new Error(`Invalid ZIP central directory header at offset ${cursor}`);
+    }
+    const compressionMethod = buf.readUInt16LE(cursor + 10);
+    const crc32 = buf.readUInt32LE(cursor + 16);
+    const compressedSize = buf.readUInt32LE(cursor + 20);
+    const uncompressedSize = buf.readUInt32LE(cursor + 24);
+    const nameLen = buf.readUInt16LE(cursor + 28);
+    const extraLen = buf.readUInt16LE(cursor + 30);
+    const commentLen = buf.readUInt16LE(cursor + 32);
+    const localHeaderOffset = buf.readUInt32LE(cursor + 42);
+    const name = buf.subarray(cursor + 46, cursor + 46 + nameLen).toString('utf8');
+    entries.push({
+      name,
+      compressionMethod,
+      crc32,
+      compressedSize,
+      uncompressedSize,
+      localHeaderOffset,
+    });
+    cursor += 46 + nameLen + extraLen + commentLen;
+  }
+  return entries;
+}
+
+function extractZipEntryData(buf: Buffer, entry: ParsedZipEntry): Uint8Array {
+  const lh = entry.localHeaderOffset;
+  if (lh + 30 > buf.length || buf.readUInt32LE(lh) !== 0x04034b50) {
+    throw new Error(`Invalid ZIP local file header for '${entry.name}'`);
+  }
+  const nameLen = buf.readUInt16LE(lh + 26);
+  const extraLen = buf.readUInt16LE(lh + 28);
+  const dataStart = lh + 30 + nameLen + extraLen;
+  const dataEnd = dataStart + entry.compressedSize;
+  if (dataEnd > buf.length) {
+    throw new Error(`Truncated ZIP entry '${entry.name}'`);
+  }
+  const raw = buf.subarray(dataStart, dataEnd);
+  let out: Uint8Array;
+  if (entry.compressionMethod === 0) {
+    out = new Uint8Array(raw.length);
+    out.set(raw);
+  } else if (entry.compressionMethod === 8) {
+    const inflated = zlib.inflateRawSync(raw);
+    out = new Uint8Array(inflated.length);
+    out.set(inflated);
+  } else {
+    throw new Error(`Unsupported ZIP compression method ${entry.compressionMethod} for '${entry.name}'`);
+  }
+  if (out.length !== entry.uncompressedSize) {
+    throw new Error(
+      `ZIP size mismatch for '${entry.name}': got ${out.length}, expected ${entry.uncompressedSize}`,
+    );
+  }
+  const actualCrc = computeCrc32(out);
+  if (actualCrc !== entry.crc32) {
+    throw new Error(
+      `ZIP CRC-32 mismatch for '${entry.name}': got 0x${actualCrc.toString(16)}, expected 0x${entry.crc32.toString(16)}`,
+    );
+  }
+  return out;
+}
+
 export function testZipIntegrity(zipPath: string): { ok: boolean; stderr: string } {
-  const res = Bun.spawnSync(['unzip', '-tqq', zipPath], {
-    stdout: 'pipe',
-    stderr: 'pipe',
-  });
-  return {
-    ok: res.exitCode === 0,
-    stderr: Buffer.from(res.stderr).toString('utf8').trim(),
-  };
+  try {
+    const buf = fs.readFileSync(zipPath);
+    const entries = parseZipCentralDirectory(buf);
+    for (const entry of entries) {
+      extractZipEntryData(buf, entry);
+    }
+    return { ok: true, stderr: '' };
+  } catch (err) {
+    return { ok: false, stderr: err instanceof Error ? err.message : String(err) };
+  }
 }
 
 export function listZipEntries(zipPath: string): string[] {
-  const res = Bun.spawnSync(['unzip', '-Z1', zipPath], {
-    stdout: 'pipe',
-    stderr: 'pipe',
-  });
-  if (res.exitCode !== 0) {
-    const errText = Buffer.from(res.stderr).toString('utf8').trim();
-    throw new Error(`Failed to list ZIP entries for '${zipPath}' (exit ${res.exitCode}): ${errText}`);
-  }
-  return Buffer.from(res.stdout)
-    .toString('utf8')
-    .split(/\r?\n/)
-    .filter((line) => line.length > 0);
+  const buf = fs.readFileSync(zipPath);
+  return parseZipCentralDirectory(buf).map((e) => e.name);
 }
 
 export function readZipEntryBuffer(zipPath: string, entryPath: string): Uint8Array {
-  const res = Bun.spawnSync(['unzip', '-p', zipPath, escapeUnzipGlob(entryPath)], {
-    stdout: 'pipe',
-    stderr: 'pipe',
-  });
-  if (res.exitCode !== 0) {
-    const errText = Buffer.from(res.stderr).toString('utf8').trim();
-    throw new Error(
-      `Failed to read ZIP entry '${entryPath}' from '${zipPath}' (exit ${res.exitCode}): ${errText}`,
-    );
+  const buf = fs.readFileSync(zipPath);
+  const entries = parseZipCentralDirectory(buf);
+  const target = entries.find((e) => e.name === entryPath);
+  if (!target) {
+    throw new Error(`ZIP entry '${entryPath}' not found in '${zipPath}'`);
   }
-  // Copy into a cleanly owned Uint8Array with byteOffset === 0
-  return new Uint8Array(res.stdout);
+  return extractZipEntryData(buf, target);
 }
 
 export function readZipEntryText(zipPath: string, entryPath: string): string {
@@ -1056,9 +1160,14 @@ function validateBlockComponentsMap(
         if (val.length > 16) {
           errors.push(`${scope}.minecraft:collision_box has ${val.length} boxes (max 16 in 1.26.60)`);
         }
-        val.forEach((box, idx) =>
-          validateBoundingBoxData(box, `${scope}.minecraft:collision_box[${idx}]`, 24, errors),
-        );
+        val.forEach((box, idx) => {
+          if (isRecord(box) && ('min' in box || 'max' in box)) {
+            errors.push(
+              `${scope}.minecraft:collision_box[${idx}] uses experimental {min,max} (requires Upcoming Creator Features in Bedrock 1.26.60+); use {origin,size} instead`,
+            );
+          }
+          validateBoundingBoxData(box, `${scope}.minecraft:collision_box[${idx}]`, 24, errors);
+        });
       } else {
         errors.push(
           `${scope}.minecraft:collision_box MUST be boolean or array of boxes in 1.26.60 (single object is rejected)`,
@@ -1419,12 +1528,42 @@ export function validateCustomBlockGeoBounds(geoJson: unknown): BlockGeoBoundsRe
         const y1 = cube.origin[1] + cube.size[1] + inflate;
         const z1 = cube.origin[2] + cube.size[2] + inflate;
 
-        const loX = Math.min(x0, x1);
-        const hiX = Math.max(x0, x1);
-        const loY = Math.min(y0, y1);
-        const hiY = Math.max(y0, y1);
-        const loZ = Math.min(z0, z1);
-        const hiZ = Math.max(z0, z1);
+        let loX = Math.min(x0, x1);
+        let hiX = Math.max(x0, x1);
+        let loY = Math.min(y0, y1);
+        let hiY = Math.max(y0, y1);
+        let loZ = Math.min(z0, z1);
+        let hiZ = Math.max(z0, z1);
+
+        if (isVec3Tuple(cube.rotation) && (cube.rotation[0] !== 0 || cube.rotation[1] !== 0 || cube.rotation[2] !== 0)) {
+          const [pivX, pivY, pivZ]: [number, number, number] = isVec3Tuple(cube.pivot) ? cube.pivot : [0, 0, 0];
+          const [rx, ry, rz] = cube.rotation.map((d) => (d * Math.PI) / 180) as [number, number, number];
+          const cx = Math.cos(rx), sx = Math.sin(rx);
+          const cy = Math.cos(ry), sy = Math.sin(ry);
+          const cz = Math.cos(rz), sz = Math.sin(rz);
+          loX = loY = loZ = Infinity;
+          hiX = hiY = hiZ = -Infinity;
+          for (const px of [x0, x1]) {
+            for (const py of [y0, y1]) {
+              for (const pz of [z0, z1]) {
+                let vx = px - pivX, vy = py - pivY, vz = pz - pivZ;
+                // Bedrock XYZ Euler rotation around cube pivot
+                const vy1 = vy * cx - vz * sx;
+                const vz1 = vy * sx + vz * cx;
+                vy = vy1; vz = vz1;
+                const vx2 = vx * cy + vz * sy;
+                const vz2 = -vx * sy + vz * cy;
+                vx = vx2; vz = vz2;
+                const vx3 = vx * cz - vy * sz;
+                const vy3 = vx * sz + vy * cz;
+                vx = vx3 + pivX; vy = vy3 + pivY; vz = vz + pivZ;
+                loX = Math.min(loX, vx); hiX = Math.max(hiX, vx);
+                loY = Math.min(loY, vy); hiY = Math.max(hiY, vy);
+                loZ = Math.min(loZ, vz); hiZ = Math.max(hiZ, vz);
+              }
+            }
+          }
+        }
 
         if (loX < -30 || hiX > 30 || loY < -30 || hiY > 30 || loZ < -30 || hiZ > 30) {
           errors.push(

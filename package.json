@@ -8,12 +8,12 @@
     "packages/*"
   ],
   "scripts": {
-    "assets": "bun tools/asset-pipeline/build_all.ts",
-    "build": "sh -c 'set -e; for cfg in packages/*/tsconfig.json; do [ -f \"$cfg\" ] && tsc --noEmit -p \"$cfg\"; done; if [ -f packages/bedrock-adapter/src/main.ts ]; then esbuild packages/bedrock-adapter/src/main.ts --bundle --format=esm --platform=neutral --main-fields=module,main --target=es2022 --external:@minecraft/server --external:@minecraft/server-ui --external:@minecraft/server-graphics --outfile=packs/behavior_pack/scripts/main.js; fi'",
-    "test:unit": "sh -c 'set -e; dirs=\"\"; for d in packages/*/tests; do [ -d \"$d\" ] && dirs=\"$dirs $d\"; done; if [ -z \"$dirs\" ]; then echo \"No unit test directories found under packages/*/tests\" >&2; exit 1; fi; exec bun test $dirs'",
-    "test:e2e": "bun test tests/e2e",
-    "validate": "bun tools/validate-pack.ts",
-    "pack": "bun tools/package-addon.ts"
+    "assets": "node tools/run-scripts.mjs assets",
+    "build": "node tools/run-scripts.mjs build",
+    "test:unit": "node tools/run-scripts.mjs test:unit",
+    "test:e2e": "node tools/run-scripts.mjs test:e2e",
+    "validate": "node tools/run-scripts.mjs validate",
+    "pack": "node tools/run-scripts.mjs pack"
   },
   "devDependencies": {
     "@minecraft/server": "2.11.0",

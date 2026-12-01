@@ -2,9 +2,10 @@
   "format_version": "1.26.60",
   "minecraft:entity": {
     "components": {
+      "minecraft:cannot_be_attacked": {},
       "minecraft:collision_box": {
-        "height": 2.0,
-        "width": 3.2
+        "height": 0.01,
+        "width": 0.01
       },
       "minecraft:damage_sensor": {
         "triggers": [

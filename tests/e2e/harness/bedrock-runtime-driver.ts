@@ -655,7 +655,7 @@ export interface SoundDefinitionFilter {
   maxDuration?: number;
   minDuration?: number;
   moods?: string[];
-  tags?: Map<string, string[]>;
+  tags?: Record<string, string[]> | Map<string, string[]>;
   titles?: string[];
 }
 
@@ -1176,7 +1176,8 @@ export class TextPrimitive extends PrimitiveShape {
   private _text: RawMessage | string;
   backfaceVisible = true;
   backgroundColorOverride: RGBA | undefined = undefined;
-  depthTest = true;
+  /** Matches real Bedrock `@minecraft/server@2.11.0`: defaults to `false` (X-ray unless explicitly enabled). */
+  depthTest = false;
   lineGapHeight = 0;
   textBackfaceVisible = true;
   useRotation = false;
@@ -1394,7 +1395,8 @@ export class SoundDefinition {
   readonly soundEventId: string;
   readonly durationInfo: SoundDefinitionDurationInfo | undefined;
   readonly musicInfo: SoundDefinitionMusicInfo | undefined;
-  readonly tags: Map<string, string[]> | undefined;
+  /** Matches `@minecraft/server@2.11.0`: plain `Record<string, string[]>` object. */
+  readonly tags: Record<string, string[]> | undefined;
 
   constructor(soundEventId: string, options?: SoundDefinitionOptions | number) {
     this.soundEventId = soundEventId;
@@ -1415,9 +1417,17 @@ export class SoundDefinition {
           }
         : undefined;
       if (options?.tags instanceof Map) {
-        this.tags = new Map([...options.tags.entries()].map(([k, vals]) => [k, [...vals]]));
+        const rec: Record<string, string[]> = {};
+        for (const [k, vals] of options.tags.entries()) {
+          rec[k] = [...vals];
+        }
+        this.tags = rec;
       } else if (options?.tags) {
-        this.tags = new Map(Object.entries(options.tags).map(([k, vals]) => [k, [...vals]]));
+        const rec: Record<string, string[]> = {};
+        for (const [k, vals] of Object.entries(options.tags)) {
+          rec[k] = [...vals];
+        }
+        this.tags = rec;
       } else {
         this.tags = undefined;
       }
@@ -1469,6 +1479,18 @@ export class SoundDefinitionRegistry {
       );
     }
 
+    const ciIncludes = (haystack: readonly string[], needle: string): boolean => {
+      const low = needle.toLowerCase();
+      return haystack.some((h) => h.toLowerCase() === low);
+    };
+
+    const filterTagEntries: Array<[string, string[]]> = filter.tags
+      ? filter.tags instanceof Map
+        ? [...filter.tags.entries()]
+        : Object.entries(filter.tags)
+      : [];
+    const activeTagFilters = filterTagEntries.filter(([, vals]) => vals.length > 0);
+
     const out: SoundDefinition[] = [];
     for (const def of this._defs.values()) {
       if (filter.minDuration !== undefined) {
@@ -1478,29 +1500,32 @@ export class SoundDefinitionRegistry {
         if (!def.durationInfo || def.durationInfo.duration > filter.maxDuration) continue;
       }
       if (filter.artists && filter.artists.length > 0) {
-        if (!def.musicInfo?.artist || !filter.artists.includes(def.musicInfo.artist)) continue;
+        if (!def.musicInfo?.artist || !ciIncludes(filter.artists, def.musicInfo.artist)) continue;
       }
       if (filter.titles && filter.titles.length > 0) {
-        if (!def.musicInfo?.title || !filter.titles.includes(def.musicInfo.title)) continue;
+        if (!def.musicInfo?.title || !ciIncludes(filter.titles, def.musicInfo.title)) continue;
       }
       if (filter.genres && filter.genres.length > 0) {
         const defGenres = def.musicInfo?.genres;
-        if (!defGenres || !filter.genres.some((g) => defGenres.includes(g))) continue;
+        if (!defGenres || !filter.genres.some((g) => ciIncludes(defGenres, g))) continue;
       }
       if (filter.moods && filter.moods.length > 0) {
         const defMoods = def.musicInfo?.moods;
-        if (!defMoods || !filter.moods.some((m) => defMoods.includes(m))) continue;
+        if (!defMoods || !filter.moods.some((m) => ciIncludes(defMoods, m))) continue;
       }
-      if (filter.tags && filter.tags.size > 0) {
+      if (activeTagFilters.length > 0) {
         if (!def.tags) continue;
+        const defTagEntries = Object.entries(def.tags);
         let tagsMatch = true;
-        for (const [key, expectedVals] of filter.tags.entries()) {
-          const defVals = def.tags.get(key);
-          if (!defVals) {
+        for (const [key, expectedVals] of activeTagFilters) {
+          const lowKey = key.toLowerCase();
+          const matchedEntry = defTagEntries.find(([dk]) => dk.toLowerCase() === lowKey);
+          if (!matchedEntry) {
             tagsMatch = false;
             break;
           }
-          if (expectedVals.length > 0 && !expectedVals.some((v) => defVals.includes(v))) {
+          const defVals = matchedEntry[1];
+          if (!expectedVals.some((v) => ciIncludes(defVals, v))) {
             tagsMatch = false;
             break;
           }
@@ -1544,7 +1569,8 @@ export class SoundInstance {
   private _isActive = true;
   private _isPaused = false;
   private _duration: number;
-  private _seekBaseSeconds = 0;
+  private _completedLoops = 0;
+  private _clipSeekBaseSeconds = 0;
   private _ticksSinceSeek = 0;
   private _activeFade: {
     startVolume: number;
@@ -1616,37 +1642,33 @@ export class SoundInstance {
       : null;
   }
 
-  private _totalElapsedSeconds(): number {
-    return this._seekBaseSeconds + this._ticksSinceSeek / TicksPerSecond;
+  private _rawClipElapsedSeconds(): number {
+    return this._clipSeekBaseSeconds + this._ticksSinceSeek / TicksPerSecond;
   }
 
   /** @internal */
   _getPlaybackPosition(): number {
     if (this._duration <= 0) return 0;
-    const raw = Math.max(0, this._totalElapsedSeconds());
-    if (this.loopCount === 0) {
-      return Math.min(this._duration, raw);
+    const pos = Math.max(0, this._rawClipElapsedSeconds());
+    if (!this._isActive) {
+      return Math.min(this._duration, pos);
     }
-    if (this.loopCount > 0) {
-      const totalDuration = this._duration * (this.loopCount + 1);
-      if (!this._isActive && raw + TICK_EPSILON >= totalDuration) {
-        return this._duration;
-      }
+    if (pos + TICK_EPSILON >= this._duration) {
+      if (this.loopCount === 0) return this._duration;
+      const mod = pos % this._duration;
+      return mod < TICK_EPSILON || this._duration - mod < TICK_EPSILON ? 0 : mod;
     }
-    const mod = raw % this._duration;
-    if (mod < TICK_EPSILON || this._duration - mod < TICK_EPSILON) {
-      return 0;
-    }
-    return mod;
+    return pos;
   }
 
   fade(duration: number, targetVolume: number): void {
     if (!Number.isFinite(duration) || duration < 0) {
       throw new RangeError(`SoundInstance.fade duration must be >= 0, got ${duration}`);
     }
-    if (!Number.isFinite(targetVolume) || targetVolume < 0) {
-      throw new RangeError(`SoundInstance.fade targetVolume must be >= 0, got ${targetVolume}`);
+    if (!Number.isFinite(targetVolume) || targetVolume < 0 || targetVolume > 10) {
+      throw new RangeError(`SoundInstance.fade targetVolume must be in [0, 10], got ${targetVolume}`);
     }
+    if (!this._isActive) return;
     if (duration === 0) {
       this._activeFade = null;
       this._volumeMultiplier = targetVolume;
@@ -1665,6 +1687,7 @@ export class SoundInstance {
     if (!Number.isFinite(volume) || volume < 0 || volume > 10) {
       throw new RangeError(`SoundInstance.setVolume must be in [0, 10], got ${volume}`);
     }
+    if (!this._isActive) return;
     this._activeFade = null;
     this._volumeMultiplier = volume;
   }
@@ -1673,6 +1696,7 @@ export class SoundInstance {
     if (!Number.isFinite(pitch) || pitch < 0.01 || pitch > 10) {
       throw new RangeError(`SoundInstance.setPitch must be in [0.01, 10], got ${pitch}`);
     }
+    if (!this._isActive) return;
     this._pitch = pitch;
   }
 
@@ -1680,15 +1704,19 @@ export class SoundInstance {
     if (!Number.isFinite(seconds) || seconds < 0 || seconds > 107374184) {
       throw new RangeError(`SoundInstance.seekTo must be in [0, 107374184], got ${seconds}`);
     }
-    this._seekBaseSeconds = seconds;
+    if (!this._isActive) return;
+    // Clamp seek target cleanly into [0, duration] without resetting _completedLoops.
+    this._clipSeekBaseSeconds = this._duration > 0 ? Math.min(seconds, this._duration) : 0;
     this._ticksSinceSeek = 0;
   }
 
   pause(): void {
+    if (!this._isActive) return;
     this._isPaused = true;
   }
 
   resume(): void {
+    if (!this._isActive) return;
     this._isPaused = false;
   }
 
@@ -1722,23 +1750,40 @@ export class SoundInstance {
     if (isCanonicalTick) {
       this._ticksSinceSeek++;
     } else {
-      this._seekBaseSeconds += dtSeconds;
+      this._clipSeekBaseSeconds += dtSeconds;
+    }
+
+    if (this._duration <= 0) {
+      return false;
+    }
+
+    let elapsedInClip = this._rawClipElapsedSeconds();
+    if (elapsedInClip + TICK_EPSILON < this._duration) {
+      return false;
     }
 
     if (this.loopCount === -1) {
-      return false; // infinite loop never auto-completes
+      // Infinite loop: wrap clip position cleanly
+      this._clipSeekBaseSeconds = elapsedInClip % this._duration;
+      this._ticksSinceSeek = 0;
+      return false;
     }
 
     const totalPlays = Math.max(1, this.loopCount + 1);
-    const totalDuration = this._duration * totalPlays;
-    if (this._totalElapsedSeconds() + TICK_EPSILON >= totalDuration) {
-      this._seekBaseSeconds = totalDuration;
-      this._ticksSinceSeek = 0;
-      this._isActive = false;
-      this._activeFade = null;
-      this._driver.world.afterEvents.soundCompleted.emit({ soundInstanceId: this.id });
-      return true;
+    while (elapsedInClip + TICK_EPSILON >= this._duration) {
+      this._completedLoops++;
+      if (this._completedLoops >= totalPlays) {
+        this._clipSeekBaseSeconds = this._duration;
+        this._ticksSinceSeek = 0;
+        this._isActive = false;
+        this._activeFade = null;
+        this._driver.world.afterEvents.soundCompleted.emit({ soundInstanceId: this.id });
+        return true;
+      }
+      elapsedInClip = Math.max(0, elapsedInClip - this._duration);
     }
+    this._clipSeekBaseSeconds = elapsedInClip;
+    this._ticksSinceSeek = 0;
     return false;
   }
 }
@@ -1748,7 +1793,8 @@ export class PrimitiveShapesManager {
   private readonly _driver: BedrockRuntimeDriver;
   private readonly _shapes = new Set<PrimitiveShape>();
 
-  constructor(driver: BedrockRuntimeDriver, maxShapes = 256) {
+  /** Empirically verified on BDS 1.26.65.1: `world.primitiveShapesManager.maxShapes === 1000`. */
+  constructor(driver: BedrockRuntimeDriver, maxShapes = 1000) {
     this._driver = driver;
     this.maxShapes = maxShapes;
   }
@@ -1841,6 +1887,9 @@ export class FogSettings {
     if (!fogId || typeof fogId !== 'string') {
       throw new FogSettingsError('FogSettings.push requires a non-empty fogId');
     }
+    if (this._entries.length >= 16) {
+      throw new FogSettingsError('FogSettings stack cannot exceed 16 entries');
+    }
     this._entries.push({ fogId, tag });
     this._driver._recordFog({
       tick: this._driver.system.currentTick,
@@ -1850,7 +1899,8 @@ export class FogSettings {
       tag,
       resultingStack: this.getStack(),
     });
-    return this._entries.length;
+    // Real Bedrock FogSettings.push returns 0-based insertion index.
+    return this._entries.length - 1;
   }
 
   pop(tag?: string): string | undefined {
@@ -1896,19 +1946,16 @@ export class FogSettings {
   }
 
   setStack(fogIds: string[], tag?: string): void {
+    if (fogIds.length > 16) {
+      throw new FogSettingsError(`FogSettings.setStack cannot exceed 16 entries (got ${fogIds.length})`);
+    }
     for (const id of fogIds) {
       if (!id || typeof id !== 'string') {
         throw new FogSettingsError('FogSettings.setStack requires non-empty string fogIds');
       }
     }
-    if (tag === undefined) {
-      this._entries = fogIds.map((fogId) => ({ fogId }));
-    } else {
-      this._entries = this._entries.filter((e) => e.tag !== tag);
-      for (const fogId of fogIds) {
-        this._entries.push({ fogId, tag });
-      }
-    }
+    // Real Bedrock setStack replaces the entire managed fog stack with fogIds tagged by `tag`.
+    this._entries = fogIds.map((fogId) => ({ fogId, tag }));
     this._driver._recordFog({
       tick: this._driver.system.currentTick,
       playerId: this._player.id,
@@ -1990,6 +2037,10 @@ export class ScreenDisplay {
 
   setActionBar(text: RawDisplayText): void {
     const normalized = rawDisplayTextToString(text);
+    // Matches real Bedrock: empty string "" is silently ignored (use "§r" or " " to clear immediately).
+    if (normalized === '') {
+      return;
+    }
     this._currentActionBar = normalized;
     this._actionBarHistory.push({ tick: this._driver.system.currentTick, text: normalized, raw: text });
   }
@@ -2252,7 +2303,11 @@ export class Camera {
   private _defaultPreset = 'minecraft:first_person';
   private _activeFov: number | undefined = undefined;
   private _isShaking = false;
-  private _remainingShakeTicks = 0;
+  private _activeShakes: Array<{
+    shakeType: CameraShakeType;
+    intensity: number;
+    remainingTicks: number;
+  }> = [];
   private _attachedTo: CameraAttachOptions | undefined = undefined;
   private _activeAnimation: {
     spline: CatmullRomSpline | LinearSpline;
@@ -2314,6 +2369,10 @@ export class Camera {
   clear(): void {
     this._activePreset = this._defaultPreset;
     this._activeAnimation = null;
+    this._activeFade = null;
+    this._activeFov = undefined;
+    this._activeShakes = [];
+    this._isShaking = false;
     this._attachedTo = undefined;
     this._driver._recordCamera({
       tick: this._driver.system.currentTick,
@@ -2370,7 +2429,8 @@ export class Camera {
         `Camera.playAnimation totalTimeSeconds must be > 0, got ${cameraAnimationOptions.totalTimeSeconds}`,
       );
     }
-    const ticks = Math.max(1, Math.ceil(cameraAnimationOptions.totalTimeSeconds * TicksPerSecond));
+    const rawAnimTicks = cameraAnimationOptions.totalTimeSeconds * TicksPerSecond;
+    const ticks = Math.max(1, Math.ceil(rawAnimTicks - TICK_EPSILON));
     this._activeAnimation = {
       spline: splineType,
       options: cameraAnimationOptions,
@@ -2403,8 +2463,16 @@ export class Camera {
       );
     }
     const rawShakeTicks = shakeCameraOptions.duration * TicksPerSecond;
-    this._remainingShakeTicks = rawShakeTicks <= 0 ? 0 : Math.ceil(rawShakeTicks - TICK_EPSILON);
-    this._isShaking = this._remainingShakeTicks > 0;
+    const shakeTicks = rawShakeTicks <= 0 ? 0 : Math.ceil(rawShakeTicks - TICK_EPSILON);
+    if (shakeTicks > 0) {
+      // Queue concurrently so Positional + Rotational shakes coexist instead of overwriting each other.
+      this._activeShakes.push({
+        shakeType: shakeCameraOptions.type ?? CameraShakeType.Positional,
+        intensity: shakeCameraOptions.intensity,
+        remainingTicks: shakeTicks,
+      });
+      this._isShaking = true;
+    }
     this._driver._recordCamera({
       tick: this._driver.system.currentTick,
       playerId: this._player.id,
@@ -2414,7 +2482,7 @@ export class Camera {
   }
 
   stopShaking(): void {
-    this._remainingShakeTicks = 0;
+    this._activeShakes = [];
     this._isShaking = false;
     this._driver._recordCamera({
       tick: this._driver.system.currentTick,
@@ -2455,7 +2523,7 @@ export class Camera {
     this._activePreset = 'minecraft:first_person';
     this._defaultPreset = 'minecraft:first_person';
     this._activeFov = undefined;
-    this._remainingShakeTicks = 0;
+    this._activeShakes = [];
     this._isShaking = false;
     this._attachedTo = undefined;
     this._activeAnimation = null;
@@ -2472,12 +2540,12 @@ export class Camera {
       this._activeFade.remainingTicks--;
       if (this._activeFade.remainingTicks <= 0) this._activeFade = null;
     }
-    if (this._remainingShakeTicks > 0) {
-      this._remainingShakeTicks--;
-      if (this._remainingShakeTicks <= 0) {
-        this._remainingShakeTicks = 0;
-        this._isShaking = false;
+    if (this._activeShakes.length > 0) {
+      for (const s of this._activeShakes) {
+        s.remainingTicks--;
       }
+      this._activeShakes = this._activeShakes.filter((s) => s.remainingTicks > 0);
+      this._isShaking = this._activeShakes.length > 0;
     }
   }
 }
@@ -3170,6 +3238,11 @@ export class Dimension {
       block instanceof BlockPermutation
         ? block
         : BlockPermutation.resolve(typeof block === 'string' ? block : block.id);
+    if (volume.getCapacity() > 32768) {
+      throw new RangeError(
+        `Dimension.fillBlocks exceeds Bedrock 32,768-block limit (got ${volume.getCapacity()})`,
+      );
+    }
     const modified: Vector3[] = [];
     for (const loc of volume.getBlockLocationIterator()) {
       if (options?.blockFilter) {
@@ -3833,7 +3906,7 @@ export class World {
     opts?: { maxShapes?: number; maxTickingChunks?: number; maxSideLengthChunks?: number },
   ) {
     this._driver = driver;
-    this.primitiveShapesManager = new PrimitiveShapesManager(driver, opts?.maxShapes ?? 256);
+    this.primitiveShapesManager = new PrimitiveShapesManager(driver, opts?.maxShapes ?? 1000);
     const maxChunks = opts?.maxTickingChunks ?? 100;
     this.tickingAreaManager = new TickingAreaManager(
       maxChunks,
@@ -4540,7 +4613,7 @@ export class BedrockRuntimeDriver {
   constructor(options?: BedrockRuntimeDriverOptions) {
     this.system = new System();
     this.world = new World(this, {
-      maxShapes: options?.maxShapes ?? 256,
+      maxShapes: options?.maxShapes ?? 1000,
       maxTickingChunks: options?.maxTickingChunks ?? 100,
       maxSideLengthChunks: options?.maxSideLengthChunks,
     });
@@ -4894,13 +4967,14 @@ export class BedrockRuntimeDriver {
   hitEntity(player: Player, targetEntity: Entity, alsoEmitSwingStart = true): void {
     const aabb = targetEntity.getAABB();
     player.lookAt(aabb.center);
+    // Real Bedrock @minecraft/server@2.11.0 emits playerSwingStart BEFORE entityHitEntity.
+    if (alsoEmitSwingStart) {
+      this.leftClick(player, EntitySwingSource.Attack);
+    }
     this.world.afterEvents.entityHitEntity.emit({
       damagingEntity: player,
       hitEntity: targetEntity,
     });
-    if (alsoEmitSwingStart) {
-      this.leftClick(player, EntitySwingSource.Attack);
-    }
   }
 
   hitBlock(
@@ -4910,15 +4984,16 @@ export class BedrockRuntimeDriver {
     alsoEmitSwingStart = true,
   ): void {
     player.lookAt(block.center());
+    // Real Bedrock @minecraft/server@2.11.0 emits playerSwingStart BEFORE entityHitBlock.
+    if (alsoEmitSwingStart) {
+      this.leftClick(player, EntitySwingSource.Mine);
+    }
     this.world.afterEvents.entityHitBlock.emit({
       blockFace,
       damagingEntity: player,
       hitBlock: block,
       hitBlockPermutation: block.permutation,
     });
-    if (alsoEmitSwingStart) {
-      this.leftClick(player, EntitySwingSource.Mine);
-    }
   }
 
   doubleClickEntity(

@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
   DIRECTION8_DELTAS,
   DIRECTION8_LIST,
@@ -13,7 +14,7 @@ import {
   type WindowDescriptor,
 } from '../src/index.ts';
 
-const REPO_ROOT = resolve(import.meta.dir, '../../..');
+const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 
 function collectTsFiles(dir: string): string[] {
   const out: string[] = [];

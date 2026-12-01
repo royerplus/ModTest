@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { readdirSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
   BLOCK_IDS,
   BLOCK_SOUND_GROUPS,
@@ -29,7 +30,7 @@ import {
   getTerrainFlags,
 } from '../src/index.ts';
 
-const REPO_ROOT = resolve(import.meta.dir, '../../..');
+const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 
 describe('Canonical ID registries', () => {
   test('BLOCK_IDS has 19 unique spd:* block identifiers plus states, tags, and sound group', () => {
