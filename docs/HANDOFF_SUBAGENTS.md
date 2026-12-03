@@ -78,8 +78,8 @@ Este documento resume todo el conocimiento técnico, avances, correcciones y **r
 
 ---
 
-## 4. Orden Recomendado para Continuar (Desde M3)
+## 4. Orden Recomendado para Continuar (Desde M4)
 
-1. **`M3` (`F14`–`F18`)**: `packages/bedrock-adapter/` (Lobby negro + Arenas Ping-Pong A/B, sync 2.5D, daño flotante 1ª persona, niebla 3 estados, `AudioDirector`, cinemáticas 3ª persona escaleras/abismo).
-2. **`M4` (`F19`–`F23`)**: Controles 8-dir + doble click enemigos, Title Screen negro + selector idioma + 6 clases, ventanas 2D fijas (`WndBag` incluida con `ui_icon` `variant=1`) + `spd.ui.open`, `RP/ui/hud_screen.json` (sin corazones/hotbar, con skin real), `GameRuntimeController` + bundle `esbuild`.
+1. ~~**`M3` (`F14`–`F18`)**: `packages/bedrock-adapter/`~~ — **100 % completado y verificado** (97/97 pruebas unitarias, 0 errores `tsc`, 0 imports `@minecraft/server-graphics`).
+2. **`M4` (`F19`–`F23`)**: Controles 8-dir + doble click enemigos, Title Screen negro + selector idioma + 6 clases, ventanas 2D fijas (`WndBag` incluida con `ui_icon` `variant=1`) + `spd.ui.open`, `RP/ui/hud_screen.json` (sin corazones/hotbar, con skin real), `GameRuntimeController` + bundle `esbuild` (`packages/bedrock-adapter/src/main.ts` → `packs/behavior_pack/scripts/main.js`).
 3. **`M5` (`F24`–`F25`)**: Suites E2E (`Tiers 1–4`), `npm run validate`, `npm run pack`, `python tools/bds_smoke_test.py` → **detenerse al completar Fase 1** para revisión con el usuario.
