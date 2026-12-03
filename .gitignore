@@ -1,0 +1,26 @@
+# Dependencias y cachés generales
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.tsbuildinfo
+
+# Gradle / Kotlin / Android / IDE
+.gradle/
+.kotlin/
+local.properties
+.idea/
+*.iml
+*.hprof
+
+# Servidor local Bedrock Dedicated Server (binarios pesados de Mojang, ~300 MB)
+compartido/bds_qa/
+
+# Archivos temporales de QA
+mods/fnaf1/.qa-fnaf-size/
+.tmp-qa-snaps/
+
+# OS
+.DS_Store
+Thumbs.db
