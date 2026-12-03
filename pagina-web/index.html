@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Catálogo de mods, shaders y add-ons para Minecraft Bedrock Edition en estética negro profundo y blanco. Secciones horizontales amplias y vista completa por mod.">
+  <meta name="theme-color" content="#060608" id="meta-theme-color">
+  <title>BEDROCK / OLYMPUS — Archivo de Mods para Minecraft Bedrock</title>
+
+  <!-- Favicon vectorial monocromático negro/blanco -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23060608'/%3E%3Crect x='6' y='6' width='20' height='20' rx='3' fill='none' stroke='%23f7f7f9' stroke-width='2'/%3E%3Crect x='11.5' y='11.5' width='9' height='9' fill='%23f7f7f9'/%3E%3C/svg%3E">
+
+  <!-- Tipografías editoriales y técnicas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700;6..96,900&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css?v=20261128b">
+  <script src="js/granjas/farm-plans.js" defer></script>
+  <script src="js/granjas/farm-textures.js" defer></script>
+  <script src="js/granjas/farm-visuals.js" defer></script>
+  <script src="js/granjas/farms.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <!-- Fondo Ambiental Monolith (cuadrícula, trama diagonal, haz de luz y pilares voxel apagados) -->
+  <div class="app-ambient-bg" aria-hidden="true">
+    <svg class="ambient-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="amb-bg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#060608"/>
+          <stop offset="100%" stop-color="#111116"/>
+        </linearGradient>
+        <radialGradient id="amb-glow" cx="24%" cy="22%" r="60%">
+          <stop offset="0%" stop-color="#c8c8d4" stop-opacity="0.11"/>
+          <stop offset="100%" stop-color="#060608" stop-opacity="0"/>
+        </radialGradient>
+        <pattern id="amb-grid" width="48" height="48" patternUnits="userSpaceOnUse">
+          <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#ffffff" stroke-width="0.6" opacity="0.055"/>
+        </pattern>
+      </defs>
+
+      <rect width="1440" height="900" fill="url(#amb-bg)"/>
+      <rect width="1440" height="900" fill="url(#amb-grid)"/>
+      <rect width="1440" height="900" fill="url(#amb-glow)"/>
+
+      <!-- Fuente de luz apagada y haz volumétrico diagonal -->
+      <rect x="190" y="135" width="76" height="76" fill="#c8c8d4" opacity="0.22"/>
+      <polygon points="190,211 266,211 1320,840 480,840" fill="#c8c8d4" opacity="0.055"/>
+
+      <!-- Suelo sutil -->
+      <rect x="0" y="690" width="1440" height="210" fill="#050507" opacity="0.65"/>
+      <line x1="0" y1="690" x2="1440" y2="690" stroke="#c8c8d4" stroke-width="1" opacity="0.14"/>
+
+      <!-- Pilares isométricos apagados -->
+      <g opacity="0.44">
+        <rect x="92" y="535" width="106" height="155" fill="#101015" stroke="#b8b8c4" stroke-width="1.2" stroke-opacity="0.45"/>
+        <polygon points="92,535 122,513 228,513 198,535" fill="#c8c8d4" opacity="0.48"/>
+        <polygon points="198,535 228,513 228,668 198,690" fill="#23232c"/>
+        <polygon points="92,690 198,690 360,820 230,820" fill="#000000" opacity="0.5"/>
+
+        <rect x="296" y="425" width="106" height="265" fill="#101015" stroke="#b8b8c4" stroke-width="1.2" stroke-opacity="0.45"/>
+        <polygon points="296,425 326,403 432,403 402,425" fill="#c8c8d4" opacity="0.48"/>
+        <polygon points="402,425 432,403 432,668 402,690" fill="#23232c"/>
+        <polygon points="296,690 402,690 564,820 434,820" fill="#000000" opacity="0.5"/>
+
+        <rect x="500" y="535" width="106" height="155" fill="#101015" stroke="#b8b8c4" stroke-width="1.2" stroke-opacity="0.45"/>
+        <polygon points="500,535 530,513 636,513 606,535" fill="#c8c8d4" opacity="0.48"/>
+        <polygon points="606,535 636,513 636,668 606,690" fill="#23232c"/>
+        <polygon points="500,690 606,690 768,820 638,820" fill="#000000" opacity="0.5"/>
+
+        <rect x="704" y="425" width="106" height="265" fill="#101015" stroke="#b8b8c4" stroke-width="1.2" stroke-opacity="0.45"/>
+        <polygon points="704,425 734,403 840,403 810,425" fill="#c8c8d4" opacity="0.48"/>
+        <polygon points="810,425 840,403 840,668 810,690" fill="#23232c"/>
+        <polygon points="704,690 810,690 972,820 842,820" fill="#000000" opacity="0.5"/>
+
+        <rect x="908" y="535" width="106" height="155" fill="#101015" stroke="#b8b8c4" stroke-width="1.2" stroke-opacity="0.45"/>
+        <polygon points="908,535 938,513 1044,513 1014,535" fill="#c8c8d4" opacity="0.48"/>
+        <polygon points="1014,535 1044,513 1044,668 1014,690" fill="#23232c"/>
+        <polygon points="908,690 1014,690 1176,820 1046,820" fill="#000000" opacity="0.5"/>
+
+        <rect x="1112" y="425" width="106" height="265" fill="#101015" stroke="#b8b8c4" stroke-width="1.2" stroke-opacity="0.45"/>
+        <polygon points="1112,425 1142,403 1248,403 1218,425" fill="#c8c8d4" opacity="0.48"/>
+        <polygon points="1218,425 1248,403 1248,668 1218,690" fill="#23232c"/>
+        <polygon points="1112,690 1218,690 1380,820 1250,820" fill="#000000" opacity="0.5"/>
+      </g>
+    </svg>
+  </div>
+
+  <a class="skip-link" href="#main-content">Ir al contenido principal</a>
+
+  <!-- Topbar Fija Estilo Olympus con Backdrop Blur -->
+  <header class="topbar" id="top">
+    <div class="container topbar-in">
+      <a href="#inicio" class="mark" id="brand-home-link" aria-label="Bedrock Olympus, inicio">
+        <span class="mark-glyph" aria-hidden="true"></span>
+        <span class="mark-title">BEDROCK <span class="mark-sep">/</span> ARCHIVE</span>
+      </a>
+
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="#inicio" class="nav-item is-active" data-nav="inicio">Inicio</a>
+        <a href="#catalogo" class="nav-item" data-nav="catalogo">Catálogo</a>
+        <a href="#granjas" class="nav-item" data-nav="granjas">Granjas</a>
+        <a href="#destacados" class="nav-item" data-nav="destacados">Destacados</a>
+        <button type="button" class="nav-item nav-btn-inline" id="nav-saved-btn" data-nav="guardados">
+          Guardados <span class="nav-badge" id="saved-count-badge">0</span>
+        </button>
+      </nav>
+
+      <div class="bar-tools">
+        <button type="button" class="searchbtn" id="quick-search-btn" aria-label="Buscar mods">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7.5"></circle>
+            <path d="M20 20l-3.8-3.8"></path>
+          </svg>
+          <span class="searchbtn-label">Buscar mods</span>
+          <span class="kbd" aria-hidden="true">⌘K</span>
+        </button>
+
+        <span class="topbar-count" id="topbar-mod-count">06 MODS</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenido Principal (Alterna entre Inicio/Catálogo y Vista Completa del Mod) -->
+  <main id="main-content" class="pagebody">
+
+    <!-- ===================================================================
+         VISTA 1: INICIO + CATÁLOGO DE SECCIONES HORIZONTALES AMPLIAS
+         =================================================================== -->
+    <div id="home-view">
+      <!-- Hero Slider de Destacados Estilo Olympus -->
+      <section id="inicio" class="hero-section" aria-roledescription="carrusel" aria-label="Mods destacados">
+        <div class="container">
+          <div class="hero-shell">
+            <div class="hero-track" id="hero-track" tabindex="0" aria-live="polite"></div>
+
+            <div class="hero-foot">
+              <div class="hero-dots" id="hero-dots" role="tablist" aria-label="Seleccionar mod destacado"></div>
+              <div class="hero-foot-right">
+                <span class="hero-count" id="hero-count">01 / 03</span>
+                <div class="rail-nav">
+                  <button type="button" id="hero-prev" aria-label="Destacado anterior">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M15 18l-6-6 6-6"></path>
+                    </svg>
+                  </button>
+                  <button type="button" id="hero-next" aria-label="Destacado siguiente">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M9 18l6-6-6-6"></path>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Barra de Búsqueda, Categorías y Orden del Catálogo -->
+      <section id="catalogo" class="catalog-section" aria-label="Catálogo de mods">
+        <div class="container">
+          <div class="shead">
+            <div>
+              <span class="shead-eyebrow">MINECRAFT BEDROCK EDITION · 1.21+</span>
+              <h1 class="stitle">Archivo de Mods</h1>
+            </div>
+            <p class="shead-sub">Cada mod dispone de su propia sección horizontal con portada, galería scrolleable y ficha completa al entrar.</p>
+          </div>
+
+          <div class="catalog-toolbar" role="search" aria-label="Buscar y filtrar mods">
+            <div class="search-field">
+              <svg class="search-field-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="11" cy="11" r="7.5"></circle>
+                <path d="M20 20l-3.8-3.8"></path>
+              </svg>
+              <input
+                type="search"
+                id="search-input"
+                class="search-input"
+                placeholder="Buscar por nombre, versión Bedrock, .mcaddon o etiqueta..."
+                autocomplete="off"
+                aria-label="Buscar mods"
+              >
+              <button type="button" id="search-clear" class="search-clear" aria-label="Limpiar búsqueda" hidden>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M18 6L6 18M6 6l12 12"></path>
+                </svg>
+              </button>
+            </div>
+
+            <div class="toolbar-row">
+              <div class="filter-pills" id="category-filters" role="group" aria-label="Filtrar por categoría">
+                <button type="button" class="pill-btn is-active" data-category="Todos" aria-pressed="true">Todos</button>
+                <button type="button" class="pill-btn" data-category="Shaders &amp; RTX" aria-pressed="false">Shaders &amp; RTX</button>
+                <button type="button" class="pill-btn" data-category="Biomas &amp; Mundo" aria-pressed="false">Biomas &amp; Mundo</button>
+                <button type="button" class="pill-btn" data-category="Combate &amp; Armas" aria-pressed="false">Combate &amp; Armas</button>
+                <button type="button" class="pill-btn" data-category="Interfaz / HUD" aria-pressed="false">Interfaz / HUD</button>
+                <button type="button" class="pill-btn" data-category="Guardados" aria-pressed="false">Guardados</button>
+              </div>
+
+              <div class="toolbar-meta">
+                <label class="sort-wrap" for="sort-select">
+                  <span class="sort-label">Orden</span>
+                  <select id="sort-select" class="sort-select" aria-label="Ordenar mods">
+                    <option value="featured">Destacados</option>
+                    <option value="downloads">Más descargados</option>
+                    <option value="rating">Mejor valorados</option>
+                    <option value="lightweight">Más ligeros</option>
+                  </select>
+                </label>
+                <span class="results-counter" id="results-counter" aria-live="polite">06 / 06</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lista de Grandes Secciones Horizontales por Mod -->
+          <div id="mods-sections-list" class="mods-sections-list"></div>
+
+          <!-- Estado Vacío -->
+          <div id="empty-state" class="empty-state" hidden>
+            <p class="empty-title">No hay mods que coincidan con tu filtro</p>
+            <p class="empty-desc">Prueba limpiar la búsqueda o volver a la vista de todos los mods.</p>
+            <button type="button" id="reset-filters-btn" class="btn-primary">Restablecer catálogo</button>
+          </div>
+        </div>
+      </section>
+      <section id="granjas" class="catalog-section farms-section" aria-labelledby="farms-title">
+        <div class="container">
+          <div class="shead">
+            <div>
+              <span class="shead-eyebrow">MINECRAFT BEDROCK EDITION</span>
+              <h2 id="farms-title" class="stitle">Granjas</h2>
+            </div>
+            <p class="shead-sub">Explora cada diseño, constrúyelo paso a paso o instálalo en tu mundo con un comando.</p>
+          </div>
+          <div id="farms-sections-list" class="mods-sections-list"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================
+         VISTA 2: PÁGINA COMPLETA DE DETALLE DEL MOD (#mod/<id>)
+         =================================================================== -->
+    <section id="mod-detail-view" class="mod-detail-view" hidden aria-label="Detalle del mod"></section>
+
+  </main>
+
+  <!-- Footer Minimalista Oscuro -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="mark">
+          <span class="mark-glyph" aria-hidden="true"></span>
+          <span class="mark-title">BEDROCK <span class="mark-sep">/</span> ARCHIVE</span>
+        </div>
+        <p class="footer-note">Catálogo curado de mods para Minecraft Bedrock Edition. Optimizado para escritorio y celular. No afiliado con Mojang AB.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#inicio" class="footer-link" data-nav="inicio">Inicio</a>
+        <a href="#catalogo" class="footer-link" data-nav="catalogo">Catálogo</a>
+        <a href="#granjas" class="footer-link" data-nav="granjas">Granjas</a>
+        <button type="button" class="footer-top-btn" id="scroll-top-btn">
+          <span>Subir</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 19V5M5 12l7-7 7 7"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Tabbar Inferior para Móvil Estilo Olympus -->
+  <nav class="mobile-tabbar" aria-label="Navegación móvil">
+    <a href="#inicio" class="tabbar-item is-active" data-nav="inicio">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5z"></path>
+      </svg>
+      <span>Inicio</span>
+    </a>
+    <a href="#catalogo" class="tabbar-item" data-nav="catalogo">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="6" rx="1"></rect>
+        <rect x="3" y="14" width="18" height="6" rx="1"></rect>
+      </svg>
+      <span>Catálogo</span>
+    </a>
+    <a href="#granjas" class="tabbar-item" data-nav="granjas">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M12 21v-9m0 2c0-5 3-8 8-8 0 5-3 8-8 8Zm0 3c0-5-3-8-8-8 0 5 3 8 8 8ZM4 21h16" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+      <span>Granjas</span>
+    </a>
+    <button type="button" class="tabbar-item" id="mobile-search-btn">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="11" cy="11" r="7.5"></circle>
+        <path d="M20 20l-3.8-3.8"></path>
+      </svg>
+      <span>Buscar</span>
+    </button>
+    <button type="button" class="tabbar-item" id="mobile-saved-btn">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+      </svg>
+      <span>Guardados</span>
+    </button>
+  </nav>
+
+  <!-- Visor Lightbox a Pantalla Completa -->
+  <dialog id="lightbox" class="lightbox" aria-label="Visor de imágenes">
+    <div class="lightbox-shell">
+      <div class="lightbox-topbar">
+        <div class="lightbox-meta">
+          <span id="lightbox-mod-name" class="lightbox-mod-name"></span>
+          <span id="lightbox-caption" class="lightbox-caption"></span>
+        </div>
+        <div class="lightbox-actions">
+          <span id="lightbox-counter" class="lightbox-counter">01 / 06</span>
+          <button type="button" id="lightbox-close" class="lightbox-btn" aria-label="Cerrar visor">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="lightbox-stage" id="lightbox-stage">
+        <button type="button" id="lightbox-prev" class="lightbox-btn lightbox-nav lightbox-prev" aria-label="Imagen anterior">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6"></path>
+          </svg>
+        </button>
+
+        <div id="lightbox-media" class="lightbox-media"></div>
+
+        <button type="button" id="lightbox-next" class="lightbox-btn lightbox-nav lightbox-next" aria-label="Imagen siguiente">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M9 18l6-6-6-6"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Contenedor de Toasts Estilo Olympus -->
+  <div id="toast-container" class="toasts" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
