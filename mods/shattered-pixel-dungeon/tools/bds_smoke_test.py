@@ -29,10 +29,13 @@ def repo_root() -> Path:
 
 
 def default_bds_dir() -> Path:
-    # Check workspace sibling `../tools/bds_qa` first, then env BDS_DIR
+    # Check env SPD_BDS_DIR first, then shared `../../compartido/bds_qa`, then legacy `../tools/bds_qa`
     env_dir = os.environ.get("SPD_BDS_DIR")
     if env_dir:
         return Path(env_dir)
+    shared = repo_root().parents[1] / "compartido" / "bds_qa"
+    if shared.exists():
+        return shared
     return repo_root().parent / "tools" / "bds_qa"
 
 
