@@ -1,0 +1,54 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Cofre Ruleta [BP]",
+    "description": "Cofres 3D solidos de 5 texturas, ruleta horizontal estilo hotbar, estructuras tematicas y explosion.",
+    "uuid": "d4e8a1b2-7c3f-4e91-a210-9f5c8d3e1a01",
+    "version": [
+      1,
+      1,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      100
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "d4e8a1b2-7c3f-4e91-a210-9f5c8d3e1a02",
+      "version": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "d4e8a1b2-7c3f-4e91-a210-9f5c8d3e1a03",
+      "version": [
+        1,
+        1,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "e9b4c2d1-6a8e-4f12-b345-8c7d6e5f2b01",
+      "version": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.6.0"
+    }
+  ]
+}

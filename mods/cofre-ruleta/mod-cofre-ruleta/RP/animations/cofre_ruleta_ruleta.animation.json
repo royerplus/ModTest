@@ -1,0 +1,26 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.cofre_ruleta.ruleta_billboard": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            "q.camera_rotation(0)",
+            "q.camera_rotation(1)",
+            0
+          ],
+          "position": [
+            0,
+            "v.subida_y + math.sin(q.life_time * 180) * 0.25",
+            0
+          ],
+          "scale": "v.escala_ruleta"
+        },
+        "slot_icon_2": {
+          "scale": "v.escala_centro"
+        }
+      }
+    }
+  }
+}

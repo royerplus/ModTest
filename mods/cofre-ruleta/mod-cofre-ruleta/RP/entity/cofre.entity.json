@@ -1,0 +1,41 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "cofre_ruleta:cofre",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "madera": "textures/cofre_ruleta/cofres/cofre_madera",
+        "hierro": "textures/cofre_ruleta/cofres/cofre_hierro",
+        "oro": "textures/cofre_ruleta/cofres/cofre_oro",
+        "diamante": "textures/cofre_ruleta/cofres/cofre_diamante",
+        "amatista": "textures/cofre_ruleta/cofres/cofre_amatista"
+      },
+      "geometry": {
+        "default": "geometry.cofre_ruleta_cofre"
+      },
+      "animations": {
+        "orientar": "animation.cofre_ruleta.orientar",
+        "idle": "animation.cofre_ruleta.idle",
+        "open": "animation.cofre_ruleta.open",
+        "opened": "animation.cofre_ruleta.opened",
+        "shake": "animation.cofre_ruleta.shake",
+        "ctrl": "controller.animation.cofre_ruleta.cofre"
+      },
+      "scripts": {
+        "animate": [
+          "orientar",
+          "ctrl"
+        ]
+      },
+      "particle_effects": {
+        "abrir_chispas": "cofre_ruleta:abrir_chispas"
+      },
+      "render_controllers": [
+        "controller.render.cofre_ruleta_cofre"
+      ]
+    }
+  }
+}

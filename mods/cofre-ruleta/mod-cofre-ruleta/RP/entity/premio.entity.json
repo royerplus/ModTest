@@ -1,0 +1,76 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "cofre_ruleta:premio",
+      "materials": {
+        "cutout": "entity_emissive_alpha"
+      },
+      "textures": {
+        "item_00": "textures/cofre_ruleta/items/item_00",
+        "nombre_00": "textures/cofre_ruleta/nombres/nombre_00",
+        "item_01": "textures/cofre_ruleta/items/item_01",
+        "nombre_01": "textures/cofre_ruleta/nombres/nombre_01",
+        "item_02": "textures/cofre_ruleta/items/item_02",
+        "nombre_02": "textures/cofre_ruleta/nombres/nombre_02",
+        "item_03": "textures/cofre_ruleta/items/item_03",
+        "nombre_03": "textures/cofre_ruleta/nombres/nombre_03",
+        "item_04": "textures/cofre_ruleta/items/item_04",
+        "nombre_04": "textures/cofre_ruleta/nombres/nombre_04",
+        "item_05": "textures/cofre_ruleta/items/item_05",
+        "nombre_05": "textures/cofre_ruleta/nombres/nombre_05",
+        "item_06": "textures/cofre_ruleta/items/item_06",
+        "nombre_06": "textures/cofre_ruleta/nombres/nombre_06",
+        "item_07": "textures/cofre_ruleta/items/item_07",
+        "nombre_07": "textures/cofre_ruleta/nombres/nombre_07",
+        "item_08": "textures/cofre_ruleta/items/item_08",
+        "nombre_08": "textures/cofre_ruleta/nombres/nombre_08",
+        "item_09": "textures/cofre_ruleta/items/item_09",
+        "nombre_09": "textures/cofre_ruleta/nombres/nombre_09",
+        "item_10": "textures/cofre_ruleta/items/item_10",
+        "nombre_10": "textures/cofre_ruleta/nombres/nombre_10",
+        "item_11": "textures/cofre_ruleta/items/item_11",
+        "nombre_11": "textures/cofre_ruleta/nombres/nombre_11",
+        "item_12": "textures/cofre_ruleta/items/item_12",
+        "nombre_12": "textures/cofre_ruleta/nombres/nombre_12",
+        "item_13": "textures/cofre_ruleta/items/item_13",
+        "nombre_13": "textures/cofre_ruleta/nombres/nombre_13",
+        "item_14": "textures/cofre_ruleta/items/item_14",
+        "nombre_14": "textures/cofre_ruleta/nombres/nombre_14",
+        "item_15": "textures/cofre_ruleta/items/item_15",
+        "nombre_15": "textures/cofre_ruleta/nombres/nombre_15"
+      },
+      "geometry": {
+        "item": "geometry.cofre_ruleta_premio_item",
+        "nombre": "geometry.cofre_ruleta_premio_nombre"
+      },
+      "animations": {
+        "billboard": "animation.cofre_ruleta.premio_billboard"
+      },
+      "scripts": {
+        "initialize": [
+          "v.t_out = 0.0;",
+          "v.opacidad = 0.0;",
+          "v.escala = 0.2;",
+          "v.pos_y = -2.5;"
+        ],
+        "pre_animation": [
+          "v.tin = math.min(q.life_time / 0.35, 1.0);",
+          "v.ease = 1.0 - math.pow(1.0 - v.tin, 3.0);",
+          "v.pop = 1.0 + 1.8 * math.pow(v.tin - 1.0, 3.0) + 0.8 * math.pow(v.tin - 1.0, 2.0);",
+          "v.t_out = q.property('cofre_ruleta:salida') ? math.min(v.t_out + q.delta_time / 0.25, 1.0) : 0.0;",
+          "v.pos_y = -2.5 * (1.0 - v.ease) + v.t_out * 2.0;",
+          "v.escala = math.max((0.25 + 0.75 * v.pop) * (1.0 - v.t_out * 0.4), 0.01);",
+          "v.opacidad = math.clamp(v.ease * (1.0 - v.t_out), 0.0, 1.0);"
+        ],
+        "animate": [
+          "billboard"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.cofre_ruleta_premio_item",
+        "controller.render.cofre_ruleta_premio_nombre"
+      ]
+    }
+  }
+}

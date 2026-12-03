@@ -1,0 +1,21 @@
+{
+  "format_version": "1.21.100",
+  "minecraft:structure_set": {
+    "description": {
+      "identifier": "cofre_ruleta:arenas"
+    },
+    "placement": {
+      "type": "minecraft:random_spread",
+      "salt": 74829103,
+      "separation": 8,
+      "spacing": 34,
+      "spread_type": "linear"
+    },
+    "structures": [
+      {
+        "structure": "cofre_ruleta:arena",
+        "weight": 1
+      }
+    ]
+  }
+}

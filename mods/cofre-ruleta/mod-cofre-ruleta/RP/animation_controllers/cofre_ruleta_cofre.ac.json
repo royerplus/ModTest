@@ -1,0 +1,54 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.cofre_ruleta.cofre": {
+      "initial_state": "cerrado",
+      "states": {
+        "cerrado": {
+          "animations": [
+            "idle"
+          ],
+          "transitions": [
+            {
+              "abriendo": "q.property('cofre_ruleta:estado') == 1"
+            },
+            {
+              "temblando": "q.property('cofre_ruleta:estado') == 2"
+            }
+          ]
+        },
+        "abriendo": {
+          "animations": [
+            "open"
+          ],
+          "transitions": [
+            {
+              "temblando": "q.property('cofre_ruleta:estado') == 2"
+            },
+            {
+              "abierto": "q.any_animation_finished"
+            }
+          ]
+        },
+        "abierto": {
+          "animations": [
+            "opened"
+          ],
+          "transitions": [
+            {
+              "temblando": "q.property('cofre_ruleta:estado') == 2"
+            },
+            {
+              "cerrado": "q.property('cofre_ruleta:estado') == 0"
+            }
+          ]
+        },
+        "temblando": {
+          "animations": [
+            "shake"
+          ]
+        }
+      }
+    }
+  }
+}

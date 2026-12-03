@@ -1,0 +1,73 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.cofre_ruleta_premio_item": {
+      "arrays": {
+        "textures": {
+          "Array.items": [
+            "Texture.item_00",
+            "Texture.item_01",
+            "Texture.item_02",
+            "Texture.item_03",
+            "Texture.item_04",
+            "Texture.item_05",
+            "Texture.item_06",
+            "Texture.item_07",
+            "Texture.item_08",
+            "Texture.item_09",
+            "Texture.item_10",
+            "Texture.item_11",
+            "Texture.item_12",
+            "Texture.item_13",
+            "Texture.item_14",
+            "Texture.item_15"
+          ]
+        }
+      },
+      "geometry": "Geometry.item",
+      "materials": [
+        {
+          "*": "Material.cutout"
+        }
+      ],
+      "textures": [
+        "Array.items[q.property('cofre_ruleta:item')]"
+      ],
+      "ignore_lighting": true
+    },
+    "controller.render.cofre_ruleta_premio_nombre": {
+      "arrays": {
+        "textures": {
+          "Array.nombres": [
+            "Texture.nombre_00",
+            "Texture.nombre_01",
+            "Texture.nombre_02",
+            "Texture.nombre_03",
+            "Texture.nombre_04",
+            "Texture.nombre_05",
+            "Texture.nombre_06",
+            "Texture.nombre_07",
+            "Texture.nombre_08",
+            "Texture.nombre_09",
+            "Texture.nombre_10",
+            "Texture.nombre_11",
+            "Texture.nombre_12",
+            "Texture.nombre_13",
+            "Texture.nombre_14",
+            "Texture.nombre_15"
+          ]
+        }
+      },
+      "geometry": "Geometry.nombre",
+      "materials": [
+        {
+          "*": "Material.cutout"
+        }
+      ],
+      "textures": [
+        "Array.nombres[q.property('cofre_ruleta:item')]"
+      ],
+      "ignore_lighting": true
+    }
+  }
+}

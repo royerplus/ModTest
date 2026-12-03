@@ -1,0 +1,210 @@
+[
+  {
+    "key": "diamond",
+    "id": "minecraft:diamond",
+    "amount": 4,
+    "name": "Diamante x4",
+    "file": "diamond.png",
+    "color": [
+      85,
+      255,
+      255
+    ],
+    "tier": "epico"
+  },
+  {
+    "key": "emerald",
+    "id": "minecraft:emerald",
+    "amount": 6,
+    "name": "Esmeralda x6",
+    "file": "emerald.png",
+    "color": [
+      85,
+      255,
+      85
+    ],
+    "tier": "raro"
+  },
+  {
+    "key": "gold_ingot",
+    "id": "minecraft:gold_ingot",
+    "amount": 8,
+    "name": "Lingote de Oro x8",
+    "file": "gold_ingot.png",
+    "color": [
+      255,
+      215,
+      64
+    ],
+    "tier": "comun"
+  },
+  {
+    "key": "netherite_ingot",
+    "id": "minecraft:netherite_ingot",
+    "amount": 1,
+    "name": "Lingote de Netherita",
+    "file": "netherite_ingot.png",
+    "color": [
+      190,
+      145,
+      255
+    ],
+    "tier": "legendario"
+  },
+  {
+    "key": "netherite_sword",
+    "id": "minecraft:netherite_sword",
+    "amount": 1,
+    "name": "Espada de Netherita",
+    "file": "netherite_sword.png",
+    "color": [
+      210,
+      160,
+      255
+    ],
+    "tier": "legendario"
+  },
+  {
+    "key": "diamond_pickaxe",
+    "id": "minecraft:diamond_pickaxe",
+    "amount": 1,
+    "name": "Pico de Diamante",
+    "file": "diamond_pickaxe.png",
+    "color": [
+      85,
+      240,
+      255
+    ],
+    "tier": "epico"
+  },
+  {
+    "key": "apple_golden",
+    "id": "minecraft:enchanted_golden_apple",
+    "amount": 1,
+    "name": "Manzana Encantada",
+    "file": "apple_golden.png",
+    "color": [
+      255,
+      170,
+      255
+    ],
+    "tier": "legendario"
+  },
+  {
+    "key": "totem",
+    "id": "minecraft:totem_of_undying",
+    "amount": 1,
+    "name": "Totem de Inmortalidad",
+    "file": "totem.png",
+    "color": [
+      255,
+      235,
+      95
+    ],
+    "tier": "legendario"
+  },
+  {
+    "key": "elytra",
+    "id": "minecraft:elytra",
+    "amount": 1,
+    "name": "Elitros",
+    "file": "elytra.png",
+    "color": [
+      180,
+      225,
+      255
+    ],
+    "tier": "legendario"
+  },
+  {
+    "key": "trident",
+    "id": "minecraft:trident",
+    "amount": 1,
+    "name": "Tridente",
+    "file": "trident.png",
+    "color": [
+      95,
+      245,
+      235
+    ],
+    "tier": "epico"
+  },
+  {
+    "key": "ender_pearl",
+    "id": "minecraft:ender_pearl",
+    "amount": 6,
+    "name": "Perla de Ender x6",
+    "file": "ender_pearl.png",
+    "color": [
+      110,
+      245,
+      200
+    ],
+    "tier": "raro"
+  },
+  {
+    "key": "nether_star",
+    "id": "minecraft:nether_star",
+    "amount": 1,
+    "name": "Estrella del Nether",
+    "file": "nether_star.png",
+    "color": [
+      255,
+      255,
+      180
+    ],
+    "tier": "legendario"
+  },
+  {
+    "key": "mace",
+    "id": "minecraft:mace",
+    "amount": 1,
+    "name": "Maza",
+    "file": "mace.png",
+    "color": [
+      195,
+      215,
+      255
+    ],
+    "tier": "legendario"
+  },
+  {
+    "key": "wind_charge",
+    "id": "minecraft:wind_charge",
+    "amount": 16,
+    "name": "Carga de Viento x16",
+    "file": "wind_charge.png",
+    "color": [
+      215,
+      245,
+      255
+    ],
+    "tier": "comun"
+  },
+  {
+    "key": "experience_bottle",
+    "id": "minecraft:experience_bottle",
+    "amount": 16,
+    "name": "Frasco de Exp. x16",
+    "file": "experience_bottle.png",
+    "color": [
+      165,
+      255,
+      110
+    ],
+    "tier": "comun"
+  },
+  {
+    "key": "amethyst_shard",
+    "id": "minecraft:amethyst_shard",
+    "amount": 12,
+    "name": "Fragmento Amatista x12",
+    "file": "amethyst_shard.png",
+    "color": [
+      210,
+      145,
+      255
+    ],
+    "tier": "raro"
+  }
+]

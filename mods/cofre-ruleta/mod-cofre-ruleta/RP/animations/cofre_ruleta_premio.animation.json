@@ -1,0 +1,23 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.cofre_ruleta.premio_billboard": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            "q.camera_rotation(0)",
+            "q.camera_rotation(1)",
+            0
+          ],
+          "position": [
+            0,
+            "v.pos_y + math.sin(q.life_time * 210) * 0.55",
+            0
+          ],
+          "scale": "v.escala"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Cofre Ruleta [RP]",
+    "description": "Cofres 3D en hotbar y mundo, 5 estructuras tematicas, ruleta de 5 slots y particulas.",
+    "uuid": "e9b4c2d1-6a8e-4f12-b345-8c7d6e5f2b01",
+    "version": [
+      1,
+      1,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      100
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "e9b4c2d1-6a8e-4f12-b345-8c7d6e5f2b02",
+      "version": [
+        1,
+        1,
+        0
+      ]
+    }
+  ]
+}

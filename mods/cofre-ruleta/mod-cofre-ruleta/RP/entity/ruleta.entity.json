@@ -1,0 +1,76 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "cofre_ruleta:ruleta",
+      "materials": {
+        "blend": "entity_alphablend",
+        "cutout": "entity_emissive_alpha"
+      },
+      "textures": {
+        "marco": "textures/cofre_ruleta/ruleta/hotbar_marco",
+        "marco_ganador": "textures/cofre_ruleta/ruleta/hotbar_ganador",
+        "item_00": "textures/cofre_ruleta/items/item_00",
+        "item_01": "textures/cofre_ruleta/items/item_01",
+        "item_02": "textures/cofre_ruleta/items/item_02",
+        "item_03": "textures/cofre_ruleta/items/item_03",
+        "item_04": "textures/cofre_ruleta/items/item_04",
+        "item_05": "textures/cofre_ruleta/items/item_05",
+        "item_06": "textures/cofre_ruleta/items/item_06",
+        "item_07": "textures/cofre_ruleta/items/item_07",
+        "item_08": "textures/cofre_ruleta/items/item_08",
+        "item_09": "textures/cofre_ruleta/items/item_09",
+        "item_10": "textures/cofre_ruleta/items/item_10",
+        "item_11": "textures/cofre_ruleta/items/item_11",
+        "item_12": "textures/cofre_ruleta/items/item_12",
+        "item_13": "textures/cofre_ruleta/items/item_13",
+        "item_14": "textures/cofre_ruleta/items/item_14",
+        "item_15": "textures/cofre_ruleta/items/item_15"
+      },
+      "geometry": {
+        "marco": "geometry.cofre_ruleta_marco",
+        "slot_0": "geometry.cofre_ruleta_slot_0",
+        "slot_1": "geometry.cofre_ruleta_slot_1",
+        "slot_2": "geometry.cofre_ruleta_slot_2",
+        "slot_3": "geometry.cofre_ruleta_slot_3",
+        "slot_4": "geometry.cofre_ruleta_slot_4"
+      },
+      "animations": {
+        "billboard": "animation.cofre_ruleta.ruleta_billboard"
+      },
+      "scripts": {
+        "initialize": [
+          "v.t_salida = 0.0;",
+          "v.t_gana = 0.0;",
+          "v.opacidad = 0.0;",
+          "v.escala_ruleta = 0.1;",
+          "v.subida_y = -6.5;",
+          "v.escala_centro = 1.0;"
+        ],
+        "pre_animation": [
+          "v.te = math.min(q.life_time / 0.48, 1.0);",
+          "v.ease_in = 1.0 - math.pow(1.0 - v.te, 3.0);",
+          "v.overshoot = 1.0 + 1.45 * math.pow(v.te - 1.0, 3.0) + 0.45 * math.pow(v.te - 1.0, 2.0);",
+          "v.t_salida = q.property('cofre_ruleta:fase') == 2 ? math.min(v.t_salida + q.delta_time / 0.28, 1.0) : 0.0;",
+          "v.fade_out = 1.0 - v.t_salida;",
+          "v.subida_y = -6.5 * (1.0 - v.ease_in) + v.t_salida * 1.5;",
+          "v.escala_ruleta = math.max((0.18 + 0.82 * v.overshoot) * (1.0 - v.t_salida * 0.35), 0.01);",
+          "v.opacidad = math.clamp(v.ease_in * v.fade_out, 0.0, 1.0);",
+          "v.t_gana = q.property('cofre_ruleta:fase') >= 1 ? math.min(v.t_gana + q.delta_time / 0.35, 1.0) : 0.0;",
+          "v.escala_centro = q.property('cofre_ruleta:fase') >= 1 ? (1.0 + 0.22 * math.sin(v.t_gana * 180) + 0.12 * v.t_gana) : 1.0;"
+        ],
+        "animate": [
+          "billboard"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.cofre_ruleta_marco",
+        "controller.render.cofre_ruleta_slot_0",
+        "controller.render.cofre_ruleta_slot_1",
+        "controller.render.cofre_ruleta_slot_2",
+        "controller.render.cofre_ruleta_slot_3",
+        "controller.render.cofre_ruleta_slot_4"
+      ]
+    }
+  }
+}

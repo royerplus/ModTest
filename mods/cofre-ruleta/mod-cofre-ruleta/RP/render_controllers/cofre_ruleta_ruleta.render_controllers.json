@@ -1,0 +1,201 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.cofre_ruleta_marco": {
+      "arrays": {
+        "textures": {
+          "Array.marcos": [
+            "Texture.marco",
+            "Texture.marco_ganador"
+          ]
+        }
+      },
+      "geometry": "Geometry.marco",
+      "materials": [
+        {
+          "*": "Material.blend"
+        }
+      ],
+      "textures": [
+        "Array.marcos[q.property('cofre_ruleta:fase') >= 1 ? 1 : 0]"
+      ],
+      "ignore_lighting": true,
+      "color": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": "v.opacidad"
+      }
+    },
+    "controller.render.cofre_ruleta_slot_0": {
+      "arrays": {
+        "textures": {
+          "Array.items": [
+            "Texture.item_00",
+            "Texture.item_01",
+            "Texture.item_02",
+            "Texture.item_03",
+            "Texture.item_04",
+            "Texture.item_05",
+            "Texture.item_06",
+            "Texture.item_07",
+            "Texture.item_08",
+            "Texture.item_09",
+            "Texture.item_10",
+            "Texture.item_11",
+            "Texture.item_12",
+            "Texture.item_13",
+            "Texture.item_14",
+            "Texture.item_15"
+          ]
+        }
+      },
+      "geometry": "Geometry.slot_0",
+      "materials": [
+        {
+          "*": "Material.cutout"
+        }
+      ],
+      "textures": [
+        "Array.items[q.property('cofre_ruleta:s0')]"
+      ],
+      "ignore_lighting": true
+    },
+    "controller.render.cofre_ruleta_slot_1": {
+      "arrays": {
+        "textures": {
+          "Array.items": [
+            "Texture.item_00",
+            "Texture.item_01",
+            "Texture.item_02",
+            "Texture.item_03",
+            "Texture.item_04",
+            "Texture.item_05",
+            "Texture.item_06",
+            "Texture.item_07",
+            "Texture.item_08",
+            "Texture.item_09",
+            "Texture.item_10",
+            "Texture.item_11",
+            "Texture.item_12",
+            "Texture.item_13",
+            "Texture.item_14",
+            "Texture.item_15"
+          ]
+        }
+      },
+      "geometry": "Geometry.slot_1",
+      "materials": [
+        {
+          "*": "Material.cutout"
+        }
+      ],
+      "textures": [
+        "Array.items[q.property('cofre_ruleta:s1')]"
+      ],
+      "ignore_lighting": true
+    },
+    "controller.render.cofre_ruleta_slot_2": {
+      "arrays": {
+        "textures": {
+          "Array.items": [
+            "Texture.item_00",
+            "Texture.item_01",
+            "Texture.item_02",
+            "Texture.item_03",
+            "Texture.item_04",
+            "Texture.item_05",
+            "Texture.item_06",
+            "Texture.item_07",
+            "Texture.item_08",
+            "Texture.item_09",
+            "Texture.item_10",
+            "Texture.item_11",
+            "Texture.item_12",
+            "Texture.item_13",
+            "Texture.item_14",
+            "Texture.item_15"
+          ]
+        }
+      },
+      "geometry": "Geometry.slot_2",
+      "materials": [
+        {
+          "*": "Material.cutout"
+        }
+      ],
+      "textures": [
+        "Array.items[q.property('cofre_ruleta:s2')]"
+      ],
+      "ignore_lighting": true
+    },
+    "controller.render.cofre_ruleta_slot_3": {
+      "arrays": {
+        "textures": {
+          "Array.items": [
+            "Texture.item_00",
+            "Texture.item_01",
+            "Texture.item_02",
+            "Texture.item_03",
+            "Texture.item_04",
+            "Texture.item_05",
+            "Texture.item_06",
+            "Texture.item_07",
+            "Texture.item_08",
+            "Texture.item_09",
+            "Texture.item_10",
+            "Texture.item_11",
+            "Texture.item_12",
+            "Texture.item_13",
+            "Texture.item_14",
+            "Texture.item_15"
+          ]
+        }
+      },
+      "geometry": "Geometry.slot_3",
+      "materials": [
+        {
+          "*": "Material.cutout"
+        }
+      ],
+      "textures": [
+        "Array.items[q.property('cofre_ruleta:s3')]"
+      ],
+      "ignore_lighting": true
+    },
+    "controller.render.cofre_ruleta_slot_4": {
+      "arrays": {
+        "textures": {
+          "Array.items": [
+            "Texture.item_00",
+            "Texture.item_01",
+            "Texture.item_02",
+            "Texture.item_03",
+            "Texture.item_04",
+            "Texture.item_05",
+            "Texture.item_06",
+            "Texture.item_07",
+            "Texture.item_08",
+            "Texture.item_09",
+            "Texture.item_10",
+            "Texture.item_11",
+            "Texture.item_12",
+            "Texture.item_13",
+            "Texture.item_14",
+            "Texture.item_15"
+          ]
+        }
+      },
+      "geometry": "Geometry.slot_4",
+      "materials": [
+        {
+          "*": "Material.cutout"
+        }
+      ],
+      "textures": [
+        "Array.items[q.property('cofre_ruleta:s4')]"
+      ],
+      "ignore_lighting": true
+    }
+  }
+}

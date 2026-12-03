@@ -1,0 +1,11 @@
+entity.cofre_ruleta:cofre.name=Cofre Ruleta
+tile.cofre_ruleta:cofre_madera.name=Cofre Ruleta de Madera
+item.cofre_ruleta:cofre_madera=Cofre Ruleta de Madera
+tile.cofre_ruleta:cofre_hierro.name=Cofre Ruleta de Hierro
+item.cofre_ruleta:cofre_hierro=Cofre Ruleta de Hierro
+tile.cofre_ruleta:cofre_oro.name=Cofre Ruleta de Oro
+item.cofre_ruleta:cofre_oro=Cofre Ruleta de Oro
+tile.cofre_ruleta:cofre_diamante.name=Cofre Ruleta de Diamante
+item.cofre_ruleta:cofre_diamante=Cofre Ruleta de Diamante
+tile.cofre_ruleta:cofre_amatista.name=Cofre Ruleta Amatista
+item.cofre_ruleta:cofre_amatista=Cofre Ruleta Amatista

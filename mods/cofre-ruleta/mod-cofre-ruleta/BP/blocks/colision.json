@@ -1,0 +1,46 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "cofre_ruleta:colision",
+      "menu_category": {
+        "category": "none"
+      }
+    },
+    "components": {
+      "minecraft:geometry": "geometry.cofre_ruleta_colision",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "cofre_ruleta_invisible",
+          "render_method": "alpha_test",
+          "face_dimming": false,
+          "ambient_occlusion": false
+        }
+      },
+      "minecraft:collision_box": {
+        "origin": [
+          -7,
+          0,
+          -7
+        ],
+        "size": [
+          14,
+          14,
+          14
+        ]
+      },
+      "minecraft:selection_box": false,
+      "minecraft:destructible_by_mining": false,
+      "minecraft:destructible_by_explosion": false,
+      "minecraft:light_dampening": 0,
+      "minecraft:tick": {
+        "interval_range": [
+          20,
+          30
+        ],
+        "looping": true
+      },
+      "cofre_ruleta:colision_check": {}
+    }
+  }
+}
