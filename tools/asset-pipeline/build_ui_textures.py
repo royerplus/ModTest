@@ -252,14 +252,14 @@ def build_all_particles(rp_dir: Path) -> int:
                     "minecraft:emitter_rate_instant": {"num_particles": 1},
                     "minecraft:emitter_lifetime_once": {"active_time": 0.05},
                     "minecraft:emitter_shape_point": {},
-                    "minecraft:particle_lifetime_expression": {"max_lifetime": 0.95},
-                    "minecraft:particle_initial_speed": 0.65,
+                    "minecraft:particle_lifetime_expression": {"max_lifetime": 1.25},
+                    "minecraft:particle_initial_speed": 0.72,
                     "minecraft:particle_motion_dynamic": {
                         "linear_acceleration": [0.0, 0.35, 0.0],
                         "linear_drag_coefficient": 2.2,
                     },
                     "minecraft:particle_appearance_billboard": {
-                        "size": [0.22, 0.22],
+                        "size": [0.34, 0.34],
                         "facing_camera_mode": "lookat_xyz",
                         "uv": {
                             "texture_width": 256,
@@ -490,7 +490,7 @@ def build_all_fogs_and_lighting(rp_dir: Path) -> int:
     fogs_dir.mkdir(parents=True, exist_ok=True)
 
     fog_specs = (
-        ("spd_fog_title_void.fog.json", "spd:fog_title_void", "#000000", 3.6, 4.3, 0.28, [0.0, 0.0, 0.0], [0.35, 0.35, 0.35]),
+        ("spd_fog_title_void.fog.json", "spd:fog_title_void", "#000000", 5.8, 8.8, 0.14, [0.0, 0.0, 0.0], [0.24, 0.24, 0.24]),
         ("spd_fog_sewers_normal.fog.json", "spd:fog_sewers_normal", "#0c1411", 10.0, 26.0, 0.035, [0.012, 0.020, 0.017], [0.022, 0.020, 0.022]),
         ("spd_fog_sewers_dark.fog.json", "spd:fog_sewers_dark", "#060908", 5.0, 14.0, 0.075, [0.008, 0.012, 0.011], [0.055, 0.055, 0.058]),
         ("spd_fog_torch.fog.json", "spd:fog_torch", "#151913", 13.0, 32.0, 0.022, [0.018, 0.019, 0.013], [0.016, 0.015, 0.018]),
@@ -666,12 +666,111 @@ def build_spd_pixel_fonts(assets_dir: Path, rp_dir: Path) -> int:
     ]
     glyph20_img = build_sheet(punct_chars)
 
+    # 4. glyph_25.png (exact Unicode U+2500..U+25FF crisp pixel-art HP bars █░ & floor guides ◆▼▲►)
+    glyph25_img = Image.new("RGBA", (cell * 16, cell * 16), (0, 0, 0, 0))
+    custom_25: dict[int, tuple[str, ...]] = {
+        # U+2588 FULL BLOCK '█' (solid HP bar segment)
+        0x88: (
+            "........",
+            "........",
+            "########",
+            "########",
+            "########",
+            "########",
+            "########",
+            "########",
+            "########",
+            "########",
+            "########",
+            "########",
+            "........",
+            "........",
+        ),
+        # U+2591 LIGHT SHADE '░' (hollow/depleted HP bar segment)
+        0x91: (
+            "........",
+            "........",
+            "########",
+            "#......#",
+            "#.#..#.#",
+            "#......#",
+            "#..##..#",
+            "#..##..#",
+            "#......#",
+            "#.#..#.#",
+            "#......#",
+            "########",
+            "........",
+            "........",
+        ),
+        # U+25B2 UP TRIANGLE '▲'
+        0xB2: (
+            ".........",
+            ".........",
+            "....#....",
+            "...###...",
+            "..#####..",
+            ".#######.",
+            "#########",
+            "#########",
+            ".........",
+            ".........",
+        ),
+        # U+25BA RIGHT POINTER '►'
+        0xBA: (
+            ".......",
+            "##.....",
+            "####...",
+            "######.",
+            "#######",
+            "######.",
+            "####...",
+            "##.....",
+        ),
+        # U+25BC DOWN TRIANGLE '▼'
+        0xBC: (
+            ".........",
+            ".........",
+            "#########",
+            "#########",
+            ".#######.",
+            "..#####..",
+            "...###...",
+            "....#....",
+            ".........",
+            ".........",
+        ),
+        # U+25C6 BLACK DIAMOND '◆' (walkable tile marker)
+        0xC6: (
+            ".........",
+            "....#....",
+            "...###...",
+            "..#####..",
+            ".#######.",
+            "#########",
+            ".#######.",
+            "..#####..",
+            "...###...",
+            "....#....",
+        ),
+    }
+    g25px = glyph25_img.load()
+    for low_byte, rows in custom_25.items():
+        ox = (low_byte % 16) * cell
+        oy = (low_byte // 16) * cell
+        top_pad = max(0, (cell - len(rows)) // 2)
+        for ry, row in enumerate(rows):
+            for rx, ch_bit in enumerate(row):
+                if ch_bit == "#" and rx < cell and top_pad + ry < cell:
+                    g25px[ox + rx, oy + top_pad + ry] = (255, 255, 255, 255)
+
     font_dir = rp_dir / "font"
     font_dir.mkdir(parents=True, exist_ok=True)
     save_png_deterministic(default8_img, font_dir / "default8.png")
     save_png_deterministic(glyph00_img, font_dir / "glyph_00.png")
     save_png_deterministic(glyph20_img, font_dir / "glyph_20.png")
-    return 3
+    save_png_deterministic(glyph25_img, font_dir / "glyph_25.png")
+    return 4
 
 
 def build_camera_presets(bp_dir: Path) -> int:

@@ -807,44 +807,51 @@ def build_all_custom_geometries(rp_dir: Path) -> dict[str, str]:
     )
 
     # 14. spd:stairs_up — 3D Vaulted 4-Step Ascending Staircase (`16x28x16`)
+    # Front approach (`variant == 3`) renders ONLY a sleek 1px carved entrance threshold so the hero
+    # standing at tile center `(x+1, 100, z+1)` has a 100% unobstructed view into the Sewers room,
+    # while rear blocks (`variant == 1, 2`) display the vaulted ascending staircase cleanly behind!
     geos["stairs_up"] = write_block_geo(
         rp_dir,
         "stairs_up",
         [
             {
+                "name": "threshold",
+                "pivot": [0, 0, 0],
+                "cubes": [
+                    make_cube([-8, 0, -8], [16, 1, 16], per_face_uv_box("riser", mat_up="tread", uv_north=(0, 15, 16, 1), uv_south=(0, 15, 16, 1), uv_east=(0, 15, 16, 1), uv_west=(0, 15, 16, 1), uv_up=(0, 0, 16, 16), uv_down=(0, 16, 16, -16))),
+                ],
+            },
+            {
                 "name": "steps",
                 "pivot": [0, 0, 0],
                 "cubes": [
-                    make_cube([-8, 0, 4], [16, 4, 4], per_face_uv_box("riser", mat_up="tread", uv_north=(0, 12, 16, 4), uv_south=(0, 12, 16, 4), uv_east=(12, 12, 4, 4), uv_west=(0, 12, 4, 4), uv_up=(0, 12, 16, 4), uv_down=(0, 16, 16, -4))),
-                    make_cube([-8, 0, 0], [16, 8, 4], per_face_uv_box("riser", mat_up="tread", uv_north=(0, 8, 16, 8), uv_south=(0, 8, 16, 8), uv_east=(8, 8, 4, 8), uv_west=(4, 8, 4, 8), uv_up=(0, 8, 16, 4), uv_down=(0, 12, 16, -4))),
-                    make_cube([-8, 0, -4], [16, 12, 4], per_face_uv_box("riser", mat_up="tread", uv_north=(0, 4, 16, 12), uv_south=(0, 4, 16, 12), uv_east=(4, 4, 4, 12), uv_west=(8, 4, 4, 12), uv_up=(0, 4, 16, 4), uv_down=(0, 8, 16, -4))),
-                    make_cube([-8, 0, -8], [16, 16, 4], per_face_uv_box("riser", mat_up="tread", uv_north=(0, 0, 16, 16), uv_south=(0, 0, 16, 16), uv_east=(0, 0, 4, 16), uv_west=(12, 0, 4, 16), uv_up=(0, 0, 16, 4), uv_down=(0, 4, 16, -4))),
+                    make_cube([-8, 0, -1], [16, 4, 3], per_face_uv_box("riser", mat_up="tread", uv_north=(0, 12, 16, 4), uv_south=(0, 12, 16, 4), uv_east=(12, 12, 3, 4), uv_west=(0, 12, 3, 4), uv_up=(0, 12, 16, 3), uv_down=(0, 15, 16, -3))),
+                    make_cube([-8, 0, -4], [16, 8, 3], per_face_uv_box("riser", mat_up="tread", uv_north=(0, 8, 16, 8), uv_south=(0, 8, 16, 8), uv_east=(8, 8, 3, 8), uv_west=(4, 8, 3, 8), uv_up=(0, 8, 16, 3), uv_down=(0, 11, 16, -3))),
+                    make_cube([-8, 0, -6], [16, 12, 2], per_face_uv_box("riser", mat_up="tread", uv_north=(0, 4, 16, 12), uv_south=(0, 4, 16, 12), uv_east=(4, 4, 2, 12), uv_west=(8, 4, 2, 12), uv_up=(0, 4, 16, 2), uv_down=(0, 6, 16, -2))),
+                    make_cube([-8, 0, -8], [16, 16, 2], per_face_uv_box("riser", mat_up="tread", uv_north=(0, 0, 16, 16), uv_south=(0, 0, 16, 16), uv_east=(0, 0, 2, 16), uv_west=(12, 0, 2, 16), uv_up=(0, 0, 16, 2), uv_down=(0, 2, 16, -2))),
                 ],
             },
             {
                 "name": "arch_left",
                 "pivot": [0, 0, 0],
                 "cubes": [
-                    make_cube([-8, 16, -8], [3, 8, 12], per_face_uv_box("*", uv_north=(0, 0, 3, 8), uv_south=(13, 0, 3, 8), uv_east=(0, 0, 12, 8), uv_west=(4, 0, 12, 8), uv_up=(0, 0, 3, 12), uv_down=(0, 12, 3, -12))),
-                    make_cube([-8, 12, -4], [3, 4, 8], per_face_uv_box("*", uv_north=(0, 8, 3, 4), uv_south=(13, 8, 3, 4), uv_east=(4, 8, 8, 4), uv_west=(4, 8, 8, 4), uv_up=(0, 4, 3, 8), uv_down=(0, 12, 3, -8))),
-                    make_cube([-8, 8, 0], [3, 4, 4], per_face_uv_box("*", uv_north=(0, 12, 3, 4), uv_south=(13, 12, 3, 4), uv_east=(8, 12, 4, 4), uv_west=(4, 12, 4, 4), uv_up=(0, 8, 3, 4), uv_down=(0, 12, 3, -4))),
+                    make_cube([-8, 16, -8], [3, 8, 7], per_face_uv_box("*", uv_north=(0, 0, 3, 8), uv_south=(13, 0, 3, 8), uv_east=(0, 0, 7, 8), uv_west=(4, 0, 7, 8), uv_up=(0, 0, 3, 7), uv_down=(0, 7, 3, -7))),
+                    make_cube([-8, 12, -6], [3, 4, 5], per_face_uv_box("*", uv_north=(0, 8, 3, 4), uv_south=(13, 8, 3, 4), uv_east=(4, 8, 5, 4), uv_west=(4, 8, 5, 4), uv_up=(0, 4, 3, 5), uv_down=(0, 9, 3, -5))),
                 ],
             },
             {
                 "name": "arch_right",
                 "pivot": [0, 0, 0],
                 "cubes": [
-                    make_cube([5, 16, -8], [3, 8, 12], per_face_uv_box("*", uv_north=(13, 0, 3, 8), uv_south=(0, 0, 3, 8), uv_east=(4, 0, 12, 8), uv_west=(0, 0, 12, 8), uv_up=(13, 0, 3, 12), uv_down=(13, 12, 3, -12))),
-                    make_cube([5, 12, -4], [3, 4, 8], per_face_uv_box("*", uv_north=(13, 8, 3, 4), uv_south=(0, 8, 3, 4), uv_east=(4, 8, 8, 4), uv_west=(4, 8, 8, 4), uv_up=(13, 4, 3, 8), uv_down=(13, 12, 3, -8))),
-                    make_cube([5, 8, 0], [3, 4, 4], per_face_uv_box("*", uv_north=(13, 12, 3, 4), uv_south=(0, 12, 3, 4), uv_east=(4, 12, 4, 4), uv_west=(8, 12, 4, 4), uv_up=(13, 8, 3, 4), uv_down=(13, 12, 3, -4))),
+                    make_cube([5, 16, -8], [3, 8, 7], per_face_uv_box("*", uv_north=(13, 0, 3, 8), uv_south=(0, 0, 3, 8), uv_east=(4, 0, 7, 8), uv_west=(0, 0, 7, 8), uv_up=(13, 0, 3, 7), uv_down=(13, 7, 3, -7))),
+                    make_cube([5, 12, -6], [3, 4, 5], per_face_uv_box("*", uv_north=(13, 8, 3, 4), uv_south=(0, 8, 3, 4), uv_east=(4, 8, 5, 4), uv_west=(4, 8, 5, 4), uv_up=(13, 4, 3, 5), uv_down=(13, 9, 3, -5))),
                 ],
             },
             {
                 "name": "arch_vault",
                 "pivot": [0, 0, 0],
                 "cubes": [
-                    make_cube([-8, 24, -8], [16, 4, 12], per_face_uv_box("*", uv_north=(0, 0, 16, 4), uv_south=(0, 0, 16, 4), uv_east=(0, 0, 12, 4), uv_west=(4, 0, 12, 4), uv_up=(0, 0, 16, 12), uv_down=(0, 12, 16, -12))),
-                    make_cube([-5, 22, -6], [10, 2, 4], per_face_uv_box("*", uv_north=(3, 4, 10, 2), uv_south=(3, 4, 10, 2), uv_east=(2, 4, 4, 2), uv_west=(10, 4, 4, 2), uv_up=(3, 2, 10, 4), uv_down=(3, 6, 10, -4))),
+                    make_cube([-8, 24, -8], [16, 4, 7], per_face_uv_box("*", uv_north=(0, 0, 16, 4), uv_south=(0, 0, 16, 4), uv_east=(0, 0, 7, 4), uv_west=(4, 0, 7, 4), uv_up=(0, 0, 16, 7), uv_down=(0, 7, 16, -7))),
                     make_cube([-5, 16, -8], [10, 8, 2], per_face_uv_box("alcove", uv_north=(3, 4, 10, 8), uv_south=(3, 4, 10, 8), uv_east=(0, 4, 2, 8), uv_west=(14, 4, 2, 8), uv_up=(3, 0, 10, 2), uv_down=(3, 2, 10, -2))),
                 ],
             },
@@ -880,6 +887,24 @@ def cardinal_rotation_permutations() -> list[dict[str, Any]]:
         },
         {
             "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+            "components": {"minecraft:transformation": {"rotation": [0, 270, 0]}},
+        },
+    ]
+
+
+def stairs_rotation_permutations() -> list[dict[str, Any]]:
+    """Rotations for geometries authored with open approach facing +Z (south) at 0 deg."""
+    return [
+        {
+            "condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+            "components": {"minecraft:transformation": {"rotation": [0, 180, 0]}},
+        },
+        {
+            "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+            "components": {"minecraft:transformation": {"rotation": [0, 90, 0]}},
+        },
+        {
+            "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
             "components": {"minecraft:transformation": {"rotation": [0, 270, 0]}},
         },
     ]
@@ -1715,7 +1740,7 @@ def generate_all_blocks(
             },
         }
     )
-    stairs_down_perms.extend(cardinal_rotation_permutations())
+    stairs_down_perms.extend(stairs_rotation_permutations())
     blocks_to_write.append(
         (
             "stairs_down",
@@ -1768,7 +1793,7 @@ def generate_all_blocks(
             "alcove": mat_inst(t_floor[0][vis], "opaque", ao, dim),
         }
     )
-    stairs_up_perms.extend(cardinal_rotation_permutations())
+    stairs_up_perms.extend(stairs_rotation_permutations())
     blocks_to_write.append(
         (
             "stairs_up",
@@ -1777,7 +1802,8 @@ def generate_all_blocks(
                 geometry={
                     "identifier": geos["stairs_up"],
                     "bone_visibility": {
-                        "steps": True,
+                        "threshold": True,
+                        "steps": "q.block_state('spd:variant') != 3",
                         "arch_left": "q.block_state('spd:variant') == 0 || q.block_state('spd:variant') == 1",
                         "arch_right": "q.block_state('spd:variant') == 0 || q.block_state('spd:variant') == 2",
                         "arch_vault": "q.block_state('spd:variant') != 3",
@@ -1790,10 +1816,7 @@ def generate_all_blocks(
                     "alcove": mat_inst(t_floor[0][0], "opaque", 0.0, False),
                 },
                 collision_box=[
-                    box_os(0, 0, 12, 16, 4, 16),
-                    box_os(0, 0, 8, 16, 8, 12),
-                    box_os(0, 0, 4, 16, 12, 8),
-                    box_os(0, 0, 0, 16, 16, 4),
+                    box_os(0, 0, 0, 16, 1, 16),
                 ],
                 selection_box=full_sel,
                 tags=["spd:stairs", "spd:floor", "spd:silent"],

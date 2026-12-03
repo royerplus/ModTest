@@ -3,7 +3,8 @@
   "minecraft:client_entity": {
     "description": {
       "geometry": {
-        "default": "geometry.spd.ui_title_panel"
+        "default": "geometry.spd.ui_title_panel",
+        "window": "geometry.spd.ui_title_window"
       },
       "identifier": "spd:ui_title_panel",
       "materials": {

@@ -3,6 +3,12 @@
   "render_controllers": {
     "controller.render.spd.ui_title_panel": {
       "arrays": {
+        "geometries": {
+          "Array.geos": [
+            "Geometry.default",
+            "Geometry.window"
+          ]
+        },
         "textures": {
           "Array.skins": [
             "Texture.default",
@@ -10,7 +16,7 @@
           ]
         }
       },
-      "geometry": "Geometry.default",
+      "geometry": "Array.geos[query.property('spd:variant') == 1 ? 1 : 0]",
       "ignore_lighting": true,
       "materials": [
         {

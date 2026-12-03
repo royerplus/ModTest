@@ -158,18 +158,18 @@ describe('M3 F15 — EntitySyncManager & FloatingDamagePopups', () => {
     expect(dimension.particles.length).toBe(4);
     expect(dimension.particles[0]!.effectName).toBe(PARTICLE_IDS.DAMAGE_DIGIT);
     // DIGIT_ORDER = "0123456789-+!?M " -> '-' is index 10, '1' is 1, '4' is 4
-    expect(dimension.particles[0]!.floats['v.digit']).toBe(10);
-    expect(dimension.particles[1]!.floats['v.digit']).toBe(1);
-    expect(dimension.particles[2]!.floats['v.digit']).toBe(4);
-    expect(dimension.particles[0]!.floats['v.color_r']).toBe(1.0);
+    expect(dimension.particles[0]!.floats['variable.digit']).toBe(10);
+    expect(dimension.particles[1]!.floats['variable.digit']).toBe(1);
+    expect(dimension.particles[2]!.floats['variable.digit']).toBe(4);
+    expect(dimension.particles[0]!.floats['variable.color_r']).toBe(1.0);
     expect(dimension.particles[0]!.location.y).toBeCloseTo(origin.y + DAMAGE_POPUP_TORSO_Y, 4);
 
     // Icon particle uses exact 18×8 atlas mapping
     const iconPart = dimension.particles[3]!;
     expect(iconPart.effectName).toBe(PARTICLE_IDS.DAMAGE_ICON);
-    expect(iconPart.floats['v.icon_id']).toBe(FLOATING_TEXT_ICON_IDS.PHYS_DMG);
-    expect(iconPart.floats['v.icon_u']).toBe(0);
-    expect(iconPart.floats['v.icon_v']).toBe(0);
+    expect(iconPart.floats['variable.icon_id']).toBe(FLOATING_TEXT_ICON_IDS.PHYS_DMG);
+    expect(iconPart.floats['variable.icon_u']).toBe(0);
+    expect(iconPart.floats['variable.icon_v']).toBe(0);
 
     // Elemental / combat FX particles
     popups.spawnEffectParticle(origin, { x: 3, y: 4 }, PARTICLE_IDS.GOO_WARN);

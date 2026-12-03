@@ -71,11 +71,36 @@ export function resolveFacingDirection(
   ctx?: LevelGridContext,
 ): CardinalDirection {
   if (!ctx) return 'south';
-  if (ty + 1 < ctx.height && isPassableOpen(ctx.getTerrain(tx, ty + 1))) return 'south';
-  if (ty - 1 >= 0 && isPassableOpen(ctx.getTerrain(tx, ty - 1))) return 'north';
-  if (tx + 1 < ctx.width && isPassableOpen(ctx.getTerrain(tx + 1, ty))) return 'east';
-  if (tx - 1 >= 0 && isPassableOpen(ctx.getTerrain(tx - 1, ty))) return 'west';
-  return 'south';
+  const cardinals: ReadonlyArray<{ dir: CardinalDirection; dx: number; dy: number }> = [
+    { dir: 'south', dx: 0, dy: 1 },
+    { dir: 'north', dx: 0, dy: -1 },
+    { dir: 'east', dx: 1, dy: 0 },
+    { dir: 'west', dx: -1, dy: 0 },
+  ];
+  let bestDir: CardinalDirection = 'south';
+  let bestScore = -1;
+  for (const c of cardinals) {
+    let score = 0;
+    for (let d = 1; d <= 6; d++) {
+      const nx = tx + c.dx * d;
+      const ny = ty + c.dy * d;
+      if (nx < 0 || ny < 0 || nx >= ctx.width || ny >= ctx.height) break;
+      const tr = ctx.getTerrain(nx, ny);
+      if (isPassableOpen(tr)) {
+        score += 1;
+      } else if (tr === TERRAIN_IDS.DOOR || tr === TERRAIN_IDS.OPEN_DOOR) {
+        score += 3;
+        break;
+      } else {
+        break;
+      }
+    }
+    if (score > bestScore) {
+      bestScore = score;
+      bestDir = c.dir;
+    }
+  }
+  return bestDir;
 }
 
 /**
@@ -387,16 +412,22 @@ export class BlockMapper {
       return;
     }
 
-    // 3. Decorated Wall (sewer grate/moss pipes)
+    // 3. Decorated Wall (sewer grate/moss pipes at floor level `walkY`, regular bricks above)
     if (terrain === TERRAIN_IDS.WALL_DECO) {
       const facing = resolveFacingDirection(tx, ty, ctx);
+      const wallPerm = this.resolvePerm(BLOCK_IDS.SEWER_WALL, {
+        [BLOCK_STATE_IDS.VIS]: vis,
+        [BLOCK_STATE_IDS.VARIANT]: hash % 2,
+      });
       const wallDecoPerm = this.resolvePerm(BLOCK_IDS.SEWER_WALL_DECO, {
         [BLOCK_STATE_IDS.VIS]: vis,
         [BLOCK_STATE_IDS.VARIANT]: hash % 2,
         'minecraft:cardinal_direction': facing,
       });
-      for (let y = floorY; y <= walkY + 3; y++) {
-        fill2x2(y, wallDecoPerm);
+      fill2x2(floorY, wallPerm);
+      fill2x2(walkY, wallDecoPerm);
+      for (let y = walkY + 1; y <= walkY + 3; y++) {
+        fill2x2(y, wallPerm);
       }
       return;
     }
@@ -469,14 +500,20 @@ export class BlockMapper {
         }),
       );
       clearInterior(walkY, walkY + 1);
+      // Variant 2 is the horizontal archway lintel flush on top of the 2.5m tall door leaf (`Y = 102.5..103.0`);
+      // top row `Y = 103` is a clean solid stone wall header so ZERO vertical jamb posts dangle into the doorway!
       const framePerm = this.resolvePerm(BLOCK_IDS.DOOR_FRAME, {
         [BLOCK_STATE_IDS.VIS]: vis,
         [BLOCK_STATE_IDS.LOCKED]: locked,
-        [BLOCK_STATE_IDS.VARIANT]: variant,
+        [BLOCK_STATE_IDS.VARIANT]: 2,
         'minecraft:cardinal_direction': dir,
       });
+      const wallHeaderPerm = this.resolvePerm(BLOCK_IDS.SEWER_WALL, {
+        [BLOCK_STATE_IDS.VIS]: vis,
+        [BLOCK_STATE_IDS.VARIANT]: variant === 2 ? 1 : 0,
+      });
       fill2x2(walkY + 2, framePerm);
-      fill2x2(walkY + 3, framePerm);
+      fill2x2(walkY + 3, wallHeaderPerm);
       return;
     }
 

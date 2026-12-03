@@ -279,7 +279,7 @@
             ]
           }
         },
-        "condition": "q.block_state('minecraft:cardinal_direction') == 'south'"
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'north'"
       },
       {
         "components": {
@@ -291,7 +291,7 @@
             ]
           }
         },
-        "condition": "q.block_state('minecraft:cardinal_direction') == 'west'"
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'east'"
       },
       {
         "components": {
@@ -303,7 +303,7 @@
             ]
           }
         },
-        "condition": "q.block_state('minecraft:cardinal_direction') == 'east'"
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'west'"
       }
     ]
   }

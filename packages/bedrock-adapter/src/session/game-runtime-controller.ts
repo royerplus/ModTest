@@ -13,12 +13,18 @@
 
 import {
   DEFAULT_LOCALE,
+  DIRECTION8_DELTAS,
+  DIRECTION8_LIST,
   MUSIC_IDS,
   TERRAIN_FLAGS,
+  TERRAIN_IDS,
+  direction8ToYawDeg,
   getTerrainFlags,
   isLocaleCode,
+  quantizeInputToDirection8,
   t,
   tileToWorldCenter,
+  titleCase,
   type BagId,
   type CommandResult,
   type DomainEvent,
@@ -34,6 +40,8 @@ import { SpdGameSession } from '@spd/spd-core';
 import type {
   BedrockPlayerLike,
   BedrockRuntime,
+  BedrockTextPrimitiveLike,
+  RgbaColor,
 } from '../runtime/bedrock-types.ts';
 import { ArenaManager } from '../world/arena-manager.ts';
 import { BlockMapper } from '../world/block-mapper.ts';
@@ -59,6 +67,14 @@ const LOCALE_PROP_PREFIX = 'spd_locale_v1_';
 
 export type PlayerRuntimeMode = 'lobby' | 'dungeon';
 
+interface OverlayPrimEntry {
+  readonly prim: BedrockTextPrimitiveLike;
+  text: string;
+  colorKey: string;
+  scale: number;
+  loc: Vec3;
+}
+
 interface PlayerSessionState {
   mode: PlayerRuntimeMode;
   locale: LocaleCode;
@@ -69,6 +85,7 @@ interface PlayerSessionState {
   bossName: string | undefined;
   targetStatus: string | undefined;
   lastHeroPos: GridPos | null;
+  overlays: Map<string, OverlayPrimEntry>;
 }
 
 export class GameRuntimeController {
@@ -126,11 +143,18 @@ export class GameRuntimeController {
           if (!snap) return { cornerA: false, cornerB: false };
           const tileAt = (x: number, y: number): number => {
             const tile = snap.tiles.find((tt) => tt.pos.x === x && tt.pos.y === y);
-            return tile ? tile.terrain : 4;
+            return tile ? tile.terrain : TERRAIN_IDS.WALL;
           };
-          const solidA = (getTerrainFlags(tileAt(to.x, from.y)) & TERRAIN_FLAGS.SOLID) !== 0;
-          const solidB = (getTerrainFlags(tileAt(from.x, to.y)) & TERRAIN_FLAGS.SOLID) !== 0;
-          return { cornerA: solidA, cornerB: solidB };
+          const blocksCorner = (terrain: number): boolean =>
+            (getTerrainFlags(terrain) & TERRAIN_FLAGS.SOLID) !== 0 ||
+            terrain === TERRAIN_IDS.DOOR ||
+            terrain === TERRAIN_IDS.LOCKED_DOOR ||
+            terrain === TERRAIN_IDS.CRYSTAL_DOOR ||
+            terrain === TERRAIN_IDS.HERO_LKD_DR;
+          return {
+            cornerA: blocksCorner(tileAt(to.x, from.y)),
+            cornerB: blocksCorner(tileAt(from.x, to.y)),
+          };
         },
         onCommand: (player, cmd) => {
           this.dispatchCommand(player, cmd);
@@ -144,10 +168,26 @@ export class GameRuntimeController {
           if (!mobId) {
             st.targetStatus = undefined;
           } else {
-            const mob = st.session.getSnapshot().mobs.find((m) => m.id === mobId);
-            st.targetStatus = mob
-              ? `${t(mob.nameKey, undefined, st.locale)} (${mob.hp}/${mob.maxHp})`
-              : undefined;
+            const snap = st.session.getSnapshot();
+            const mob = snap.mobs.find((m) => m.id === mobId);
+            if (mob) {
+              const dist = Math.max(
+                Math.abs(snap.hero.pos.x - mob.pos.x),
+                Math.abs(snap.hero.pos.y - mob.pos.y),
+              );
+              const mobName = titleCase(t(mob.nameKey, undefined, st.locale), st.locale);
+              const reachTag =
+                dist <= 1
+                  ? st.locale === 'es'
+                    ? 'A ALCANCE (Doble-Click)'
+                    : 'IN REACH (Double-Click)'
+                  : st.locale === 'es'
+                    ? `${dist} casillas`
+                    : `${dist} tiles`;
+              st.targetStatus = `${mobName} ${mob.hp}/${mob.maxHp} • ${reachTag}`;
+            } else {
+              st.targetStatus = undefined;
+            }
           }
           this.pushHud(player, st);
         },
@@ -261,6 +301,15 @@ export class GameRuntimeController {
       if (!player.isValid) continue;
       if (this.ui.hasOpenPanel(player.id)) {
         this.ui.tickHover(player);
+        const st = this.players.get(player.id);
+        if (st && st.overlays.size > 0) this.clearPlayerOverlays(st);
+      } else {
+        const st = this.players.get(player.id);
+        if (st && st.mode === 'dungeon' && st.session && !this.cinematics.isPlaying(player.id)) {
+          this.syncDungeonOverlays(player, st);
+        } else if (st && st.overlays.size > 0) {
+          this.clearPlayerOverlays(st);
+        }
       }
       this.input.tickPlayer(player);
     }
@@ -302,6 +351,10 @@ export class GameRuntimeController {
   }
 
   handlePlayerLeave(playerId: string): void {
+    const st = this.players.get(playerId);
+    if (st) {
+      this.clearPlayerOverlays(st);
+    }
     const player = this.runtime.world.getAllPlayers().find((p) => p.id === playerId);
     if (player) {
       this.cinematics.abortAndRestore(player, false);
@@ -318,6 +371,7 @@ export class GameRuntimeController {
    */
   async enterLobby(player: BedrockPlayerLike): Promise<void> {
     const state = this.getOrCreatePlayerState(player.id);
+    this.clearPlayerOverlays(state);
     state.mode = 'lobby';
     this.cinematics.abortAndRestore(player, false);
     this.input.clearTargetLock(player);
@@ -337,6 +391,12 @@ export class GameRuntimeController {
       // ignore if dimension query unavailable
     }
     this.arena.lockPlayerInLobby(player);
+    // Hide the player's 1st-person Steve arm on the Title Screen & Hero Select for clean authentic SPD presentation
+    try {
+      this.arena.getDimension().runCommand(`effect "${player.name}" invisibility 999999 0 true`);
+    } catch {
+      // ignore in mock runtime
+    }
     this.fog.applyVisionState(player, { mode: 'lobby' }, true);
     this.hud.clearLobbyHud(player);
     this.audio.playMusic(player, MUSIC_IDS.THEME_1, 0.8);
@@ -421,10 +481,14 @@ export class GameRuntimeController {
       return result;
     }
 
-    // Apply all same-floor DomainEvents synchronously in exact order
+    // Apply all same-floor DomainEvents synchronously in exact order (isolated so a visual hiccup never aborts turn sync)
     const origin = this.arena.getActiveOrigin();
     for (const ev of result.events) {
-      this.applyDomainEvent(player, state, origin, ev, nextSnapshot);
+      try {
+        this.applyDomainEvent(player, state, origin, ev, nextSnapshot);
+      } catch (err) {
+        console.warn(`[SPD_EVENT] ${ev.type} failed: ${String(err)}`);
+      }
     }
 
     state.lastHeroPos = { ...nextSnapshot.hero.pos };
@@ -499,6 +563,23 @@ export class GameRuntimeController {
 
     this.input.configureDungeonPermissions(player);
     this.input.snapHeroToTile(player, origin, snap.hero.pos);
+    // Clear Lobby arm-invisibility so the user's real Minecraft skin renders in HUD & cinematics,
+    // and orient the hero toward the open room instead of staring into a wall or staircase!
+    try {
+      this.arena.getDimension().runCommand(`effect "${player.name}" clear`);
+    } catch {
+      // ignore in mock runtime
+    }
+    const openYaw = this.computeOpenRoomYaw(snap);
+    try {
+      player.teleport(tileToWorldCenter(origin, snap.hero.pos.x, snap.hero.pos.y), {
+        dimension: this.arena.getDimension(),
+        checkForBlocks: false,
+        rotation: { x: 0, y: openYaw },
+      });
+    } catch {
+      // ignore
+    }
     state.lastHeroPos = { ...snap.hero.pos };
 
     this.hud.applySpdHudVisibility(player);
@@ -542,6 +623,7 @@ export class GameRuntimeController {
     const destWorld = tileToWorldCenter(targetOrigin, nextSnap.hero.pos.x, nextSnap.hero.pos.y);
 
     this.ui.closePanel(player, false);
+    this.clearPlayerOverlays(state);
     this.input.clearTargetLock(player);
 
     let prepared = false;
@@ -833,6 +915,7 @@ export class GameRuntimeController {
     state: PlayerSessionState,
     descriptor: WindowDescriptor,
   ): void {
+    this.clearPlayerOverlays(state);
     openWindowDescriptor(this.ui, player, descriptor, state.locale, {
       onCommand: (cmd) => {
         this.dispatchCommand(player, cmd);
@@ -891,10 +974,336 @@ export class GameRuntimeController {
         bossName: undefined,
         targetStatus: undefined,
         lastHeroPos: null,
+        overlays: new Map(),
       };
       this.players.set(playerId, state);
     }
     return state;
+  }
+
+  private computeOpenRoomYaw(snap: WorldStateSnapshot): number {
+    const tileMap = new Map<string, number>();
+    for (const tile of snap.tiles) {
+      tileMap.set(`${tile.pos.x},${tile.pos.y}`, tile.terrain);
+    }
+    const isPassable = (x: number, y: number): boolean => {
+      const tr = tileMap.get(`${x},${y}`);
+      return tr !== undefined && (getTerrainFlags(tr) & TERRAIN_FLAGS.PASSABLE) !== 0;
+    };
+    const hx = snap.hero.pos.x;
+    const hy = snap.hero.pos.y;
+    // Prefer cardinal direction with the longest open sightline into the room
+    const cardinals: ReadonlyArray<{ dir: 'S' | 'N' | 'E' | 'W'; dx: number; dy: number }> = [
+      { dir: 'S', dx: 0, dy: 1 },
+      { dir: 'N', dx: 0, dy: -1 },
+      { dir: 'E', dx: 1, dy: 0 },
+      { dir: 'W', dx: -1, dy: 0 },
+    ];
+    let bestDir: 'S' | 'N' | 'E' | 'W' = 'S';
+    let bestSpan = -1;
+    for (const c of cardinals) {
+      let span = 0;
+      for (let d = 1; d <= 6; d++) {
+        const nx = hx + c.dx * d;
+        const ny = hy + c.dy * d;
+        const tr = tileMap.get(`${nx},${ny}`);
+        if (isPassable(nx, ny)) {
+          span += 1;
+        } else if (tr === TERRAIN_IDS.DOOR || tr === TERRAIN_IDS.OPEN_DOOR) {
+          span += 3;
+          break;
+        } else {
+          break;
+        }
+      }
+      if (span > bestSpan) {
+        bestSpan = span;
+        bestDir = c.dir;
+      }
+    }
+    return direction8ToYawDeg(bestDir);
+  }
+
+  private clearPlayerOverlays(state: PlayerSessionState): void {
+    if (state.overlays.size === 0) return;
+    const mgr = this.runtime.world.primitiveShapesManager;
+    for (const entry of state.overlays.values()) {
+      try {
+        mgr.removeText(entry.prim);
+      } catch {
+        // ignore
+      }
+    }
+    state.overlays.clear();
+  }
+
+  /**
+   * Synchronizes real-time 1st-person world-space overlays while exploring the Sewers:
+   *  1. Floating **Enemy HP Bar + Name + Melee Reach Badge** above every visible enemy in FOV
+   *     (`████████ 8/8` + `[¡A ALCANCE!]` when `chebyshev <= 1` vs `(${dist} cas.)` when distant).
+   *  2. Crisp **Walkable Floor Tile Guide (`◆`)** on adjacent passable tiles around the hero,
+   *     highlighting the exact tile in front of the player's camera (`◆ [W]`, `▼ Escaleras`, `Puerta`, `[!] Atacar`).
+   */
+  private syncDungeonOverlays(player: BedrockPlayerLike, state: PlayerSessionState): void {
+    const session = state.session;
+    if (!session) return;
+    const snap = session.getSnapshot();
+    const origin = this.arena.getActiveOrigin();
+    const heroPos = snap.hero.pos;
+    const lockedMobId = this.input.getLockedMobId(player.id);
+    const dim = this.arena.getDimension();
+    const mgr = this.runtime.world.primitiveShapesManager;
+
+    const desired = new Map<
+      string,
+      { loc: Vec3; text: string; scale: number; color: RgbaColor; colorKey: string }
+    >();
+
+    // 1. Floating Enemy HP Bars + Name + Melee Reach feedback for EVERY visible mob in FOV!
+    const reach = 1;
+    for (const mob of snap.mobs) {
+      if (!mob.inFov) continue;
+      const mobEnt = this.entitySync.getMobEntity(mob.id);
+      const baseLoc =
+        mobEnt && mobEnt.isValid
+          ? mobEnt.location
+          : tileToWorldCenter(origin, mob.pos.x, mob.pos.y);
+
+      const dist = Math.max(Math.abs(heroPos.x - mob.pos.x), Math.abs(heroPos.y - mob.pos.y));
+      const inReach = dist <= reach;
+      const isLocked = lockedMobId === mob.id;
+      const mobName = titleCase(t(mob.nameKey, undefined, state.locale), state.locale);
+
+      // Name + Reach indicator line (`y + 1.72`)
+      let nameLine: string;
+      let nameColor: RgbaColor;
+      let nameColorKey: string;
+      if (!mob.hostile) {
+        nameLine = isLocked ? `>> ${mobName} <<` : mobName;
+        nameColor = { red: 0.65, green: 0.92, blue: 1.0, alpha: 1 };
+        nameColorKey = 'npc';
+      } else if (inReach) {
+        const reachWord = state.locale === 'es' ? 'A ALCANCE' : 'IN REACH';
+        nameLine = isLocked ? `>> ${mobName} [${reachWord}!] <<` : `${mobName} [${reachWord}]`;
+        nameColor = isLocked
+          ? { red: 1.0, green: 0.92, blue: 0.25, alpha: 1 }
+          : { red: 1.0, green: 0.48, blue: 0.32, alpha: 1 };
+        nameColorKey = isLocked ? 'reach_lock' : 'reach';
+      } else {
+        const distUnit = state.locale === 'es' ? 'cas.' : 't.';
+        nameLine = isLocked ? `>> ${mobName} (${dist} ${distUnit}) <<` : `${mobName} (${dist} ${distUnit})`;
+        nameColor = isLocked
+          ? { red: 1.0, green: 0.88, blue: 0.35, alpha: 1 }
+          : { red: 0.92, green: 0.92, blue: 0.95, alpha: 1 };
+        nameColorKey = isLocked ? 'far_lock' : 'far';
+      }
+
+      desired.set(`mob_name_${mob.id}`, {
+        loc: { x: baseLoc.x, y: baseLoc.y + 1.5, z: baseLoc.z },
+        text: nameLine,
+        scale: isLocked ? 0.42 : inReach ? 0.38 : 0.36,
+        color: nameColor,
+        colorKey: nameColorKey,
+      });
+
+      // Visual 8-segment ASCII Pixel HP Bar (`y + 1.26`) — uses crisp ASCII `#`/`.` guaranteed
+      // to render razor-sharp in `pixel_font.ttf` (`default8.png`) on every Bedrock client!
+      if (mob.hostile && mob.maxHp > 0) {
+        const ratio = Math.max(0, Math.min(1, mob.hp / mob.maxHp));
+        const segments = 8;
+        const filled = mob.hp > 0 ? Math.max(1, Math.round(ratio * segments)) : 0;
+        const bar = `${'#'.repeat(filled)}${'.'.repeat(segments - filled)}`;
+        const shieldStr = mob.shield && mob.shield > 0 ? ` +${mob.shield}` : '';
+        const hpColor: RgbaColor =
+          ratio > 0.6
+            ? { red: 0.32, green: 0.96, blue: 0.42, alpha: 1 }
+            : ratio > 0.3
+              ? { red: 1.0, green: 0.84, blue: 0.22, alpha: 1 }
+              : { red: 1.0, green: 0.26, blue: 0.26, alpha: 1 };
+        const hpKey = ratio > 0.6 ? 'hp_hi' : ratio > 0.3 ? 'hp_mid' : 'hp_lo';
+        desired.set(`mob_hp_${mob.id}`, {
+          loc: { x: baseLoc.x, y: baseLoc.y + 1.26, z: baseLoc.z },
+          text: `[${bar}] ${mob.hp}/${mob.maxHp}${shieldStr}`,
+          scale: isLocked ? 0.4 : inReach ? 0.36 : 0.34,
+          color: hpColor,
+          colorKey: hpKey,
+        });
+      }
+    }
+
+    // 2. Walkable Floor Tile Guide around the hero (`8` neighbor tiles, highlighting facing tile!)
+    const yaw = player.getRotation().y;
+    const facingDir = quantizeInputToDirection8({ x: 0, y: 1 }, yaw, 0.1);
+    const tileMap = new Map<string, number>();
+    for (const tile of snap.tiles) {
+      if (
+        Math.abs(tile.pos.x - heroPos.x) <= 1 &&
+        Math.abs(tile.pos.y - heroPos.y) <= 1
+      ) {
+        tileMap.set(`${tile.pos.x},${tile.pos.y}`, tile.terrain);
+      }
+    }
+    const isTerrainPassable = (tr: number | undefined): boolean =>
+      tr !== undefined && (getTerrainFlags(tr) & TERRAIN_FLAGS.PASSABLE) !== 0;
+
+    for (const dir of DIRECTION8_LIST) {
+      const delta = DIRECTION8_DELTAS[dir];
+      const tx = heroPos.x + delta.x;
+      const ty = heroPos.y + delta.y;
+      const terrain = tileMap.get(`${tx},${ty}`);
+      if (terrain === undefined) continue;
+
+      // Mirror diagonal solid-corner check so the guide NEVER suggests a blocked diagonal crack!
+      if (delta.x !== 0 && delta.y !== 0) {
+        const sideA = tileMap.get(`${heroPos.x + delta.x},${heroPos.y}`);
+        const sideB = tileMap.get(`${heroPos.x},${heroPos.y + delta.y}`);
+        if (!isTerrainPassable(sideA) && !isTerrainPassable(sideB)) continue;
+      }
+
+      const mobHere = snap.mobs.find((m) => m.pos.x === tx && m.pos.y === ty);
+      const heapHere = snap.heaps.find((h) => h.pos.x === tx && h.pos.y === ty && h.count > 0);
+      const isFacing = dir === facingDir;
+      const center = tileToWorldCenter(origin, tx, ty);
+
+      if (mobHere && mobHere.hostile) {
+        if (isFacing) {
+          desired.set(`step_${dir}`, {
+            loc: { x: center.x, y: center.y + 0.28, z: center.z },
+            text: state.locale === 'es' ? '[W] Atacar' : '[W] Attack',
+            scale: 0.36,
+            color: { red: 1.0, green: 0.35, blue: 0.3, alpha: 1 },
+            colorKey: 'step_atk',
+          });
+        }
+        continue;
+      }
+
+      const isDoor =
+        terrain === TERRAIN_IDS.DOOR ||
+        terrain === TERRAIN_IDS.OPEN_DOOR ||
+        terrain === TERRAIN_IDS.LOCKED_DOOR ||
+        terrain === TERRAIN_IDS.CRYSTAL_DOOR;
+      const isStairsDown =
+        terrain === TERRAIN_IDS.EXIT ||
+        terrain === TERRAIN_IDS.UNLOCKED_EXIT ||
+        terrain === TERRAIN_IDS.LOCKED_EXIT;
+      const isChasm = terrain === TERRAIN_IDS.CHASM;
+      const canStep = isTerrainPassable(terrain) || isDoor || isChasm;
+
+      if (!canStep) continue;
+
+      if (isFacing) {
+        let label: string;
+        let col: RgbaColor;
+        let ck: string;
+        if (isStairsDown) {
+          label = state.locale === 'es' ? '[W] Escaleras' : '[W] Stairs';
+          col = { red: 1.0, green: 0.88, blue: 0.32, alpha: 1 };
+          ck = 'step_stairs';
+        } else if (isDoor) {
+          label =
+            terrain === TERRAIN_IDS.LOCKED_DOOR || terrain === TERRAIN_IDS.CRYSTAL_DOOR
+              ? state.locale === 'es'
+                ? '[!] Puerta Cerrada'
+                : '[!] Locked Door'
+              : state.locale === 'es'
+                ? '[W] Puerta'
+                : '[W] Door';
+          col = { red: 1.0, green: 0.78, blue: 0.38, alpha: 1 };
+          ck = 'step_door';
+        } else if (isChasm) {
+          label = state.locale === 'es' ? '[!] Abismo' : '[!] Chasm';
+          col = { red: 1.0, green: 0.45, blue: 0.45, alpha: 1 };
+          ck = 'step_chasm';
+        } else if (heapHere) {
+          label = state.locale === 'es' ? '[W] Objeto' : '[W] Item';
+          col = { red: 1.0, green: 0.92, blue: 0.45, alpha: 1 };
+          ck = 'step_item';
+        } else {
+          label = state.locale === 'es' ? '[W] Avanzar' : '[W] Step';
+          col = { red: 0.35, green: 1.0, blue: 0.62, alpha: 1 };
+          ck = 'step_walk';
+        }
+        desired.set(`step_${dir}`, {
+          loc: { x: center.x, y: center.y + 0.32, z: center.z },
+          text: label,
+          scale: 0.36,
+          color: col,
+          colorKey: ck,
+        });
+      } else if (!isChasm) {
+        // Crisp ASCII floor pip on other adjacent walkable tiles so every valid step is unmistakable!
+        desired.set(`step_${dir}`, {
+          loc: { x: center.x, y: center.y + 0.24, z: center.z },
+          text: '[+]',
+          scale: 0.28,
+          color: heapHere
+            ? { red: 1.0, green: 0.88, blue: 0.35, alpha: 1 }
+            : { red: 0.32, green: 0.88, blue: 0.56, alpha: 1 },
+          colorKey: heapHere ? 'pip_item' : 'pip_walk',
+        });
+      }
+    }
+
+    // Reconcile smoothly in-place (ZERO flicker!)
+    for (const [key, entry] of Array.from(state.overlays.entries())) {
+      if (!desired.has(key)) {
+        try {
+          mgr.removeText(entry.prim);
+        } catch {
+          // ignore
+        }
+        state.overlays.delete(key);
+      }
+    }
+
+    for (const [key, spec] of desired.entries()) {
+      const existing = state.overlays.get(key);
+      if (existing) {
+        if (
+          Math.abs(existing.loc.x - spec.loc.x) > 0.01 ||
+          Math.abs(existing.loc.y - spec.loc.y) > 0.01 ||
+          Math.abs(existing.loc.z - spec.loc.z) > 0.01
+        ) {
+          existing.prim.setLocation(spec.loc);
+          existing.loc = { ...spec.loc };
+        }
+        if (existing.text !== spec.text) {
+          existing.prim.setText(spec.text);
+          existing.text = spec.text;
+        }
+        if (existing.colorKey !== spec.colorKey) {
+          existing.prim.color = spec.color;
+          existing.colorKey = spec.colorKey;
+        }
+        if (existing.scale !== spec.scale) {
+          existing.prim.scale = spec.scale;
+          existing.scale = spec.scale;
+        }
+        continue;
+      }
+
+      if (mgr.getShapes().length >= mgr.maxShapes - 60) continue;
+      try {
+        const prim = this.runtime.factories.createTextPrimitive(spec.loc, spec.text);
+        prim.useRotation = false;
+        prim.depthTest = true;
+        prim.scale = spec.scale;
+        prim.color = spec.color;
+        prim.backgroundColorOverride = { red: 0, green: 0, blue: 0, alpha: 0 };
+        prim.visibleTo = [player];
+        mgr.addText(prim, dim);
+        state.overlays.set(key, {
+          prim,
+          text: spec.text,
+          colorKey: spec.colorKey,
+          scale: spec.scale,
+          loc: { ...spec.loc },
+        });
+      } catch {
+        // ignore if primitive quota hit
+      }
+    }
   }
 
   private persistRun(playerId: string, session: SpdGameSession): void {

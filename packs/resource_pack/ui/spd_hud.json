@@ -74,7 +74,7 @@
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [6, 6],
-          "size": [44, 50],
+          "size": [44, 52],
           "layer": 3,
           "clips_children": true,
           "controls": [
@@ -85,8 +85,22 @@
                 "anchor_from": "center",
                 "anchor_to": "center",
                 "offset": [0, 14],
-                "size": [34, 44],
-                "layer": 4
+                "size": [32, 42],
+                "layer": 3
+              }
+            },
+            {
+              "spd_live_skin": {
+                "type": "custom",
+                "renderer": "live_player_renderer",
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "offset": [0, 12],
+                "size": [28, 40],
+                "layer": 4,
+                "property_bag": {
+                  "#look_at_cursor": false
+                }
               }
             }
           ]
@@ -97,7 +111,7 @@
           "type": "label",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
-          "offset": [64, 3],
+          "offset": [66, 2],
           "layer": 5,
           "font_scale_factor": 0.72,
           "color": [1.0, 0.96, 0.92],
@@ -118,9 +132,9 @@
           "type": "label",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
-          "offset": [42, 54],
+          "offset": [45, 55],
           "layer": 6,
-          "font_scale_factor": 0.72,
+          "font_scale_factor": 0.74,
           "color": [1.0, 0.92, 0.4],
           "shadow": true,
           "text": "#spd_lvl_text",
@@ -128,7 +142,7 @@
             { "binding_name": "#hud_title_text_string" },
             {
               "binding_type": "view",
-              "source_property_name": "(('%.21s' * #hud_title_text_string) - ('%.19s' * #hud_title_text_string))",
+              "source_property_name": "('' + (('%.21s' * #hud_title_text_string) - ('%.19s' * #hud_title_text_string)))",
               "target_property_name": "#spd_lvl_text"
             }
           ]
@@ -139,10 +153,10 @@
           "type": "label",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
-          "offset": [64, 23],
+          "offset": [64, 24],
           "layer": 5,
           "font_scale_factor": 0.72,
-          "color": [0.75, 0.92, 1.0],
+          "color": [0.72, 0.92, 1.0],
           "shadow": true,
           "text": "#spd_shield_text",
           "bindings": [
@@ -337,34 +351,314 @@
     ]
   },
 
+  "toolbar_slot_bg": {
+    "type": "image",
+    "texture": "textures/entity/spd/ui_button_normal",
+    "uv": [0, 0],
+    "uv_size": [96, 24],
+    "size": ["100%", "100%"],
+    "layer": 1,
+    "alpha": 0.92
+  },
+
   "toolbar": {
     "type": "panel",
     "anchor_from": "bottom_middle",
     "anchor_to": "bottom_middle",
-    "offset": [0, -6],
-    "size": [228, 22],
+    "offset": [0, -4],
+    "size": [306, 34],
     "controls": [
       {
-        "bg": {
-          "type": "image",
-          "texture": "textures/entity/spd/ui_button_normal",
-          "uv": [0, 0],
-          "uv_size": [96, 24],
-          "size": ["100%", "100%"],
-          "layer": 1,
-          "alpha": 0.92
+        "wait_slot": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [0, 0],
+          "size": [44, 34],
+          "controls": [
+            { "bg@spd_hud.toolbar_slot_bg": {} },
+            {
+              "icon": {
+                "type": "image",
+                "texture": "textures/ui/spd/toolbar",
+                "uv": [178, 2],
+                "uv_size": [12, 12],
+                "anchor_from": "top_middle",
+                "anchor_to": "top_middle",
+                "offset": [6, 3],
+                "size": [14, 14],
+                "layer": 3
+              }
+            },
+            {
+              "key": {
+                "type": "label",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [3, 3],
+                "layer": 4,
+                "font_scale_factor": 0.56,
+                "color": [1.0, 0.9, 0.35],
+                "shadow": true,
+                "text": "Shf"
+              }
+            },
+            {
+              "lbl": {
+                "type": "label",
+                "anchor_from": "bottom_middle",
+                "anchor_to": "bottom_middle",
+                "offset": [0, -3],
+                "layer": 4,
+                "font_scale_factor": 0.56,
+                "color": [0.95, 0.95, 0.95],
+                "shadow": true,
+                "text": "Esperar"
+              }
+            }
+          ]
         }
       },
       {
-        "quickslots_label": {
-          "type": "label",
-          "anchor_from": "center",
-          "anchor_to": "center",
-          "layer": 4,
-          "font_scale_factor": 0.74,
-          "color": [0.96, 0.92, 0.78],
-          "shadow": true,
-          "text": "[1-6] Ranuras  |  [7] Mochila  [8] Héroe  [9] Menú"
+        "search_slot": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [46, 0],
+          "size": [44, 34],
+          "controls": [
+            { "bg@spd_hud.toolbar_slot_bg": {} },
+            {
+              "icon": {
+                "type": "image",
+                "texture": "textures/ui/spd/toolbar",
+                "uv": [194, 2],
+                "uv_size": [12, 12],
+                "anchor_from": "top_middle",
+                "anchor_to": "top_middle",
+                "offset": [6, 3],
+                "size": [14, 14],
+                "layer": 3
+              }
+            },
+            {
+              "key": {
+                "type": "label",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [3, 3],
+                "layer": 4,
+                "font_scale_factor": 0.56,
+                "color": [1.0, 0.9, 0.35],
+                "shadow": true,
+                "text": "Esp"
+              }
+            },
+            {
+              "lbl": {
+                "type": "label",
+                "anchor_from": "bottom_middle",
+                "anchor_to": "bottom_middle",
+                "offset": [0, -3],
+                "layer": 4,
+                "font_scale_factor": 0.56,
+                "color": [0.95, 0.95, 0.95],
+                "shadow": true,
+                "text": "Lupa"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "quickslots_box": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [92, 0],
+          "size": [76, 34],
+          "controls": [
+            { "bg@spd_hud.toolbar_slot_bg": {} },
+            {
+              "top_lbl": {
+                "type": "label",
+                "anchor_from": "top_middle",
+                "anchor_to": "top_middle",
+                "offset": [0, 4],
+                "layer": 4,
+                "font_scale_factor": 0.66,
+                "color": [1.0, 0.92, 0.45],
+                "shadow": true,
+                "text": "[1-6] Usos"
+              }
+            },
+            {
+              "bot_lbl": {
+                "type": "label",
+                "anchor_from": "bottom_middle",
+                "anchor_to": "bottom_middle",
+                "offset": [0, -4],
+                "layer": 4,
+                "font_scale_factor": 0.52,
+                "color": [0.84, 0.9, 0.96],
+                "shadow": true,
+                "text": "2xClick: Atacar"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "bag_slot": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [170, 0],
+          "size": [44, 34],
+          "controls": [
+            { "bg@spd_hud.toolbar_slot_bg": {} },
+            {
+              "icon": {
+                "type": "image",
+                "texture": "textures/ui/spd/toolbar",
+                "uv": [161, 0],
+                "uv_size": [14, 15],
+                "anchor_from": "top_middle",
+                "anchor_to": "top_middle",
+                "offset": [4, 2],
+                "size": [14, 15],
+                "layer": 3
+              }
+            },
+            {
+              "key": {
+                "type": "label",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [4, 3],
+                "layer": 4,
+                "font_scale_factor": 0.62,
+                "color": [1.0, 0.9, 0.35],
+                "shadow": true,
+                "text": "7"
+              }
+            },
+            {
+              "lbl": {
+                "type": "label",
+                "anchor_from": "bottom_middle",
+                "anchor_to": "bottom_middle",
+                "offset": [0, -3],
+                "layer": 4,
+                "font_scale_factor": 0.56,
+                "color": [0.95, 0.95, 0.95],
+                "shadow": true,
+                "text": "Mochila"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "hero_slot": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [216, 0],
+          "size": [44, 34],
+          "controls": [
+            { "bg@spd_hud.toolbar_slot_bg": {} },
+            {
+              "icon": {
+                "type": "image",
+                "texture": "textures/ui/spd/icons",
+                "uv": [16, 32],
+                "uv_size": [16, 16],
+                "anchor_from": "top_middle",
+                "anchor_to": "top_middle",
+                "offset": [4, 2],
+                "size": [15, 15],
+                "layer": 3
+              }
+            },
+            {
+              "key": {
+                "type": "label",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [4, 3],
+                "layer": 4,
+                "font_scale_factor": 0.62,
+                "color": [1.0, 0.9, 0.35],
+                "shadow": true,
+                "text": "8"
+              }
+            },
+            {
+              "lbl": {
+                "type": "label",
+                "anchor_from": "bottom_middle",
+                "anchor_to": "bottom_middle",
+                "offset": [0, -3],
+                "layer": 4,
+                "font_scale_factor": 0.56,
+                "color": [0.95, 0.95, 0.95],
+                "shadow": true,
+                "text": "Héroe"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "menu_slot": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [262, 0],
+          "size": [44, 34],
+          "controls": [
+            { "bg@spd_hud.toolbar_slot_bg": {} },
+            {
+              "icon": {
+                "type": "image",
+                "texture": "textures/entity/spd/ui_icon",
+                "uv": [96, 0],
+                "uv_size": [16, 16],
+                "anchor_from": "top_middle",
+                "anchor_to": "top_middle",
+                "offset": [4, 2],
+                "size": [15, 15],
+                "layer": 3
+              }
+            },
+            {
+              "key": {
+                "type": "label",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [4, 3],
+                "layer": 4,
+                "font_scale_factor": 0.62,
+                "color": [1.0, 0.9, 0.35],
+                "shadow": true,
+                "text": "9"
+              }
+            },
+            {
+              "lbl": {
+                "type": "label",
+                "anchor_from": "bottom_middle",
+                "anchor_to": "bottom_middle",
+                "offset": [0, -3],
+                "layer": 4,
+                "font_scale_factor": 0.56,
+                "color": [0.95, 0.95, 0.95],
+                "shadow": true,
+                "text": "Menú"
+              }
+            }
+          ]
         }
       }
     ]
@@ -374,8 +668,8 @@
     "type": "panel",
     "anchor_from": "bottom_left",
     "anchor_to": "bottom_left",
-    "offset": [6, -34],
-    "size": [240, 20],
+    "offset": [6, -42],
+    "size": [260, 20],
     "controls": [
       {
         "log_label": {
@@ -384,7 +678,7 @@
           "anchor_to": "bottom_left",
           "layer": 5,
           "font_scale_factor": 0.78,
-          "color": [0.94, 0.94, 0.94],
+          "color": [0.96, 0.96, 0.96],
           "shadow": true,
           "text": "#hud_subtitle_text_string",
           "bindings": [

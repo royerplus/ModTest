@@ -35,8 +35,8 @@ import type {
 
 /** Matches `DIGIT_ORDER = "0123456789-+!?M "` in `tools/asset-pipeline/build_ui_textures.py`. */
 export const DAMAGE_DIGIT_ORDER = '0123456789-+!?M ';
-export const DAMAGE_POPUP_TORSO_Y = 1.15;
-export const DAMAGE_DIGIT_SPACING = 0.21;
+export const DAMAGE_POPUP_TORSO_Y = 1.38;
+export const DAMAGE_DIGIT_SPACING = 0.28;
 export const TEXT_POPUP_LIFETIME_TICKS = 16;
 export const TEXT_POPUP_RISE_PER_TICK = 0.035;
 /** Reserve headroom in `maxShapes = 1000` so World-Space 2D UI windows never starve. */
@@ -214,11 +214,11 @@ export class FloatingDamagePopups {
         }
         continue;
       }
-      entry.primitive.location = {
+      entry.primitive.setLocation({
         x: entry.primitive.location.x,
         y: entry.primitive.location.y + TEXT_POPUP_RISE_PER_TICK,
         z: entry.primitive.location.z,
-      };
+      });
     }
   }
 
@@ -241,9 +241,12 @@ export class FloatingDamagePopups {
     iconId: number,
     viewerPos?: Vec3,
   ): void {
-    // Compute horizontal right vector orthogonal to viewer -> anchor so digits read left-to-right!
+    // Compute horizontal right vector orthogonal to viewer -> anchor so digits read left-to-right,
+    // and nudge 0.45m toward the viewer so the struck mob's 2.5D body never occludes damage numbers!
     let rightX = 1;
     let rightZ = 0;
+    let towardX = 0;
+    let towardZ = 0;
     if (viewerPos) {
       const dx = anchor.x - viewerPos.x;
       const dz = anchor.z - viewerPos.z;
@@ -252,6 +255,8 @@ export class FloatingDamagePopups {
         // forward = (dx/len, 0, dz/len); right = cross(forward, up) = (-dz/len, 0, dx/len)
         rightX = -dz / len;
         rightZ = dx / len;
+        towardX = -(dx / len) * Math.min(0.45, len * 0.35);
+        towardZ = -(dz / len) * Math.min(0.45, len * 0.35);
       }
     }
 
@@ -263,28 +268,32 @@ export class FloatingDamagePopups {
       if (digitIndex < 0) continue;
       const offset = startOffset + i * DAMAGE_DIGIT_SPACING;
       const vars = this.runtime.factories.createMolangVariableMap();
-      vars.setFloat('v.digit', digitIndex);
-      vars.setFloat('v.color_r', rgb.red);
-      vars.setFloat('v.color_g', rgb.green);
-      vars.setFloat('v.color_b', rgb.blue);
-      this.dimension.spawnParticle(
-        PARTICLE_IDS.DAMAGE_DIGIT,
-        {
-          x: anchor.x + rightX * offset,
-          y: anchor.y,
-          z: anchor.z + rightZ * offset,
-        },
-        vars,
-      );
+      vars.setFloat('variable.digit', digitIndex);
+      vars.setFloat('variable.color_r', rgb.red);
+      vars.setFloat('variable.color_g', rgb.green);
+      vars.setFloat('variable.color_b', rgb.blue);
+      try {
+        this.dimension.spawnParticle(
+          PARTICLE_IDS.DAMAGE_DIGIT,
+          {
+            x: anchor.x + towardX + rightX * offset,
+            y: anchor.y,
+            z: anchor.z + towardZ + rightZ * offset,
+          },
+          vars,
+        );
+      } catch {
+        // ignore if particle out of loaded chunk
+      }
     }
 
     if (iconId >= 0) {
       const iconOffset = startOffset + text.length * DAMAGE_DIGIT_SPACING;
       this.spawnIconParticle(
         {
-          x: anchor.x + rightX * iconOffset,
+          x: anchor.x + towardX + rightX * iconOffset,
           y: anchor.y,
-          z: anchor.z + rightZ * iconOffset,
+          z: anchor.z + towardZ + rightZ * iconOffset,
         },
         iconId,
       );
@@ -293,10 +302,14 @@ export class FloatingDamagePopups {
 
   private spawnIconParticle(location: Vec3, iconId: number): void {
     const vars = this.runtime.factories.createMolangVariableMap();
-    vars.setFloat('v.icon_id', iconId);
-    vars.setFloat('v.icon_u', iconId % 18);
-    vars.setFloat('v.icon_v', Math.floor(iconId / 18));
-    this.dimension.spawnParticle(PARTICLE_IDS.DAMAGE_ICON, location, vars);
+    vars.setFloat('variable.icon_id', iconId);
+    vars.setFloat('variable.icon_u', iconId % 18);
+    vars.setFloat('variable.icon_v', Math.floor(iconId / 18));
+    try {
+      this.dimension.spawnParticle(PARTICLE_IDS.DAMAGE_ICON, location, vars);
+    } catch {
+      // ignore if particle out of loaded chunk
+    }
   }
 
   private spawnTextPrimitivePopup(

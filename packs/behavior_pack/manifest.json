@@ -4,7 +4,7 @@
     "name": "pack.name",
     "description": "pack.description",
     "uuid": "9b4f1a20-7e44-4c61-9b83-10a26c5e0001",
-    "version": [0, 1, 0],
+    "version": [0, 2, 0],
     "min_engine_version": [1, 26, 60]
   },
   "modules": [
@@ -12,21 +12,21 @@
       "description": "Shattered Pixel Dungeon 1st-Person Data (Blocks, Entities, Camera, Server Sounds)",
       "type": "data",
       "uuid": "9b4f1a20-7e44-4c61-9b83-10a26c5e0002",
-      "version": [0, 1, 0]
+      "version": [0, 2, 0]
     },
     {
       "description": "Shattered Pixel Dungeon Bedrock Script Engine (@minecraft/server 2.11.0)",
       "type": "script",
       "language": "javascript",
       "uuid": "9b4f1a20-7e44-4c61-9b83-10a26c5e0003",
-      "version": [0, 1, 0],
+      "version": [0, 2, 0],
       "entry": "scripts/main.js"
     }
   ],
   "dependencies": [
     {
       "uuid": "9b4f1a20-7e44-4c61-9b83-10a26c5e0004",
-      "version": [0, 1, 0]
+      "version": [0, 2, 0]
     },
     {
       "module_name": "@minecraft/server",

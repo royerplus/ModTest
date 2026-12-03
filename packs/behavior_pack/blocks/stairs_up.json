@@ -7,48 +7,12 @@
           "origin": [
             -8,
             0,
-            4
-          ],
-          "size": [
-            16,
-            4,
-            4
-          ]
-        },
-        {
-          "origin": [
-            -8,
-            0,
-            0
-          ],
-          "size": [
-            16,
-            8,
-            4
-          ]
-        },
-        {
-          "origin": [
-            -8,
-            0,
-            -4
-          ],
-          "size": [
-            16,
-            12,
-            4
-          ]
-        },
-        {
-          "origin": [
-            -8,
-            0,
             -8
           ],
           "size": [
             16,
-            16,
-            4
+            1,
+            16
           ]
         }
       ],
@@ -61,7 +25,8 @@
           "arch_left": "q.block_state('spd:variant') == 0 || q.block_state('spd:variant') == 1",
           "arch_right": "q.block_state('spd:variant') == 0 || q.block_state('spd:variant') == 2",
           "arch_vault": "q.block_state('spd:variant') != 3",
-          "steps": true
+          "steps": "q.block_state('spd:variant') != 3",
+          "threshold": true
         },
         "identifier": "geometry.spd.stairs_up"
       },
@@ -254,7 +219,7 @@
             ]
           }
         },
-        "condition": "q.block_state('minecraft:cardinal_direction') == 'south'"
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'north'"
       },
       {
         "components": {
@@ -266,7 +231,7 @@
             ]
           }
         },
-        "condition": "q.block_state('minecraft:cardinal_direction') == 'west'"
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'east'"
       },
       {
         "components": {
@@ -278,7 +243,7 @@
             ]
           }
         },
-        "condition": "q.block_state('minecraft:cardinal_direction') == 'east'"
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'west'"
       }
     ]
   }

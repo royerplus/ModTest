@@ -56,9 +56,9 @@ export interface LobbyBounds {
  *   and `X = -6`..`+6`, floor at `Y = 99`, ceiling at `Y = 105`.
  */
 export const DEFAULT_LOBBY_BOUNDS: LobbyBounds = {
-  minX: -6,
-  maxX: 6,
-  minY: 99,
+  minX: -7,
+  maxX: 7,
+  minY: 96,
   maxY: 105,
   minZ: -7,
   maxZ: 5,
@@ -248,6 +248,15 @@ export class ArenaManager {
       { x: b.minX + 1, y: b.minY + 1, z: b.minZ + 1 },
       { x: b.maxX - 1, y: b.maxY - 1, z: b.maxZ - 1 },
       'minecraft:air',
+    );
+    // Solid void perch directly beneath the player's feet (`Y = 99`, `Z = 0..1`) so the
+    // full-bleed Title Screen at `Z = -3.0` hangs in 100% unobstructed air from top to bottom!
+    fillBlocksChunked(
+      this.runtime,
+      dim,
+      { x: 0, y: SPATIAL_CONSTANTS.FLOOR_BLOCK_Y, z: 0 },
+      { x: 1, y: SPATIAL_CONSTANTS.FLOOR_BLOCK_Y, z: 1 },
+      voidPerm,
     );
     // Keep world locked to midnight so `spd:void_black` walls render pure `#000000` (zero sunset tint)
     try {

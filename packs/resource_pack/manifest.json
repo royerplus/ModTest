@@ -4,7 +4,7 @@
     "name": "pack.name",
     "description": "pack.description",
     "uuid": "9b4f1a20-7e44-4c61-9b83-10a26c5e0004",
-    "version": [0, 1, 0],
+    "version": [0, 2, 0],
     "min_engine_version": [1, 26, 60]
   },
   "modules": [
@@ -12,7 +12,7 @@
       "description": "Shattered Pixel Dungeon 2.5D Sculpted Sprites, 3D Sewers Blocks, Audio, Particles & Fogs",
       "type": "resources",
       "uuid": "9b4f1a20-7e44-4c61-9b83-10a26c5e0005",
-      "version": [0, 1, 0]
+      "version": [0, 2, 0]
     }
   ],
   "metadata": {

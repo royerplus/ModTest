@@ -48,6 +48,7 @@ export interface HeroStepInterpolation {
   readonly waypoints: Vec3[];
   elapsed: number;
   readonly duration: number;
+  readonly continuous: boolean;
 }
 
 export interface InputContextProvider {
@@ -76,6 +77,7 @@ interface PlayerInputState {
   lastSwingTick: number;
   stepCooldownUntilTick: number;
   stepInterp: HeroStepInterpolation | null;
+  wasContinuousStep: boolean;
 }
 
 export class InputController {
@@ -154,6 +156,7 @@ export class InputController {
       waypoints,
       elapsed: 0,
       duration: safeDur,
+      continuous: state.wasContinuousStep,
     };
     state.stepCooldownUntilTick = this.runtime.system.currentTick + safeDur;
   }
@@ -192,6 +195,7 @@ export class InputController {
 
   /**
    * Per-tick (`20 Hz`) movement poll and smooth hero step interpolation.
+   * Chains consecutive held steps with ZERO dead-tick pause and smooth easing on single taps.
    */
   tickPlayer(player: BedrockPlayerLike): void {
     const state = this.getOrCreateState(player.id);
@@ -199,15 +203,38 @@ export class InputController {
     // 1. Advance active smooth hero step interpolation
     if (state.stepInterp) {
       state.stepInterp.elapsed += 1;
-      const t = Math.min(1, state.stepInterp.elapsed / state.stepInterp.duration);
+      const rawT = Math.min(1, state.stepInterp.elapsed / state.stepInterp.duration);
+      // Smooth ease-in-out for discrete single steps; steady continuous velocity when holding WASD!
+      const t = state.stepInterp.continuous ? rawT : rawT * rawT * (3 - 2 * rawT);
       const pos = samplePolyline(state.stepInterp.waypoints, t);
       player.teleport(pos, {
         dimension: this.dimension,
         checkForBlocks: false,
         rotation: player.getRotation(),
       });
-      if (t >= 1) {
+      if (rawT >= 1) {
         state.stepInterp = null;
+        // Seamless chaining: if player is still holding a direction, queue next step immediately
+        // on this exact arrival tick (eliminates the choppy 2-tick freeze between consecutive tiles!)
+        if (!this.provider.isInputBlocked(player.id) && !this.provider.isModalOpen(player.id)) {
+          const heldVec = player.inputInfo.getMovementVector();
+          const heldDir = quantizeInputToDirection8(
+            heldVec,
+            player.getRotation().y,
+            SPATIAL_CONSTANTS.DEFAULT_DEADZONE,
+            this.strafeLeftSign,
+          );
+          if (heldDir !== null) {
+            state.wasContinuousStep = true;
+            state.stepCooldownUntilTick =
+              this.runtime.system.currentTick + SPATIAL_CONSTANTS.STEP_INTERP_TICKS;
+            this.provider.onCommand(player, { type: 'step', dir: heldDir });
+          } else {
+            state.wasContinuousStep = false;
+          }
+        } else {
+          state.wasContinuousStep = false;
+        }
       }
       return;
     }
@@ -226,6 +253,20 @@ export class InputController {
       return;
     }
 
+    // Re-anchor idle player cleanly if pushed off authoritative SPD tile center (zero drift/clipping!)
+    const heroTile = this.provider.getHeroTile(player.id);
+    if (heroTile) {
+      const expected = tileToWorldCenter(this.provider.getArenaOrigin(player.id), heroTile.x, heroTile.y);
+      const loc = player.location;
+      if (Math.hypot(loc.x - expected.x, loc.z - expected.z) > 0.22) {
+        player.teleport(expected, {
+          dimension: this.dimension,
+          checkForBlocks: false,
+          rotation: player.getRotation(),
+        });
+      }
+    }
+
     if (this.runtime.system.currentTick < state.stepCooldownUntilTick) {
       return;
     }
@@ -240,6 +281,7 @@ export class InputController {
       this.strafeLeftSign,
     );
     if (dir !== null) {
+      state.wasContinuousStep = false;
       state.stepCooldownUntilTick =
         this.runtime.system.currentTick + SPATIAL_CONSTANTS.STEP_INTERP_TICKS;
       this.provider.onCommand(player, { type: 'step', dir });
@@ -509,6 +551,7 @@ export class InputController {
         lastSwingTick: -100,
         stepCooldownUntilTick: 0,
         stepInterp: null,
+        wasContinuousStep: false,
       };
       this.playerStates.set(playerId, state);
     }

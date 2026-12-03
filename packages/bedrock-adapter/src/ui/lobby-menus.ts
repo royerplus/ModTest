@@ -62,123 +62,124 @@ export function buildTitleScreenSpec(
   callbacks: TitleScreenCallbacks,
   playOpenSfx = true,
 ): WorldSpacePanelSpec {
-  // Exact 1:1 UV match to `spd:ui_title_panel` (`3.5m × 2.5m`, borderless dungeon arches + logo at `v=0.04..0.35`),
-  // wide main button (`variant=3`, `1.50m × 0.30m` -> `Δu=0.429, Δv=0.12`), and 2-col dark-slate SPD buttons
-  // (`variant=0/1`, `1.00m × 0.2625m` -> `Δu=0.286, Δv=0.105`) paired with authentic `icons.png` sprites!
+  // Full-bleed 16:9 `spd:ui_title_panel` (`10.0m × 5.625m` filling 100% of viewport edge-to-edge!),
+  // 1:1 pixel-exact `SHATTERED PIXEL DUNGEON` logo + green runes in upper half (`v=0.12..0.38`),
+  // wide main button (`variant=3`, `1.90m × 0.3875m` -> `Δu=0.190, Δv=0.069`), and 2-col dark-slate
+  // SPD buttons (`variant=1`, `1.275m × 0.3375m` -> `Δu=0.1275, Δv=0.060`) centered below!
   const buttons: UiButtonRect[] = [
     {
       id: 'enter_dungeon',
       label: t('scenes.titlescene.enter', undefined, locale),
-      u0: 0.286,
-      v0: 0.415,
-      u1: 0.714,
-      v1: 0.535,
+      u0: 0.405,
+      v0: 0.465,
+      u1: 0.595,
+      v1: 0.534,
       entityTypeId: ENTITY_IDS.UI_BUTTON,
       entityVariant: 3,
-      labelOffsetU: 0.04,
+      labelOffsetU: 0.017,
       labelColor: { red: 1.0, green: 0.92, blue: 0.45, alpha: 1 },
       onClick: callbacks.onEnterDungeon,
     },
     {
-      id: 'language',
-      label: LOCALE_NATIVE_NAMES[locale],
-      u0: 0.17,
-      v0: 0.565,
-      u1: 0.456,
-      v1: 0.67,
-      entityTypeId: ENTITY_IDS.UI_BUTTON,
-      entityVariant: 1,
-      labelOffsetU: 0.032,
-      onClick: callbacks.onOpenLanguage,
-    },
-    {
       id: 'journal',
       label: t('scenes.titlescene.journal', undefined, locale),
-      u0: 0.544,
-      v0: 0.565,
-      u1: 0.83,
-      v1: 0.67,
+      u0: 0.3625,
+      v0: 0.556,
+      u1: 0.49,
+      v1: 0.616,
       entityTypeId: ENTITY_IDS.UI_BUTTON,
       entityVariant: 1,
-      labelOffsetU: 0.032,
+      labelOffsetU: 0.014,
       onClick: callbacks.onOpenJournal,
     },
     {
       id: 'rankings',
       label: t('scenes.titlescene.rankings', undefined, locale),
-      u0: 0.17,
-      v0: 0.695,
-      u1: 0.456,
-      v1: 0.8,
+      u0: 0.51,
+      v0: 0.556,
+      u1: 0.6375,
+      v1: 0.616,
       entityTypeId: ENTITY_IDS.UI_BUTTON,
       entityVariant: 1,
-      labelOffsetU: 0.032,
+      labelOffsetU: 0.014,
       onClick: callbacks.onOpenRankings,
     },
     {
       id: 'badges',
       label: t('scenes.titlescene.changes', undefined, locale),
-      u0: 0.544,
-      v0: 0.695,
-      u1: 0.83,
-      v1: 0.8,
+      u0: 0.3625,
+      v0: 0.636,
+      u1: 0.49,
+      v1: 0.696,
       entityTypeId: ENTITY_IDS.UI_BUTTON,
       entityVariant: 1,
-      labelOffsetU: 0.032,
+      labelOffsetU: 0.014,
       onClick: callbacks.onOpenBadges,
-    },
-    {
-      id: 'settings',
-      label: t('scenes.titlescene.settings', undefined, locale),
-      u0: 0.17,
-      v0: 0.825,
-      u1: 0.456,
-      v1: 0.93,
-      entityTypeId: ENTITY_IDS.UI_BUTTON,
-      entityVariant: 1,
-      labelOffsetU: 0.032,
-      onClick: callbacks.onOpenSettings,
     },
     {
       id: 'about',
       label: t('scenes.titlescene.about', undefined, locale),
-      u0: 0.544,
-      v0: 0.825,
-      u1: 0.83,
-      v1: 0.93,
+      u0: 0.51,
+      v0: 0.636,
+      u1: 0.6375,
+      v1: 0.696,
       entityTypeId: ENTITY_IDS.UI_BUTTON,
       entityVariant: 1,
-      labelOffsetU: 0.032,
+      labelOffsetU: 0.014,
       onClick: callbacks.onOpenAbout,
+    },
+    {
+      id: 'language',
+      label: LOCALE_NATIVE_NAMES[locale],
+      u0: 0.3625,
+      v0: 0.716,
+      u1: 0.49,
+      v1: 0.776,
+      entityTypeId: ENTITY_IDS.UI_BUTTON,
+      entityVariant: 1,
+      labelOffsetU: 0.014,
+      onClick: callbacks.onOpenLanguage,
+    },
+    {
+      id: 'settings',
+      label: t('scenes.titlescene.settings', undefined, locale),
+      u0: 0.51,
+      v0: 0.716,
+      u1: 0.6375,
+      v1: 0.776,
+      entityTypeId: ENTITY_IDS.UI_BUTTON,
+      entityVariant: 1,
+      labelOffsetU: 0.014,
+      onClick: callbacks.onOpenSettings,
     },
   ];
 
   // Authentic upstream SPD `interfaces/icons.png` sprites (`16×8` grid) inside every Title button
   const icons: UiIconPlacement[] = [
-    { u: 0.335, v: 0.475, atlasVariant: 0, iconU: 0, iconV: 0 }, // Icons.ENTER (stairs)
-    { u: 0.215, v: 0.618, atlasVariant: 0, iconU: 5, iconV: 1 }, // Icons.LANGS
-    { u: 0.589, v: 0.618, atlasVariant: 0, iconU: 8, iconV: 0 }, // Icons.JOURNAL
-    { u: 0.215, v: 0.748, atlasVariant: 0, iconU: 2, iconV: 0 }, // Icons.RANKINGS
-    { u: 0.589, v: 0.748, atlasVariant: 0, iconU: 5, iconV: 0 }, // Icons.CHANGES
-    { u: 0.215, v: 0.878, atlasVariant: 0, iconU: 6, iconV: 0 }, // Icons.PREFS
-    { u: 0.589, v: 0.878, atlasVariant: 0, iconU: 3, iconV: 0 }, // Icons.SHPX
+    { u: 0.427, v: 0.5, atlasVariant: 0, iconU: 0, iconV: 0 }, // Icons.ENTER (stairs)
+    { u: 0.384, v: 0.586, atlasVariant: 0, iconU: 8, iconV: 0 }, // Icons.JOURNAL
+    { u: 0.5315, v: 0.586, atlasVariant: 0, iconU: 2, iconV: 0 }, // Icons.RANKINGS
+    { u: 0.384, v: 0.666, atlasVariant: 0, iconU: 5, iconV: 0 }, // Icons.CHANGES
+    { u: 0.5315, v: 0.666, atlasVariant: 0, iconU: 3, iconV: 0 }, // Icons.SHPX
+    { u: 0.384, v: 0.746, atlasVariant: 0, iconU: 5, iconV: 1 }, // Icons.LANGS
+    { u: 0.5315, v: 0.746, atlasVariant: 0, iconU: 6, iconV: 0 }, // Icons.PREFS
   ];
 
-  // Pixel-art `SHATTERED PIXEL DUNGEON` logo + green runes are baked into `ui_title_panel.png`.
+  // Authentic bottom-right corner version tag (just like original SPD TitleScene.java!)
   const labels: UiTextLabel[] = [
     {
       text: 'v4.0.3 • Bedrock 2.5D',
-      u: 0.5,
-      v: 0.37,
-      scale: 0.55,
-      color: { red: 0.76, green: 0.82, blue: 0.88, alpha: 1 },
+      u: 0.79,
+      v: 0.84,
+      scale: 0.44,
+      color: { red: 0.74, green: 0.8, blue: 0.86, alpha: 1 },
     },
   ];
 
   return {
     id: 'title_screen',
-    width: 4.5,
-    height: 3.2,
+    width: 10.0,
+    height: 5.625,
     anchor: 'lobby',
     backdropEntityId: ENTITY_IDS.UI_TITLE_PANEL,
     backdropVariant: 0,

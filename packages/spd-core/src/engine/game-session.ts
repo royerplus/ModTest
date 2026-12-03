@@ -477,6 +477,15 @@ export class SpdGameSession implements SpdSessionApi {
     }
     const target = lvl.cellIndex(nx, ny);
 
+    // Prevent squeezing diagonally straight through a zero-width crack between two solid walls
+    if (dx !== 0 && dy !== 0) {
+      const sideA = lvl.getTerrain(lvl.cellIndex(cur.x + dx, cur.y));
+      const sideB = lvl.getTerrain(lvl.cellIndex(cur.x, cur.y + dy));
+      if (!isWalkableTerrain(sideA) && !isWalkableTerrain(sideB)) {
+        return { ok: false, timeSpent: 0, reasonKey: 'mod.move.blocked' };
+      }
+    }
+
     // Check mob occupying target cell
     const occupant = this.getMobAt(floor, target);
     if (occupant) {

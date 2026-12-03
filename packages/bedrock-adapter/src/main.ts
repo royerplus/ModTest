@@ -331,6 +331,43 @@ system.afterEvents.scriptEventReceive.subscribe((ev) => {
     if (isLocaleCode(next)) {
       controller.setPlayerLocale(adaptedPlayer, next);
     }
+  } else if (id === 'spd:qa_combat') {
+    // Live visual QA helper: teleports hero adjacent to the nearest enemy, faces it, and optionally strikes it
+    const session = controller.getPlayerSession(adaptedPlayer.id);
+    if (session) {
+      const snap = session.getSnapshot();
+      const mob = snap.mobs.find((m) => m.hostile);
+      if (mob) {
+        const floor = session.dungeon.currentFloor;
+        const lvl = floor.level;
+        const dirs = [
+          [0, 1],
+          [0, -1],
+          [1, 0],
+          [-1, 0],
+        ] as const;
+        for (const [dx, dy] of dirs) {
+          const nx = mob.pos.x + dx;
+          const ny = mob.pos.y + dy;
+          if (!lvl.inBounds(nx, ny)) continue;
+          const cell = lvl.cellIndex(nx, ny);
+          const tr = lvl.getTerrain(cell);
+          if (tr === 1 || tr === 2 || tr === 14 || tr === 29) {
+            session.hero.pos = cell;
+            controller.dispatchCommand(adaptedPlayer, { type: 'wait', rest: false });
+            const origin = controller.arena.getActiveOrigin();
+            const hWorld = { x: origin.x + nx * 2 + 1, y: origin.y, z: origin.z + ny * 2 + 1 };
+            const mWorld = { x: origin.x + mob.pos.x * 2 + 1, y: origin.y, z: origin.z + mob.pos.y * 2 + 1 };
+            const yaw = (Math.atan2(-(mWorld.x - hWorld.x), mWorld.z - hWorld.z) * 180) / Math.PI;
+            player.teleport(hWorld, { dimension: player.dimension, rotation: { x: 8, y: yaw } });
+            if (ev.message.trim().toLowerCase() === 'hit') {
+              controller.dispatchCommand(adaptedPlayer, { type: 'attack_mob', mobId: mob.id });
+            }
+            break;
+          }
+        }
+      }
+    }
   }
 });
 

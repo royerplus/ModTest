@@ -7,24 +7,24 @@
     "distance": {
       "air": {
         "fog_color": "#000000",
-        "fog_end": 4.3,
-        "fog_start": 3.6,
+        "fog_end": 8.8,
+        "fog_start": 5.8,
         "render_distance_type": "fixed"
       }
     },
     "volumetric": {
       "density": {
         "air": {
-          "max_density": 0.28,
+          "max_density": 0.14,
           "uniform": true
         }
       },
       "media_coefficients": {
         "air": {
           "absorption": [
-            0.35,
-            0.35,
-            0.35
+            0.24,
+            0.24,
+            0.24
           ],
           "scattering": [
             0.0,

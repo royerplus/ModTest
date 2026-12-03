@@ -2126,10 +2126,10 @@ def generate_ui_and_door_entities(
         },
     )
 
-    # --- 2. spd:ui_title_panel (Authentic SPD TitleScene: 4 parallax arch layers fading seamlessly
-    #        into pitch-black void + glowing rune TITLE_LAND banner, NO outer box border on variant=0!) ---
-    title_w, title_h = 256, 184
-    raw_arches = Image.new("RGBA", (title_w, title_h), (8, 10, 16, 255))
+    # --- 2. spd:ui_title_panel (Full-bleed 16:9 384x216 SPD Title backdrop [variant=0] +
+    #        framed 256x184 Lobby Window [variant=1] for Hero Select / Langs / About!) ---
+    title_w, title_h = 384, 216
+    raw_full = Image.new("RGBA", (title_w, title_h), (14, 18, 32, 255))
     back_clusters = load_rgba(
         assets_dir / "splashes" / "title" / "back_clusters.png"
     ).resize((title_w, title_h), Image.Resampling.BILINEAR)
@@ -2138,52 +2138,35 @@ def generate_ui_and_door_entities(
     ).resize((title_w, title_h), Image.Resampling.BILINEAR)
     archs = load_rgba(
         assets_dir / "splashes" / "title" / "archs.png"
-    ).crop((0, 0, 512, 256)).resize((title_w, title_h), Image.Resampling.BILINEAR)
+    ).resize((title_w, title_h), Image.Resampling.BILINEAR)
     front_small = load_rgba(
         assets_dir / "splashes" / "title" / "front_small.png"
     ).resize((title_w, title_h), Image.Resampling.BILINEAR)
 
-    raw_arches = Image.alpha_composite(raw_arches, back_clusters)
-    raw_arches = Image.alpha_composite(raw_arches, mid_mixed)
-    raw_arches = Image.alpha_composite(raw_arches, archs)
-    raw_arches = Image.alpha_composite(raw_arches, front_small)
+    raw_full = Image.alpha_composite(raw_full, back_clusters)
+    raw_full = Image.alpha_composite(raw_full, mid_mixed)
+    raw_full = Image.alpha_composite(raw_full, archs)
+    raw_full = Image.alpha_composite(raw_full, front_small)
 
-    # Variant 1: Framed Lobby Window (for Hero Select, WndLangs, WndAbout) with Chrome.WINDOW rim
-    window_bg = raw_arches.copy()
-    frame_full = nine_slice_expand(chrome_rgba, (0, 0, 20, 20), 6, title_w, title_h)
-    fpx = frame_full.load()
-    wpx = window_bg.load()
-    for y in range(title_h):
-        for x in range(title_w):
-            if x < 6 or x >= title_w - 6 or y < 6 or y >= title_h - 6:
-                fr, fg, fb, fa = fpx[x, y]
-                if fa >= 128:
-                    wpx[x, y] = (fr, fg, fb, 255)
-            else:
-                tr, tg, tb, _ = wpx[x, y]
-                # Subtle dark wash so Hero cards & text pop cleanly inside the stone frame
-                wpx[x, y] = (int(tr * 0.72), int(tg * 0.72), int(tb * 0.78), 255)
-
-    save_png_deterministic(
-        build_double_width_bevel_atlas(window_bg),
-        rp_dir / "textures" / "entity" / "spd" / "ui_title_panel_window.png",
-    )
-
-    # Variant 0: Seamless borderless SPD Title backdrop fading cleanly to pitch black at edges
-    title_canvas = raw_arches.copy()
+    # Subtle authentic SPD vertical lighting gradient (torchlit top-center logo -> deeper lower arches)
+    title_canvas = raw_full.copy()
     tpx = title_canvas.load()
     for y in range(title_h):
-        vy = min(y / 18.0, (title_h - 1 - y) / 18.0, 1.0)
+        vy = min(y / 14.0, (title_h - 1 - y) / 14.0, 1.0)
         for x in range(title_w):
-            vx = min(x / 20.0, (title_w - 1 - x) / 20.0, 1.0)
-            fade = max(0.0, min(1.0, vx * vy))
-            # Slightly darken lower arch zone behind buttons just like original SPD TitleScene
-            lower_dim = 0.78 if y > 72 else 0.95
-            scale_c = fade * lower_dim
+            vx = min(x / 14.0, (title_w - 1 - x) / 14.0, 1.0)
+            edge_fade = max(0.28, min(1.0, vx * vy))
+            dx = (x - title_w * 0.5) / (title_w * 0.34)
+            dy = (y - 54.0) / 52.0
+            glow = max(0.0, 1.0 - (dx * dx + dy * dy))
+            base_dim = 0.86 if y > 96 else 1.0
             tr, tg, tb, _ = tpx[x, y]
-            tpx[x, y] = (int(tr * scale_c), int(tg * scale_c), int(tb * scale_c), 255)
+            r = min(255, int(tr * edge_fade * base_dim + glow * 18))
+            g = min(255, int(tg * edge_fade * base_dim + glow * 26))
+            b = min(255, int(tb * edge_fade * base_dim + glow * 16))
+            tpx[x, y] = (r, g, b, 255)
 
-    # Composite real SPD TITLE_LAND (0, 100, 240, 57) + authentic glowing green runes (240, 100, 240, 57)
+    # Composite pixel-exact 1:1 original TITLE_LAND (240x57) + glowing green runes (240x57) centered at y=26
     title_banner = banners_rgba.crop((0, 100, 240, 157))
     title_runes = banners_rgba.crop((240, 100, 480, 157)).copy()
     rpx = title_runes.load()
@@ -2191,12 +2174,13 @@ def generate_ui_and_door_entities(
         for rx in range(title_runes.size[0]):
             rr, rg, rb, ra = rpx[rx, ry]
             if ra > 0:
-                rpx[rx, ry] = (rr, rg, rb, int(ra * 0.65))
+                rpx[rx, ry] = (rr, rg, rb, int(ra * 0.72))
     banner_layer = Image.new("RGBA", (title_w, title_h), (0, 0, 0, 0))
     bx = (title_w - 240) // 2
-    banner_layer.paste(title_banner, (bx, 8))
+    by = 26
+    banner_layer.paste(title_banner, (bx, by))
     runes_layer = Image.new("RGBA", (title_w, title_h), (0, 0, 0, 0))
-    runes_layer.paste(title_runes, (bx, 8))
+    runes_layer.paste(title_runes, (bx, by))
     title_canvas = Image.alpha_composite(title_canvas, banner_layer)
     title_canvas = Image.alpha_composite(title_canvas, runes_layer)
 
@@ -2204,22 +2188,62 @@ def generate_ui_and_door_entities(
         build_double_width_bevel_atlas(title_canvas),
         rp_dir / "textures" / "entity" / "spd" / "ui_title_panel.png",
     )
+
+    # Variant 1: Framed Lobby Window (256x184) for Hero Select, WndLangs, WndAbout with Chrome.WINDOW rim
+    win_w, win_h = 256, 184
+    window_bg = raw_full.resize((win_w, win_h), Image.Resampling.BILINEAR)
+    frame_full = nine_slice_expand(chrome_rgba, (0, 0, 20, 20), 6, win_w, win_h)
+    fpx = frame_full.load()
+    wpx = window_bg.load()
+    for y in range(win_h):
+        for x in range(win_w):
+            if x < 6 or x >= win_w - 6 or y < 6 or y >= win_h - 6:
+                fr, fg, fb, fa = fpx[x, y]
+                if fa >= 128:
+                    wpx[x, y] = (fr, fg, fb, 255)
+            else:
+                tr, tg, tb, _ = wpx[x, y]
+                wpx[x, y] = (int(tr * 0.68), int(tg * 0.68), int(tb * 0.75), 255)
+
+    save_png_deterministic(
+        build_double_width_bevel_atlas(window_bg),
+        rp_dir / "textures" / "entity" / "spd" / "ui_title_panel_window.png",
+    )
+
+    title_geo_full = make_beveled_slab_geo(
+        geo_identifier="geometry.spd.ui_title_panel",
+        tex_w=title_w * 2,
+        tex_h=title_h,
+        front_w=title_w,
+        front_h=title_h,
+        size_w=160.0,
+        size_h=90.0,
+        depth=0.4,
+        bounds_w=12,
+        bounds_h=8,
+        bounds_y=0.0,
+        center_y=True,
+    )["minecraft:geometry"][0]
+    title_geo_window = make_beveled_slab_geo(
+        geo_identifier="geometry.spd.ui_title_window",
+        tex_w=win_w * 2,
+        tex_h=win_h,
+        front_w=win_w,
+        front_h=win_h,
+        size_w=72.0,
+        size_h=51.2,
+        depth=0.4,
+        bounds_w=6,
+        bounds_h=5,
+        bounds_y=0.0,
+        center_y=True,
+    )["minecraft:geometry"][0]
     write_json_deterministic(
         rp_dir / "models" / "entity" / "spd_ui_title_panel.geo.json",
-        make_beveled_slab_geo(
-            geo_identifier="geometry.spd.ui_title_panel",
-            tex_w=title_w * 2,
-            tex_h=title_h,
-            front_w=title_w,
-            front_h=title_h,
-            size_w=72.0,
-            size_h=51.2,
-            depth=0.4,
-            bounds_w=6,
-            bounds_h=5,
-            bounds_y=0.0,
-            center_y=True,
-        ),
+        {
+            "format_version": "1.21.0",
+            "minecraft:geometry": [title_geo_full, title_geo_window],
+        },
         compact=True,
     )
     write_json_deterministic(
@@ -2262,7 +2286,10 @@ def generate_ui_and_door_entities(
                         "default": "textures/entity/spd/ui_title_panel",
                         "window": "textures/entity/spd/ui_title_panel_window",
                     },
-                    "geometry": {"default": "geometry.spd.ui_title_panel"},
+                    "geometry": {
+                        "default": "geometry.spd.ui_title_panel",
+                        "window": "geometry.spd.ui_title_window",
+                    },
                     "render_controllers": ["controller.render.spd.ui_title_panel"],
                 }
             },
@@ -2275,11 +2302,14 @@ def generate_ui_and_door_entities(
             "render_controllers": {
                 "controller.render.spd.ui_title_panel": {
                     "arrays": {
+                        "geometries": {
+                            "Array.geos": ["Geometry.default", "Geometry.window"]
+                        },
                         "textures": {
                             "Array.skins": ["Texture.default", "Texture.window"]
-                        }
+                        },
                     },
-                    "geometry": "Geometry.default",
+                    "geometry": "Array.geos[query.property('spd:variant') == 1 ? 1 : 0]",
                     "materials": [{"*": "Material.default"}],
                     "textures": ["Array.skins[query.property('spd:variant') == 1 ? 1 : 0]"],
                     "ignore_lighting": True,

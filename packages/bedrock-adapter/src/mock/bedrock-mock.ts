@@ -179,28 +179,38 @@ export class MockMolangVariableMap implements BedrockMolangVariableMapLike {
   readonly colors = new Map<string, RgbaColor>();
   readonly vectors = new Map<string, Vec3>();
 
+  private assertValidName(variableName: string): void {
+    if (variableName.includes('.') && !variableName.startsWith('variable.')) {
+      throw new Error("Variable name cannot contain '.' unless it is preceded by 'variable'.");
+    }
+  }
+
   setFloat(variableName: string, number: number): void {
+    this.assertValidName(variableName);
     this.floats.set(variableName, number);
   }
 
   setColorRGB(variableName: string, color: RgbColor): void {
+    this.assertValidName(variableName);
     this.colors.set(variableName, { ...color, alpha: 1 });
   }
 
   setColorRGBA(variableName: string, color: RgbaColor): void {
+    this.assertValidName(variableName);
     this.colors.set(variableName, { ...color });
   }
 
   setVector3(variableName: string, vector: Vec3): void {
+    this.assertValidName(variableName);
     this.vectors.set(variableName, { ...vector });
   }
 }
 
 export class MockTextPrimitive implements BedrockTextPrimitiveLike {
-  location: Vec3;
+  private _location: Vec3;
   rotation: Vec3 = { x: 0, y: 0, z: 0 };
   scale = 1;
-  text: string;
+  private _text: string | { text?: string; translate?: string };
   useRotation = false;
   /** Matches empirical BDS `1.26.65.1` default (`false`). */
   depthTest = false;
@@ -208,12 +218,29 @@ export class MockTextPrimitive implements BedrockTextPrimitiveLike {
   textBackfaceVisible = false;
   color: RgbaColor = { red: 1, green: 1, blue: 1, alpha: 1 };
   backgroundColorOverride?: RgbaColor;
+  attachedTo?: BedrockEntityLike;
   visibleTo?: BedrockPlayerLike[];
   maximumRenderDistance?: number;
 
   constructor(location: Vec3, text: string) {
-    this.location = { ...location };
-    this.text = text;
+    this._location = { ...location };
+    this._text = text;
+  }
+
+  get location(): Vec3 {
+    return this._location;
+  }
+
+  get text(): string | { text?: string; translate?: string } {
+    return this._text;
+  }
+
+  setLocation(location: Vec3): void {
+    this._location = { x: location.x, y: location.y, z: location.z };
+  }
+
+  setText(text: string | { text?: string; translate?: string }): void {
+    this._text = text;
   }
 }
 

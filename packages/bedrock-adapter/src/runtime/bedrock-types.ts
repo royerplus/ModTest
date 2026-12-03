@@ -147,18 +147,21 @@ export interface BedrockMolangVariableMapLike {
 }
 
 export interface BedrockTextPrimitiveLike {
-  location: Vec3;
+  readonly location: Vec3;
   rotation: Vec3;
   scale: number;
-  text: string | { text?: string; translate?: string };
+  readonly text: string | { text?: string; translate?: string };
   useRotation: boolean;
   depthTest: boolean;
   backfaceVisible: boolean;
   textBackfaceVisible: boolean;
   color: RgbaColor;
   backgroundColorOverride?: RgbaColor;
+  attachedTo?: BedrockEntityLike;
   visibleTo?: BedrockPlayerLike[];
   maximumRenderDistance?: number;
+  setLocation(location: Vec3): void;
+  setText(text: string | { text?: string; translate?: string }): void;
 }
 
 export interface BedrockPrimitiveShapesManagerLike {
