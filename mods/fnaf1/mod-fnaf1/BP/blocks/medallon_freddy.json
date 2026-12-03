@@ -1,0 +1,349 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "fnaf1:medallon_freddy",
+      "menu_category": {
+        "category": "construction"
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "enabled_states": [
+            "minecraft:cardinal_direction"
+          ],
+          "y_rotation_offset": 180
+        }
+      },
+      "states": {
+        "fnaf1:pieza": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "fnaf1:libre": [
+          0,
+          1
+        ]
+      }
+    },
+    "components": {
+      "minecraft:display_name": "Medallon Luminoso Freddy",
+      "minecraft:geometry": "geometry.fnaf1_medallon_freddy",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "fnaf1_caja_marquesina",
+          "render_method": "opaque"
+        },
+        "caja": {
+          "texture": "fnaf1_caja_marquesina",
+          "render_method": "opaque"
+        },
+        "cara": {
+          "texture": "fnaf1_medallon_freddy_0",
+          "render_method": "alpha_test",
+          "face_dimming": false,
+          "ambient_occlusion": false
+        },
+        "atras": {
+          "texture": "fnaf1_medallon_freddy_atras_0",
+          "render_method": "alpha_test",
+          "face_dimming": true,
+          "ambient_occlusion": true
+        }
+      },
+      "minecraft:collision_box": false,
+      "minecraft:selection_box": {
+        "origin": [
+          -8,
+          0,
+          -1
+        ],
+        "size": [
+          16,
+          16,
+          9
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.8
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:light_emission": 12
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              270,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:pieza') == 0 && q.block_state('fnaf1:libre') == 0",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_medallon_freddy",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_caja_marquesina",
+              "render_method": "opaque"
+            },
+            "caja": {
+              "texture": "fnaf1_caja_marquesina",
+              "render_method": "opaque"
+            },
+            "cara": {
+              "texture": "fnaf1_medallon_freddy_0",
+              "render_method": "alpha_test",
+              "face_dimming": false,
+              "ambient_occlusion": false
+            },
+            "atras": {
+              "texture": "fnaf1_medallon_freddy_atras_0",
+              "render_method": "alpha_test",
+              "face_dimming": true,
+              "ambient_occlusion": true
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:pieza') == 1 && q.block_state('fnaf1:libre') == 0",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_medallon_freddy",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_caja_marquesina",
+              "render_method": "opaque"
+            },
+            "caja": {
+              "texture": "fnaf1_caja_marquesina",
+              "render_method": "opaque"
+            },
+            "cara": {
+              "texture": "fnaf1_medallon_freddy_1",
+              "render_method": "alpha_test",
+              "face_dimming": false,
+              "ambient_occlusion": false
+            },
+            "atras": {
+              "texture": "fnaf1_medallon_freddy_atras_1",
+              "render_method": "alpha_test",
+              "face_dimming": true,
+              "ambient_occlusion": true
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:pieza') == 2 && q.block_state('fnaf1:libre') == 0",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_medallon_freddy",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_caja_marquesina",
+              "render_method": "opaque"
+            },
+            "caja": {
+              "texture": "fnaf1_caja_marquesina",
+              "render_method": "opaque"
+            },
+            "cara": {
+              "texture": "fnaf1_medallon_freddy_2",
+              "render_method": "alpha_test",
+              "face_dimming": false,
+              "ambient_occlusion": false
+            },
+            "atras": {
+              "texture": "fnaf1_medallon_freddy_atras_2",
+              "render_method": "alpha_test",
+              "face_dimming": true,
+              "ambient_occlusion": true
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:pieza') == 3 && q.block_state('fnaf1:libre') == 0",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_medallon_freddy",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_caja_marquesina",
+              "render_method": "opaque"
+            },
+            "caja": {
+              "texture": "fnaf1_caja_marquesina",
+              "render_method": "opaque"
+            },
+            "cara": {
+              "texture": "fnaf1_medallon_freddy_3",
+              "render_method": "alpha_test",
+              "face_dimming": false,
+              "ambient_occlusion": false
+            },
+            "atras": {
+              "texture": "fnaf1_medallon_freddy_atras_3",
+              "render_method": "alpha_test",
+              "face_dimming": true,
+              "ambient_occlusion": true
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:pieza') == 0 && q.block_state('fnaf1:libre') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_medallon_freddy_libre",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_caja_marquesina",
+              "render_method": "opaque"
+            },
+            "caja": {
+              "texture": "fnaf1_caja_marquesina",
+              "render_method": "opaque"
+            },
+            "cara": {
+              "texture": "fnaf1_medallon_freddy_0",
+              "render_method": "alpha_test",
+              "face_dimming": false,
+              "ambient_occlusion": false
+            },
+            "atras": {
+              "texture": "fnaf1_medallon_freddy_atras_0",
+              "render_method": "alpha_test",
+              "face_dimming": true,
+              "ambient_occlusion": true
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:pieza') == 1 && q.block_state('fnaf1:libre') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_medallon_freddy_libre",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_caja_marquesina",
+              "render_method": "opaque"
+            },
+            "caja": {
+              "texture": "fnaf1_caja_marquesina",
+              "render_method": "opaque"
+            },
+            "cara": {
+              "texture": "fnaf1_medallon_freddy_1",
+              "render_method": "alpha_test",
+              "face_dimming": false,
+              "ambient_occlusion": false
+            },
+            "atras": {
+              "texture": "fnaf1_medallon_freddy_atras_1",
+              "render_method": "alpha_test",
+              "face_dimming": true,
+              "ambient_occlusion": true
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:pieza') == 2 && q.block_state('fnaf1:libre') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_medallon_freddy_libre",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_caja_marquesina",
+              "render_method": "opaque"
+            },
+            "caja": {
+              "texture": "fnaf1_caja_marquesina",
+              "render_method": "opaque"
+            },
+            "cara": {
+              "texture": "fnaf1_medallon_freddy_2",
+              "render_method": "alpha_test",
+              "face_dimming": false,
+              "ambient_occlusion": false
+            },
+            "atras": {
+              "texture": "fnaf1_medallon_freddy_atras_2",
+              "render_method": "alpha_test",
+              "face_dimming": true,
+              "ambient_occlusion": true
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:pieza') == 3 && q.block_state('fnaf1:libre') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_medallon_freddy_libre",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_caja_marquesina",
+              "render_method": "opaque"
+            },
+            "caja": {
+              "texture": "fnaf1_caja_marquesina",
+              "render_method": "opaque"
+            },
+            "cara": {
+              "texture": "fnaf1_medallon_freddy_3",
+              "render_method": "alpha_test",
+              "face_dimming": false,
+              "ambient_occlusion": false
+            },
+            "atras": {
+              "texture": "fnaf1_medallon_freddy_atras_3",
+              "render_method": "alpha_test",
+              "face_dimming": true,
+              "ambient_occlusion": true
+            }
+          }
+        }
+      }
+    ]
+  }
+}

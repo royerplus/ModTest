@@ -1,0 +1,213 @@
+{
+  "format_version": "1.10.0",
+  "animations": {
+    "animation.fnaf1.entrada_orientar": {
+      "loop": true,
+      "bones": {
+        "orient": {
+          "rotation": [
+            0,
+            "q.property('fnaf1:yaw') - q.body_y_rotation",
+            0
+          ]
+        }
+      }
+    },
+    "animation.fnaf1.entrada_cerrada": {
+      "loop": true,
+      "bones": {
+        "hoja_izq": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "hoja_der": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.fnaf1.entrada_abierta": {
+      "loop": true,
+      "bones": {
+        "hoja_izq": {
+          "rotation": [
+            0,
+            86,
+            0
+          ]
+        },
+        "hoja_der": {
+          "rotation": [
+            0,
+            -86,
+            0
+          ]
+        }
+      }
+    },
+    "animation.fnaf1.entrada_abrir": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 0.72,
+      "bones": {
+        "hoja_izq": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.10": [
+              0,
+              20,
+              0
+            ],
+            "0.28": [
+              0,
+              68,
+              0
+            ],
+            "0.44": [
+              0,
+              89,
+              0
+            ],
+            "0.56": [
+              0,
+              84,
+              0
+            ],
+            "0.65": [
+              0,
+              87,
+              0
+            ],
+            "0.72": [
+              0,
+              86,
+              0
+            ]
+          }
+        },
+        "hoja_der": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.12": [
+              0,
+              -17,
+              0
+            ],
+            "0.30": [
+              0,
+              -65,
+              0
+            ],
+            "0.46": [
+              0,
+              -89,
+              0
+            ],
+            "0.58": [
+              0,
+              -84,
+              0
+            ],
+            "0.66": [
+              0,
+              -87,
+              0
+            ],
+            "0.72": [
+              0,
+              -86,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "animation.fnaf1.entrada_cerrar": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 0.85,
+      "bones": {
+        "hoja_izq": {
+          "rotation": {
+            "0.0": [
+              0,
+              86,
+              0
+            ],
+            "0.28": [
+              0,
+              52,
+              0
+            ],
+            "0.54": [
+              0,
+              16,
+              0
+            ],
+            "0.72": [
+              0,
+              -1.5,
+              0
+            ],
+            "0.80": [
+              0,
+              1.0,
+              0
+            ],
+            "0.85": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "hoja_der": {
+          "rotation": {
+            "0.0": [
+              0,
+              -86,
+              0
+            ],
+            "0.30": [
+              0,
+              -49,
+              0
+            ],
+            "0.56": [
+              0,
+              -14,
+              0
+            ],
+            "0.74": [
+              0,
+              1.5,
+              0
+            ],
+            "0.81": [
+              0,
+              -1.0,
+              0
+            ],
+            "0.85": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    }
+  }
+}

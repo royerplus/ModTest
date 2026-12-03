@@ -1,0 +1,241 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "fnaf1:luces_escenario",
+      "menu_category": {
+        "category": "items"
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "enabled_states": [
+            "minecraft:cardinal_direction"
+          ],
+          "y_rotation_offset": 180
+        }
+      },
+      "states": {
+        "fnaf1:var": [
+          0,
+          1,
+          2
+        ],
+        "fnaf1:encendida": [
+          0,
+          1
+        ]
+      }
+    },
+    "components": {
+      "minecraft:display_name": "Barra de Luces de Escenario",
+      "minecraft:geometry": "geometry.fnaf1_luces_escenario",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "fnaf1_luces_escenario",
+          "render_method": "opaque"
+        },
+        "truss": {
+          "texture": "fnaf1_luces_escenario",
+          "render_method": "alpha_test"
+        },
+        "lente": {
+          "texture": "fnaf1_lente_escenario_0_0",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:collision_box": false,
+      "minecraft:selection_box": {
+        "origin": [
+          -8,
+          9,
+          -3
+        ],
+        "size": [
+          16,
+          7,
+          5
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.5
+      },
+      "minecraft:light_dampening": 0
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              270,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:var') == 0 && q.block_state('fnaf1:encendida') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_luces_escenario",
+              "render_method": "opaque"
+            },
+            "truss": {
+              "texture": "fnaf1_luces_escenario",
+              "render_method": "alpha_test"
+            },
+            "lente": {
+              "texture": "fnaf1_lente_escenario_0_0",
+              "render_method": "opaque"
+            }
+          },
+          "minecraft:light_emission": 0
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:var') == 0 && q.block_state('fnaf1:encendida') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_luces_escenario",
+              "render_method": "opaque"
+            },
+            "truss": {
+              "texture": "fnaf1_luces_escenario",
+              "render_method": "alpha_test"
+            },
+            "lente": {
+              "texture": "fnaf1_lente_escenario_0_1",
+              "render_method": "opaque",
+              "face_dimming": false,
+              "ambient_occlusion": false
+            }
+          },
+          "minecraft:light_emission": 7
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:var') == 1 && q.block_state('fnaf1:encendida') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_luces_escenario",
+              "render_method": "opaque"
+            },
+            "truss": {
+              "texture": "fnaf1_luces_escenario",
+              "render_method": "alpha_test"
+            },
+            "lente": {
+              "texture": "fnaf1_lente_escenario_1_0",
+              "render_method": "opaque"
+            }
+          },
+          "minecraft:light_emission": 0
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:var') == 1 && q.block_state('fnaf1:encendida') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_luces_escenario",
+              "render_method": "opaque"
+            },
+            "truss": {
+              "texture": "fnaf1_luces_escenario",
+              "render_method": "alpha_test"
+            },
+            "lente": {
+              "texture": "fnaf1_lente_escenario_1_1",
+              "render_method": "opaque",
+              "face_dimming": false,
+              "ambient_occlusion": false
+            }
+          },
+          "minecraft:light_emission": 7
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:var') == 2 && q.block_state('fnaf1:encendida') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_luces_escenario",
+              "render_method": "opaque"
+            },
+            "truss": {
+              "texture": "fnaf1_luces_escenario",
+              "render_method": "alpha_test"
+            },
+            "lente": {
+              "texture": "fnaf1_lente_escenario_2_0",
+              "render_method": "opaque"
+            }
+          },
+          "minecraft:light_emission": 0
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:var') == 2 && q.block_state('fnaf1:encendida') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_luces_escenario",
+              "render_method": "opaque"
+            },
+            "truss": {
+              "texture": "fnaf1_luces_escenario",
+              "render_method": "alpha_test"
+            },
+            "lente": {
+              "texture": "fnaf1_lente_escenario_2_1",
+              "render_method": "opaque",
+              "face_dimming": false,
+              "ambient_occlusion": false
+            }
+          },
+          "minecraft:light_emission": 7
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "fnaf1:panel_custom_btn",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "izq": "textures/fnaf1/entity/custom_btn_izq",
+        "izq_lit": "textures/fnaf1/entity/custom_btn_izq_lit",
+        "der": "textures/fnaf1/entity/custom_btn_der",
+        "der_lit": "textures/fnaf1/entity/custom_btn_der_lit"
+      },
+      "geometry": {
+        "default": "geometry.fnaf1_panel_custom_btn"
+      },
+      "animations": {
+        "orientar": "animation.fnaf1.custom_orientar"
+      },
+      "scripts": {
+        "animate": [
+          "orientar"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.fnaf1_panel_custom_btn"
+      ]
+    }
+  }
+}

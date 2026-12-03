@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#22282a">
+  <title>Visor de cabezas · FNAF 1</title>
+  <link rel="stylesheet" href="visor.css">
+  <script defer src="modelos.js"></script>
+  <script defer src="renderer.js"></script>
+  <script defer src="visor.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><span data-icon="cube"></span></span>
+      <div class="brand-text"><span class="project-name">FNAF 1</span><h1>Visor de cabezas</h1></div>
+    </div>
+    <div class="versions" role="group" aria-label="Versión de los modelos">
+      <button type="button" data-version="actual" aria-pressed="true">Actual</button>
+      <button type="button" data-version="borrador" aria-pressed="false">Borrador</button>
+      <button type="button" data-version="comparar" aria-pressed="false"><span data-icon="compare"></span>Comparar</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="sidebar" aria-label="Controles del visor">
+      <section class="library">
+        <h2>Personajes</h2>
+        <div class="characters" role="group" aria-label="Seleccionar personaje">
+          <button type="button" data-character="freddy" aria-pressed="true"><span class="portrait bear"><img src="img/freddy.png" alt=""></span><span>Freddy Fazbear</span></button>
+          <button type="button" data-character="bonnie" aria-pressed="false"><span class="portrait rabbit"><img src="img/bonnie.png" alt=""></span><span>Bonnie</span></button>
+          <button type="button" data-character="chica" aria-pressed="false"><span class="portrait chicken"><img src="img/chica.png" alt=""></span><span>Chica</span></button>
+          <button type="button" data-character="foxy" aria-pressed="false"><span class="portrait fox"><img src="img/foxy.png" alt=""></span><span>Foxy</span></button>
+        </div>
+      </section>
+
+      <section class="settings">
+        <h2>Superficie</h2>
+        <div class="surface" role="group" aria-label="Acabado">
+          <button type="button" id="texture" aria-pressed="true"><span data-icon="texture"></span>Textura</button>
+          <button type="button" id="clay" aria-pressed="false"><span data-icon="cube"></span>Sólida</button>
+        </div>
+        <button type="button" id="edges" class="switch-row" role="switch" aria-checked="false"><span>Mostrar aristas</span><span class="track" aria-hidden="true"></span></button>
+      </section>
+
+      <section class="inspector" aria-label="Inspeccionar una pieza">
+        <h2>Pieza <span id="source-label" class="minor"></span></h2>
+        <p id="pick-hint">Toca un cubo de la cabeza o elígelo de la lista.</p>
+        <label class="select-wrap piece-list">
+          <span class="sr-only">Pieza seleccionada</span>
+          <select id="piece-select"><option value="">Seleccionar cubo…</option></select>
+          <span data-icon="chevron"></span>
+        </label>
+        <p id="dimensions" class="dimensions" hidden></p>
+        <div class="piece-actions">
+          <button type="button" id="hide-cube" disabled><span data-icon="hide"></span>Ocultar cubo</button>
+          <button type="button" id="restore-cubes" hidden>Restaurar</button>
+        </div>
+      </section>
+    </aside>
+
+    <section class="stage" aria-label="Escena tridimensional">
+      <header class="scene-heading">
+        <div><h2 id="actor-title">Freddy Fazbear</h2><p id="scene-meta">Actual</p></div>
+        <button id="fullscreen" type="button" class="scene-icon" aria-label="Pantalla completa" title="Pantalla completa"><span data-icon="expand"></span></button>
+      </header>
+      <div class="viewports" id="viewports">
+        <article class="viewport" id="pane-a" aria-label="Vista principal">
+          <div class="ground" aria-hidden="true"></div>
+          <span class="pane-caption" id="label-a" hidden></span>
+          <canvas id="canvas-a" tabindex="0" aria-label="Modelo 3D. Arrastra para girar, usa la rueda para acercar o selecciona un cubo."></canvas>
+          <p class="render-error" id="error-a" role="alert" hidden></p>
+        </article>
+        <article class="viewport" id="pane-b" aria-label="Vista sincronizada" hidden>
+          <div class="ground" aria-hidden="true"></div>
+          <span class="pane-caption" id="label-b">Actual</span>
+          <canvas id="canvas-b" tabindex="0" aria-label="Modelo actual en comparación. Sus movimientos se sincronizan con el borrador."></canvas>
+          <p class="render-error" id="error-b" role="alert" hidden></p>
+        </article>
+      </div>
+      <footer class="scene-footer">
+        <p class="gesture"><span data-icon="orbit"></span><span class="wide-tip">Arrastra para girar <span class="sep">·</span> Rueda para acercar</span><span class="touch-tip">Gira con un dedo y acerca con dos</span></p>
+        <div class="camera-tools">
+          <label class="select-wrap view-list">
+            <span class="sr-only">Ángulo de cámara</span>
+            <select id="view"><option value="free" disabled>Vista libre</option><option value="three" selected>Tres cuartos</option><option value="front">Frente</option><option value="side">Perfil</option><option value="back">Atrás</option></select>
+            <span data-icon="chevron"></span>
+          </label>
+          <div class="zoom-group">
+            <button type="button" id="zoom-out" aria-label="Alejar" title="Alejar"><span data-icon="minus"></span></button>
+            <button type="button" id="zoom-in" aria-label="Acercar" title="Acercar"><span data-icon="plus"></span></button>
+          </div>
+          <button type="button" id="reset" class="scene-icon" aria-label="Restablecer cámara" title="Restablecer cámara"><span data-icon="reset"></span></button>
+        </div>
+      </footer>
+    </section>
+  </main>
+  <p class="sr-only" id="announcement" aria-live="polite"></p>
+  <noscript>Activa JavaScript para girar e inspeccionar las cabezas.</noscript>
+</body>
+</html>

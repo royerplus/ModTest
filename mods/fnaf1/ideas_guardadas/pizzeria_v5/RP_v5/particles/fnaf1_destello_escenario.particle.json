@@ -1,0 +1,65 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "fnaf1:destello_escenario",
+      "basic_render_parameters": {
+        "material": "particles_blend",
+        "texture": "textures/fnaf1/particles/luz_alegre"
+      }
+    },
+    "components": {
+      "minecraft:emitter_rate_steady": {
+        "spawn_rate": 5,
+        "max_particles": 24
+      },
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 2.4
+      },
+      "minecraft:emitter_shape_box": {
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "half_dimensions": [
+          3.5,
+          0.9,
+          2.2
+        ],
+        "direction": [
+          0,
+          -0.3,
+          0
+        ]
+      },
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": "1.4 + v.particle_random_1 * 1.0"
+      },
+      "minecraft:particle_initial_speed": "0.18 + v.particle_random_2 * 0.14",
+      "minecraft:particle_motion_dynamic": {
+        "linear_acceleration": [
+          "math.sin(v.particle_age * 240 + v.particle_random_3 * 360) * 0.25",
+          -0.08,
+          "math.cos(v.particle_age * 210 + v.particle_random_4 * 360) * 0.25"
+        ],
+        "linear_drag_coefficient": 1.6
+      },
+      "minecraft:particle_appearance_billboard": {
+        "size": [
+          "(0.065 + v.particle_random_2 * 0.04) * math.sin((v.particle_age / v.particle_lifetime) * 180)",
+          "(0.065 + v.particle_random_2 * 0.04) * math.sin((v.particle_age / v.particle_lifetime) * 180)"
+        ],
+        "facing_camera_mode": "rotate_xyz"
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": [
+          "v.particle_random_3 < 0.33 ? 1.0 : (v.particle_random_3 < 0.66 ? 0.55 : 1.0)",
+          "v.particle_random_3 < 0.33 ? 0.88 : (v.particle_random_3 < 0.66 ? 0.90 : 0.62)",
+          "v.particle_random_3 < 0.33 ? 0.38 : (v.particle_random_3 < 0.66 ? 1.0 : 0.78)",
+          "0.72 * math.sin((v.particle_age / v.particle_lifetime) * 180)"
+        ]
+      }
+    }
+  }
+}

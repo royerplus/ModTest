@@ -1,0 +1,3080 @@
+{
+  "namespace": "server_form",
+  "third_party_server_screen": {
+    "$screen_bg_content": "server_form.fnaf1_conditional_bg",
+    "$screen_animations": [],
+    "$background_animations": []
+  },
+  "fnaf1_conditional_bg": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "controls": [
+      {
+        "vanilla_bg@common.screen_background": {
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not (#title_text = 'fnaf1_cctv_ui')) and (not (#title_text = '')))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "main_screen_content": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "controls": [
+      {
+        "server_form_factory": {
+          "type": "factory",
+          "control_ids": {
+            "long_form": "@server_form.fnaf1_long_form_router",
+            "custom_form": "@server_form.custom_form"
+          }
+        }
+      }
+    ]
+  },
+  "fnaf1_long_form_router": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "controls": [
+      {
+        "fnaf1_cctv_screen@server_form.fnaf1_cctv_screen": {
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#title_text = 'fnaf1_cctv_ui')",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "vanilla_long_form@server_form.long_form": {
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not (#title_text = 'fnaf1_cctv_ui')) and (not (#title_text = '')))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "fnaf1_static_flipbook": {
+    "anim_type": "flip_book",
+    "initial_uv": [
+      0,
+      0
+    ],
+    "frame_count": 4,
+    "frame_step": 128,
+    "fps": 18,
+    "reversible": false,
+    "easing": "linear"
+  },
+  "fnaf1_switch_flash_wait": {
+    "anim_type": "wait",
+    "duration": 0.25,
+    "next": "@server_form.fnaf1_switch_flash_fade"
+  },
+  "fnaf1_switch_flash_fade": {
+    "anim_type": "alpha",
+    "easing": "out_quad",
+    "duration": 0.24,
+    "from": 0.96,
+    "to": 0.0,
+    "destroy_at_end": "switch_static_flash"
+  },
+  "fnaf1_cctv_screen": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "layer": 2,
+    "controls": [
+      {
+        "cam6_disabled_overlay": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#form_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#form_text - 'AUDIO ONLY') = #form_text))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "cam6_bg": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cam6_black",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "keep_ratio": false,
+                "layer": 1
+              }
+            },
+            {
+              "cam6_static": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cctv_static_strip",
+                "uv": "@server_form.fnaf1_static_flipbook",
+                "uv_size": [
+                  128,
+                  128
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "alpha": 0.3,
+                "layer": 2,
+                "fill": true
+              }
+            },
+            {
+              "cam6_text_img": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cam6_banner",
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "offset": [
+                  0,
+                  -14
+                ],
+                "size": [
+                  180,
+                  48
+                ],
+                "layer": 3
+              }
+            }
+          ]
+        }
+      },
+      {
+        "anim_interference_overlay": {
+          "type": "image",
+          "texture": "textures/fnaf1/ui/cctv_static_strip",
+          "uv": "@server_form.fnaf1_static_flipbook",
+          "uv_size": [
+            128,
+            128
+          ],
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "alpha": 0.18,
+          "layer": 3,
+          "fill": true,
+          "bindings": [
+            {
+              "binding_name": "#form_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((not ((#form_text - 'INTERFERENCIA') = #form_text)) and ((#form_text - 'AUDIO ONLY') = #form_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "switch_static_flash": {
+          "type": "image",
+          "texture": "textures/fnaf1/ui/cctv_static_strip",
+          "uv": "@server_form.fnaf1_static_flipbook",
+          "uv_size": [
+            128,
+            128
+          ],
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "alpha": 0.96,
+          "anims": [
+            "@server_form.fnaf1_switch_flash_wait"
+          ],
+          "layer": 4,
+          "fill": true,
+          "bindings": [
+            {
+              "binding_name": "#form_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((#form_text - '§u§r') = #form_text)",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "cctv_border_overlay": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 5,
+          "controls": [
+            {
+              "cctv_scanlines": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cctv_scanlines",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "tiled": true,
+                "keep_ratio": false,
+                "layer": 1
+              }
+            },
+            {
+              "cctv_frame_outer": {
+                "type": "panel",
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "size": [
+                  "100% - 10px",
+                  "100% - 10px"
+                ],
+                "layer": 2,
+                "controls": [
+                  {
+                    "border_top": {
+                      "type": "image",
+                      "texture": "textures/fnaf1/ui/cctv_border_px",
+                      "anchor_from": "top_middle",
+                      "anchor_to": "top_middle",
+                      "size": [
+                        "100%",
+                        2
+                      ],
+                      "keep_ratio": false,
+                      "layer": 2
+                    }
+                  },
+                  {
+                    "border_bottom": {
+                      "type": "image",
+                      "texture": "textures/fnaf1/ui/cctv_border_px",
+                      "anchor_from": "bottom_middle",
+                      "anchor_to": "bottom_middle",
+                      "size": [
+                        "100%",
+                        2
+                      ],
+                      "keep_ratio": false,
+                      "layer": 2
+                    }
+                  },
+                  {
+                    "border_left": {
+                      "type": "image",
+                      "texture": "textures/fnaf1/ui/cctv_border_px",
+                      "anchor_from": "left_middle",
+                      "anchor_to": "left_middle",
+                      "size": [
+                        2,
+                        "100% - 4px"
+                      ],
+                      "keep_ratio": false,
+                      "layer": 2
+                    }
+                  },
+                  {
+                    "border_right": {
+                      "type": "image",
+                      "texture": "textures/fnaf1/ui/cctv_border_px",
+                      "anchor_from": "right_middle",
+                      "anchor_to": "right_middle",
+                      "size": [
+                        2,
+                        "100% - 4px"
+                      ],
+                      "keep_ratio": false,
+                      "layer": 2
+                    }
+                  },
+                  {
+                    "glow_top": {
+                      "type": "image",
+                      "texture": "textures/fnaf1/ui/cctv_border_glow",
+                      "anchor_from": "top_middle",
+                      "anchor_to": "top_middle",
+                      "offset": [
+                        0,
+                        2
+                      ],
+                      "size": [
+                        "100% - 4px",
+                        1
+                      ],
+                      "keep_ratio": false,
+                      "layer": 1
+                    }
+                  },
+                  {
+                    "glow_bottom": {
+                      "type": "image",
+                      "texture": "textures/fnaf1/ui/cctv_border_glow",
+                      "anchor_from": "bottom_middle",
+                      "anchor_to": "bottom_middle",
+                      "offset": [
+                        0,
+                        -2
+                      ],
+                      "size": [
+                        "100% - 4px",
+                        1
+                      ],
+                      "keep_ratio": false,
+                      "layer": 1
+                    }
+                  },
+                  {
+                    "glow_left": {
+                      "type": "image",
+                      "texture": "textures/fnaf1/ui/cctv_border_glow",
+                      "anchor_from": "left_middle",
+                      "anchor_to": "left_middle",
+                      "offset": [
+                        2,
+                        0
+                      ],
+                      "size": [
+                        1,
+                        "100% - 6px"
+                      ],
+                      "keep_ratio": false,
+                      "layer": 1
+                    }
+                  },
+                  {
+                    "glow_right": {
+                      "type": "image",
+                      "texture": "textures/fnaf1/ui/cctv_border_glow",
+                      "anchor_from": "right_middle",
+                      "anchor_to": "right_middle",
+                      "offset": [
+                        -2,
+                        0
+                      ],
+                      "size": [
+                        1,
+                        "100% - 6px"
+                      ],
+                      "keep_ratio": false,
+                      "layer": 1
+                    }
+                  },
+                  {
+                    "cctv_rec_badge": {
+                      "type": "image",
+                      "texture": "textures/fnaf1/ui/cctv_rec",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        10,
+                        8
+                      ],
+                      "size": [
+                        56,
+                        18
+                      ],
+                      "keep_ratio": true,
+                      "layer": 3
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "cam_hud_label": {
+          "type": "label",
+          "anchor_from": "bottom_right",
+          "anchor_to": "bottom_right",
+          "offset": [
+            -10,
+            -166
+          ],
+          "size": [
+            176,
+            "default"
+          ],
+          "text_alignment": "center",
+          "shadow": true,
+          "font_scale_factor": 0.95,
+          "color": [
+            0.95,
+            0.98,
+            0.95
+          ],
+          "layer": 7,
+          "text": "#form_text",
+          "bindings": [
+            {
+              "binding_name": "#form_text"
+            }
+          ]
+        }
+      },
+      {
+        "fnaf1_map_bg": {
+          "type": "panel",
+          "anchor_from": "bottom_right",
+          "anchor_to": "bottom_right",
+          "offset": [
+            -8,
+            -8
+          ],
+          "size": [
+            180,
+            156
+          ],
+          "clips_children": false,
+          "layer": 8,
+          "controls": [
+            {
+              "map_blueprint": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/fnaf1_cam_map",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "layer": 1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "fnaf1_all_buttons_factory": {
+          "type": "stack_panel",
+          "orientation": "vertical",
+          "anchor_from": "bottom_left",
+          "anchor_to": "bottom_left",
+          "offset": [
+            0,
+            -8
+          ],
+          "size": [
+            "100%",
+            156
+          ],
+          "clips_children": false,
+          "allow_clipping": false,
+          "layer": 10,
+          "collection_name": "form_buttons",
+          "factory": {
+            "name": "buttons",
+            "control_ids": {
+              "button": "server_form.fnaf1_button_slot",
+              "label": "@server_form.dynamic_label",
+              "header": "@server_form.dynamic_header",
+              "divider": "@settings_common.option_group_section_divider"
+            }
+          },
+          "bindings": [
+            {
+              "binding_name": "#form_button_contents",
+              "binding_name_override": "#collection_length"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "fnaf1_button_slot": {
+    "type": "panel",
+    "size": [
+      "100%",
+      0
+    ],
+    "clips_children": false,
+    "allow_clipping": false,
+    "controls": [
+      {
+        "luz_cam_area_wrap": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            6,
+            -180
+          ],
+          "size": [
+            "44%",
+            336
+          ],
+          "layer": 1,
+          "bindings": [
+            {
+              "binding_name": "#form_button_text",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#form_button_text = 'FNAF_LUZ_CAM')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "luz_cam_area@common.button": {
+                "$pressed_button_name": "button.form_button_click",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "layer": 1,
+                "sound_name": "random.click",
+                "sound_volume": 0.9,
+                "sound_pitch": 1.65,
+                "bindings": [
+                  {
+                    "binding_type": "collection_details",
+                    "binding_collection_name": "form_buttons"
+                  }
+                ],
+                "controls": [
+                  {
+                    "default": {
+                      "type": "image",
+                      "texture": "textures/fnaf1/ui/transparent",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ]
+                    }
+                  },
+                  {
+                    "hover": {
+                      "type": "image",
+                      "texture": "textures/fnaf1/ui/transparent",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ]
+                    }
+                  },
+                  {
+                    "pressed": {
+                      "type": "image",
+                      "texture": "textures/fnaf1/ui/transparent",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "bajar_monitor_wrap": {
+          "type": "panel",
+          "anchor_from": "top_middle",
+          "anchor_to": "top_middle",
+          "offset": [
+            0,
+            134
+          ],
+          "size": [
+            160,
+            22
+          ],
+          "layer": 20,
+          "bindings": [
+            {
+              "binding_name": "#form_button_text",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#form_button_text = 'FNAF_BAJAR')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "bajar_monitor@common.button": {
+                "$pressed_button_name": "button.form_button_click",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "layer": 2,
+                "sound_name": "random.click",
+                "sound_volume": 0.8,
+                "sound_pitch": 0.9,
+                "bindings": [
+                  {
+                    "binding_type": "collection_details",
+                    "binding_collection_name": "form_buttons"
+                  }
+                ],
+                "controls": [
+                  {
+                    "default": {
+                      "type": "image",
+                      "texture": "textures/fnaf1/ui/btn_bajar",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 1
+                    }
+                  },
+                  {
+                    "hover": {
+                      "type": "panel",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "controls": [
+                        {
+                          "base_img": {
+                            "type": "image",
+                            "texture": "textures/fnaf1/ui/btn_bajar",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "hl": {
+                            "type": "image",
+                            "texture": "textures/fnaf1/ui/btn_bajar_hover",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "layer": 2
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "pressed": {
+                      "type": "image",
+                      "texture": "textures/fnaf1/ui/btn_bajar",
+                      "size": [
+                        "96%",
+                        "96%"
+                      ],
+                      "layer": 1
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "map_buttons_anchor": {
+          "type": "panel",
+          "anchor_from": "top_right",
+          "anchor_to": "top_right",
+          "offset": [
+            -8,
+            0
+          ],
+          "size": [
+            180,
+            156
+          ],
+          "clips_children": false,
+          "layer": 12,
+          "controls": [
+            {
+              "cam_1a_off_wrap": {
+                "type": "panel",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  68,
+                  8
+                ],
+                "size": [
+                  28,
+                  17
+                ],
+                "layer": 20,
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#form_button_text = 'FNAF_CAM_1A_OFF')",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "cam_1a_off@common.button": {
+                      "$pressed_button_name": "button.form_button_click",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "sound_name": "ui.cartography_table.take_result",
+                      "sound_volume": 0.55,
+                      "sound_pitch": 2.0,
+                      "bindings": [
+                        {
+                          "binding_type": "collection_details",
+                          "binding_collection_name": "form_buttons"
+                        }
+                      ],
+                      "controls": [
+                        {
+                          "default": {
+                            "type": "image",
+                            "texture": "textures/fnaf1/ui/btn_1a_off",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "hover": {
+                            "type": "panel",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "controls": [
+                              {
+                                "base_img": {
+                                  "type": "image",
+                                  "texture": "textures/fnaf1/ui/btn_1a_off",
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "hl": {
+                                  "type": "image",
+                                  "texture": "textures/fnaf1/ui/btn_hover",
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "layer": 2
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "pressed": {
+                            "type": "image",
+                            "texture": "textures/fnaf1/ui/btn_1a_off",
+                            "size": [
+                              "96%",
+                              "96%"
+                            ],
+                            "layer": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "cam_1a_on_wrap": {
+                "type": "panel",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  68,
+                  8
+                ],
+                "size": [
+                  28,
+                  17
+                ],
+                "layer": 20,
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#form_button_text = 'FNAF_CAM_1A_ON')",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "cam_1a_on@common.button": {
+                      "$pressed_button_name": "button.form_button_click",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "sound_name": "ui.cartography_table.take_result",
+                      "sound_volume": 0.55,
+                      "sound_pitch": 2.0,
+                      "bindings": [
+                        {
+                          "binding_type": "collection_details",
+                          "binding_collection_name": "form_buttons"
+                        }
+                      ],
+                      "controls": [
+                        {
+                          "default": {
+                            "type": "image",
+                            "texture": "textures/fnaf1/ui/btn_1a_on",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "hover": {
+                            "type": "panel",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "controls": [
+                              {
+                                "base_img": {
+                                  "type": "image",
+                                  "texture": "textures/fnaf1/ui/btn_1a_on",
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "hl": {
+                                  "type": "image",
+                                  "texture": "textures/fnaf1/ui/btn_hover",
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "layer": 2
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "pressed": {
+                            "type": "image",
+                            "texture": "textures/fnaf1/ui/btn_1a_on",
+                            "size": [
+                              "96%",
+                              "96%"
+                            ],
+                            "layer": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "cam_1b_off_wrap": {
+                "type": "panel",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  68,
+                  46
+                ],
+                "size": [
+                  28,
+                  17
+                ],
+                "layer": 20,
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#form_button_text = 'FNAF_CAM_1B_OFF')",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "cam_1b_off@common.button": {
+                      "$pressed_button_name": "button.form_button_click",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "sound_name": "ui.cartography_table.take_result",
+                      "sound_volume": 0.55,
+                      "sound_pitch": 2.0,
+                      "bindings": [
+                        {
+                          "binding_type": "collection_details",
+                          "binding_collection_name": "form_buttons"
+                        }
+                      ],
+                      "controls": [
+                        {
+                          "default": {
+                            "type": "image",
+                            "texture": "textures/fnaf1/ui/btn_1b_off",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "hover": {
+                            "type": "panel",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "controls": [
+                              {
+                                "base_img": {
+                                  "type": "image",
+                                  "texture": "textures/fnaf1/ui/btn_1b_off",
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "hl": {
+                                  "type": "image",
+                                  "texture": "textures/fnaf1/ui/btn_hover",
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "layer": 2
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "pressed": {
+                            "type": "image",
+                            "texture": "textures/fnaf1/ui/btn_1b_off",
+                            "size": [
+                              "96%",
+                              "96%"
+                            ],
+                            "layer": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "cam_1b_on_wrap": {
+                "type": "panel",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  68,
+                  46
+                ],
+                "size": [
+                  28,
+                  17
+                ],
+                "layer": 20,
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#form_button_text = 'FNAF_CAM_1B_ON')",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "cam_1b_on@common.button": {
+                      "$pressed_button_name": "button.form_button_click",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "sound_name": "ui.cartography_table.take_result",
+                      "sound_volume": 0.55,
+                      "sound_pitch": 2.0,
+                      "bindings": [
+                        {
+                          "binding_type": "collection_details",
+                          "binding_collection_name": "form_buttons"
+                        }
+                      ],
+                      "controls": [
+                        {
+                          "default": {
+                            "type": "image",
+                            "texture": "textures/fnaf1/ui/btn_1b_on",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "hover": {
+                            "type": "panel",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "controls": [
+                              {
+                                "base_img": {
+                                  "type": "image",
+                                  "texture": "textures/fnaf1/ui/btn_1b_on",
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "hl": {
+                                  "type": "image",
+                                  "texture": "textures/fnaf1/ui/btn_hover",
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "layer": 2
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "pressed": {
+                            "type": "image",
+                            "texture": "textures/fnaf1/ui/btn_1b_on",
+                            "size": [
+                              "96%",
+                              "96%"
+                            ],
+                            "layer": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "cam_1c_off_wrap": {
+                "type": "panel",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  12,
+                  70
+                ],
+                "size": [
+                  28,
+                  17
+                ],
+                "layer": 20,
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#form_button_text = 'FNAF_CAM_1C_OFF')",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "cam_1c_off@common.button": {
+                      "$pressed_button_name": "button.form_button_click",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "sound_name": "ui.cartography_table.take_result",
+                      "sound_volume": 0.55,
+                      "sound_pitch": 2.0,
+                      "bindings": [
+                        {
+                          "binding_type": "collection_details",
+                          "binding_collection_name": "form_buttons"
+                        }
+                      ],
+                      "controls": [
+                        {
+                          "default": {
+                            "type": "image",
+                            "texture": "textures/fnaf1/ui/btn_1c_off",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "hover": {
+                            "type": "panel",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "controls": [
+                              {
+                                "base_img": {
+                                  "type": "image",
+                                  "texture": "textures/fnaf1/ui/btn_1c_off",
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "hl": {
+                                  "type": "image",
+                                  "texture": "textures/fnaf1/ui/btn_hover",
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "layer": 2
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "pressed": {
+                            "type": "image",
+                            "texture": "textures/fnaf1/ui/btn_1c_off",
+                            "size": [
+                              "96%",
+                              "96%"
+                            ],
+                            "layer": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "cam_1c_on_wrap": {
+                "type": "panel",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  12,
+                  70
+                ],
+                "size": [
+                  28,
+                  17
+                ],
+                "layer": 20,
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#form_button_text = 'FNAF_CAM_1C_ON')",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "cam_1c_on@common.button": {
+                      "$pressed_button_name": "button.form_button_click",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "sound_name": "ui.cartography_table.take_result",
+                      "sound_volume": 0.55,
+                      "sound_pitch": 2.0,
+                      "bindings": [
+                        {
+                          "binding_type": "collection_details",
+                          "binding_collection_name": "form_buttons"
+                        }
+                      ],
+                      "controls": [
+                        {
+                          "default": {
+                            "type": "image",
+                            "texture": "textures/fnaf1/ui/btn_1c_on",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "hover": {
+                            "type": "panel",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "controls": [
+                              {
+                                "base_img": {
+                                  "type": "image",
+                                  "texture": "textures/fnaf1/ui/btn_1c_on",
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "hl": {
+                                  "type": "image",
+                                  "texture": "textures/fnaf1/ui/btn_hover",
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "layer": 2
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "pressed": {
+                            "type": "image",
+                            "texture": "textures/fnaf1/ui/btn_1c_on",
+                            "size": [
+                              "96%",
+                              "96%"
+                            ],
+                            "layer": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "cam_2a_off_wrap": {
+                "type": "panel",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  44,
+                  96
+                ],
+                "size": [
+                  28,
+                  17
+                ],
+                "layer": 20,
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#form_button_text = 'FNAF_CAM_2A_OFF')",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "cam_2a_off@common.button": {
+                      "$pressed_button_name": "button.form_button_click",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "sound_name": "ui.cartography_table.take_result",
+                      "sound_volume": 0.55,
+                      "sound_pitch": 2.0,
+                      "bindings": [
+                        {
+                          "binding_type": "collection_details",
+                          "binding_collection_name": "form_buttons"
+                        }
+                      ],
+                      "controls": [
+                        {
+                          "default": {
+                            "type": "image",
+                            "texture": "textures/fnaf1/ui/btn_2a_off",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "hover": {
+                            "type": "panel",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "controls": [
+                              {
+                                "base_img": {
+                                  "type": "image",
+                                  "texture": "textures/fnaf1/ui/btn_2a_off",
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "hl": {
+                                  "type": "image",
+                                  "texture": "textures/fnaf1/ui/btn_hover",
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "layer": 2
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "pressed": {
+                            "type": "image",
+                            "texture": "textures/fnaf1/ui/btn_2a_off",
+                            "size": [
+                              "96%",
+                              "96%"
+                            ],
+                            "layer": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "cam_2a_on_wrap": {
+                "type": "panel",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  44,
+                  96
+                ],
+                "size": [
+                  28,
+                  17
+                ],
+                "layer": 20,
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#form_button_text = 'FNAF_CAM_2A_ON')",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "cam_2a_on@common.button": {
+                      "$pressed_button_name": "button.form_button_click",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "sound_name": "ui.cartography_table.take_result",
+                      "sound_volume": 0.55,
+                      "sound_pitch": 2.0,
+                      "bindings": [
+                        {
+                          "binding_type": "collection_details",
+                          "binding_collection_name": "form_buttons"
+                        }
+                      ],
+                      "controls": [
+                        {
+                          "default": {
+                            "type": "image",
+                            "texture": "textures/fnaf1/ui/btn_2a_on",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "hover": {
+                            "type": "panel",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "controls": [
+                              {
+                                "base_img": {
+                                  "type": "image",
+                                  "texture": "textures/fnaf1/ui/btn_2a_on",
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "hl": {
+                                  "type": "image",
+                                  "texture": "textures/fnaf1/ui/btn_hover",
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "layer": 2
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "pressed": {
+                            "type": "image",
+                            "texture": "textures/fnaf1/ui/btn_2a_on",
+                            "size": [
+                              "96%",
+                              "96%"
+                            ],
+                            "layer": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "cam_2b_off_wrap": {
+                "type": "panel",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  44,
+                  128
+                ],
+                "size": [
+                  28,
+                  17
+                ],
+                "layer": 20,
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#form_button_text = 'FNAF_CAM_2B_OFF')",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "cam_2b_off@common.button": {
+                      "$pressed_button_name": "button.form_button_click",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "sound_name": "ui.cartography_table.take_result",
+                      "sound_volume": 0.55,
+                      "sound_pitch": 2.0,
+                      "bindings": [
+                        {
+                          "binding_type": "collection_details",
+                          "binding_collection_name": "form_buttons"
+                        }
+                      ],
+                      "controls": [
+                        {
+                          "default": {
+                            "type": "image",
+                            "texture": "textures/fnaf1/ui/btn_2b_off",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "hover": {
+                            "type": "panel",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "controls": [
+                              {
+                                "base_img": {
+                                  "type": "image",
+                                  "texture": "textures/fnaf1/ui/btn_2b_off",
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "hl": {
+                                  "type": "image",
+                                  "texture": "textures/fnaf1/ui/btn_hover",
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "layer": 2
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "pressed": {
+                            "type": "image",
+                            "texture": "textures/fnaf1/ui/btn_2b_off",
+                            "size": [
+                              "96%",
+                              "96%"
+                            ],
+                            "layer": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "cam_2b_on_wrap": {
+                "type": "panel",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  44,
+                  128
+                ],
+                "size": [
+                  28,
+                  17
+                ],
+                "layer": 20,
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#form_button_text = 'FNAF_CAM_2B_ON')",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "cam_2b_on@common.button": {
+                      "$pressed_button_name": "button.form_button_click",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "sound_name": "ui.cartography_table.take_result",
+                      "sound_volume": 0.55,
+                      "sound_pitch": 2.0,
+                      "bindings": [
+                        {
+                          "binding_type": "collection_details",
+                          "binding_collection_name": "form_buttons"
+                        }
+                      ],
+                      "controls": [
+                        {
+                          "default": {
+                            "type": "image",
+                            "texture": "textures/fnaf1/ui/btn_2b_on",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "hover": {
+                            "type": "panel",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "controls": [
+                              {
+                                "base_img": {
+                                  "type": "image",
+                                  "texture": "textures/fnaf1/ui/btn_2b_on",
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "hl": {
+                                  "type": "image",
+                                  "texture": "textures/fnaf1/ui/btn_hover",
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "layer": 2
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "pressed": {
+                            "type": "image",
+                            "texture": "textures/fnaf1/ui/btn_2b_on",
+                            "size": [
+                              "96%",
+                              "96%"
+                            ],
+                            "layer": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "cam_3_off_wrap": {
+                "type": "panel",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  14,
+                  112
+                ],
+                "size": [
+                  28,
+                  17
+                ],
+                "layer": 20,
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#form_button_text = 'FNAF_CAM_3_OFF')",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "cam_3_off@common.button": {
+                      "$pressed_button_name": "button.form_button_click",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "sound_name": "ui.cartography_table.take_result",
+                      "sound_volume": 0.55,
+                      "sound_pitch": 2.0,
+                      "bindings": [
+                        {
+                          "binding_type": "collection_details",
+                          "binding_collection_name": "form_buttons"
+                        }
+                      ],
+                      "controls": [
+                        {
+                          "default": {
+                            "type": "image",
+                            "texture": "textures/fnaf1/ui/btn_3_off",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "hover": {
+                            "type": "panel",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "controls": [
+                              {
+                                "base_img": {
+                                  "type": "image",
+                                  "texture": "textures/fnaf1/ui/btn_3_off",
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "hl": {
+                                  "type": "image",
+                                  "texture": "textures/fnaf1/ui/btn_hover",
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "layer": 2
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "pressed": {
+                            "type": "image",
+                            "texture": "textures/fnaf1/ui/btn_3_off",
+                            "size": [
+                              "96%",
+                              "96%"
+                            ],
+                            "layer": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "cam_3_on_wrap": {
+                "type": "panel",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  14,
+                  112
+                ],
+                "size": [
+                  28,
+                  17
+                ],
+                "layer": 20,
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#form_button_text = 'FNAF_CAM_3_ON')",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "cam_3_on@common.button": {
+                      "$pressed_button_name": "button.form_button_click",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "sound_name": "ui.cartography_table.take_result",
+                      "sound_volume": 0.55,
+                      "sound_pitch": 2.0,
+                      "bindings": [
+                        {
+                          "binding_type": "collection_details",
+                          "binding_collection_name": "form_buttons"
+                        }
+                      ],
+                      "controls": [
+                        {
+                          "default": {
+                            "type": "image",
+                            "texture": "textures/fnaf1/ui/btn_3_on",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "hover": {
+                            "type": "panel",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "controls": [
+                              {
+                                "base_img": {
+                                  "type": "image",
+                                  "texture": "textures/fnaf1/ui/btn_3_on",
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "hl": {
+                                  "type": "image",
+                                  "texture": "textures/fnaf1/ui/btn_hover",
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "layer": 2
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "pressed": {
+                            "type": "image",
+                            "texture": "textures/fnaf1/ui/btn_3_on",
+                            "size": [
+                              "96%",
+                              "96%"
+                            ],
+                            "layer": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "cam_4a_off_wrap": {
+                "type": "panel",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  96,
+                  96
+                ],
+                "size": [
+                  28,
+                  17
+                ],
+                "layer": 20,
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#form_button_text = 'FNAF_CAM_4A_OFF')",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "cam_4a_off@common.button": {
+                      "$pressed_button_name": "button.form_button_click",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "sound_name": "ui.cartography_table.take_result",
+                      "sound_volume": 0.55,
+                      "sound_pitch": 2.0,
+                      "bindings": [
+                        {
+                          "binding_type": "collection_details",
+                          "binding_collection_name": "form_buttons"
+                        }
+                      ],
+                      "controls": [
+                        {
+                          "default": {
+                            "type": "image",
+                            "texture": "textures/fnaf1/ui/btn_4a_off",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "hover": {
+                            "type": "panel",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "controls": [
+                              {
+                                "base_img": {
+                                  "type": "image",
+                                  "texture": "textures/fnaf1/ui/btn_4a_off",
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "hl": {
+                                  "type": "image",
+                                  "texture": "textures/fnaf1/ui/btn_hover",
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "layer": 2
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "pressed": {
+                            "type": "image",
+                            "texture": "textures/fnaf1/ui/btn_4a_off",
+                            "size": [
+                              "96%",
+                              "96%"
+                            ],
+                            "layer": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "cam_4a_on_wrap": {
+                "type": "panel",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  96,
+                  96
+                ],
+                "size": [
+                  28,
+                  17
+                ],
+                "layer": 20,
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#form_button_text = 'FNAF_CAM_4A_ON')",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "cam_4a_on@common.button": {
+                      "$pressed_button_name": "button.form_button_click",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "sound_name": "ui.cartography_table.take_result",
+                      "sound_volume": 0.55,
+                      "sound_pitch": 2.0,
+                      "bindings": [
+                        {
+                          "binding_type": "collection_details",
+                          "binding_collection_name": "form_buttons"
+                        }
+                      ],
+                      "controls": [
+                        {
+                          "default": {
+                            "type": "image",
+                            "texture": "textures/fnaf1/ui/btn_4a_on",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "hover": {
+                            "type": "panel",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "controls": [
+                              {
+                                "base_img": {
+                                  "type": "image",
+                                  "texture": "textures/fnaf1/ui/btn_4a_on",
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "hl": {
+                                  "type": "image",
+                                  "texture": "textures/fnaf1/ui/btn_hover",
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "layer": 2
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "pressed": {
+                            "type": "image",
+                            "texture": "textures/fnaf1/ui/btn_4a_on",
+                            "size": [
+                              "96%",
+                              "96%"
+                            ],
+                            "layer": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "cam_4b_off_wrap": {
+                "type": "panel",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  96,
+                  128
+                ],
+                "size": [
+                  28,
+                  17
+                ],
+                "layer": 20,
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#form_button_text = 'FNAF_CAM_4B_OFF')",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "cam_4b_off@common.button": {
+                      "$pressed_button_name": "button.form_button_click",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "sound_name": "ui.cartography_table.take_result",
+                      "sound_volume": 0.55,
+                      "sound_pitch": 2.0,
+                      "bindings": [
+                        {
+                          "binding_type": "collection_details",
+                          "binding_collection_name": "form_buttons"
+                        }
+                      ],
+                      "controls": [
+                        {
+                          "default": {
+                            "type": "image",
+                            "texture": "textures/fnaf1/ui/btn_4b_off",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "hover": {
+                            "type": "panel",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "controls": [
+                              {
+                                "base_img": {
+                                  "type": "image",
+                                  "texture": "textures/fnaf1/ui/btn_4b_off",
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "hl": {
+                                  "type": "image",
+                                  "texture": "textures/fnaf1/ui/btn_hover",
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "layer": 2
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "pressed": {
+                            "type": "image",
+                            "texture": "textures/fnaf1/ui/btn_4b_off",
+                            "size": [
+                              "96%",
+                              "96%"
+                            ],
+                            "layer": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "cam_4b_on_wrap": {
+                "type": "panel",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  96,
+                  128
+                ],
+                "size": [
+                  28,
+                  17
+                ],
+                "layer": 20,
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#form_button_text = 'FNAF_CAM_4B_ON')",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "cam_4b_on@common.button": {
+                      "$pressed_button_name": "button.form_button_click",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "sound_name": "ui.cartography_table.take_result",
+                      "sound_volume": 0.55,
+                      "sound_pitch": 2.0,
+                      "bindings": [
+                        {
+                          "binding_type": "collection_details",
+                          "binding_collection_name": "form_buttons"
+                        }
+                      ],
+                      "controls": [
+                        {
+                          "default": {
+                            "type": "image",
+                            "texture": "textures/fnaf1/ui/btn_4b_on",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "hover": {
+                            "type": "panel",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "controls": [
+                              {
+                                "base_img": {
+                                  "type": "image",
+                                  "texture": "textures/fnaf1/ui/btn_4b_on",
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "hl": {
+                                  "type": "image",
+                                  "texture": "textures/fnaf1/ui/btn_hover",
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "layer": 2
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "pressed": {
+                            "type": "image",
+                            "texture": "textures/fnaf1/ui/btn_4b_on",
+                            "size": [
+                              "96%",
+                              "96%"
+                            ],
+                            "layer": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "cam_5_off_wrap": {
+                "type": "panel",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  8,
+                  36
+                ],
+                "size": [
+                  28,
+                  17
+                ],
+                "layer": 20,
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#form_button_text = 'FNAF_CAM_5_OFF')",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "cam_5_off@common.button": {
+                      "$pressed_button_name": "button.form_button_click",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "sound_name": "ui.cartography_table.take_result",
+                      "sound_volume": 0.55,
+                      "sound_pitch": 2.0,
+                      "bindings": [
+                        {
+                          "binding_type": "collection_details",
+                          "binding_collection_name": "form_buttons"
+                        }
+                      ],
+                      "controls": [
+                        {
+                          "default": {
+                            "type": "image",
+                            "texture": "textures/fnaf1/ui/btn_5_off",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "hover": {
+                            "type": "panel",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "controls": [
+                              {
+                                "base_img": {
+                                  "type": "image",
+                                  "texture": "textures/fnaf1/ui/btn_5_off",
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "hl": {
+                                  "type": "image",
+                                  "texture": "textures/fnaf1/ui/btn_hover",
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "layer": 2
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "pressed": {
+                            "type": "image",
+                            "texture": "textures/fnaf1/ui/btn_5_off",
+                            "size": [
+                              "96%",
+                              "96%"
+                            ],
+                            "layer": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "cam_5_on_wrap": {
+                "type": "panel",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  8,
+                  36
+                ],
+                "size": [
+                  28,
+                  17
+                ],
+                "layer": 20,
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#form_button_text = 'FNAF_CAM_5_ON')",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "cam_5_on@common.button": {
+                      "$pressed_button_name": "button.form_button_click",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "sound_name": "ui.cartography_table.take_result",
+                      "sound_volume": 0.55,
+                      "sound_pitch": 2.0,
+                      "bindings": [
+                        {
+                          "binding_type": "collection_details",
+                          "binding_collection_name": "form_buttons"
+                        }
+                      ],
+                      "controls": [
+                        {
+                          "default": {
+                            "type": "image",
+                            "texture": "textures/fnaf1/ui/btn_5_on",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "hover": {
+                            "type": "panel",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "controls": [
+                              {
+                                "base_img": {
+                                  "type": "image",
+                                  "texture": "textures/fnaf1/ui/btn_5_on",
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "hl": {
+                                  "type": "image",
+                                  "texture": "textures/fnaf1/ui/btn_hover",
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "layer": 2
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "pressed": {
+                            "type": "image",
+                            "texture": "textures/fnaf1/ui/btn_5_on",
+                            "size": [
+                              "96%",
+                              "96%"
+                            ],
+                            "layer": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "cam_6_off_wrap": {
+                "type": "panel",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  140,
+                  102
+                ],
+                "size": [
+                  28,
+                  17
+                ],
+                "layer": 20,
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#form_button_text = 'FNAF_CAM_6_OFF')",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "cam_6_off@common.button": {
+                      "$pressed_button_name": "button.form_button_click",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "sound_name": "ui.cartography_table.take_result",
+                      "sound_volume": 0.55,
+                      "sound_pitch": 2.0,
+                      "bindings": [
+                        {
+                          "binding_type": "collection_details",
+                          "binding_collection_name": "form_buttons"
+                        }
+                      ],
+                      "controls": [
+                        {
+                          "default": {
+                            "type": "image",
+                            "texture": "textures/fnaf1/ui/btn_6_off",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "hover": {
+                            "type": "panel",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "controls": [
+                              {
+                                "base_img": {
+                                  "type": "image",
+                                  "texture": "textures/fnaf1/ui/btn_6_off",
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "hl": {
+                                  "type": "image",
+                                  "texture": "textures/fnaf1/ui/btn_hover",
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "layer": 2
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "pressed": {
+                            "type": "image",
+                            "texture": "textures/fnaf1/ui/btn_6_off",
+                            "size": [
+                              "96%",
+                              "96%"
+                            ],
+                            "layer": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "cam_6_on_wrap": {
+                "type": "panel",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  140,
+                  102
+                ],
+                "size": [
+                  28,
+                  17
+                ],
+                "layer": 20,
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#form_button_text = 'FNAF_CAM_6_ON')",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "cam_6_on@common.button": {
+                      "$pressed_button_name": "button.form_button_click",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "sound_name": "ui.cartography_table.take_result",
+                      "sound_volume": 0.55,
+                      "sound_pitch": 2.0,
+                      "bindings": [
+                        {
+                          "binding_type": "collection_details",
+                          "binding_collection_name": "form_buttons"
+                        }
+                      ],
+                      "controls": [
+                        {
+                          "default": {
+                            "type": "image",
+                            "texture": "textures/fnaf1/ui/btn_6_on",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "hover": {
+                            "type": "panel",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "controls": [
+                              {
+                                "base_img": {
+                                  "type": "image",
+                                  "texture": "textures/fnaf1/ui/btn_6_on",
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "hl": {
+                                  "type": "image",
+                                  "texture": "textures/fnaf1/ui/btn_hover",
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "layer": 2
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "pressed": {
+                            "type": "image",
+                            "texture": "textures/fnaf1/ui/btn_6_on",
+                            "size": [
+                              "96%",
+                              "96%"
+                            ],
+                            "layer": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "cam_7_off_wrap": {
+                "type": "panel",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  138,
+                  38
+                ],
+                "size": [
+                  28,
+                  17
+                ],
+                "layer": 20,
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#form_button_text = 'FNAF_CAM_7_OFF')",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "cam_7_off@common.button": {
+                      "$pressed_button_name": "button.form_button_click",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "sound_name": "ui.cartography_table.take_result",
+                      "sound_volume": 0.55,
+                      "sound_pitch": 2.0,
+                      "bindings": [
+                        {
+                          "binding_type": "collection_details",
+                          "binding_collection_name": "form_buttons"
+                        }
+                      ],
+                      "controls": [
+                        {
+                          "default": {
+                            "type": "image",
+                            "texture": "textures/fnaf1/ui/btn_7_off",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "hover": {
+                            "type": "panel",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "controls": [
+                              {
+                                "base_img": {
+                                  "type": "image",
+                                  "texture": "textures/fnaf1/ui/btn_7_off",
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "hl": {
+                                  "type": "image",
+                                  "texture": "textures/fnaf1/ui/btn_hover",
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "layer": 2
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "pressed": {
+                            "type": "image",
+                            "texture": "textures/fnaf1/ui/btn_7_off",
+                            "size": [
+                              "96%",
+                              "96%"
+                            ],
+                            "layer": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "cam_7_on_wrap": {
+                "type": "panel",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  138,
+                  38
+                ],
+                "size": [
+                  28,
+                  17
+                ],
+                "layer": 20,
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#form_button_text = 'FNAF_CAM_7_ON')",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "cam_7_on@common.button": {
+                      "$pressed_button_name": "button.form_button_click",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "sound_name": "ui.cartography_table.take_result",
+                      "sound_volume": 0.55,
+                      "sound_pitch": 2.0,
+                      "bindings": [
+                        {
+                          "binding_type": "collection_details",
+                          "binding_collection_name": "form_buttons"
+                        }
+                      ],
+                      "controls": [
+                        {
+                          "default": {
+                            "type": "image",
+                            "texture": "textures/fnaf1/ui/btn_7_on",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "layer": 1
+                          }
+                        },
+                        {
+                          "hover": {
+                            "type": "panel",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "controls": [
+                              {
+                                "base_img": {
+                                  "type": "image",
+                                  "texture": "textures/fnaf1/ui/btn_7_on",
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "layer": 1
+                                }
+                              },
+                              {
+                                "hl": {
+                                  "type": "image",
+                                  "texture": "textures/fnaf1/ui/btn_hover",
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "layer": 2
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "pressed": {
+                            "type": "image",
+                            "texture": "textures/fnaf1/ui/btn_7_on",
+                            "size": [
+                              "96%",
+                              "96%"
+                            ],
+                            "layer": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

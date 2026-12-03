@@ -1,0 +1,404 @@
+[
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/crt_pantalla_a",
+    "atlas_tile": "fnaf1_crt_pantalla_a",
+    "ticks_per_frame": 3,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/crt_pantalla_b",
+    "atlas_tile": "fnaf1_crt_pantalla_b",
+    "ticks_per_frame": 4,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/reloj_led_0",
+    "atlas_tile": "fnaf1_reloj_led_0",
+    "ticks_per_frame": 10,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/reloj_led_1",
+    "atlas_tile": "fnaf1_reloj_led_1",
+    "ticks_per_frame": 10,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/reloj_led_2",
+    "atlas_tile": "fnaf1_reloj_led_2",
+    "ticks_per_frame": 10,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/reloj_led_3",
+    "atlas_tile": "fnaf1_reloj_led_3",
+    "ticks_per_frame": 10,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/reloj_led_4",
+    "atlas_tile": "fnaf1_reloj_led_4",
+    "ticks_per_frame": 10,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/reloj_led_5",
+    "atlas_tile": "fnaf1_reloj_led_5",
+    "ticks_per_frame": 10,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/reloj_led_6",
+    "atlas_tile": "fnaf1_reloj_led_6",
+    "ticks_per_frame": 10,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/reloj_led_7",
+    "atlas_tile": "fnaf1_reloj_led_7",
+    "ticks_per_frame": 20,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/panel_energia_1",
+    "atlas_tile": "fnaf1_panel_energia_1",
+    "ticks_per_frame": 9,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/caja_electrica",
+    "atlas_tile": "fnaf1_caja_electrica",
+    "ticks_per_frame": 12,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/baliza_ambar",
+    "atlas_tile": "fnaf1_baliza_ambar",
+    "ticks_per_frame": 6,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/bano_agua_remolino",
+    "atlas_tile": "fnaf1_bano_agua_remolino",
+    "ticks_per_frame": 2,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/bano_chorro",
+    "atlas_tile": "fnaf1_bano_chorro",
+    "ticks_per_frame": 1,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/bienvenidos_0",
+    "atlas_tile": "fnaf1_bienvenidos_0",
+    "ticks_per_frame": 6,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/bienvenidos_1",
+    "atlas_tile": "fnaf1_bienvenidos_1",
+    "ticks_per_frame": 6,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/bienvenidos_2",
+    "atlas_tile": "fnaf1_bienvenidos_2",
+    "ticks_per_frame": 6,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/bienvenidos_3",
+    "atlas_tile": "fnaf1_bienvenidos_3",
+    "ticks_per_frame": 6,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/bienvenidos_4",
+    "atlas_tile": "fnaf1_bienvenidos_4",
+    "ticks_per_frame": 6,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/bienvenidos_5",
+    "atlas_tile": "fnaf1_bienvenidos_5",
+    "ticks_per_frame": 6,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/bienvenidos_6",
+    "atlas_tile": "fnaf1_bienvenidos_6",
+    "ticks_per_frame": 6,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/focos_marquesina",
+    "atlas_tile": "fnaf1_focos_marquesina",
+    "ticks_per_frame": 6,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/neon_ventana_open",
+    "atlas_tile": "fnaf1_neon_ventana_open",
+    "ticks_per_frame": 10,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/neon_ventana_pizza",
+    "atlas_tile": "fnaf1_neon_ventana_pizza",
+    "ticks_per_frame": 8,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/neon_tubo_cian_fl",
+    "atlas_tile": "fnaf1_neon_tubo_cian_fl",
+    "ticks_per_frame": 5,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/neon_tubo_rojo_fl",
+    "atlas_tile": "fnaf1_neon_tubo_rojo_fl",
+    "ticks_per_frame": 4,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/maquinita_pantalla_0",
+    "atlas_tile": "fnaf1_maquinita_pantalla_0",
+    "ticks_per_frame": 3,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/maquinita_pantalla_1",
+    "atlas_tile": "fnaf1_maquinita_pantalla_1",
+    "ticks_per_frame": 3,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/maquinita_pantalla_2",
+    "atlas_tile": "fnaf1_maquinita_pantalla_2",
+    "ticks_per_frame": 3,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/maquinita_jugando_0",
+    "atlas_tile": "fnaf1_maquinita_jugando_0",
+    "ticks_per_frame": 2,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/maquinita_jugando_1",
+    "atlas_tile": "fnaf1_maquinita_jugando_1",
+    "ticks_per_frame": 2,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/maquinita_jugando_2",
+    "atlas_tile": "fnaf1_maquinita_jugando_2",
+    "ticks_per_frame": 2,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/telon_escenario_0_0",
+    "atlas_tile": "fnaf1_telon_escenario_0_0",
+    "ticks_per_frame": 14,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/telon_escenario_0_1",
+    "atlas_tile": "fnaf1_telon_escenario_0_1",
+    "ticks_per_frame": 14,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/telon_escenario_0_2",
+    "atlas_tile": "fnaf1_telon_escenario_0_2",
+    "ticks_per_frame": 14,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/telon_escenario_0_3",
+    "atlas_tile": "fnaf1_telon_escenario_0_3",
+    "ticks_per_frame": 14,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/telon_escenario_1_0",
+    "atlas_tile": "fnaf1_telon_escenario_1_0",
+    "ticks_per_frame": 14,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/telon_escenario_1_1",
+    "atlas_tile": "fnaf1_telon_escenario_1_1",
+    "ticks_per_frame": 14,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/telon_escenario_1_2",
+    "atlas_tile": "fnaf1_telon_escenario_1_2",
+    "ticks_per_frame": 14,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/telon_escenario_1_3",
+    "atlas_tile": "fnaf1_telon_escenario_1_3",
+    "ticks_per_frame": 14,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/telon_escenario_2_0",
+    "atlas_tile": "fnaf1_telon_escenario_2_0",
+    "ticks_per_frame": 14,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/telon_escenario_2_1",
+    "atlas_tile": "fnaf1_telon_escenario_2_1",
+    "ticks_per_frame": 14,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/telon_escenario_2_2",
+    "atlas_tile": "fnaf1_telon_escenario_2_2",
+    "ticks_per_frame": 14,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/telon_escenario_2_3",
+    "atlas_tile": "fnaf1_telon_escenario_2_3",
+    "ticks_per_frame": 14,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/marco_escenario_0_0",
+    "atlas_tile": "fnaf1_marco_escenario_0_0",
+    "ticks_per_frame": 5,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/marco_escenario_0_1",
+    "atlas_tile": "fnaf1_marco_escenario_0_1",
+    "ticks_per_frame": 5,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/marco_escenario_0_2",
+    "atlas_tile": "fnaf1_marco_escenario_0_2",
+    "ticks_per_frame": 5,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/marco_escenario_1_0",
+    "atlas_tile": "fnaf1_marco_escenario_1_0",
+    "ticks_per_frame": 5,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/marco_escenario_1_1",
+    "atlas_tile": "fnaf1_marco_escenario_1_1",
+    "ticks_per_frame": 5,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/marco_escenario_1_2",
+    "atlas_tile": "fnaf1_marco_escenario_1_2",
+    "ticks_per_frame": 5,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/marco_escenario_2_0",
+    "atlas_tile": "fnaf1_marco_escenario_2_0",
+    "ticks_per_frame": 5,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/marco_escenario_2_1",
+    "atlas_tile": "fnaf1_marco_escenario_2_1",
+    "ticks_per_frame": 5,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/marco_escenario_2_2",
+    "atlas_tile": "fnaf1_marco_escenario_2_2",
+    "ticks_per_frame": 5,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/marco_escenario_3_0",
+    "atlas_tile": "fnaf1_marco_escenario_3_0",
+    "ticks_per_frame": 5,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/marco_escenario_3_1",
+    "atlas_tile": "fnaf1_marco_escenario_3_1",
+    "ticks_per_frame": 5,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/marco_escenario_3_2",
+    "atlas_tile": "fnaf1_marco_escenario_3_2",
+    "ticks_per_frame": 5,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/marco_escenario_4_0",
+    "atlas_tile": "fnaf1_marco_escenario_4_0",
+    "ticks_per_frame": 5,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/marco_escenario_5_0",
+    "atlas_tile": "fnaf1_marco_escenario_5_0",
+    "ticks_per_frame": 5,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/marco_escenario_5_1",
+    "atlas_tile": "fnaf1_marco_escenario_5_1",
+    "ticks_per_frame": 5,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/marco_escenario_5_2",
+    "atlas_tile": "fnaf1_marco_escenario_5_2",
+    "ticks_per_frame": 5,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/marco_escenario_6_0",
+    "atlas_tile": "fnaf1_marco_escenario_6_0",
+    "ticks_per_frame": 5,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/marco_escenario_6_1",
+    "atlas_tile": "fnaf1_marco_escenario_6_1",
+    "ticks_per_frame": 5,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/marco_escenario_6_2",
+    "atlas_tile": "fnaf1_marco_escenario_6_2",
+    "ticks_per_frame": 5,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/marco_escenario_7_0",
+    "atlas_tile": "fnaf1_marco_escenario_7_0",
+    "ticks_per_frame": 5,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/marco_escenario_7_1",
+    "atlas_tile": "fnaf1_marco_escenario_7_1",
+    "ticks_per_frame": 5,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/marco_escenario_7_2",
+    "atlas_tile": "fnaf1_marco_escenario_7_2",
+    "ticks_per_frame": 5,
+    "blend_frames": false
+  }
+]

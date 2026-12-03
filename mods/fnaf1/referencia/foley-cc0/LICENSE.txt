@@ -1,0 +1,10 @@
+Kenney Impact Sounds + Kenney Sci-Fi Sounds (real CC0 foley subset)
+Sources:
+  - https://kenney.nl/assets/impact-sounds
+  - https://kenney.nl/assets/sci-fi-sounds
+License: CC0 1.0 Universal (Public Domain Dedication)
+https://creativecommons.org/publicdomain/zero/1.0/
+
+evil_laughter_pd.ogg:
+  - Source: Wikimedia Commons — File:Evil_laughter.ogg
+  - License: Public Domain

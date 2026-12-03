@@ -1,0 +1,31 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.fnaf1.marco_flotar": {
+      "loop": true,
+      "bones": {
+        "orient": {
+          "rotation": [
+            0,
+            "q.property('fnaf1:yaw') - q.body_y_rotation",
+            0
+          ]
+        },
+        "marco": {
+          "position": [
+            0,
+            "math.sin(q.life_time * 95.0) * 0.45",
+            0
+          ]
+        },
+        "libro": {
+          "rotation": [
+            0,
+            "math.sin(q.life_time * 75.0) * 6.0",
+            0
+          ]
+        }
+      }
+    }
+  }
+}

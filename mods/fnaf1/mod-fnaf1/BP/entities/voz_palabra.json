@@ -1,0 +1,202 @@
+{
+  "format_version": "1.21.50",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "fnaf1:voz_palabra",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "properties": {
+        "fnaf1:n": {
+          "type": "int",
+          "range": [
+            0,
+            15
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "fnaf1:lat0": {
+          "type": "float",
+          "range": [
+            -500.0,
+            500.0
+          ],
+          "default": 0.0,
+          "client_sync": true
+        },
+        "fnaf1:y": {
+          "type": "float",
+          "range": [
+            0.0,
+            64.0
+          ],
+          "default": 5.44,
+          "client_sync": true
+        },
+        "fnaf1:tc": {
+          "type": "float",
+          "range": [
+            0.0,
+            30.0
+          ],
+          "default": 1.0,
+          "client_sync": true
+        },
+        "fnaf1:esc": {
+          "type": "float",
+          "range": [
+            0.25,
+            3.0
+          ],
+          "default": 1.0,
+          "client_sync": true
+        },
+        "fnaf1:modo": {
+          "type": "int",
+          "range": [
+            0,
+            3
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "fnaf1:vida": {
+          "type": "float",
+          "range": [
+            0.1,
+            30.0
+          ],
+          "default": 2.0,
+          "client_sync": true
+        },
+        "fnaf1:t0": {
+          "type": "float",
+          "range": [
+            0.0,
+            600.0
+          ],
+          "default": 0.0,
+          "client_sync": true
+        },
+        "fnaf1:seed": {
+          "type": "float",
+          "range": [
+            0.0,
+            360.0
+          ],
+          "default": 0.0,
+          "client_sync": true
+        },
+        "fnaf1:g0": {
+          "type": "int",
+          "range": [
+            0,
+            4095999
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "fnaf1:g1": {
+          "type": "int",
+          "range": [
+            0,
+            4095999
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "fnaf1:g2": {
+          "type": "int",
+          "range": [
+            0,
+            4095999
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "fnaf1:g3": {
+          "type": "int",
+          "range": [
+            0,
+            4095999
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "fnaf1:g4": {
+          "type": "int",
+          "range": [
+            0,
+            4095999
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "fnaf1:w0": {
+          "type": "int",
+          "range": [
+            0,
+            1048575
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "fnaf1:w1": {
+          "type": "int",
+          "range": [
+            0,
+            1048575
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "fnaf1:w2": {
+          "type": "int",
+          "range": [
+            0,
+            1048575
+          ],
+          "default": 0,
+          "client_sync": true
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "fnaf1_hud",
+          "inanimate"
+        ]
+      },
+      "minecraft:collision_box": {
+        "width": 0.0,
+        "height": 0.0
+      },
+      "minecraft:health": {
+        "value": 1,
+        "max": 1
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "all",
+            "deals_damage": "no"
+          }
+        ]
+      },
+      "minecraft:physics": {
+        "has_gravity": false,
+        "has_collision": false
+      },
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1.0
+      },
+      "minecraft:body_rotation_blocked": {},
+      "minecraft:fire_immune": {}
+    }
+  }
+}

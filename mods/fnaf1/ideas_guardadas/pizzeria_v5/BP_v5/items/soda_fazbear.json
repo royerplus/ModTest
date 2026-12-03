@@ -1,0 +1,19 @@
+{
+  "format_version": "1.21.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "fnaf1:soda_fazbear",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "fnaf1_soda_fazbear",
+      "minecraft:display_name": {
+        "value": "Refresco Fizzy-Faz"
+      },
+      "minecraft:max_stack_size": 16,
+      "minecraft:can_destroy_in_creative": true
+    }
+  }
+}

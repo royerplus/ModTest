@@ -1,0 +1,544 @@
+{
+  "format_version": [
+    1,
+    1,
+    0
+  ],
+  "fnaf1:piso_ajedrez": {
+    "sound": "stone"
+  },
+  "fnaf1:pared_pizzeria": {
+    "sound": "stone"
+  },
+  "fnaf1:pared_oscura": {
+    "sound": "stone"
+  },
+  "fnaf1:panel_botones": {
+    "sound": "metal"
+  },
+  "fnaf1:monitor": {
+    "sound": "metal"
+  },
+  "fnaf1:poster_celebrate": {
+    "sound": "cloth"
+  },
+  "fnaf1:cupcake": {
+    "sound": "cloth"
+  },
+  "fnaf1:telefono": {
+    "sound": "metal"
+  },
+  "fnaf1:camara_techo": {
+    "sound": "metal"
+  },
+  "fnaf1:puerta_colision": {
+    "sound": "metal"
+  },
+  "fnaf1:boton_puerta": {
+    "sound": "metal"
+  },
+  "fnaf1:boton_luz": {
+    "sound": "metal"
+  },
+  "fnaf1:dibujos_ninos": {
+    "sound": "cloth"
+  },
+  "fnaf1:poster_reglas": {
+    "sound": "cloth"
+  },
+  "fnaf1:cartel_pirate": {
+    "sound": "wood"
+  },
+  "fnaf1:banderines": {
+    "sound": "cloth"
+  },
+  "fnaf1:estrella_techo": {
+    "sound": "cloth"
+  },
+  "fnaf1:pila_monitores": {
+    "sound": "metal"
+  },
+  "fnaf1:mesa_fiesta": {
+    "sound": "cloth"
+  },
+  "fnaf1:pizza_mesa": {
+    "sound": "cloth"
+  },
+  "fnaf1:silla_fiesta": {
+    "sound": "metal"
+  },
+  "fnaf1:silla_oficina": {
+    "sound": "metal"
+  },
+  "fnaf1:cortina_estrellas": {
+    "sound": "cloth"
+  },
+  "fnaf1:cabeza_repuesto": {
+    "sound": "stone"
+  },
+  "fnaf1:cajas_pizza": {
+    "sound": "wood"
+  },
+  "fnaf1:cubeta_trapeador": {
+    "sound": "metal"
+  },
+  "fnaf1:caja_electrica": {
+    "sound": "metal"
+  },
+  "fnaf1:cables_techo": {
+    "sound": "cloth"
+  },
+  "fnaf1:letrero_banos": {
+    "sound": "metal"
+  },
+  "fnaf1:tablet_mesa": {
+    "sound": "metal"
+  },
+  "fnaf1:lampara_oficina": {
+    "sound": "metal"
+  },
+  "fnaf1:vaso_papeles": {
+    "sound": "cloth"
+  },
+  "fnaf1:basura_oficina": {
+    "sound": "metal"
+  },
+  "fnaf1:altavoz_pared": {
+    "sound": "metal"
+  },
+  "fnaf1:pared_oficina": {
+    "sound": "stone"
+  },
+  "fnaf1:franja_oficina": {
+    "sound": "stone"
+  },
+  "fnaf1:zocalo_oficina": {
+    "sound": "stone"
+  },
+  "fnaf1:piso_oficina": {
+    "sound": "stone"
+  },
+  "fnaf1:techo_oficina": {
+    "sound": "metal"
+  },
+  "fnaf1:marco_acero": {
+    "sound": "metal"
+  },
+  "fnaf1:vidrio_oficina": {
+    "sound": "glass"
+  },
+  "fnaf1:escritorio_oficina": {
+    "sound": "metal"
+  },
+  "fnaf1:reloj_hora": {
+    "sound": "metal"
+  },
+  "fnaf1:panel_energia": {
+    "sound": "metal"
+  },
+  "fnaf1:dibujos_pared": {
+    "sound": "metal"
+  },
+  "fnaf1:tablero_corcho": {
+    "sound": "metal"
+  },
+  "fnaf1:extintor": {
+    "sound": "metal"
+  },
+  "fnaf1:teclado_mesa": {
+    "sound": "metal"
+  },
+  "fnaf1:papeles_mesa": {
+    "sound": "metal"
+  },
+  "fnaf1:ducto_ventilacion": {
+    "sound": "metal"
+  },
+  "fnaf1:estante_oficina": {
+    "sound": "metal"
+  },
+  "fnaf1:archivador_oficina": {
+    "sound": "metal"
+  },
+  "fnaf1:cables_pared": {
+    "sound": "metal"
+  },
+  "fnaf1:tuberia_techo": {
+    "sound": "metal"
+  },
+  "fnaf1:viga_techo": {
+    "sound": "metal"
+  },
+  "fnaf1:bandeja_cables": {
+    "sound": "metal"
+  },
+  "fnaf1:columna_esquina": {
+    "sound": "metal"
+  },
+  "fnaf1:motor_puerta": {
+    "sound": "metal"
+  },
+  "fnaf1:repisa_ventana": {
+    "sound": "metal"
+  },
+  "fnaf1:dintel_ventana": {
+    "sound": "metal"
+  },
+  "fnaf1:poster_celebrate_grande": {
+    "sound": "metal"
+  },
+  "fnaf1:vidrio_oficina_roto": {
+    "sound": "glass"
+  },
+  "fnaf1:zocalo_pizzeria": {
+    "sound": "stone"
+  },
+  "fnaf1:techo_pizzeria": {
+    "sound": "stone"
+  },
+  "fnaf1:aplique_pared": {
+    "sound": "lantern"
+  },
+  "fnaf1:maquinita": {
+    "sound": "wood"
+  },
+  "fnaf1:vitrina_premios": {
+    "sound": "glass"
+  },
+  "fnaf1:estante_peluches": {
+    "sound": "wood"
+  },
+  "fnaf1:maquina_chicles": {
+    "sound": "metal"
+  },
+  "fnaf1:gorro_fiesta": {
+    "sound": "cloth"
+  },
+  "fnaf1:platos_fiesta": {
+    "sound": "cloth"
+  },
+  "fnaf1:pastel": {
+    "sound": "cloth"
+  },
+  "fnaf1:regalos": {
+    "sound": "cloth"
+  },
+  "fnaf1:globos": {
+    "sound": "cloth"
+  },
+  "fnaf1:bocina_escenario": {
+    "sound": "wood"
+  },
+  "fnaf1:luces_escenario": {
+    "sound": "metal"
+  },
+  "fnaf1:letrero_salida": {
+    "sound": "metal"
+  },
+  "fnaf1:letrero_piso_mojado": {
+    "sound": "metal"
+  },
+  "fnaf1:pizarra_menu": {
+    "sound": "wood"
+  },
+  "fnaf1:inodoro": {
+    "sound": "stone"
+  },
+  "fnaf1:lavabo": {
+    "sound": "stone"
+  },
+  "fnaf1:espejo_bano": {
+    "sound": "glass"
+  },
+  "fnaf1:secador_manos": {
+    "sound": "metal"
+  },
+  "fnaf1:bote_basura": {
+    "sound": "metal"
+  },
+  "fnaf1:estante_metal": {
+    "sound": "metal"
+  },
+  "fnaf1:panel_herramientas": {
+    "sound": "wood"
+  },
+  "fnaf1:partes_robot": {
+    "sound": "metal"
+  },
+  "fnaf1:horno_pizza": {
+    "sound": "metal"
+  },
+  "fnaf1:refrigerador": {
+    "sound": "metal"
+  },
+  "fnaf1:lampara_tubo": {
+    "sound": "glass"
+  },
+  "fnaf1:piso_pizzeria": {
+    "sound": "stone"
+  },
+  "fnaf1:zocalo_gastado": {
+    "sound": "stone"
+  },
+  "fnaf1:franja_gastada": {
+    "sound": "stone"
+  },
+  "fnaf1:pared_gastada": {
+    "sound": "stone"
+  },
+  "fnaf1:techo_gastado": {
+    "sound": "stone"
+  },
+  "fnaf1:azulejo_bano": {
+    "sound": "stone"
+  },
+  "fnaf1:azulejo_franja": {
+    "sound": "stone"
+  },
+  "fnaf1:pintura_bano": {
+    "sound": "stone"
+  },
+  "fnaf1:piso_bano": {
+    "sound": "stone"
+  },
+  "fnaf1:cubiculo_bano": {
+    "sound": "stone"
+  },
+  "fnaf1:urinario": {
+    "sound": "stone"
+  },
+  "fnaf1:tope_cubiculo": {
+    "sound": "wood"
+  },
+  "fnaf1:papeles_suelo": {
+    "sound": "cloth"
+  },
+  "fnaf1:notas_pared": {
+    "sound": "cloth"
+  },
+  "fnaf1:estrellas_esquina": {
+    "sound": "cloth"
+  },
+  "fnaf1:cables_colgantes": {
+    "sound": "metal"
+  },
+  "fnaf1:lambrin_bajo": {
+    "sound": "wood"
+  },
+  "fnaf1:lambrin_alto": {
+    "sound": "wood"
+  },
+  "fnaf1:papel_vestibulo": {
+    "sound": "stone"
+  },
+  "fnaf1:lambrin_bajo_bano": {
+    "sound": "stone"
+  },
+  "fnaf1:lambrin_alto_bano": {
+    "sound": "stone"
+  },
+  "fnaf1:papel_vestibulo_bano": {
+    "sound": "stone"
+  },
+  "fnaf1:alfombra_maquinitas": {
+    "sound": "cloth"
+  },
+  "fnaf1:tapete_entrada": {
+    "sound": "cloth"
+  },
+  "fnaf1:mostrador_recepcion": {
+    "sound": "wood"
+  },
+  "fnaf1:columna_arco": {
+    "sound": "wood"
+  },
+  "fnaf1:esquina_arco": {
+    "sound": "stone"
+  },
+  "fnaf1:letrero_bienvenidos": {
+    "sound": "metal"
+  },
+  "fnaf1:salida_grande": {
+    "sound": "metal"
+  },
+  "fnaf1:banca_espera": {
+    "sound": "cloth"
+  },
+  "fnaf1:lampara_colgante": {
+    "sound": "glass"
+  },
+  "fnaf1:maceta_planta": {
+    "sound": "grass"
+  },
+  "fnaf1:ladrillo_exterior": {
+    "sound": "stone"
+  },
+  "fnaf1:zocalo_exterior": {
+    "sound": "stone"
+  },
+  "fnaf1:cornisa_exterior": {
+    "sound": "stone"
+  },
+  "fnaf1:pilastra_ladrillo": {
+    "sound": "stone"
+  },
+  "fnaf1:asfalto_ext": {
+    "sound": "stone"
+  },
+  "fnaf1:acera_ext": {
+    "sound": "stone"
+  },
+  "fnaf1:ventana_fachada": {
+    "sound": "glass"
+  },
+  "fnaf1:toldo_pizzeria": {
+    "sound": "cloth"
+  },
+  "fnaf1:letrero_fachada_0": {
+    "sound": "metal"
+  },
+  "fnaf1:letrero_fachada_1": {
+    "sound": "metal"
+  },
+  "fnaf1:letrero_fachada_2": {
+    "sound": "metal"
+  },
+  "fnaf1:medallon_freddy": {
+    "sound": "metal"
+  },
+  "fnaf1:vitrina_poster_ext": {
+    "sound": "glass"
+  },
+  "fnaf1:letrero_blade_pizza": {
+    "sound": "metal"
+  },
+  "fnaf1:farol_pared": {
+    "sound": "metal"
+  },
+  "fnaf1:poste_luz": {
+    "sound": "metal"
+  },
+  "fnaf1:tope_estacionamiento": {
+    "sound": "stone"
+  },
+  "fnaf1:jardinera_ext": {
+    "sound": "grass"
+  },
+  "fnaf1:mobiliario_ext": {
+    "sound": "metal"
+  },
+  "fnaf1:contenedor_ext": {
+    "sound": "metal"
+  },
+  "fnaf1:servicio_pared": {
+    "sound": "metal"
+  },
+  "fnaf1:unidad_ac": {
+    "sound": "metal"
+  },
+  "fnaf1:totem_entrada": {
+    "sound": "metal"
+  },
+  "fnaf1:tope_entrada": {
+    "sound": "glass"
+  },
+  "fnaf1:techo_azotea": {
+    "sound": "stone"
+  },
+  "fnaf1:columna_portico": {
+    "sound": "stone"
+  },
+  "fnaf1:portico_techo": {
+    "sound": "metal"
+  },
+  "fnaf1:neon_franja": {
+    "sound": "glass"
+  },
+  "fnaf1:letrero_ala_neon": {
+    "sound": "glass"
+  },
+  "fnaf1:mural_fazbear": {
+    "sound": "metal"
+  },
+  "fnaf1:enredadera_ext": {
+    "sound": "grass"
+  },
+  "fnaf1:cerca_malla": {
+    "sound": "metal"
+  },
+  "fnaf1:telefono_publico": {
+    "sound": "metal"
+  },
+  "fnaf1:auto_retro": {
+    "sound": "metal"
+  },
+  "fnaf1:tapete_negro": {
+    "sound": "cloth"
+  },
+  "fnaf1:letrero_fachada_3": {
+    "sound": "metal"
+  },
+  "fnaf1:letrero_fachada_4": {
+    "sound": "metal"
+  },
+  "fnaf1:letrero_fachada_5": {
+    "sound": "metal"
+  },
+  "fnaf1:piso_escenario": {
+    "sound": "wood"
+  },
+  "fnaf1:escalon_escenario": {
+    "sound": "wood"
+  },
+  "fnaf1:telon_escenario": {
+    "sound": "cloth"
+  },
+  "fnaf1:cortina_lateral": {
+    "sound": "cloth"
+  },
+  "fnaf1:marco_escenario": {
+    "sound": "stone"
+  },
+  "fnaf1:moldura_boca": {
+    "sound": "stone"
+  },
+  "fnaf1:consola_show": {
+    "sound": "metal"
+  },
+  "fnaf1:taburete_show": {
+    "sound": "metal"
+  },
+  "fnaf1:rack_show": {
+    "sound": "metal"
+  },
+  "fnaf1:caja_show": {
+    "sound": "wood"
+  },
+  "fnaf1:tablero_luces": {
+    "sound": "metal"
+  },
+  "fnaf1:rollo_cable": {
+    "sound": "cloth"
+  },
+  "fnaf1:corcho_show": {
+    "sound": "wood"
+  },
+  "fnaf1:letrero_funcion": {
+    "sound": "metal"
+  },
+  "fnaf1:reloj_cabina": {
+    "sound": "metal"
+  },
+  "fnaf1:reflector_pie": {
+    "sound": "metal"
+  },
+  "fnaf1:cables_piso": {
+    "sound": "cloth"
+  },
+  "fnaf1:canaleta_show": {
+    "sound": "metal"
+  },
+  "fnaf1:bocina_show": {
+    "sound": "wood"
+  }
+}

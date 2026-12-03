@@ -1,0 +1,16 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:fog_settings": {
+    "description": {
+      "identifier": "fnaf1:apagon_fog"
+    },
+    "distance": {
+      "air": {
+        "fog_start": 2.5,
+        "fog_end": 13.5,
+        "fog_color": "#010103",
+        "render_distance_type": "fixed"
+      }
+    }
+  }
+}

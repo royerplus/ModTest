@@ -1,0 +1,116 @@
+{
+  "format_version": "1.21.50",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "fnaf1:peluches_estante_ent",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "properties": {
+        "fnaf1:var": {
+          "type": "int",
+          "range": [
+            0,
+            1
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "fnaf1:yaw": {
+          "type": "int",
+          "range": [
+            -180,
+            360
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "fnaf1:c0": {
+          "type": "int",
+          "range": [
+            0,
+            15
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "fnaf1:c1": {
+          "type": "int",
+          "range": [
+            0,
+            15
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "fnaf1:c2": {
+          "type": "int",
+          "range": [
+            0,
+            15
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "fnaf1:c3": {
+          "type": "int",
+          "range": [
+            0,
+            15
+          ],
+          "default": 0,
+          "client_sync": true
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "fnaf1_prop",
+          "inanimate"
+        ]
+      },
+      "minecraft:collision_box": {
+        "width": 0.0,
+        "height": 0.0
+      },
+      "minecraft:health": {
+        "value": 1,
+        "max": 1
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "all",
+            "deals_damage": "no"
+          }
+        ]
+      },
+      "minecraft:physics": {
+        "has_gravity": false,
+        "has_collision": false
+      },
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1.0
+      },
+      "minecraft:fire_immune": {},
+      "minecraft:body_rotation_blocked": {},
+      "minecraft:persistent": {}
+    },
+    "events": {
+      "fnaf1:v0": {
+        "set_property": {
+          "fnaf1:var": 0
+        }
+      },
+      "fnaf1:v1": {
+        "set_property": {
+          "fnaf1:var": 1
+        }
+      }
+    }
+  }
+}

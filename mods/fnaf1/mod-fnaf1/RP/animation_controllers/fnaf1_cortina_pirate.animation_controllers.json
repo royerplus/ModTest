@@ -1,0 +1,78 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.fnaf1_cortina": {
+      "initial_state": "f0",
+      "states": {
+        "f0": {
+          "animations": [
+            "f0"
+          ],
+          "blend_transition": 0.35,
+          "transitions": [
+            {
+              "f1": "q.property('fnaf1:fase') == 1"
+            },
+            {
+              "f2": "q.property('fnaf1:fase') == 2"
+            },
+            {
+              "f3": "q.property('fnaf1:fase') == 3"
+            }
+          ]
+        },
+        "f1": {
+          "animations": [
+            "f1"
+          ],
+          "blend_transition": 0.35,
+          "transitions": [
+            {
+              "f0": "q.property('fnaf1:fase') == 0"
+            },
+            {
+              "f2": "q.property('fnaf1:fase') == 2"
+            },
+            {
+              "f3": "q.property('fnaf1:fase') == 3"
+            }
+          ]
+        },
+        "f2": {
+          "animations": [
+            "f2"
+          ],
+          "blend_transition": 0.35,
+          "transitions": [
+            {
+              "f0": "q.property('fnaf1:fase') == 0"
+            },
+            {
+              "f1": "q.property('fnaf1:fase') == 1"
+            },
+            {
+              "f3": "q.property('fnaf1:fase') == 3"
+            }
+          ]
+        },
+        "f3": {
+          "animations": [
+            "f3"
+          ],
+          "blend_transition": 0.35,
+          "transitions": [
+            {
+              "f0": "q.property('fnaf1:fase') == 0"
+            },
+            {
+              "f1": "q.property('fnaf1:fase') == 1"
+            },
+            {
+              "f2": "q.property('fnaf1:fase') == 2"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

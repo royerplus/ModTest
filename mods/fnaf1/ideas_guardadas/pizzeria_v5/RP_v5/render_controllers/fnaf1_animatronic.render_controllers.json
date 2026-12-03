@@ -1,0 +1,44 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.fnaf1_animatronic": {
+      "geometry": "Geometry.default",
+      "part_visibility": [
+        {
+          "*": "v.fnaf1_luz > 0"
+        }
+      ],
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "overlay_color": {
+        "r": "0.0",
+        "g": "0.0",
+        "b": "0.0",
+        "a": "1 - v.fnaf1_luz"
+      }
+    },
+    "controller.render.fnaf1_animatronic.pupilas": {
+      "geometry": "Geometry.pupilas",
+      "part_visibility": [
+        {
+          "*": "v.fnaf1_luz > 0"
+        }
+      ],
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "ignore_lighting": true
+    }
+  }
+}

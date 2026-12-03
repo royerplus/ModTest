@@ -1,0 +1,80 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "fnaf1:marco_acero",
+      "menu_category": {
+        "category": "construction"
+      },
+      "states": {
+        "fnaf1:tipo": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    "components": {
+      "minecraft:display_name": "Marco de Acero Remachado FNAF",
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "fnaf1_marco_acero_0",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:collision_box": true,
+      "minecraft:selection_box": {
+        "origin": [
+          -8,
+          0,
+          -8
+        ],
+        "size": [
+          16,
+          16,
+          16
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 2.0
+      },
+      "minecraft:light_dampening": 15
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('fnaf1:tipo') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_marco_acero_0",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:tipo') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_marco_acero_1",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:tipo') == 2",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_marco_acero_2",
+              "render_method": "opaque"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

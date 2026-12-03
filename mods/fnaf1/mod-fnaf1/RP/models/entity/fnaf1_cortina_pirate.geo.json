@@ -1,0 +1,284 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.fnaf1_cortina_pirate",
+        "texture_width": 64,
+        "texture_height": 64,
+        "visible_bounds_width": 7,
+        "visible_bounds_height": 7,
+        "visible_bounds_offset": [
+          0,
+          2.5,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "orient",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "cenefa",
+          "parent": "orient",
+          "pivot": [
+            0,
+            60,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -32,
+                57,
+                -3.5
+              ],
+              "size": [
+                64,
+                7,
+                7
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    64,
+                    12
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    64,
+                    12
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    12
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    8,
+                    12
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    64,
+                    8
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    64,
+                    8
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "hoja_izq",
+          "parent": "orient",
+          "pivot": [
+            -32,
+            30,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -32,
+                0,
+                -2.5
+              ],
+              "size": [
+                32.5,
+                58,
+                5
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    64
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    64
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    6,
+                    64
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    6,
+                    64
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    6
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    58
+                  ],
+                  "uv_size": [
+                    32,
+                    6
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "hoja_der",
+          "parent": "orient",
+          "pivot": [
+            32,
+            30,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -0.5,
+                0,
+                -2.5
+              ],
+              "size": [
+                32.5,
+                58,
+                5
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    64
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    64
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    6,
+                    64
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    6,
+                    64
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    6
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    58
+                  ],
+                  "uv_size": [
+                    32,
+                    6
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,254 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "fnaf1:auto_retro",
+      "menu_category": {
+        "category": "construction"
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "enabled_states": [
+            "minecraft:cardinal_direction"
+          ],
+          "y_rotation_offset": 180
+        }
+      },
+      "states": {
+        "fnaf1:color": [
+          0,
+          1
+        ],
+        "fnaf1:pieza": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    "components": {
+      "minecraft:display_name": "Auto Sedan 1980s Pixel-Art",
+      "minecraft:geometry": "geometry.fnaf1_auto_0",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "fnaf1_auto_retro_azul",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:collision_box": true,
+      "minecraft:selection_box": {
+        "origin": [
+          -8,
+          0,
+          -8
+        ],
+        "size": [
+          16,
+          16,
+          16
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 1.5
+      },
+      "minecraft:light_dampening": 0
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              270,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:color') == 0 && q.block_state('fnaf1:pieza') == 0",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_auto_0",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_auto_retro_azul",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:color') == 0 && q.block_state('fnaf1:pieza') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_auto_1",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_auto_retro_azul",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:color') == 0 && q.block_state('fnaf1:pieza') == 2",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_auto_2",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_auto_retro_azul",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:color') == 0 && q.block_state('fnaf1:pieza') == 3",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_auto_3",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_auto_retro_azul",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:color') == 0 && q.block_state('fnaf1:pieza') == 4",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_auto_4",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_auto_retro_azul",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:color') == 0 && q.block_state('fnaf1:pieza') == 5",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_auto_5",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_auto_retro_azul",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:color') == 1 && q.block_state('fnaf1:pieza') == 0",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_auto_0",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_auto_retro_morado",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:color') == 1 && q.block_state('fnaf1:pieza') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_auto_1",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_auto_retro_morado",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:color') == 1 && q.block_state('fnaf1:pieza') == 2",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_auto_2",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_auto_retro_morado",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:color') == 1 && q.block_state('fnaf1:pieza') == 3",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_auto_3",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_auto_retro_morado",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:color') == 1 && q.block_state('fnaf1:pieza') == 4",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_auto_4",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_auto_retro_morado",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:color') == 1 && q.block_state('fnaf1:pieza') == 5",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_auto_5",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_auto_retro_morado",
+              "render_method": "opaque"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

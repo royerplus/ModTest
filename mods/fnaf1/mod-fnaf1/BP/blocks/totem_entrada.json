@@ -1,0 +1,230 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "fnaf1:totem_entrada",
+      "menu_category": {
+        "category": "construction"
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "enabled_states": [
+            "minecraft:cardinal_direction"
+          ],
+          "y_rotation_offset": 180
+        }
+      },
+      "states": {
+        "fnaf1:pieza": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "components": {
+      "minecraft:display_name": "Anuncio de Estacionamiento Fazbear",
+      "minecraft:geometry": "geometry.fnaf1_totem_entrada",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "fnaf1_totem_marco",
+          "render_method": "opaque"
+        },
+        "met": {
+          "texture": "fnaf1_totem_marco",
+          "render_method": "opaque"
+        },
+        "atras": {
+          "texture": "fnaf1_totem_atras_metal",
+          "render_method": "opaque"
+        },
+        "cara": {
+          "texture": "fnaf1_totem_0",
+          "render_method": "opaque",
+          "face_dimming": false,
+          "ambient_occlusion": false
+        }
+      },
+      "minecraft:collision_box": {
+        "origin": [
+          -8,
+          0,
+          -3.5
+        ],
+        "size": [
+          16,
+          16,
+          7
+        ]
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -8,
+          0,
+          -4
+        ],
+        "size": [
+          16,
+          16,
+          8
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 1.0
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:light_emission": 11
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              270,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:pieza') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_totem_marco",
+              "render_method": "opaque"
+            },
+            "met": {
+              "texture": "fnaf1_totem_marco",
+              "render_method": "opaque"
+            },
+            "atras": {
+              "texture": "fnaf1_totem_atras_metal",
+              "render_method": "opaque"
+            },
+            "cara": {
+              "texture": "fnaf1_totem_0",
+              "render_method": "opaque",
+              "face_dimming": false,
+              "ambient_occlusion": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:pieza') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_totem_marco",
+              "render_method": "opaque"
+            },
+            "met": {
+              "texture": "fnaf1_totem_marco",
+              "render_method": "opaque"
+            },
+            "atras": {
+              "texture": "fnaf1_totem_atras_metal",
+              "render_method": "opaque"
+            },
+            "cara": {
+              "texture": "fnaf1_totem_1",
+              "render_method": "opaque",
+              "face_dimming": false,
+              "ambient_occlusion": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:pieza') == 2",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_totem_marco",
+              "render_method": "opaque"
+            },
+            "met": {
+              "texture": "fnaf1_totem_marco",
+              "render_method": "opaque"
+            },
+            "atras": {
+              "texture": "fnaf1_totem_atras_metal",
+              "render_method": "opaque"
+            },
+            "cara": {
+              "texture": "fnaf1_totem_2",
+              "render_method": "opaque",
+              "face_dimming": false,
+              "ambient_occlusion": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:pieza') == 3",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_totem_marco",
+              "render_method": "opaque"
+            },
+            "met": {
+              "texture": "fnaf1_totem_marco",
+              "render_method": "opaque"
+            },
+            "atras": {
+              "texture": "fnaf1_totem_atras_metal",
+              "render_method": "opaque"
+            },
+            "cara": {
+              "texture": "fnaf1_totem_3",
+              "render_method": "opaque",
+              "face_dimming": false,
+              "ambient_occlusion": false
+            }
+          }
+        }
+      }
+    ]
+  }
+}

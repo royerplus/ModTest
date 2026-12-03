@@ -1,0 +1,58 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "FNAF 1 Oficina Interactiva [BP]",
+    "description": "Oficina de FNAF 1 con puertas blindadas animadas, botones de luz con parpadeo, monitor de camaras, ventilador, poster boop, cupcake, energia y reloj.",
+    "uuid": "f1a50101-8b2d-4c31-9e10-112233440001",
+    "version": [
+      1,
+      1,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      100
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "f1a50101-8b2d-4c31-9e10-112233440002",
+      "version": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "f1a50101-8b2d-4c31-9e10-112233440003",
+      "version": [
+        1,
+        1,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "f1a50201-8b2d-4c31-9e10-112233440001",
+      "version": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.6.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ]
+}

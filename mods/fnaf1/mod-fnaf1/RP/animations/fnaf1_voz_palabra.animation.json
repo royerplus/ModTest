@@ -1,0 +1,272 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.fnaf1.voz_palabra": {
+      "loop": true,
+      "bones": {
+        "pivote": {
+          "rotation": [
+            0,
+            "q.rotation_to_camera(1) + 180 - q.body_y_rotation",
+            0
+          ]
+        },
+        "l0": {
+          "position": [
+            "v.px0",
+            "v.py0",
+            0.0
+          ],
+          "rotation": [
+            0,
+            0,
+            "v.rz0"
+          ],
+          "scale": [
+            "v.sc0",
+            "v.sc0",
+            "v.sc0"
+          ]
+        },
+        "l1": {
+          "position": [
+            "v.px1",
+            "v.py1",
+            0.02
+          ],
+          "rotation": [
+            0,
+            0,
+            "v.rz1"
+          ],
+          "scale": [
+            "v.sc1",
+            "v.sc1",
+            "v.sc1"
+          ]
+        },
+        "l2": {
+          "position": [
+            "v.px2",
+            "v.py2",
+            0.04
+          ],
+          "rotation": [
+            0,
+            0,
+            "v.rz2"
+          ],
+          "scale": [
+            "v.sc2",
+            "v.sc2",
+            "v.sc2"
+          ]
+        },
+        "l3": {
+          "position": [
+            "v.px3",
+            "v.py3",
+            0.06
+          ],
+          "rotation": [
+            0,
+            0,
+            "v.rz3"
+          ],
+          "scale": [
+            "v.sc3",
+            "v.sc3",
+            "v.sc3"
+          ]
+        },
+        "l4": {
+          "position": [
+            "v.px4",
+            "v.py4",
+            0.08
+          ],
+          "rotation": [
+            0,
+            0,
+            "v.rz4"
+          ],
+          "scale": [
+            "v.sc4",
+            "v.sc4",
+            "v.sc4"
+          ]
+        },
+        "l5": {
+          "position": [
+            "v.px5",
+            "v.py5",
+            0.1
+          ],
+          "rotation": [
+            0,
+            0,
+            "v.rz5"
+          ],
+          "scale": [
+            "v.sc5",
+            "v.sc5",
+            "v.sc5"
+          ]
+        },
+        "l6": {
+          "position": [
+            "v.px6",
+            "v.py6",
+            0.12
+          ],
+          "rotation": [
+            0,
+            0,
+            "v.rz6"
+          ],
+          "scale": [
+            "v.sc6",
+            "v.sc6",
+            "v.sc6"
+          ]
+        },
+        "l7": {
+          "position": [
+            "v.px7",
+            "v.py7",
+            0.14
+          ],
+          "rotation": [
+            0,
+            0,
+            "v.rz7"
+          ],
+          "scale": [
+            "v.sc7",
+            "v.sc7",
+            "v.sc7"
+          ]
+        },
+        "l8": {
+          "position": [
+            "v.px8",
+            "v.py8",
+            0.16
+          ],
+          "rotation": [
+            0,
+            0,
+            "v.rz8"
+          ],
+          "scale": [
+            "v.sc8",
+            "v.sc8",
+            "v.sc8"
+          ]
+        },
+        "l9": {
+          "position": [
+            "v.px9",
+            "v.py9",
+            0.18
+          ],
+          "rotation": [
+            0,
+            0,
+            "v.rz9"
+          ],
+          "scale": [
+            "v.sc9",
+            "v.sc9",
+            "v.sc9"
+          ]
+        },
+        "l10": {
+          "position": [
+            "v.px10",
+            "v.py10",
+            0.2
+          ],
+          "rotation": [
+            0,
+            0,
+            "v.rz10"
+          ],
+          "scale": [
+            "v.sc10",
+            "v.sc10",
+            "v.sc10"
+          ]
+        },
+        "l11": {
+          "position": [
+            "v.px11",
+            "v.py11",
+            0.22
+          ],
+          "rotation": [
+            0,
+            0,
+            "v.rz11"
+          ],
+          "scale": [
+            "v.sc11",
+            "v.sc11",
+            "v.sc11"
+          ]
+        },
+        "l12": {
+          "position": [
+            "v.px12",
+            "v.py12",
+            0.24
+          ],
+          "rotation": [
+            0,
+            0,
+            "v.rz12"
+          ],
+          "scale": [
+            "v.sc12",
+            "v.sc12",
+            "v.sc12"
+          ]
+        },
+        "l13": {
+          "position": [
+            "v.px13",
+            "v.py13",
+            0.26
+          ],
+          "rotation": [
+            0,
+            0,
+            "v.rz13"
+          ],
+          "scale": [
+            "v.sc13",
+            "v.sc13",
+            "v.sc13"
+          ]
+        },
+        "l14": {
+          "position": [
+            "v.px14",
+            "v.py14",
+            0.28
+          ],
+          "rotation": [
+            0,
+            0,
+            "v.rz14"
+          ],
+          "scale": [
+            "v.sc14",
+            "v.sc14",
+            "v.sc14"
+          ]
+        }
+      }
+    }
+  }
+}

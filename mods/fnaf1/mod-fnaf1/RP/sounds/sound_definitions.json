@@ -1,0 +1,1709 @@
+{
+  "format_version": "1.14.0",
+  "sound_definitions": {
+    "fnaf1.nariz_freddy": {
+      "category": "block",
+      "sounds": [
+        "sounds/fnaf1/nariz_freddy"
+      ]
+    },
+    "fnaf1.phone_n1": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/phone_n1",
+          "stream": true,
+          "volume": 1.0,
+          "load_on_low_memory": true,
+          "is3D": false
+        }
+      ]
+    },
+    "fnaf1.phone_n2": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/phone_n2",
+          "stream": true,
+          "volume": 1.0,
+          "load_on_low_memory": true,
+          "is3D": false
+        }
+      ]
+    },
+    "fnaf1.phone_n3": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/phone_n3",
+          "stream": true,
+          "volume": 1.0,
+          "load_on_low_memory": true,
+          "is3D": false
+        }
+      ]
+    },
+    "fnaf1.phone_n4": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/phone_n4",
+          "stream": true,
+          "volume": 1.0,
+          "load_on_low_memory": true,
+          "is3D": false
+        }
+      ]
+    },
+    "fnaf1.phone_n5": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/phone_n5",
+          "stream": true,
+          "volume": 1.0,
+          "load_on_low_memory": true,
+          "is3D": false
+        }
+      ]
+    },
+    "fnaf1.ambience_office": {
+      "category": "ambient",
+      "min_distance": 9.5,
+      "max_distance": 56.0,
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/ambience_office",
+          "stream": false,
+          "volume": 0.42,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "fnaf1.toreador_musicbox": {
+      "category": "record",
+      "min_distance": 160.0,
+      "max_distance": 200.0,
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/monastery_bells_apagon",
+          "stream": true,
+          "volume": 1.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "fnaf1.night_eerie": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/night_eerie",
+          "stream": true,
+          "volume": 1.0,
+          "load_on_low_memory": true,
+          "is3D": false
+        }
+      ]
+    },
+    "fnaf1.chime_6am": {
+      "category": "record",
+      "min_distance": 160.0,
+      "max_distance": 200.0,
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/chime_6am",
+          "stream": true,
+          "volume": 1.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "fnaf1.monitor_up": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/monitor_up",
+          "volume": 0.9,
+          "stream": false
+        }
+      ]
+    },
+    "fnaf1.monitor_down": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/monitor_down",
+          "volume": 0.9,
+          "stream": false
+        }
+      ]
+    },
+    "fnaf1.phone_n6": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/phone_n6",
+          "stream": true,
+          "volume": 1.0,
+          "load_on_low_memory": true,
+          "is3D": false
+        }
+      ]
+    },
+    "fnaf1.oficina_zumbido": {
+      "category": "ambient",
+      "min_distance": 9.5,
+      "max_distance": 56.0,
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/oficina/oficina_zumbido",
+          "volume": 0.154,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "fnaf1.ventilacion_aire": {
+      "category": "ambient",
+      "min_distance": 9.5,
+      "max_distance": 56.0,
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/oficina/ventilacion_aire",
+          "volume": 0.11,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "fnaf1.chispa": {
+      "category": "block",
+      "min_distance": 1.0,
+      "max_distance": 16.0,
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/oficina/chispa_1",
+          "volume": 0.8,
+          "load_on_low_memory": true
+        },
+        {
+          "name": "sounds/fnaf1/oficina/chispa_2",
+          "volume": 0.8,
+          "load_on_low_memory": true
+        },
+        {
+          "name": "sounds/fnaf1/oficina/chispa_3",
+          "volume": 0.8,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "fnaf1.tuberia": {
+      "category": "ambient",
+      "min_distance": 2.0,
+      "max_distance": 26.0,
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/oficina/tuberia_1",
+          "volume": 0.75,
+          "load_on_low_memory": true
+        },
+        {
+          "name": "sounds/fnaf1/oficina/tuberia_3",
+          "volume": 0.75,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "fnaf1.gota": {
+      "category": "ambient",
+      "min_distance": 1.0,
+      "max_distance": 12.0,
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/oficina/gota_1",
+          "volume": 0.6,
+          "load_on_low_memory": true
+        },
+        {
+          "name": "sounds/fnaf1/oficina/gota_2",
+          "volume": 0.6,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "fnaf1.lampara_parpadeo": {
+      "category": "block",
+      "min_distance": 1.0,
+      "max_distance": 16.0,
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/oficina/lampara_parpadeo",
+          "volume": 0.7,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "fnaf1.tv_static": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/cine/tv_static",
+          "stream": false,
+          "volume": 0.85,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "fnaf1.tv_click": {
+      "category": "block",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/cine/tv_click",
+          "stream": false,
+          "volume": 0.85,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "fnaf1.gameover_drone": {
+      "category": "record",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/cine/gameover_drone",
+          "stream": true,
+          "volume": 0.9,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "fnaf1.creepy_start_hum": {
+      "category": "record",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/cine/creepy_start_hum",
+          "stream": true,
+          "volume": 0.95,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "fnaf1.golden_giggle": {
+      "category": "record",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/cine/golden_giggle",
+          "stream": false,
+          "volume": 0.95,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "fnaf1.golden_scream": {
+      "category": "record",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/cine/golden_scream",
+          "stream": false,
+          "volume": 1.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "fnaf1.robot_voice": {
+      "category": "record",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/cine/robot_voice",
+          "stream": false,
+          "volume": 0.92,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "fnaf1.kids_cheer": {
+      "category": "record",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/cine/kids_cheer",
+          "stream": false,
+          "volume": 0.92,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "fnaf1.ending_musicbox": {
+      "category": "record",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/cine/ending_musicbox",
+          "stream": true,
+          "volume": 0.9,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "fnaf1.cine_newspaper": {
+      "category": "record",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/cine/cine_newspaper",
+          "stream": true,
+          "volume": 0.85,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "fnaf1.day_lobby_music": {
+      "category": "music",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": [
+        {
+          "allow_concurrent_streaming": false,
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/fnaf1/day_lobby_music",
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "fnaf1.paso_metal": {
+      "category": "hostile",
+      "min_distance": 2.5,
+      "max_distance": 18.0,
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/animatronicos/paso_metal_1",
+          "volume": 0.9,
+          "load_on_low_memory": true
+        },
+        {
+          "name": "sounds/fnaf1/animatronicos/paso_metal_2",
+          "volume": 0.9,
+          "load_on_low_memory": true
+        },
+        {
+          "name": "sounds/fnaf1/animatronicos/paso_metal_3",
+          "volume": 0.9,
+          "load_on_low_memory": true
+        },
+        {
+          "name": "sounds/fnaf1/animatronicos/paso_metal_4",
+          "volume": 0.9,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "fnaf1.paso_metal_rapido": {
+      "category": "hostile",
+      "min_distance": 3.0,
+      "max_distance": 24.0,
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/animatronicos/paso_metal_rapido_1",
+          "volume": 1.0,
+          "load_on_low_memory": true
+        },
+        {
+          "name": "sounds/fnaf1/animatronicos/paso_metal_rapido_2",
+          "volume": 1.0,
+          "load_on_low_memory": true
+        },
+        {
+          "name": "sounds/fnaf1/animatronicos/paso_metal_rapido_3",
+          "volume": 1.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "fnaf1.paso_luz": {
+      "category": "hostile",
+      "min_distance": 6.0,
+      "max_distance": 26.0,
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/animatronicos/paso_metal_1",
+          "volume": 0.95,
+          "load_on_low_memory": true
+        },
+        {
+          "name": "sounds/fnaf1/animatronicos/paso_metal_2",
+          "volume": 0.95,
+          "load_on_low_memory": true
+        },
+        {
+          "name": "sounds/fnaf1/animatronicos/paso_metal_3",
+          "volume": 0.95,
+          "load_on_low_memory": true
+        },
+        {
+          "name": "sounds/fnaf1/animatronicos/paso_metal_4",
+          "volume": 0.95,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "fnaf1.paso_luz_rapido": {
+      "category": "hostile",
+      "min_distance": 6.0,
+      "max_distance": 26.0,
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/animatronicos/paso_metal_rapido_1",
+          "volume": 1.0,
+          "load_on_low_memory": true
+        },
+        {
+          "name": "sounds/fnaf1/animatronicos/paso_metal_rapido_2",
+          "volume": 1.0,
+          "load_on_low_memory": true
+        },
+        {
+          "name": "sounds/fnaf1/animatronicos/paso_metal_rapido_3",
+          "volume": 1.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "fnaf1.golpe_vidrio": {
+      "category": "hostile",
+      "min_distance": 4.0,
+      "max_distance": 40.0,
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/animatronicos/golpe_vidrio_1",
+          "volume": 1.0,
+          "load_on_low_memory": true
+        },
+        {
+          "name": "sounds/fnaf1/animatronicos/golpe_vidrio_2",
+          "volume": 1.0,
+          "load_on_low_memory": true
+        },
+        {
+          "name": "sounds/fnaf1/animatronicos/golpe_vidrio_3",
+          "volume": 1.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "fnaf1.golpe_vidrio_suave": {
+      "category": "hostile",
+      "min_distance": 4.0,
+      "max_distance": 34.0,
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/animatronicos/golpe_vidrio_suave_1",
+          "volume": 0.9,
+          "load_on_low_memory": true
+        },
+        {
+          "name": "sounds/fnaf1/animatronicos/golpe_vidrio_suave_2",
+          "volume": 0.9,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "fnaf1.golpe_chasis": {
+      "category": "hostile",
+      "min_distance": 1.5,
+      "max_distance": 12.0,
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/animatronicos/golpe_chasis_1",
+          "volume": 0.8,
+          "load_on_low_memory": true
+        },
+        {
+          "name": "sounds/fnaf1/animatronicos/golpe_chasis_2",
+          "volume": 0.8,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "fnaf1.revelar_puerta": {
+      "category": "hostile",
+      "min_distance": 16.0,
+      "max_distance": 38.0,
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/animatronicos/revelar_puerta_1",
+          "volume": 1.0,
+          "load_on_low_memory": true,
+          "is3D": false
+        }
+      ]
+    },
+    "fnaf1.boton_error": {
+      "category": "block",
+      "min_distance": 4.0,
+      "max_distance": 24.0,
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/oficina/boton_error",
+          "volume": 1.0,
+          "stream": false,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "fnaf1.cajon_abrir": {
+      "category": "block",
+      "min_distance": 1.0,
+      "max_distance": 14.0,
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/custom/cajon_abrir",
+          "volume": 0.95,
+          "stream": false,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "fnaf1.teletransporte_custom": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/custom/teletransporte_custom",
+          "volume": 0.95,
+          "stream": false,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "fnaf1.custom_room_music": {
+      "category": "music",
+      "max_distance": null,
+      "min_distance": null,
+      "sounds": [
+        {
+          "allow_concurrent_streaming": false,
+          "is3D": false,
+          "load_on_low_memory": true,
+          "name": "sounds/fnaf1/custom/custom_room_music",
+          "stream": true,
+          "volume": 0.85
+        }
+      ]
+    },
+    "fnaf1.panel_blip": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/custom/panel_blip",
+          "volume": 0.85,
+          "stream": false,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "fnaf1.bano_agua": {
+      "category": "block",
+      "min_distance": 2.0,
+      "max_distance": 14.0,
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/bano/bano_agua",
+          "volume": 0.8,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "fnaf1.bano_descarga": {
+      "category": "block",
+      "min_distance": 2.0,
+      "max_distance": 18.0,
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/bano/bano_descarga",
+          "volume": 1.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "fnaf1.bano_secador": {
+      "category": "block",
+      "min_distance": 2.0,
+      "max_distance": 16.0,
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/bano/bano_secador",
+          "volume": 0.8,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "fnaf1.puerta_entrada_abrir": {
+      "category": "block",
+      "min_distance": 3.0,
+      "max_distance": 22.0,
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/exterior/puerta_entrada_abrir",
+          "volume": 0.95,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "fnaf1.puerta_entrada_cerrar": {
+      "category": "block",
+      "min_distance": 3.0,
+      "max_distance": 20.0,
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/exterior/puerta_entrada_cerrar",
+          "volume": 0.9,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "fnaf1.despertar_metal": {
+      "category": "hostile",
+      "min_distance": 3.0,
+      "max_distance": 22.0,
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/animatronicos/despertar_metal_1",
+          "volume": 0.65,
+          "load_on_low_memory": true
+        },
+        {
+          "name": "sounds/fnaf1/animatronicos/despertar_metal_2",
+          "volume": 0.65,
+          "load_on_low_memory": true
+        },
+        {
+          "name": "sounds/fnaf1/animatronicos/despertar_metal_3",
+          "volume": 0.65,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "fnaf1.mano_puerta": {
+      "category": "hostile",
+      "min_distance": 4.0,
+      "max_distance": 24.0,
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/animatronicos/mano_puerta_1",
+          "volume": 0.95,
+          "load_on_low_memory": true
+        },
+        {
+          "name": "sounds/fnaf1/animatronicos/mano_puerta_2",
+          "volume": 0.95,
+          "load_on_low_memory": true
+        },
+        {
+          "name": "sounds/fnaf1/animatronicos/mano_puerta_3",
+          "volume": 0.95,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "fnaf1.paso_metal_entrada": {
+      "category": "hostile",
+      "min_distance": 10.0,
+      "max_distance": 28.0,
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/animatronicos/paso_metal_entrada_1",
+          "volume": 1.0,
+          "load_on_low_memory": true
+        },
+        {
+          "name": "sounds/fnaf1/animatronicos/paso_metal_entrada_2",
+          "volume": 1.0,
+          "load_on_low_memory": true
+        },
+        {
+          "name": "sounds/fnaf1/animatronicos/paso_metal_entrada_3",
+          "volume": 1.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "fnaf1.peluche_freddy": {
+      "category": "block",
+      "min_distance": 2.0,
+      "max_distance": 16.0,
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/interactivos/peluche_freddy",
+          "volume": 0.85,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "fnaf1.peluche_bonnie": {
+      "category": "block",
+      "min_distance": 2.0,
+      "max_distance": 16.0,
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/interactivos/peluche_bonnie",
+          "volume": 0.85,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "fnaf1.peluche_chica": {
+      "category": "block",
+      "min_distance": 2.0,
+      "max_distance": 16.0,
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/interactivos/peluche_chica",
+          "volume": 0.85,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "fnaf1.peluche_foxy": {
+      "category": "block",
+      "min_distance": 2.0,
+      "max_distance": 16.0,
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/interactivos/peluche_foxy",
+          "volume": 0.85,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "fnaf1.arcade_jugar_0": {
+      "category": "block",
+      "min_distance": 2.0,
+      "max_distance": 16.0,
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/interactivos/arcade_jugar_0",
+          "volume": 0.72,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "fnaf1.arcade_jugar_1": {
+      "category": "block",
+      "min_distance": 2.0,
+      "max_distance": 16.0,
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/interactivos/arcade_jugar_1",
+          "volume": 0.72,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "fnaf1.arcade_jugar_2": {
+      "category": "block",
+      "min_distance": 2.0,
+      "max_distance": 16.0,
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/interactivos/arcade_jugar_2",
+          "volume": 0.72,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "music.game": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/silencio",
+          "volume": 0.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "music.game.creative": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/silencio",
+          "volume": 0.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "music.game.water": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/silencio",
+          "volume": 0.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "music.game.nether": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/silencio",
+          "volume": 0.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "music.game.nether_wastes": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/silencio",
+          "volume": 0.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "music.game.crimson_forest": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/silencio",
+          "volume": 0.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "music.game.soulsand_valley": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/silencio",
+          "volume": 0.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "music.game.basalt_deltas": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/silencio",
+          "volume": 0.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "music.game.end": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/silencio",
+          "volume": 0.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "music.game.endboss": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/silencio",
+          "volume": 0.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "music.game.credits": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/silencio",
+          "volume": 0.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "music.game_and_wild_equal_chance": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/silencio",
+          "volume": 0.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "music.game_and_wild_favor_game": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/silencio",
+          "volume": 0.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "music.overworld.bamboo_jungle": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/silencio",
+          "volume": 0.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "music.overworld.cherry_grove": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/silencio",
+          "volume": 0.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "music.overworld.deep_dark": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/silencio",
+          "volume": 0.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "music.overworld.desert": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/silencio",
+          "volume": 0.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "music.overworld.dripstone_caves": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/silencio",
+          "volume": 0.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "music.overworld.flower_forest": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/silencio",
+          "volume": 0.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "music.overworld.forest": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/silencio",
+          "volume": 0.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "music.overworld.frozen_peaks": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/silencio",
+          "volume": 0.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "music.overworld.grove": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/silencio",
+          "volume": 0.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "music.overworld.jagged_peaks": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/silencio",
+          "volume": 0.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "music.overworld.jungle": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/silencio",
+          "volume": 0.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "music.overworld.jungle_edge": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/silencio",
+          "volume": 0.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "music.overworld.lush_caves": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/silencio",
+          "volume": 0.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "music.overworld.meadow": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/silencio",
+          "volume": 0.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "music.overworld.mesa": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/silencio",
+          "volume": 0.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "music.overworld.pale_garden": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/silencio",
+          "volume": 0.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "music.overworld.snowy_slopes": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/silencio",
+          "volume": 0.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "music.overworld.stony_peaks": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/silencio",
+          "volume": 0.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "music.overworld.swamp": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/silencio",
+          "volume": 0.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "music.overworld.taiga": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/silencio",
+          "volume": 0.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "ambient.cave": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/silencio",
+          "volume": 0.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "ambient.weather.rain": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/silencio",
+          "volume": 0.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "ambient.weather.thunder": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/silencio",
+          "volume": 0.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "ambient.weather.lightning.impact": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/silencio",
+          "volume": 0.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "ambient.underwater.enter": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/silencio",
+          "volume": 0.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "ambient.underwater.exit": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/silencio",
+          "volume": 0.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "ambient.underwater.loop": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/silencio",
+          "volume": 0.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "ambient.underwater.additions": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/silencio",
+          "volume": 0.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "ambient.basalt_deltas.loop": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/silencio",
+          "volume": 0.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "ambient.crimson_forest.loop": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/silencio",
+          "volume": 0.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "ambient.nether_wastes.loop": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/silencio",
+          "volume": 0.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "ambient.soulsand_valley.loop": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/silencio",
+          "volume": 0.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "ambient.warped_forest.loop": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/silencio",
+          "volume": 0.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "fnaf1.freddy_risa": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/terror/freddy_risa_1",
+          "volume": 1.0,
+          "load_on_low_memory": true
+        },
+        {
+          "name": "sounds/fnaf1/terror/freddy_risa_2",
+          "volume": 1.0,
+          "load_on_low_memory": true
+        },
+        {
+          "name": "sounds/fnaf1/terror/freddy_risa_3",
+          "volume": 1.0,
+          "load_on_low_memory": true
+        }
+      ],
+      "min_distance": 160.0,
+      "max_distance": 200.0
+    },
+    "fnaf1.foxy_canto": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/terror/foxy_canto",
+          "volume": 0.9,
+          "load_on_low_memory": true,
+          "stream": true
+        }
+      ],
+      "min_distance": 12.0,
+      "max_distance": 48.0
+    },
+    "fnaf1.foxy_corrida": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/terror/foxy_corrida",
+          "volume": 1.0,
+          "load_on_low_memory": true
+        }
+      ],
+      "min_distance": 16.0,
+      "max_distance": 42.0
+    },
+    "fnaf1.foxy_golpe_puerta": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/terror/foxy_golpe_puerta_1",
+          "volume": 1.0,
+          "load_on_low_memory": true
+        },
+        {
+          "name": "sounds/fnaf1/terror/foxy_golpe_puerta_2",
+          "volume": 1.0,
+          "load_on_low_memory": true
+        }
+      ],
+      "min_distance": 14.0,
+      "max_distance": 36.0
+    },
+    "fnaf1.cocina_ollas": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/terror/cocina_ollas_1",
+          "volume": 0.95,
+          "load_on_low_memory": true
+        },
+        {
+          "name": "sounds/fnaf1/terror/cocina_ollas_2",
+          "volume": 0.95,
+          "load_on_low_memory": true
+        },
+        {
+          "name": "sounds/fnaf1/terror/cocina_ollas_3",
+          "volume": 0.95,
+          "load_on_low_memory": true
+        },
+        {
+          "name": "sounds/fnaf1/terror/cocina_ollas_4",
+          "volume": 0.95,
+          "load_on_low_memory": true
+        }
+      ],
+      "min_distance": 160.0,
+      "max_distance": 200.0
+    },
+    "fnaf1.toreador_cocina": {
+      "category": "record",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/terror/toreador_cocina",
+          "volume": 0.9,
+          "load_on_low_memory": true,
+          "stream": true
+        }
+      ],
+      "min_distance": 160.0,
+      "max_distance": 200.0
+    },
+    "fnaf1.puerta_cerrar": {
+      "category": "block",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/terror/puerta_cerrar",
+          "volume": 1.0,
+          "load_on_low_memory": true
+        }
+      ],
+      "min_distance": 8.0,
+      "max_distance": 28.0
+    },
+    "fnaf1.puerta_abrir": {
+      "category": "block",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/terror/puerta_abrir",
+          "volume": 0.95,
+          "load_on_low_memory": true
+        }
+      ],
+      "min_distance": 8.0,
+      "max_distance": 28.0
+    },
+    "fnaf1.luz_zumbido": {
+      "category": "block",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/terror/luz_zumbido",
+          "volume": 0.72,
+          "load_on_low_memory": true
+        }
+      ],
+      "min_distance": 8.0,
+      "max_distance": 24.0
+    },
+    "fnaf1.apagon_corte": {
+      "category": "record",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/terror/apagon_corte",
+          "volume": 1.0,
+          "load_on_low_memory": true
+        }
+      ],
+      "min_distance": 160.0,
+      "max_distance": 200.0
+    },
+    "fnaf1.cam_blip": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/terror/cam_blip",
+          "volume": 0.88,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "fnaf1.cam_estatica": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/terror/cam_estatica_1",
+          "stream": false,
+          "volume": 0.85,
+          "load_on_low_memory": true,
+          "is3D": false
+        },
+        {
+          "name": "sounds/fnaf1/terror/cam_estatica_2",
+          "stream": false,
+          "volume": 0.85,
+          "load_on_low_memory": true,
+          "is3D": false
+        }
+      ]
+    },
+    "fnaf1.cam_estatica_2": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/terror/cam_estatica_2",
+          "stream": false,
+          "volume": 0.85,
+          "load_on_low_memory": true,
+          "is3D": false
+        }
+      ]
+    },
+    "fnaf1.gemido_animatronico": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/terror/gemido_animatronico_2",
+          "volume": 0.9,
+          "load_on_low_memory": true
+        }
+      ],
+      "min_distance": 8.0,
+      "max_distance": 24.0
+    },
+    "fnaf1.jumpscare": {
+      "category": "hostile",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/terror/jumpscare",
+          "volume": 1.0,
+          "load_on_low_memory": true
+        }
+      ],
+      "min_distance": 160.0,
+      "max_distance": 200.0
+    },
+    "fnaf1.circo_lejano": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/terror/circo_lejano",
+          "volume": 0.78,
+          "load_on_low_memory": true,
+          "stream": true,
+          "is3D": false
+        }
+      ]
+    },
+    "music.game.frozen_peaks": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/silencio",
+          "volume": 0.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "music.game.meadow": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/silencio",
+          "volume": 0.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "music.game.swamp_music": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/silencio",
+          "volume": 0.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "music.overworld.old_growth_taiga": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/silencio",
+          "volume": 0.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "music.overworld.sulfur_caves": {
+      "category": "music",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/silencio",
+          "volume": 0.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "fnaf1.ambience_office_cam": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/cam/ambience_office_cam",
+          "stream": false,
+          "volume": 0.42,
+          "load_on_low_memory": true,
+          "is3D": false
+        }
+      ]
+    },
+    "fnaf1.oficina_zumbido_cam": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/cam/oficina_zumbido_cam",
+          "volume": 0.154,
+          "load_on_low_memory": true,
+          "is3D": false
+        }
+      ]
+    },
+    "fnaf1.ventilacion_aire_cam": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/cam/ventilacion_aire_cam",
+          "volume": 0.11,
+          "load_on_low_memory": true,
+          "is3D": false
+        }
+      ]
+    },
+    "fnaf1.chispa_cam": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/cam/chispa_1_cam",
+          "volume": 0.8,
+          "load_on_low_memory": true,
+          "is3D": false
+        },
+        {
+          "name": "sounds/fnaf1/cam/chispa_2_cam",
+          "volume": 0.8,
+          "load_on_low_memory": true,
+          "is3D": false
+        },
+        {
+          "name": "sounds/fnaf1/cam/chispa_3_cam",
+          "volume": 0.8,
+          "load_on_low_memory": true,
+          "is3D": false
+        }
+      ]
+    },
+    "fnaf1.tuberia_cam": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/cam/tuberia_1_cam",
+          "volume": 0.75,
+          "load_on_low_memory": true,
+          "is3D": false
+        },
+        {
+          "name": "sounds/fnaf1/cam/tuberia_3_cam",
+          "volume": 0.75,
+          "load_on_low_memory": true,
+          "is3D": false
+        }
+      ]
+    },
+    "fnaf1.gota_cam": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/cam/gota_1_cam",
+          "volume": 0.6,
+          "load_on_low_memory": true,
+          "is3D": false
+        },
+        {
+          "name": "sounds/fnaf1/cam/gota_2_cam",
+          "volume": 0.6,
+          "load_on_low_memory": true,
+          "is3D": false
+        }
+      ]
+    },
+    "fnaf1.lampara_parpadeo_cam": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/cam/lampara_parpadeo_cam",
+          "volume": 0.7,
+          "load_on_low_memory": true,
+          "is3D": false
+        }
+      ]
+    },
+    "fnaf1.luz_zumbido_cam": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/cam/luz_zumbido_cam",
+          "volume": 0.72,
+          "load_on_low_memory": true,
+          "is3D": false
+        }
+      ]
+    },
+    "fnaf1.puerta_cerrar_cam": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/cam/puerta_cerrar_cam",
+          "volume": 1.0,
+          "load_on_low_memory": true,
+          "is3D": false
+        }
+      ]
+    },
+    "fnaf1.puerta_abrir_cam": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/cam/puerta_abrir_cam",
+          "volume": 0.95,
+          "load_on_low_memory": true,
+          "is3D": false
+        }
+      ]
+    },
+    "fnaf1.night_eerie_cam": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/cam/night_eerie_cam",
+          "stream": true,
+          "volume": 1.0,
+          "load_on_low_memory": true,
+          "is3D": false
+        }
+      ]
+    },
+    "fnaf1.circo_lejano_cam": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/fnaf1/cam/circo_lejano_cam",
+          "volume": 0.78,
+          "load_on_low_memory": true,
+          "stream": true,
+          "is3D": false
+        }
+      ]
+    }
+  }
+}

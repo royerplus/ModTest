@@ -1,0 +1,36 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "fnaf1:bonnie",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/fnaf1/entity/bonnie"
+      },
+      "geometry": {
+        "default": "geometry.fnaf1_bonnie"
+      },
+      "animations": {
+        "orientar": "animation.fnaf1.anim_orientar",
+        "stage": "animation.fnaf1.anim_stage",
+        "walk": "animation.fnaf1.anim_walk",
+        "run": "animation.fnaf1.anim_run",
+        "cam": "animation.fnaf1.anim_cam",
+        "window": "animation.fnaf1.anim_window",
+        "jumpscare": "animation.fnaf1.anim_jumpscare",
+        "ctrl": "controller.animation.fnaf1_animatronic"
+      },
+      "scripts": {
+        "animate": [
+          "orientar",
+          "ctrl"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.fnaf1_animatronic"
+      ]
+    }
+  }
+}

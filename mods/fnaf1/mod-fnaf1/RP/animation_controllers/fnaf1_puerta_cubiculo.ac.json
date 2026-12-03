@@ -1,0 +1,56 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.fnaf1.puerta_cubiculo": {
+      "initial_state": "cerrada",
+      "states": {
+        "cerrada": {
+          "animations": [
+            "cerrada"
+          ],
+          "transitions": [
+            {
+              "abriendo": "q.property('fnaf1:abierta')"
+            }
+          ]
+        },
+        "abriendo": {
+          "animations": [
+            "abrir"
+          ],
+          "transitions": [
+            {
+              "cerrando": "!q.property('fnaf1:abierta')"
+            },
+            {
+              "abierta": "q.any_animation_finished"
+            }
+          ]
+        },
+        "abierta": {
+          "animations": [
+            "abierta"
+          ],
+          "transitions": [
+            {
+              "cerrando": "!q.property('fnaf1:abierta')"
+            }
+          ]
+        },
+        "cerrando": {
+          "animations": [
+            "cerrar"
+          ],
+          "transitions": [
+            {
+              "abriendo": "q.property('fnaf1:abierta')"
+            },
+            {
+              "cerrada": "q.any_animation_finished"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

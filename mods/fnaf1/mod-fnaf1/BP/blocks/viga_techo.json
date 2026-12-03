@@ -1,0 +1,145 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "fnaf1:viga_techo",
+      "menu_category": {
+        "category": "items"
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "enabled_states": [
+            "minecraft:cardinal_direction"
+          ],
+          "y_rotation_offset": 180
+        }
+      },
+      "states": {
+        "fnaf1:cruce": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    "components": {
+      "minecraft:display_name": "Viga I de Acero",
+      "minecraft:geometry": {
+        "identifier": "geometry.fnaf1_viga_techo",
+        "bone_visibility": {
+          "cruce_tubo": false,
+          "cruce_charola": false
+        }
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "fnaf1_tuberias_techo",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:collision_box": false,
+      "minecraft:selection_box": {
+        "origin": [
+          -4,
+          8.6,
+          -8
+        ],
+        "size": [
+          8,
+          7.4,
+          16
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 1.0
+      },
+      "minecraft:light_dampening": 0
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              270,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:cruce') == 0",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.fnaf1_viga_techo",
+            "bone_visibility": {
+              "cruce_tubo": false,
+              "cruce_charola": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:cruce') == 1",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.fnaf1_viga_techo",
+            "bone_visibility": {
+              "cruce_tubo": true,
+              "cruce_charola": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:cruce') == 2",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.fnaf1_viga_techo",
+            "bone_visibility": {
+              "cruce_tubo": false,
+              "cruce_charola": true
+            }
+          }
+        }
+      }
+    ]
+  }
+}

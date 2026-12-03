@@ -1,0 +1,79 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "fnaf1:velo_oscuridad",
+      "menu_category": {
+        "category": "none"
+      },
+      "states": {
+        "fnaf1:opacidad": [
+          3,
+          2,
+          1
+        ]
+      }
+    },
+    "components": {
+      "minecraft:display_name": "Velo de Oscuridad FNAF",
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "fnaf1_velo_oscuridad",
+          "render_method": "blend",
+          "ambient_occlusion": false,
+          "face_dimming": false
+        }
+      },
+      "minecraft:collision_box": false,
+      "minecraft:selection_box": false,
+      "minecraft:destructible_by_mining": false,
+      "minecraft:destructible_by_explosion": false,
+      "minecraft:light_dampening": 15
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('fnaf1:opacidad') == 3",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_velo_oscuridad",
+              "render_method": "blend",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            }
+          },
+          "minecraft:light_dampening": 15
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:opacidad') == 2",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_velo_oscuridad_2",
+              "render_method": "blend",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            }
+          },
+          "minecraft:light_dampening": 8
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:opacidad') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_velo_oscuridad_1",
+              "render_method": "blend",
+              "ambient_occlusion": false,
+              "face_dimming": false
+            }
+          },
+          "minecraft:light_dampening": 3
+        }
+      }
+    ]
+  }
+}

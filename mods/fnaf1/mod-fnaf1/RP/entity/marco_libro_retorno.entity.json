@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "fnaf1:marco_libro_retorno",
+      "materials": {
+        "default": "creeper"
+      },
+      "textures": {
+        "default": "textures/fnaf1/entity/marco_libro_retorno"
+      },
+      "geometry": {
+        "default": "geometry.fnaf1_marco_libro_retorno"
+      },
+      "animations": {
+        "flotar": "animation.fnaf1.marco_flotar"
+      },
+      "scripts": {
+        "animate": [
+          "flotar"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.fnaf1_marco_libro_retorno"
+      ]
+    }
+  }
+}

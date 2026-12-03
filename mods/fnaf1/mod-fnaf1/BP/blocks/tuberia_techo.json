@@ -1,0 +1,145 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "fnaf1:tuberia_techo",
+      "menu_category": {
+        "category": "items"
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "enabled_states": [
+            "minecraft:cardinal_direction"
+          ],
+          "y_rotation_offset": 180
+        }
+      },
+      "states": {
+        "fnaf1:tipo": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    "components": {
+      "minecraft:display_name": "Tuberia de Techo Industrial",
+      "minecraft:geometry": {
+        "identifier": "geometry.fnaf1_tuberia_techo",
+        "bone_visibility": {
+          "valvula": false,
+          "goteo": false
+        }
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "fnaf1_tuberias_techo",
+          "render_method": "alpha_test"
+        }
+      },
+      "minecraft:collision_box": false,
+      "minecraft:selection_box": {
+        "origin": [
+          -4.4,
+          3.4,
+          -8
+        ],
+        "size": [
+          8.8,
+          12.6,
+          16
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.6
+      },
+      "minecraft:light_dampening": 0
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              270,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:tipo') == 0",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.fnaf1_tuberia_techo",
+            "bone_visibility": {
+              "valvula": false,
+              "goteo": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:tipo') == 1",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.fnaf1_tuberia_techo",
+            "bone_visibility": {
+              "valvula": true,
+              "goteo": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:tipo') == 2",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.fnaf1_tuberia_techo",
+            "bone_visibility": {
+              "valvula": false,
+              "goteo": true
+            }
+          }
+        }
+      }
+    ]
+  }
+}

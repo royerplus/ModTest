@@ -1,0 +1,43 @@
+--- tools/fnaf1_animatronics.py (original)
++++ tools/fnaf1_animatronics.py (con piel alumbrada)
+@@ -289,8 +289,9 @@
+ 
+ def client_entity(cid, clips, eye_glow):
+     materials = {"default":"entity_alphatest"}
+-    geometry = {"default":f"geometry.fnaf1_{cid}"}
+-    renders = [RENDER]
++    geometry = {"default":f"geometry.fnaf1_{cid}", "iluminada":f"geometry.fnaf1_{cid}_iluminada"}
++    # Alumbrado por LIGHT (nivel 5..15): piel con la luz pintada (tools/fnaf1_textura_iluminada.py), sin la luz del mundo.
++    renders = [{RENDER:"v.fnaf1_lp < 5"}, {RENDER+".iluminada":"v.fnaf1_lp >= 5"}]
+     if eye_glow:
+         # Pupilas de alfiler sin iluminación (material creeper para soportar overlay_color rojo -> blanco a 60+ FPS).
+         materials["pupilas"] = "creeper"
+@@ -298,7 +299,7 @@
+         renders.append({RENDER+".pupilas":PUPILAS_VISIBLES})
+     return {"format_version":"1.10.0", "minecraft:client_entity":{"description":{
+         "identifier":f"fnaf1:{cid}", "materials":materials,
+-        "textures":{"default":f"textures/fnaf1/entity/{cid}"},
++        "textures":{"default":f"textures/fnaf1/entity/{cid}", "iluminada":f"textures/fnaf1/entity/{cid}_iluminada"},
+         "geometry":geometry,
+         "animations":{"orientar":"animation.fnaf1.anim_orientar", **clips, "ctrl":CONTROLLER},
+         "scripts":{
+@@ -327,6 +328,10 @@
+         "g":"v.fnaf1_luz > 1 ? 0.92 : 0.0",
+         "b":"v.fnaf1_luz > 1 ? 1.0 : 0.0",
+         "a":"v.fnaf1_luz > 1 ? math.min(0.18, v.fnaf1_luz - 1) : math.clamp(1 - v.fnaf1_luz, 0, 1)"}}}
++    # Igual (mismo parpadeo), pero con la piel "alumbrada" y sin la luz del mundo: se ve alumbrado de frente
++    # aunque la luz del pasillo sea baja.
++    renders[RENDER+".iluminada"] = {**renders[RENDER], "geometry":"Geometry.iluminada",
++                                    "textures":["Texture.iluminada"], "ignore_lighting":True}
+     if eye_glow:
+         # Solo las pupilas ignoran la luz; overlay_color las enciende en rojo al despertar y vuelve fluido a blanco.
+         renders[RENDER+".pupilas"] = {
+@@ -376,6 +381,8 @@
+         if eye_glow:
+             separate_catchlights(geo, cid)
+         write_json(RP/f"models/entity/fnaf1_{cid}.geo.json",geo,compact_vectors=True)
++        import fnaf1_textura_iluminada
++        fnaf1_textura_iluminada.hornear(cid, geo, rp=RP)
+         write_json(BP/f"entities/{cid}.json",bp_entity(cid))
+         write_json(RP/f"entity/{cid}.entity.json",client_entity(cid,animation_ids(cid),eye_glow))
+     write_json(RP/"animations/fnaf1_animatronic.animation.json",

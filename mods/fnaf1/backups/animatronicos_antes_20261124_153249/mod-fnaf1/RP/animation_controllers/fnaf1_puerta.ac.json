@@ -1,0 +1,56 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.fnaf1.puerta": {
+      "initial_state": "abierta",
+      "states": {
+        "abierta": {
+          "animations": [
+            "abierta"
+          ],
+          "transitions": [
+            {
+              "cerrando": "q.property('fnaf1:cerrada')"
+            }
+          ]
+        },
+        "cerrando": {
+          "animations": [
+            "cerrar"
+          ],
+          "transitions": [
+            {
+              "abriendo": "!q.property('fnaf1:cerrada')"
+            },
+            {
+              "cerrada": "q.any_animation_finished"
+            }
+          ]
+        },
+        "cerrada": {
+          "animations": [
+            "cerrada"
+          ],
+          "transitions": [
+            {
+              "abriendo": "!q.property('fnaf1:cerrada')"
+            }
+          ]
+        },
+        "abriendo": {
+          "animations": [
+            "abrir"
+          ],
+          "transitions": [
+            {
+              "cerrando": "q.property('fnaf1:cerrada')"
+            },
+            {
+              "abierta": "q.any_animation_finished"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

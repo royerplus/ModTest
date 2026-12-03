@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "fnaf1:tablet_ent",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/fnaf1/blocks/tablet_mesa"
+      },
+      "geometry": {
+        "default": "geometry.fnaf1_tablet_ent"
+      },
+      "animations": {
+        "orientar": "animation.fnaf1.tablet_orientar"
+      },
+      "scripts": {
+        "animate": [
+          "orientar"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.fnaf1_tablet_ent"
+      ]
+    }
+  }
+}

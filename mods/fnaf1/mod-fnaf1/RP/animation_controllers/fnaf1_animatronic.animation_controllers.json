@@ -1,0 +1,502 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.fnaf1_animatronic": {
+      "initial_state": "stage",
+      "states": {
+        "stage": {
+          "animations": [
+            "stage"
+          ],
+          "blend_transition": 0.1,
+          "transitions": [
+            {
+              "walk": "q.property('fnaf1:estado') == 1"
+            },
+            {
+              "run": "q.property('fnaf1:estado') == 2"
+            },
+            {
+              "cam": "q.property('fnaf1:estado') == 3"
+            },
+            {
+              "window": "q.property('fnaf1:estado') == 4"
+            },
+            {
+              "jumpscare": "q.property('fnaf1:estado') == 5"
+            },
+            {
+              "golpe": "q.property('fnaf1:estado') == 6"
+            },
+            {
+              "apagado": "q.property('fnaf1:estado') == 7"
+            },
+            {
+              "despertar": "q.property('fnaf1:estado') == 8"
+            },
+            {
+              "acercon": "q.property('fnaf1:estado') == 9"
+            },
+            {
+              "entrar_puerta": "q.property('fnaf1:estado') == 10"
+            },
+            {
+              "freddy_apagon": "q.property('fnaf1:estado') == 11"
+            }
+          ]
+        },
+        "walk": {
+          "animations": [
+            "walk"
+          ],
+          "blend_transition": 0.11,
+          "transitions": [
+            {
+              "stage": "q.property('fnaf1:estado') == 0"
+            },
+            {
+              "run": "q.property('fnaf1:estado') == 2"
+            },
+            {
+              "cam": "q.property('fnaf1:estado') == 3"
+            },
+            {
+              "window": "q.property('fnaf1:estado') == 4"
+            },
+            {
+              "jumpscare": "q.property('fnaf1:estado') == 5"
+            },
+            {
+              "golpe": "q.property('fnaf1:estado') == 6"
+            },
+            {
+              "apagado": "q.property('fnaf1:estado') == 7"
+            },
+            {
+              "despertar": "q.property('fnaf1:estado') == 8"
+            },
+            {
+              "acercon": "q.property('fnaf1:estado') == 9"
+            },
+            {
+              "entrar_puerta": "q.property('fnaf1:estado') == 10"
+            },
+            {
+              "freddy_apagon": "q.property('fnaf1:estado') == 11"
+            }
+          ]
+        },
+        "run": {
+          "animations": [
+            "run"
+          ],
+          "blend_transition": 0.065,
+          "transitions": [
+            {
+              "stage": "q.property('fnaf1:estado') == 0"
+            },
+            {
+              "walk": "q.property('fnaf1:estado') == 1"
+            },
+            {
+              "cam": "q.property('fnaf1:estado') == 3"
+            },
+            {
+              "window": "q.property('fnaf1:estado') == 4"
+            },
+            {
+              "jumpscare": "q.property('fnaf1:estado') == 5"
+            },
+            {
+              "golpe": "q.property('fnaf1:estado') == 6"
+            },
+            {
+              "apagado": "q.property('fnaf1:estado') == 7"
+            },
+            {
+              "despertar": "q.property('fnaf1:estado') == 8"
+            },
+            {
+              "acercon": "q.property('fnaf1:estado') == 9"
+            },
+            {
+              "entrar_puerta": "q.property('fnaf1:estado') == 10"
+            },
+            {
+              "freddy_apagon": "q.property('fnaf1:estado') == 11"
+            }
+          ]
+        },
+        "cam": {
+          "animations": [
+            "cam"
+          ],
+          "blend_transition": 0.095,
+          "transitions": [
+            {
+              "stage": "q.property('fnaf1:estado') == 0"
+            },
+            {
+              "walk": "q.property('fnaf1:estado') == 1"
+            },
+            {
+              "run": "q.property('fnaf1:estado') == 2"
+            },
+            {
+              "window": "q.property('fnaf1:estado') == 4"
+            },
+            {
+              "jumpscare": "q.property('fnaf1:estado') == 5"
+            },
+            {
+              "golpe": "q.property('fnaf1:estado') == 6"
+            },
+            {
+              "apagado": "q.property('fnaf1:estado') == 7"
+            },
+            {
+              "despertar": "q.property('fnaf1:estado') == 8"
+            },
+            {
+              "acercon": "q.property('fnaf1:estado') == 9"
+            },
+            {
+              "entrar_puerta": "q.property('fnaf1:estado') == 10"
+            },
+            {
+              "freddy_apagon": "q.property('fnaf1:estado') == 11"
+            }
+          ]
+        },
+        "window": {
+          "animations": [
+            "window"
+          ],
+          "blend_transition": 0.1,
+          "transitions": [
+            {
+              "stage": "q.property('fnaf1:estado') == 0"
+            },
+            {
+              "walk": "q.property('fnaf1:estado') == 1"
+            },
+            {
+              "run": "q.property('fnaf1:estado') == 2"
+            },
+            {
+              "cam": "q.property('fnaf1:estado') == 3"
+            },
+            {
+              "jumpscare": "q.property('fnaf1:estado') == 5"
+            },
+            {
+              "golpe": "q.property('fnaf1:estado') == 6"
+            },
+            {
+              "apagado": "q.property('fnaf1:estado') == 7"
+            },
+            {
+              "despertar": "q.property('fnaf1:estado') == 8"
+            },
+            {
+              "acercon": "q.property('fnaf1:estado') == 9"
+            },
+            {
+              "entrar_puerta": "q.property('fnaf1:estado') == 10"
+            },
+            {
+              "freddy_apagon": "q.property('fnaf1:estado') == 11"
+            }
+          ]
+        },
+        "jumpscare": {
+          "animations": [
+            "jumpscare"
+          ],
+          "blend_transition": 0.045,
+          "transitions": [
+            {
+              "stage": "q.property('fnaf1:estado') == 0"
+            },
+            {
+              "walk": "q.property('fnaf1:estado') == 1"
+            },
+            {
+              "run": "q.property('fnaf1:estado') == 2"
+            },
+            {
+              "cam": "q.property('fnaf1:estado') == 3"
+            },
+            {
+              "window": "q.property('fnaf1:estado') == 4"
+            },
+            {
+              "golpe": "q.property('fnaf1:estado') == 6"
+            },
+            {
+              "apagado": "q.property('fnaf1:estado') == 7"
+            },
+            {
+              "despertar": "q.property('fnaf1:estado') == 8"
+            },
+            {
+              "acercon": "q.property('fnaf1:estado') == 9"
+            },
+            {
+              "entrar_puerta": "q.property('fnaf1:estado') == 10"
+            },
+            {
+              "freddy_apagon": "q.property('fnaf1:estado') == 11"
+            }
+          ]
+        },
+        "golpe": {
+          "animations": [
+            "golpe"
+          ],
+          "blend_transition": 0.06,
+          "transitions": [
+            {
+              "stage": "q.property('fnaf1:estado') == 0"
+            },
+            {
+              "walk": "q.property('fnaf1:estado') == 1"
+            },
+            {
+              "run": "q.property('fnaf1:estado') == 2"
+            },
+            {
+              "cam": "q.property('fnaf1:estado') == 3"
+            },
+            {
+              "window": "q.property('fnaf1:estado') == 4"
+            },
+            {
+              "jumpscare": "q.property('fnaf1:estado') == 5"
+            },
+            {
+              "apagado": "q.property('fnaf1:estado') == 7"
+            },
+            {
+              "despertar": "q.property('fnaf1:estado') == 8"
+            },
+            {
+              "acercon": "q.property('fnaf1:estado') == 9"
+            },
+            {
+              "entrar_puerta": "q.property('fnaf1:estado') == 10"
+            },
+            {
+              "freddy_apagon": "q.property('fnaf1:estado') == 11"
+            }
+          ]
+        },
+        "apagado": {
+          "animations": [
+            "apagado"
+          ],
+          "blend_transition": 0.24,
+          "transitions": [
+            {
+              "stage": "q.property('fnaf1:estado') == 0"
+            },
+            {
+              "walk": "q.property('fnaf1:estado') == 1"
+            },
+            {
+              "run": "q.property('fnaf1:estado') == 2"
+            },
+            {
+              "cam": "q.property('fnaf1:estado') == 3"
+            },
+            {
+              "window": "q.property('fnaf1:estado') == 4"
+            },
+            {
+              "jumpscare": "q.property('fnaf1:estado') == 5"
+            },
+            {
+              "golpe": "q.property('fnaf1:estado') == 6"
+            },
+            {
+              "despertar": "q.property('fnaf1:estado') == 8"
+            },
+            {
+              "acercon": "q.property('fnaf1:estado') == 9"
+            },
+            {
+              "entrar_puerta": "q.property('fnaf1:estado') == 10"
+            },
+            {
+              "freddy_apagon": "q.property('fnaf1:estado') == 11"
+            }
+          ]
+        },
+        "despertar": {
+          "animations": [
+            "despertar"
+          ],
+          "blend_transition": 0.05,
+          "transitions": [
+            {
+              "stage": "q.property('fnaf1:estado') == 0"
+            },
+            {
+              "walk": "q.property('fnaf1:estado') == 1"
+            },
+            {
+              "run": "q.property('fnaf1:estado') == 2"
+            },
+            {
+              "cam": "q.property('fnaf1:estado') == 3"
+            },
+            {
+              "window": "q.property('fnaf1:estado') == 4"
+            },
+            {
+              "jumpscare": "q.property('fnaf1:estado') == 5"
+            },
+            {
+              "golpe": "q.property('fnaf1:estado') == 6"
+            },
+            {
+              "apagado": "q.property('fnaf1:estado') == 7"
+            },
+            {
+              "acercon": "q.property('fnaf1:estado') == 9"
+            },
+            {
+              "entrar_puerta": "q.property('fnaf1:estado') == 10"
+            },
+            {
+              "freddy_apagon": "q.property('fnaf1:estado') == 11"
+            }
+          ]
+        },
+        "acercon": {
+          "animations": [
+            "acercon"
+          ],
+          "blend_transition": 0.04,
+          "transitions": [
+            {
+              "stage": "q.property('fnaf1:estado') == 0"
+            },
+            {
+              "walk": "q.property('fnaf1:estado') == 1"
+            },
+            {
+              "run": "q.property('fnaf1:estado') == 2"
+            },
+            {
+              "cam": "q.property('fnaf1:estado') == 3"
+            },
+            {
+              "window": "q.property('fnaf1:estado') == 4"
+            },
+            {
+              "jumpscare": "q.property('fnaf1:estado') == 5"
+            },
+            {
+              "golpe": "q.property('fnaf1:estado') == 6"
+            },
+            {
+              "apagado": "q.property('fnaf1:estado') == 7"
+            },
+            {
+              "despertar": "q.property('fnaf1:estado') == 8"
+            },
+            {
+              "entrar_puerta": "q.property('fnaf1:estado') == 10"
+            },
+            {
+              "freddy_apagon": "q.property('fnaf1:estado') == 11"
+            }
+          ]
+        },
+        "entrar_puerta": {
+          "animations": [
+            "entrar_puerta"
+          ],
+          "blend_transition": 0.045,
+          "transitions": [
+            {
+              "stage": "q.property('fnaf1:estado') == 0"
+            },
+            {
+              "walk": "q.property('fnaf1:estado') == 1"
+            },
+            {
+              "run": "q.property('fnaf1:estado') == 2"
+            },
+            {
+              "cam": "q.property('fnaf1:estado') == 3"
+            },
+            {
+              "window": "q.property('fnaf1:estado') == 4"
+            },
+            {
+              "jumpscare": "q.property('fnaf1:estado') == 5"
+            },
+            {
+              "golpe": "q.property('fnaf1:estado') == 6"
+            },
+            {
+              "apagado": "q.property('fnaf1:estado') == 7"
+            },
+            {
+              "despertar": "q.property('fnaf1:estado') == 8"
+            },
+            {
+              "acercon": "q.property('fnaf1:estado') == 9"
+            },
+            {
+              "freddy_apagon": "q.property('fnaf1:estado') == 11"
+            }
+          ]
+        },
+        "freddy_apagon": {
+          "animations": [
+            "freddy_apagon"
+          ],
+          "blend_transition": 0.18,
+          "transitions": [
+            {
+              "stage": "q.property('fnaf1:estado') == 0"
+            },
+            {
+              "walk": "q.property('fnaf1:estado') == 1"
+            },
+            {
+              "run": "q.property('fnaf1:estado') == 2"
+            },
+            {
+              "cam": "q.property('fnaf1:estado') == 3"
+            },
+            {
+              "window": "q.property('fnaf1:estado') == 4"
+            },
+            {
+              "jumpscare": "q.property('fnaf1:estado') == 5"
+            },
+            {
+              "golpe": "q.property('fnaf1:estado') == 6"
+            },
+            {
+              "apagado": "q.property('fnaf1:estado') == 7"
+            },
+            {
+              "despertar": "q.property('fnaf1:estado') == 8"
+            },
+            {
+              "acercon": "q.property('fnaf1:estado') == 9"
+            },
+            {
+              "entrar_puerta": "q.property('fnaf1:estado') == 10"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

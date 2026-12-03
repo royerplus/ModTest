@@ -1,0 +1,34 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "fnaf1:puerta",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/fnaf1/entity/puerta_acero"
+      },
+      "geometry": {
+        "default": "geometry.fnaf1_puerta"
+      },
+      "animations": {
+        "orientar": "animation.fnaf1.puerta_orientar",
+        "abierta": "animation.fnaf1.puerta_abierta",
+        "cerrar": "animation.fnaf1.puerta_cerrar",
+        "cerrada": "animation.fnaf1.puerta_cerrada",
+        "abrir": "animation.fnaf1.puerta_abrir",
+        "ctrl": "controller.animation.fnaf1.puerta"
+      },
+      "scripts": {
+        "animate": [
+          "orientar",
+          "ctrl"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.fnaf1_puerta"
+      ]
+    }
+  }
+}

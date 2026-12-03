@@ -1,0 +1,306 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "fnaf1:cubiculo_bano",
+      "menu_category": {
+        "category": "items"
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "enabled_states": [
+            "minecraft:cardinal_direction"
+          ],
+          "y_rotation_offset": 180
+        }
+      },
+      "states": {
+        "fnaf1:pieza": [
+          0,
+          1
+        ],
+        "fnaf1:lados": [
+          0,
+          1
+        ],
+        "fnaf1:descarga": [
+          0,
+          1
+        ]
+      }
+    },
+    "components": {
+      "minecraft:display_name": "Cubiculo con Inodoro",
+      "minecraft:geometry": "geometry.fnaf1_cubiculo_0_0",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "fnaf1_cubiculo_bano",
+          "render_method": "opaque"
+        },
+        "agua": {
+          "texture": "fnaf1_bano_agua_quieta",
+          "render_method": "blend"
+        }
+      },
+      "minecraft:collision_box": {
+        "origin": [
+          -4.6,
+          0,
+          -3.2
+        ],
+        "size": [
+          9.2,
+          14,
+          11.2
+        ]
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -4.6,
+          0,
+          -3.2
+        ],
+        "size": [
+          9.2,
+          14,
+          11.2
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 1.0
+      },
+      "minecraft:light_dampening": 0,
+      "fnaf1:inodoro_cc": {}
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              270,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:pieza') == 0 && q.block_state('fnaf1:lados') == 0 && q.block_state('fnaf1:descarga') == 0",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_cubiculo_0_0",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_cubiculo_bano",
+              "render_method": "opaque"
+            },
+            "agua": {
+              "texture": "fnaf1_bano_agua_quieta",
+              "render_method": "blend"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:pieza') == 0 && q.block_state('fnaf1:lados') == 0 && q.block_state('fnaf1:descarga') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_cubiculo_0_0",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_cubiculo_bano",
+              "render_method": "opaque"
+            },
+            "agua": {
+              "texture": "fnaf1_bano_agua_remolino",
+              "render_method": "blend"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:pieza') == 0 && q.block_state('fnaf1:lados') == 1 && q.block_state('fnaf1:descarga') == 0",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_cubiculo_0_1",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_cubiculo_bano",
+              "render_method": "opaque"
+            },
+            "agua": {
+              "texture": "fnaf1_bano_agua_quieta",
+              "render_method": "blend"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:pieza') == 0 && q.block_state('fnaf1:lados') == 1 && q.block_state('fnaf1:descarga') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_cubiculo_0_1",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_cubiculo_bano",
+              "render_method": "opaque"
+            },
+            "agua": {
+              "texture": "fnaf1_bano_agua_remolino",
+              "render_method": "blend"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:pieza') == 1 && q.block_state('fnaf1:lados') == 0 && q.block_state('fnaf1:descarga') == 0",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_cubiculo_1_0",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_cubiculo_bano",
+              "render_method": "opaque"
+            },
+            "agua": {
+              "texture": "fnaf1_bano_agua_quieta",
+              "render_method": "blend"
+            }
+          },
+          "minecraft:collision_box": false,
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              1,
+              13,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:pieza') == 1 && q.block_state('fnaf1:lados') == 0 && q.block_state('fnaf1:descarga') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_cubiculo_1_0",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_cubiculo_bano",
+              "render_method": "opaque"
+            },
+            "agua": {
+              "texture": "fnaf1_bano_agua_remolino",
+              "render_method": "blend"
+            }
+          },
+          "minecraft:collision_box": false,
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              1,
+              13,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:pieza') == 1 && q.block_state('fnaf1:lados') == 1 && q.block_state('fnaf1:descarga') == 0",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_cubiculo_1_1",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_cubiculo_bano",
+              "render_method": "opaque"
+            },
+            "agua": {
+              "texture": "fnaf1_bano_agua_quieta",
+              "render_method": "blend"
+            }
+          },
+          "minecraft:collision_box": false,
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              1,
+              13,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:pieza') == 1 && q.block_state('fnaf1:lados') == 1 && q.block_state('fnaf1:descarga') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_cubiculo_1_1",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_cubiculo_bano",
+              "render_method": "opaque"
+            },
+            "agua": {
+              "texture": "fnaf1_bano_agua_remolino",
+              "render_method": "blend"
+            }
+          },
+          "minecraft:collision_box": false,
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              1,
+              13,
+              16
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

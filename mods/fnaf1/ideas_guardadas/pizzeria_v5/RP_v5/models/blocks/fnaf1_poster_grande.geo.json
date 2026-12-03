@@ -1,0 +1,368 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.fnaf1_poster_grande",
+        "texture_width": 64,
+        "texture_height": 64
+      },
+      "bones": [
+        {
+          "name": "poster",
+          "pivot": [
+            0,
+            8,
+            7.5
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -12,
+                -6.4,
+                7.3
+              ],
+              "size": [
+                24,
+                24,
+                0.6
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    64,
+                    64
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -12.6,
+                17.6,
+                6.7
+              ],
+              "size": [
+                25.2,
+                0.7,
+                1.2
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    64,
+                    64
+                  ],
+                  "material_instance": "marco"
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    64,
+                    64
+                  ],
+                  "material_instance": "marco"
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    64,
+                    64
+                  ],
+                  "material_instance": "marco"
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    64,
+                    64
+                  ],
+                  "material_instance": "marco"
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    64,
+                    64
+                  ],
+                  "material_instance": "marco"
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    64,
+                    64
+                  ],
+                  "material_instance": "marco"
+                }
+              }
+            },
+            {
+              "origin": [
+                -12.6,
+                -7.1,
+                6.7
+              ],
+              "size": [
+                25.2,
+                0.7,
+                1.2
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    64,
+                    64
+                  ],
+                  "material_instance": "marco"
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    64,
+                    64
+                  ],
+                  "material_instance": "marco"
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    64,
+                    64
+                  ],
+                  "material_instance": "marco"
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    64,
+                    64
+                  ],
+                  "material_instance": "marco"
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    64,
+                    64
+                  ],
+                  "material_instance": "marco"
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    64,
+                    64
+                  ],
+                  "material_instance": "marco"
+                }
+              }
+            },
+            {
+              "origin": [
+                -12.6,
+                -6.4,
+                6.7
+              ],
+              "size": [
+                0.7,
+                24,
+                1.2
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    64,
+                    64
+                  ],
+                  "material_instance": "marco"
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    64,
+                    64
+                  ],
+                  "material_instance": "marco"
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    64,
+                    64
+                  ],
+                  "material_instance": "marco"
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    64,
+                    64
+                  ],
+                  "material_instance": "marco"
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    64,
+                    64
+                  ],
+                  "material_instance": "marco"
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    64,
+                    64
+                  ],
+                  "material_instance": "marco"
+                }
+              }
+            },
+            {
+              "origin": [
+                11.9,
+                -6.4,
+                6.7
+              ],
+              "size": [
+                0.7,
+                24,
+                1.2
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    64,
+                    64
+                  ],
+                  "material_instance": "marco"
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    64,
+                    64
+                  ],
+                  "material_instance": "marco"
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    64,
+                    64
+                  ],
+                  "material_instance": "marco"
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    64,
+                    64
+                  ],
+                  "material_instance": "marco"
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    64,
+                    64
+                  ],
+                  "material_instance": "marco"
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    64,
+                    64
+                  ],
+                  "material_instance": "marco"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

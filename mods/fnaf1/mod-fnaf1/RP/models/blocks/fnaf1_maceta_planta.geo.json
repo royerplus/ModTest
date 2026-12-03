@@ -1,0 +1,448 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.fnaf1_maceta_planta",
+        "texture_width": 64,
+        "texture_height": 64
+      },
+      "bones": [
+        {
+          "name": "p",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3,
+                0,
+                -3
+              ],
+              "size": [
+                6,
+                6,
+                6
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    24
+                  ],
+                  "uv_size": [
+                    16,
+                    16
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    24
+                  ],
+                  "uv_size": [
+                    16,
+                    16
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    24
+                  ],
+                  "uv_size": [
+                    16,
+                    16
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    24
+                  ],
+                  "uv_size": [
+                    16,
+                    16
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    16,
+                    24
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    24
+                  ],
+                  "uv_size": [
+                    16,
+                    16
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -0.5,
+                5.5,
+                -0.5
+              ],
+              "size": [
+                1,
+                7,
+                1
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    16,
+                    24
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    16,
+                    24
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    16,
+                    24
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    16,
+                    24
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    16,
+                    24
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    16,
+                    24
+                  ],
+                  "uv_size": [
+                    8,
+                    8
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -4,
+                10,
+                -0.05
+              ],
+              "size": [
+                8,
+                12,
+                0.1
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    24,
+                    24
+                  ],
+                  "uv_size": [
+                    16,
+                    24
+                  ],
+                  "material_instance": "hoja"
+                },
+                "south": {
+                  "uv": [
+                    24,
+                    24
+                  ],
+                  "uv_size": [
+                    16,
+                    24
+                  ],
+                  "material_instance": "hoja"
+                }
+              },
+              "rotation": [
+                -28,
+                0,
+                0
+              ],
+              "pivot": [
+                0,
+                11,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -4,
+                10,
+                -0.05
+              ],
+              "size": [
+                8,
+                12,
+                0.1
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    24,
+                    24
+                  ],
+                  "uv_size": [
+                    16,
+                    24
+                  ],
+                  "material_instance": "hoja"
+                },
+                "south": {
+                  "uv": [
+                    24,
+                    24
+                  ],
+                  "uv_size": [
+                    16,
+                    24
+                  ],
+                  "material_instance": "hoja"
+                }
+              },
+              "rotation": [
+                -28,
+                60,
+                0
+              ],
+              "pivot": [
+                0,
+                11,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -4,
+                10,
+                -0.05
+              ],
+              "size": [
+                8,
+                12,
+                0.1
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    24,
+                    24
+                  ],
+                  "uv_size": [
+                    16,
+                    24
+                  ],
+                  "material_instance": "hoja"
+                },
+                "south": {
+                  "uv": [
+                    24,
+                    24
+                  ],
+                  "uv_size": [
+                    16,
+                    24
+                  ],
+                  "material_instance": "hoja"
+                }
+              },
+              "rotation": [
+                -28,
+                120,
+                0
+              ],
+              "pivot": [
+                0,
+                11,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -4,
+                10,
+                -0.05
+              ],
+              "size": [
+                8,
+                12,
+                0.1
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    24,
+                    24
+                  ],
+                  "uv_size": [
+                    16,
+                    24
+                  ],
+                  "material_instance": "hoja"
+                },
+                "south": {
+                  "uv": [
+                    24,
+                    24
+                  ],
+                  "uv_size": [
+                    16,
+                    24
+                  ],
+                  "material_instance": "hoja"
+                }
+              },
+              "rotation": [
+                -28,
+                180,
+                0
+              ],
+              "pivot": [
+                0,
+                11,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -4,
+                10,
+                -0.05
+              ],
+              "size": [
+                8,
+                12,
+                0.1
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    24,
+                    24
+                  ],
+                  "uv_size": [
+                    16,
+                    24
+                  ],
+                  "material_instance": "hoja"
+                },
+                "south": {
+                  "uv": [
+                    24,
+                    24
+                  ],
+                  "uv_size": [
+                    16,
+                    24
+                  ],
+                  "material_instance": "hoja"
+                }
+              },
+              "rotation": [
+                -28,
+                240,
+                0
+              ],
+              "pivot": [
+                0,
+                11,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -4,
+                10,
+                -0.05
+              ],
+              "size": [
+                8,
+                12,
+                0.1
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    24,
+                    24
+                  ],
+                  "uv_size": [
+                    16,
+                    24
+                  ],
+                  "material_instance": "hoja"
+                },
+                "south": {
+                  "uv": [
+                    24,
+                    24
+                  ],
+                  "uv_size": [
+                    16,
+                    24
+                  ],
+                  "material_instance": "hoja"
+                }
+              },
+              "rotation": [
+                -28,
+                300,
+                0
+              ],
+              "pivot": [
+                0,
+                11,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

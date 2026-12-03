@@ -1,0 +1,125 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "fnaf1:lavabo",
+      "menu_category": {
+        "category": "items"
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "enabled_states": [
+            "minecraft:cardinal_direction"
+          ],
+          "y_rotation_offset": 180
+        }
+      },
+      "states": {
+        "fnaf1:agua": [
+          0,
+          1
+        ]
+      }
+    },
+    "components": {
+      "minecraft:display_name": "Lavabo",
+      "minecraft:geometry": "geometry.fnaf1_lavabo_v5",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "fnaf1_lavabo_v5",
+          "render_method": "opaque"
+        },
+        "chorro": {
+          "texture": "fnaf1_bano_chorro",
+          "render_method": "blend",
+          "face_dimming": false
+        }
+      },
+      "minecraft:collision_box": {
+        "origin": [
+          -4.2,
+          8,
+          0.6
+        ],
+        "size": [
+          8.4,
+          3,
+          7.4
+        ]
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -4.2,
+          2,
+          0.6
+        ],
+        "size": [
+          8.4,
+          11.6,
+          7.4
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.6
+      },
+      "minecraft:light_dampening": 0,
+      "fnaf1:lavabo_cc": {}
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              270,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:agua') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_lavabo_v5_agua"
+        }
+      }
+    ]
+  }
+}

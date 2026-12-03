@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "fnaf1:asiento",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/fnaf1/blocks/invisible"
+      },
+      "geometry": {
+        "default": "geometry.fnaf1_asiento"
+      },
+      "render_controllers": [
+        "controller.render.fnaf1_asiento"
+      ]
+    }
+  }
+}

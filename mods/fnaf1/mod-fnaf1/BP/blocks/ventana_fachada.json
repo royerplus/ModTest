@@ -1,0 +1,295 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "fnaf1:ventana_fachada",
+      "menu_category": {
+        "category": "construction"
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "enabled_states": [
+            "minecraft:cardinal_direction"
+          ],
+          "y_rotation_offset": 180
+        }
+      },
+      "states": {
+        "fnaf1:var": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "components": {
+      "minecraft:display_name": "Ventana Comercial de Fachada",
+      "minecraft:geometry": "geometry.fnaf1_ventana_ext_mid",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "fnaf1_ventana_fachada_marco",
+          "render_method": "opaque"
+        },
+        "vidrio": {
+          "texture": "fnaf1_ventana_fachada_vidrio",
+          "render_method": "blend",
+          "face_dimming": false,
+          "ambient_occlusion": false
+        }
+      },
+      "minecraft:collision_box": {
+        "origin": [
+          -8,
+          0,
+          -2.5
+        ],
+        "size": [
+          16,
+          16,
+          5
+        ]
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -8,
+          0,
+          -3
+        ],
+        "size": [
+          16,
+          16,
+          6
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.8
+      },
+      "minecraft:light_dampening": 0
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              270,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:var') == 0",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_ventana_ext_baja",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_ventana_fachada_marco",
+              "render_method": "opaque"
+            },
+            "vidrio": {
+              "texture": "fnaf1_ventana_fachada_vidrio",
+              "render_method": "blend",
+              "face_dimming": false,
+              "ambient_occlusion": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:var') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_ventana_ext_mid",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_ventana_fachada_marco",
+              "render_method": "opaque"
+            },
+            "vidrio": {
+              "texture": "fnaf1_ventana_fachada_vidrio",
+              "render_method": "blend",
+              "face_dimming": false,
+              "ambient_occlusion": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:var') == 2",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_ventana_ext_top",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_ventana_fachada_marco",
+              "render_method": "opaque"
+            },
+            "vidrio": {
+              "texture": "fnaf1_ventana_fachada_vidrio",
+              "render_method": "blend",
+              "face_dimming": false,
+              "ambient_occlusion": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:var') == 3",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_ventana_ext_sign",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_ventana_fachada_marco",
+              "render_method": "opaque"
+            },
+            "vidrio": {
+              "texture": "fnaf1_ventana_fachada_vidrio",
+              "render_method": "blend",
+              "face_dimming": false,
+              "ambient_occlusion": false
+            },
+            "extra": {
+              "texture": "fnaf1_neon_ventana_open",
+              "render_method": "alpha_test",
+              "face_dimming": false,
+              "ambient_occlusion": false
+            }
+          },
+          "minecraft:light_emission": 10
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:var') == 4",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_ventana_ext_sign",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_ventana_fachada_marco",
+              "render_method": "opaque"
+            },
+            "vidrio": {
+              "texture": "fnaf1_ventana_fachada_vidrio",
+              "render_method": "blend",
+              "face_dimming": false,
+              "ambient_occlusion": false
+            },
+            "extra": {
+              "texture": "fnaf1_neon_ventana_pizza",
+              "render_method": "alpha_test",
+              "face_dimming": false,
+              "ambient_occlusion": false
+            }
+          },
+          "minecraft:light_emission": 10
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:var') == 5",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_ventana_ext_sign",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_ventana_fachada_marco",
+              "render_method": "opaque"
+            },
+            "vidrio": {
+              "texture": "fnaf1_ventana_fachada_vidrio",
+              "render_method": "blend",
+              "face_dimming": false,
+              "ambient_occlusion": false
+            },
+            "extra": {
+              "texture": "fnaf1_calco_ventana_help",
+              "render_method": "alpha_test"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:var') == 6",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_ventana_ext_sign",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_ventana_fachada_marco",
+              "render_method": "opaque"
+            },
+            "vidrio": {
+              "texture": "fnaf1_ventana_fachada_vidrio",
+              "render_method": "blend",
+              "face_dimming": false,
+              "ambient_occlusion": false
+            },
+            "extra": {
+              "texture": "fnaf1_calco_ventana_hours",
+              "render_method": "alpha_test"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:var') == 7",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_ventana_ext_sign",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_ventana_fachada_marco",
+              "render_method": "opaque"
+            },
+            "vidrio": {
+              "texture": "fnaf1_ventana_fachada_vidrio",
+              "render_method": "blend",
+              "face_dimming": false,
+              "ambient_occlusion": false
+            },
+            "extra": {
+              "texture": "fnaf1_calco_ventana_dibujos",
+              "render_method": "alpha_test"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

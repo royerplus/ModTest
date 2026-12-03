@@ -1,0 +1,121 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "fnaf1:pilastra_ladrillo",
+      "menu_category": {
+        "category": "construction"
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "enabled_states": [
+            "minecraft:cardinal_direction"
+          ],
+          "y_rotation_offset": 180
+        }
+      },
+      "states": {
+        "fnaf1:var": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    "components": {
+      "minecraft:display_name": "Pilastra de Ladrillo 3D",
+      "minecraft:geometry": "geometry.fnaf1_pilastra_mid",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "fnaf1_pilastra_ladrillo",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:collision_box": false,
+      "minecraft:selection_box": {
+        "origin": [
+          -6.6,
+          0,
+          4.4
+        ],
+        "size": [
+          13.2,
+          16,
+          3.6
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 1.2
+      },
+      "minecraft:light_dampening": 0
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              270,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:var') == 0",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_pilastra_mid"
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:var') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_pilastra_top"
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:var') == 2",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_pilastra_base"
+        }
+      }
+    ]
+  }
+}

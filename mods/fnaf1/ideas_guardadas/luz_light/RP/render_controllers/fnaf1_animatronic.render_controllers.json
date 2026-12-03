@@ -1,0 +1,73 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.fnaf1_animatronic": {
+      "geometry": "Geometry.default",
+      "part_visibility": [
+        {
+          "*": "v.fnaf1_luz > 0"
+        }
+      ],
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "overlay_color": {
+        "r": "v.fnaf1_luz > 1 ? 0.86 : 0.0",
+        "g": "v.fnaf1_luz > 1 ? 0.92 : 0.0",
+        "b": "v.fnaf1_luz > 1 ? 1.0 : 0.0",
+        "a": "v.fnaf1_luz > 1 ? math.min(0.18, v.fnaf1_luz - 1) : math.clamp(1 - v.fnaf1_luz, 0, 1)"
+      }
+    },
+    "controller.render.fnaf1_animatronic.iluminada": {
+      "geometry": "Geometry.iluminada",
+      "part_visibility": [
+        {
+          "*": "v.fnaf1_luz > 0"
+        }
+      ],
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.iluminada"
+      ],
+      "overlay_color": {
+        "r": "v.fnaf1_luz > 1 ? 0.86 : 0.0",
+        "g": "v.fnaf1_luz > 1 ? 0.92 : 0.0",
+        "b": "v.fnaf1_luz > 1 ? 1.0 : 0.0",
+        "a": "v.fnaf1_luz > 1 ? math.min(0.18, v.fnaf1_luz - 1) : math.clamp(1 - v.fnaf1_luz, 0, 1)"
+      },
+      "ignore_lighting": true
+    },
+    "controller.render.fnaf1_animatronic.pupilas": {
+      "geometry": "Geometry.pupilas",
+      "part_visibility": [
+        {
+          "*": "v.fnaf1_luz > 0"
+        }
+      ],
+      "materials": [
+        {
+          "*": "Material.pupilas"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "ignore_lighting": true,
+      "overlay_color": {
+        "r": "1.0",
+        "g": "0.05",
+        "b": "0.04",
+        "a": "v.fnaf1_ojo_rojo"
+      }
+    }
+  }
+}

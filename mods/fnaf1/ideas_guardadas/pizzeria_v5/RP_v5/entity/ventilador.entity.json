@@ -1,0 +1,37 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "fnaf1:ventilador",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/fnaf1/entity/ventilador"
+      },
+      "geometry": {
+        "default": "geometry.fnaf1_ventilador"
+      },
+      "animations": {
+        "girar": "animation.fnaf1.ventilador_girar"
+      },
+      "scripts": {
+        "initialize": [
+          "v.vel = 950.0;",
+          "v.angulo = 0.0;"
+        ],
+        "pre_animation": [
+          "v.obj = q.property('fnaf1:encendido') ? 1150.0 : 0.0;",
+          "v.vel = v.vel + (v.obj - v.vel) * math.min(q.delta_time * 3.5, 1.0);",
+          "v.angulo = v.angulo + v.vel * q.delta_time;"
+        ],
+        "animate": [
+          "girar"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.fnaf1_ventilador"
+      ]
+    }
+  }
+}

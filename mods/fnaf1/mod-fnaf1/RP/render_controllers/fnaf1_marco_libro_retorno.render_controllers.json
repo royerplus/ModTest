@@ -1,0 +1,23 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.fnaf1_marco_libro_retorno": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "ignore_lighting": true,
+      "overlay_color": {
+        "r": 0.62,
+        "g": 0.28,
+        "b": 1.0,
+        "a": "0.10 + 0.12 * math.sin(q.life_time * 130.0)"
+      }
+    }
+  }
+}

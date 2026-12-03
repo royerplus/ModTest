@@ -1,0 +1,39 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "fnaf1:tope_entrada",
+      "menu_category": {
+        "category": "none"
+      }
+    },
+    "components": {
+      "minecraft:display_name": "Tope de Puerta Principal",
+      "minecraft:geometry": "geometry.fnaf1_colision",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "fnaf1_invisible",
+          "render_method": "alpha_test",
+          "face_dimming": false,
+          "ambient_occlusion": false
+        }
+      },
+      "minecraft:collision_box": {
+        "origin": [
+          -2.4,
+          0,
+          -8
+        ],
+        "size": [
+          4.8,
+          16,
+          16
+        ]
+      },
+      "minecraft:selection_box": false,
+      "minecraft:destructible_by_mining": false,
+      "minecraft:destructible_by_explosion": false,
+      "minecraft:light_dampening": 0
+    }
+  }
+}

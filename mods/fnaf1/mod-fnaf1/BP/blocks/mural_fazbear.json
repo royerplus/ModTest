@@ -1,0 +1,199 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "fnaf1:mural_fazbear",
+      "menu_category": {
+        "category": "construction"
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "enabled_states": [
+            "minecraft:cardinal_direction"
+          ],
+          "y_rotation_offset": 180
+        }
+      },
+      "states": {
+        "fnaf1:col": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "components": {
+      "minecraft:display_name": "Placa Eslogan Fazbear",
+      "minecraft:geometry": "geometry.fnaf1_mural_fazbear",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "fnaf1_ala_neon_met",
+          "render_method": "opaque"
+        },
+        "met": {
+          "texture": "fnaf1_ala_neon_met",
+          "render_method": "opaque"
+        },
+        "cara": {
+          "texture": "fnaf1_mural_eslogan_c0",
+          "render_method": "opaque",
+          "face_dimming": false,
+          "ambient_occlusion": false
+        }
+      },
+      "minecraft:collision_box": false,
+      "minecraft:selection_box": {
+        "origin": [
+          -8,
+          0,
+          -8
+        ],
+        "size": [
+          16,
+          12,
+          4
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.5
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:light_emission": 10
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              270,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:col') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_ala_neon_met",
+              "render_method": "opaque"
+            },
+            "met": {
+              "texture": "fnaf1_ala_neon_met",
+              "render_method": "opaque"
+            },
+            "cara": {
+              "texture": "fnaf1_mural_eslogan_c0",
+              "render_method": "opaque",
+              "face_dimming": false,
+              "ambient_occlusion": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:col') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_ala_neon_met",
+              "render_method": "opaque"
+            },
+            "met": {
+              "texture": "fnaf1_ala_neon_met",
+              "render_method": "opaque"
+            },
+            "cara": {
+              "texture": "fnaf1_mural_eslogan_c1",
+              "render_method": "opaque",
+              "face_dimming": false,
+              "ambient_occlusion": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:col') == 2",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_ala_neon_met",
+              "render_method": "opaque"
+            },
+            "met": {
+              "texture": "fnaf1_ala_neon_met",
+              "render_method": "opaque"
+            },
+            "cara": {
+              "texture": "fnaf1_mural_eslogan_c2",
+              "render_method": "opaque",
+              "face_dimming": false,
+              "ambient_occlusion": false
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:col') == 3",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_ala_neon_met",
+              "render_method": "opaque"
+            },
+            "met": {
+              "texture": "fnaf1_ala_neon_met",
+              "render_method": "opaque"
+            },
+            "cara": {
+              "texture": "fnaf1_mural_eslogan_c3",
+              "render_method": "opaque",
+              "face_dimming": false,
+              "ambient_occlusion": false
+            }
+          }
+        }
+      }
+    ]
+  }
+}

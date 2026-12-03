@@ -1,0 +1,90 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.fnaf1_animatronic": {
+      "geometry": "Geometry.default",
+      "part_visibility": [
+        {
+          "*": "v.fnaf1_luz > 0"
+        }
+      ],
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "overlay_color": {
+        "r": "0.0",
+        "g": "0.0",
+        "b": "0.0",
+        "a": "math.clamp(1 - v.fnaf1_luz, 0, 1)"
+      }
+    },
+    "controller.render.fnaf1_animatronic.cabeza_apagon": {
+      "geometry": "Geometry.cabeza_apagon",
+      "part_visibility": [
+        {
+          "*": "v.fnaf1_luz > 0"
+        }
+      ],
+      "materials": [
+        {
+          "*": "Material.apagon"
+        }
+      ],
+      "textures": [
+        "Texture.cabeza_apagon"
+      ],
+      "ignore_lighting": true,
+      "overlay_color": {
+        "r": "0.0",
+        "g": "0.0",
+        "b": "0.0",
+        "a": "0.07 + 0.04 * math.sin(v.fnaf1_t_foco * 612) + 0.025 * math.sin(v.fnaf1_t_foco * 1134)"
+      }
+    },
+    "controller.render.fnaf1_animatronic.silueta_apagon": {
+      "geometry": "v.fnaf1_foco_visible ? Geometry.cuerpo_apagon : Geometry.default",
+      "part_visibility": [
+        {
+          "*": "v.fnaf1_luz > 0"
+        }
+      ],
+      "materials": [
+        {
+          "*": "Material.apagon"
+        }
+      ],
+      "textures": [
+        "Texture.cuerpo_apagon"
+      ],
+      "ignore_lighting": true
+    },
+    "controller.render.fnaf1_animatronic.pupilas": {
+      "geometry": "Geometry.pupilas",
+      "part_visibility": [
+        {
+          "*": "v.fnaf1_luz > 0"
+        }
+      ],
+      "materials": [
+        {
+          "*": "Material.pupilas"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "ignore_lighting": true,
+      "overlay_color": {
+        "r": "1.0",
+        "g": "0.05",
+        "b": "0.04",
+        "a": "v.fnaf1_ojo_rojo"
+      }
+    }
+  }
+}

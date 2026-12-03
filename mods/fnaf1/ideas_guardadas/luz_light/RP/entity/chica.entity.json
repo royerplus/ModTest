@@ -1,0 +1,70 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "fnaf1:chica",
+      "materials": {
+        "default": "entity_alphatest",
+        "pupilas": "creeper"
+      },
+      "textures": {
+        "default": "textures/fnaf1/entity/chica",
+        "iluminada": "textures/fnaf1/entity/chica_iluminada"
+      },
+      "geometry": {
+        "default": "geometry.fnaf1_chica",
+        "iluminada": "geometry.fnaf1_chica_iluminada",
+        "pupilas": "geometry.fnaf1_chica_pupilas"
+      },
+      "animations": {
+        "orientar": "animation.fnaf1.anim_orientar",
+        "stage": "animation.fnaf1.chica.stage",
+        "walk": "animation.fnaf1.chica.walk",
+        "run": "animation.fnaf1.chica.run",
+        "cam": "animation.fnaf1.chica.cam",
+        "window": "animation.fnaf1.chica.window",
+        "jumpscare": "animation.fnaf1.chica.jumpscare",
+        "golpe": "animation.fnaf1.chica.golpe",
+        "apagado": "animation.fnaf1.chica.apagado",
+        "despertar": "animation.fnaf1.chica.despertar",
+        "acercon": "animation.fnaf1.chica.acercon",
+        "entrar_puerta": "animation.fnaf1.chica.entrar_puerta",
+        "freddy_apagon": "animation.fnaf1.chica.freddy_apagon",
+        "ctrl": "controller.animation.fnaf1_animatronic"
+      },
+      "scripts": {
+        "initialize": [
+          "v.fnaf1_luz = 1;",
+          "v.fnaf1_flk = 0;",
+          "v.fnaf1_lp = 0;",
+          "v.fnaf1_desp_t = 0;",
+          "v.fnaf1_rojo_u = 0;",
+          "v.fnaf1_ojo_rojo = 0;"
+        ],
+        "pre_animation": [
+          "v.fnaf1_lp = q.property('fnaf1:luz_pasillo') - 1;",
+          "v.fnaf1_flk = (math.sin(q.life_time * 2137) + math.sin(q.life_time * 3671) + 0.7 * math.sin(q.life_time * 5903) + 0.5 * math.sin(q.life_time * 9157)) / 3.2;",
+          "v.fnaf1_luz = q.property('fnaf1:en_sombra') ? ((q.property('fnaf1:estado') == 6 || q.property('fnaf1:estado') == 9) ? math.max(0, math.min(v.fnaf1_luz ?? 1, 0.3) - q.delta_time * 0.1) : 0) : (v.fnaf1_lp >= 0 ? (v.fnaf1_lp <= 4 ? math.clamp(0.11 + v.fnaf1_flk * 0.06, 0.07, 0.20) : (v.fnaf1_lp <= 10 ? math.clamp(0.48 + v.fnaf1_flk * 0.22, 0.24, 0.74) : math.clamp(1.0 + (v.fnaf1_lp - 13) * 0.065 + (v.fnaf1_flk < -0.55 ? -0.46 : v.fnaf1_flk * 0.11), 0.42, 1.15))) : 1);",
+          "v.fnaf1_desp_t = q.property('fnaf1:estado') == 8 ? ((v.fnaf1_desp_t ?? 0) + q.delta_time) : 0;",
+          "v.fnaf1_rojo_u = math.clamp(1 - (v.fnaf1_desp_t - 1.08) / 0.44, 0, 1);",
+          "v.fnaf1_ojo_rojo = q.property('fnaf1:estado') == 8 ? (v.fnaf1_rojo_u * v.fnaf1_rojo_u * (3 - 2 * v.fnaf1_rojo_u)) : math.max(0, (v.fnaf1_ojo_rojo ?? 0) - q.delta_time * 3.5);"
+        ],
+        "animate": [
+          "orientar",
+          "ctrl"
+        ]
+      },
+      "render_controllers": [
+        {
+          "controller.render.fnaf1_animatronic": "v.fnaf1_lp < 5"
+        },
+        {
+          "controller.render.fnaf1_animatronic.iluminada": "v.fnaf1_lp >= 5"
+        },
+        {
+          "controller.render.fnaf1_animatronic.pupilas": "v.fnaf1_luz > 0 && q.property('fnaf1:estado') != 7"
+        }
+      ]
+    }
+  }
+}

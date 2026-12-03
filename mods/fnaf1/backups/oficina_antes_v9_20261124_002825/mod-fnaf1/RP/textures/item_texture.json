@@ -1,0 +1,9 @@
+{
+  "resource_pack_name": "fnaf1",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "fnaf1_tablet_camaras": {
+      "textures": "textures/fnaf1/items/tablet_camaras"
+    }
+  }
+}

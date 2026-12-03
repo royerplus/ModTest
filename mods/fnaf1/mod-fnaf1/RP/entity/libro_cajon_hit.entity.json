@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "fnaf1:libro_cajon_hit",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/fnaf1/entity/invisible_hit"
+      },
+      "geometry": {
+        "default": "geometry.fnaf1_invisible_hit"
+      },
+      "render_controllers": [
+        "controller.render.fnaf1_invisible_hit"
+      ]
+    }
+  }
+}

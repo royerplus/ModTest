@@ -1,0 +1,65 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "fnaf1:peluches_estante_ent",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/fnaf1/blocks/estante_peluches"
+      },
+      "geometry": {
+        "v0": "geometry.fnaf1_peluches_estante_v0",
+        "v1": "geometry.fnaf1_peluches_estante_v1"
+      },
+      "animations": {
+        "anim": "animation.fnaf1.peluches_estante"
+      },
+      "scripts": {
+        "initialize": [
+          "v.l0 = -1;",
+          "v.t0 = -99;",
+          "v.w0 = 0;",
+          "v.l1 = -1;",
+          "v.t1 = -99;",
+          "v.w1 = 0;",
+          "v.l2 = -1;",
+          "v.t2 = -99;",
+          "v.w2 = 0;",
+          "v.l3 = -1;",
+          "v.t3 = -99;",
+          "v.w3 = 0;"
+        ],
+        "pre_animation": [
+          "v.c0 = q.property('fnaf1:c0');",
+          "v.t0 = (v.l0 >= 0 && v.c0 != v.l0) ? q.life_time : v.t0;",
+          "v.l0 = v.c0;",
+          "v.d0 = q.life_time - v.t0;",
+          "v.w0 = (v.d0 >= 0 && v.d0 < 0.72) ? (math.exp(-6.2 * v.d0) * math.sin(v.d0 * 1440)) : 0;",
+          "v.c1 = q.property('fnaf1:c1');",
+          "v.t1 = (v.l1 >= 0 && v.c1 != v.l1) ? q.life_time : v.t1;",
+          "v.l1 = v.c1;",
+          "v.d1 = q.life_time - v.t1;",
+          "v.w1 = (v.d1 >= 0 && v.d1 < 0.72) ? (math.exp(-6.2 * v.d1) * math.sin(v.d1 * 1440)) : 0;",
+          "v.c2 = q.property('fnaf1:c2');",
+          "v.t2 = (v.l2 >= 0 && v.c2 != v.l2) ? q.life_time : v.t2;",
+          "v.l2 = v.c2;",
+          "v.d2 = q.life_time - v.t2;",
+          "v.w2 = (v.d2 >= 0 && v.d2 < 0.72) ? (math.exp(-6.2 * v.d2) * math.sin(v.d2 * 1440)) : 0;",
+          "v.c3 = q.property('fnaf1:c3');",
+          "v.t3 = (v.l3 >= 0 && v.c3 != v.l3) ? q.life_time : v.t3;",
+          "v.l3 = v.c3;",
+          "v.d3 = q.life_time - v.t3;",
+          "v.w3 = (v.d3 >= 0 && v.d3 < 0.72) ? (math.exp(-6.2 * v.d3) * math.sin(v.d3 * 1440)) : 0;"
+        ],
+        "animate": [
+          "anim"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.fnaf1_peluches_estante"
+      ]
+    }
+  }
+}

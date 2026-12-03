@@ -1,0 +1,41 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "fnaf1:foxy",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/fnaf1/entity/foxy"
+      },
+      "geometry": {
+        "default": "geometry.fnaf1_foxy",
+        "pupilas": "geometry.fnaf1_foxy_pupilas"
+      },
+      "animations": {
+        "orientar": "animation.fnaf1.anim_orientar",
+        "stage": "animation.fnaf1.foxy.stage",
+        "walk": "animation.fnaf1.foxy.walk",
+        "run": "animation.fnaf1.foxy.run",
+        "cam": "animation.fnaf1.foxy.cam",
+        "window": "animation.fnaf1.foxy.window",
+        "jumpscare": "animation.fnaf1.foxy.jumpscare",
+        "golpe": "animation.fnaf1.foxy.golpe",
+        "ctrl": "controller.animation.fnaf1_animatronic"
+      },
+      "scripts": {
+        "animate": [
+          "orientar",
+          "ctrl"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.fnaf1_animatronic",
+        {
+          "controller.render.fnaf1_animatronic.pupilas": "!q.property('fnaf1:en_sombra')"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.fnaf1_animatronic": {
+      "geometry": "Geometry.default",
+      "part_visibility": [
+        {
+          "*": "!q.property('fnaf1:en_sombra')"
+        }
+      ],
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    },
+    "controller.render.fnaf1_animatronic.catchlights": {
+      "geometry": "Geometry.catchlights",
+      "part_visibility": [
+        {
+          "*": "!q.property('fnaf1:en_sombra')"
+        }
+      ],
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "ignore_lighting": true
+    }
+  }
+}

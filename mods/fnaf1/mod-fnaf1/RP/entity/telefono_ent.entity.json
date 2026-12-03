@@ -1,0 +1,36 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "fnaf1:telefono_ent",
+      "materials": {
+        "default": "creeper"
+      },
+      "textures": {
+        "default": "textures/fnaf1/blocks/telefono"
+      },
+      "geometry": {
+        "default": "geometry.fnaf1_telefono_ent"
+      },
+      "animations": {
+        "orientar": "animation.fnaf1.telefono_orientar"
+      },
+      "scripts": {
+        "initialize": [
+          "v.fase = 0.0;",
+          "v.pulso = 0.0;"
+        ],
+        "pre_animation": [
+          "v.fase = math.mod(v.fase + 110.0 * q.delta_time, 360.0);",
+          "v.pulso = q.property('fnaf1:brillando') ? (0.38 + 0.36 * math.sin(v.fase)) : 0.0;"
+        ],
+        "animate": [
+          "orientar"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.fnaf1_telefono_ent"
+      ]
+    }
+  }
+}

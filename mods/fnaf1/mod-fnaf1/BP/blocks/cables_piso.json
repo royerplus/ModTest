@@ -1,0 +1,38 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "fnaf1:cables_piso",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:display_name": "Cables en el Piso",
+      "minecraft:geometry": "geometry.fnaf1_cables_piso",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "fnaf1_cables_piso",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:collision_box": false,
+      "minecraft:selection_box": {
+        "origin": [
+          -3,
+          0,
+          -8
+        ],
+        "size": [
+          6,
+          1,
+          16
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.2
+      },
+      "minecraft:light_dampening": 0
+    }
+  }
+}

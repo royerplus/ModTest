@@ -1,0 +1,1637 @@
+{
+  "resource_pack_name": "fnaf1",
+  "texture_name": "atlas.terrain",
+  "padding": 8,
+  "num_mip_levels": 4,
+  "texture_data": {
+    "fnaf1_invisible": {
+      "textures": "textures/fnaf1/blocks/invisible"
+    },
+    "fnaf1_piso_ajedrez": {
+      "textures": "textures/fnaf1/blocks/piso_ajedrez"
+    },
+    "fnaf1_pared_pizzeria": {
+      "textures": "textures/fnaf1/blocks/pared_pizzeria"
+    },
+    "fnaf1_pared_oscura": {
+      "textures": "textures/fnaf1/blocks/pared_oscura"
+    },
+    "fnaf1_botones_00": {
+      "textures": "textures/fnaf1/blocks/panel_botones_00"
+    },
+    "fnaf1_botones_10": {
+      "textures": "textures/fnaf1/blocks/panel_botones_10"
+    },
+    "fnaf1_botones_01": {
+      "textures": "textures/fnaf1/blocks/panel_botones_01"
+    },
+    "fnaf1_botones_11": {
+      "textures": "textures/fnaf1/blocks/panel_botones_11"
+    },
+    "fnaf1_monitor_crt": {
+      "textures": "textures/fnaf1/blocks/monitor_crt"
+    },
+    "fnaf1_poster_celebrate": {
+      "textures": "textures/fnaf1/blocks/poster_celebrate"
+    },
+    "fnaf1_cupcake": {
+      "textures": "textures/fnaf1/blocks/cupcake"
+    },
+    "fnaf1_telefono": {
+      "textures": "textures/fnaf1/blocks/telefono"
+    },
+    "fnaf1_camara_techo": {
+      "textures": "textures/fnaf1/blocks/camara_techo"
+    },
+    "fnaf1_boton_puerta_0": {
+      "textures": "textures/fnaf1/blocks/boton_puerta_0"
+    },
+    "fnaf1_boton_puerta_1": {
+      "textures": "textures/fnaf1/blocks/boton_puerta_1"
+    },
+    "fnaf1_boton_luz_0": {
+      "textures": "textures/fnaf1/blocks/boton_luz_0"
+    },
+    "fnaf1_boton_luz_1": {
+      "textures": "textures/fnaf1/blocks/boton_luz_1"
+    },
+    "fnaf1_dibujos_ninos": {
+      "textures": "textures/fnaf1/blocks/dibujos_ninos"
+    },
+    "fnaf1_poster_reglas": {
+      "textures": "textures/fnaf1/blocks/poster_reglas"
+    },
+    "fnaf1_cartel_pirate": {
+      "textures": "textures/fnaf1/blocks/cartel_pirate"
+    },
+    "fnaf1_banderines": {
+      "textures": "textures/fnaf1/blocks/banderines"
+    },
+    "fnaf1_estrella_techo": {
+      "textures": "textures/fnaf1/blocks/estrella_techo"
+    },
+    "fnaf1_pila_monitores": {
+      "textures": "textures/fnaf1/blocks/pila_monitores"
+    },
+    "fnaf1_mesa_fiesta": {
+      "textures": "textures/fnaf1/blocks/mesa_fiesta"
+    },
+    "fnaf1_pizza_mesa": {
+      "textures": "textures/fnaf1/blocks/pizza_mesa"
+    },
+    "fnaf1_silla_fiesta": {
+      "textures": "textures/fnaf1/blocks/silla_fiesta"
+    },
+    "fnaf1_silla_oficina": {
+      "textures": "textures/fnaf1/blocks/silla_oficina"
+    },
+    "fnaf1_cortina_estrellas": {
+      "textures": "textures/fnaf1/blocks/cortina_estrellas"
+    },
+    "fnaf1_cartel_pirate_itsme": {
+      "textures": "textures/fnaf1/blocks/cartel_pirate_itsme"
+    },
+    "fnaf1_cabeza_freddy": {
+      "textures": "textures/fnaf1/blocks/cabeza_freddy"
+    },
+    "fnaf1_cabeza_bonnie": {
+      "textures": "textures/fnaf1/blocks/cabeza_bonnie"
+    },
+    "fnaf1_cabeza_endo": {
+      "textures": "textures/fnaf1/blocks/cabeza_endo"
+    },
+    "fnaf1_cajas_pizza": {
+      "textures": "textures/fnaf1/blocks/cajas_pizza"
+    },
+    "fnaf1_cubeta_trapeador": {
+      "textures": "textures/fnaf1/blocks/cubeta_trapeador"
+    },
+    "fnaf1_caja_electrica": {
+      "textures": "textures/fnaf1/blocks/caja_electrica"
+    },
+    "fnaf1_cables_techo": {
+      "textures": "textures/fnaf1/blocks/cables_techo"
+    },
+    "fnaf1_letrero_men": {
+      "textures": "textures/fnaf1/blocks/letrero_men"
+    },
+    "fnaf1_letrero_women": {
+      "textures": "textures/fnaf1/blocks/letrero_women"
+    },
+    "fnaf1_tablet_mesa": {
+      "textures": "textures/fnaf1/blocks/tablet_mesa"
+    },
+    "fnaf1_lampara_oficina": {
+      "textures": "textures/fnaf1/blocks/lampara_oficina"
+    },
+    "fnaf1_vaso_papeles": {
+      "textures": "textures/fnaf1/blocks/vaso_papeles"
+    },
+    "fnaf1_basura_oficina": {
+      "textures": "textures/fnaf1/blocks/basura_oficina"
+    },
+    "fnaf1_altavoz_pared": {
+      "textures": "textures/fnaf1/blocks/altavoz_pared"
+    },
+    "fnaf1_estante_oficina": {
+      "textures": "textures/fnaf1/blocks/estante_oficina"
+    },
+    "fnaf1_archivador_oficina": {
+      "textures": "textures/fnaf1/blocks/archivador_oficina"
+    },
+    "fnaf1_ducto_ventilacion": {
+      "textures": "textures/fnaf1/blocks/ducto_ventilacion"
+    },
+    "fnaf1_tapete_oficina": {
+      "textures": "textures/fnaf1/blocks/tapete_oficina"
+    },
+    "fnaf1_cables_pared": {
+      "textures": "textures/fnaf1/blocks/cables_pared"
+    },
+    "fnaf1_reloj_pared": {
+      "textures": "textures/fnaf1/blocks/reloj_pared"
+    },
+    "fnaf1_vidrio_oficina": {
+      "textures": "textures/fnaf1/blocks/vidrio_oficina"
+    },
+    "fnaf1_velo_oscuridad": {
+      "textures": "textures/fnaf1/blocks/velo_oscuridad"
+    },
+    "fnaf1_reloj_hora_0": {
+      "textures": "textures/fnaf1/blocks/reloj_hora_0"
+    },
+    "fnaf1_reloj_hora_1": {
+      "textures": "textures/fnaf1/blocks/reloj_hora_1"
+    },
+    "fnaf1_reloj_hora_2": {
+      "textures": "textures/fnaf1/blocks/reloj_hora_2"
+    },
+    "fnaf1_reloj_hora_3": {
+      "textures": "textures/fnaf1/blocks/reloj_hora_3"
+    },
+    "fnaf1_reloj_hora_4": {
+      "textures": "textures/fnaf1/blocks/reloj_hora_4"
+    },
+    "fnaf1_reloj_hora_5": {
+      "textures": "textures/fnaf1/blocks/reloj_hora_5"
+    },
+    "fnaf1_reloj_hora_6": {
+      "textures": "textures/fnaf1/blocks/reloj_hora_6"
+    },
+    "fnaf1_reloj_hora_7": {
+      "textures": "textures/fnaf1/blocks/reloj_hora_7"
+    },
+    "fnaf1_panel_energia_0": {
+      "textures": "textures/fnaf1/blocks/panel_energia_0"
+    },
+    "fnaf1_panel_energia_1": {
+      "textures": "textures/fnaf1/blocks/panel_energia_1"
+    },
+    "fnaf1_panel_energia_2": {
+      "textures": "textures/fnaf1/blocks/panel_energia_2"
+    },
+    "fnaf1_panel_energia_3": {
+      "textures": "textures/fnaf1/blocks/panel_energia_3"
+    },
+    "fnaf1_panel_energia_4": {
+      "textures": "textures/fnaf1/blocks/panel_energia_4"
+    },
+    "fnaf1_telefono_brillo": {
+      "textures": "textures/fnaf1/blocks/telefono_brillo"
+    },
+    "fnaf1_telefono_brillo_1": {
+      "textures": "textures/fnaf1/blocks/telefono_brillo_1"
+    },
+    "fnaf1_telefono_brillo_2": {
+      "textures": "textures/fnaf1/blocks/telefono_brillo_2"
+    },
+    "fnaf1_telefono_brillo_3": {
+      "textures": "textures/fnaf1/blocks/telefono_brillo_3"
+    },
+    "fnaf1_velo_oscuridad_2": {
+      "textures": "textures/fnaf1/blocks/velo_oscuridad_2"
+    },
+    "fnaf1_velo_oscuridad_1": {
+      "textures": "textures/fnaf1/blocks/velo_oscuridad_1"
+    },
+    "fnaf1_pared_oficina_0": {
+      "textures": "textures/fnaf1/blocks/pared_oficina_0"
+    },
+    "fnaf1_pared_oficina_1": {
+      "textures": "textures/fnaf1/blocks/pared_oficina_1"
+    },
+    "fnaf1_pared_oficina_2": {
+      "textures": "textures/fnaf1/blocks/pared_oficina_2"
+    },
+    "fnaf1_pared_oficina_3": {
+      "textures": "textures/fnaf1/blocks/pared_oficina_3"
+    },
+    "fnaf1_franja_oficina_0": {
+      "textures": "textures/fnaf1/blocks/franja_oficina_0"
+    },
+    "fnaf1_franja_oficina_1": {
+      "textures": "textures/fnaf1/blocks/franja_oficina_1"
+    },
+    "fnaf1_franja_oficina_2": {
+      "textures": "textures/fnaf1/blocks/franja_oficina_2"
+    },
+    "fnaf1_franja_oficina_3": {
+      "textures": "textures/fnaf1/blocks/franja_oficina_3"
+    },
+    "fnaf1_zocalo_oficina_0": {
+      "textures": "textures/fnaf1/blocks/zocalo_oficina_0"
+    },
+    "fnaf1_zocalo_oficina_1": {
+      "textures": "textures/fnaf1/blocks/zocalo_oficina_1"
+    },
+    "fnaf1_zocalo_oficina_2": {
+      "textures": "textures/fnaf1/blocks/zocalo_oficina_2"
+    },
+    "fnaf1_zocalo_oficina_3": {
+      "textures": "textures/fnaf1/blocks/zocalo_oficina_3"
+    },
+    "fnaf1_piso_oficina_0": {
+      "textures": "textures/fnaf1/blocks/piso_oficina_0"
+    },
+    "fnaf1_piso_oficina_1": {
+      "textures": "textures/fnaf1/blocks/piso_oficina_1"
+    },
+    "fnaf1_piso_oficina_2": {
+      "textures": "textures/fnaf1/blocks/piso_oficina_2"
+    },
+    "fnaf1_piso_oficina_3": {
+      "textures": "textures/fnaf1/blocks/piso_oficina_3"
+    },
+    "fnaf1_piso_oficina_4": {
+      "textures": "textures/fnaf1/blocks/piso_oficina_4"
+    },
+    "fnaf1_techo_oficina": {
+      "textures": "textures/fnaf1/blocks/techo_oficina"
+    },
+    "fnaf1_marco_acero_0": {
+      "textures": "textures/fnaf1/blocks/marco_acero_0"
+    },
+    "fnaf1_marco_acero_1": {
+      "textures": "textures/fnaf1/blocks/marco_acero_1"
+    },
+    "fnaf1_marco_acero_2": {
+      "textures": "textures/fnaf1/blocks/marco_acero_2"
+    },
+    "fnaf1_escritorio_oficina": {
+      "textures": "textures/fnaf1/blocks/escritorio_oficina"
+    },
+    "fnaf1_crt_pantalla_a": {
+      "textures": "textures/fnaf1/blocks/crt_pantalla_a"
+    },
+    "fnaf1_crt_pantalla_b": {
+      "textures": "textures/fnaf1/blocks/crt_pantalla_b"
+    },
+    "fnaf1_crt_apagado": {
+      "textures": "textures/fnaf1/blocks/crt_apagado"
+    },
+    "fnaf1_reloj_caja": {
+      "textures": "textures/fnaf1/blocks/reloj_caja"
+    },
+    "fnaf1_reloj_led_0": {
+      "textures": "textures/fnaf1/blocks/reloj_led_0"
+    },
+    "fnaf1_reloj_led_1": {
+      "textures": "textures/fnaf1/blocks/reloj_led_1"
+    },
+    "fnaf1_reloj_led_2": {
+      "textures": "textures/fnaf1/blocks/reloj_led_2"
+    },
+    "fnaf1_reloj_led_3": {
+      "textures": "textures/fnaf1/blocks/reloj_led_3"
+    },
+    "fnaf1_reloj_led_4": {
+      "textures": "textures/fnaf1/blocks/reloj_led_4"
+    },
+    "fnaf1_reloj_led_5": {
+      "textures": "textures/fnaf1/blocks/reloj_led_5"
+    },
+    "fnaf1_reloj_led_6": {
+      "textures": "textures/fnaf1/blocks/reloj_led_6"
+    },
+    "fnaf1_reloj_led_7": {
+      "textures": "textures/fnaf1/blocks/reloj_led_7"
+    },
+    "fnaf1_lampara_foco": {
+      "textures": "textures/fnaf1/blocks/lampara_foco"
+    },
+    "fnaf1_lampara_foco_off": {
+      "textures": "textures/fnaf1/blocks/lampara_foco_off"
+    },
+    "fnaf1_cono_luz": {
+      "textures": "textures/fnaf1/blocks/cono_luz"
+    },
+    "fnaf1_dibujos_pared_0": {
+      "textures": "textures/fnaf1/blocks/dibujos_pared_0"
+    },
+    "fnaf1_dibujos_pared_1": {
+      "textures": "textures/fnaf1/blocks/dibujos_pared_1"
+    },
+    "fnaf1_dibujos_pared_2": {
+      "textures": "textures/fnaf1/blocks/dibujos_pared_2"
+    },
+    "fnaf1_dibujos_pared_3": {
+      "textures": "textures/fnaf1/blocks/dibujos_pared_3"
+    },
+    "fnaf1_tablero_corcho": {
+      "textures": "textures/fnaf1/blocks/tablero_corcho"
+    },
+    "fnaf1_extintor": {
+      "textures": "textures/fnaf1/blocks/extintor"
+    },
+    "fnaf1_teclado_mesa": {
+      "textures": "textures/fnaf1/blocks/teclado_mesa"
+    },
+    "fnaf1_papeles_mesa": {
+      "textures": "textures/fnaf1/blocks/papeles_mesa"
+    },
+    "fnaf1_caja_empalme": {
+      "textures": "textures/fnaf1/blocks/caja_empalme"
+    },
+    "fnaf1_tuberias_techo": {
+      "textures": "textures/fnaf1/blocks/tuberias_techo"
+    },
+    "fnaf1_puerta_ventana": {
+      "textures": "textures/fnaf1/blocks/puerta_ventana"
+    },
+    "fnaf1_baliza_ambar": {
+      "textures": "textures/fnaf1/blocks/baliza_ambar"
+    },
+    "fnaf1_marco_poster": {
+      "textures": "textures/fnaf1/blocks/marco_poster"
+    },
+    "fnaf1_poster_headrip": {
+      "textures": "textures/fnaf1/blocks/poster_headrip"
+    },
+    "fnaf1_poster_golden": {
+      "textures": "textures/fnaf1/blocks/poster_golden"
+    },
+    "fnaf1_poster_news_1": {
+      "textures": "textures/fnaf1/blocks/poster_news_1"
+    },
+    "fnaf1_poster_news_2": {
+      "textures": "textures/fnaf1/blocks/poster_news_2"
+    },
+    "fnaf1_poster_news_3": {
+      "textures": "textures/fnaf1/blocks/poster_news_3"
+    },
+    "fnaf1_poster_news_4": {
+      "textures": "textures/fnaf1/blocks/poster_news_4"
+    },
+    "fnaf1_poster_crying": {
+      "textures": "textures/fnaf1/blocks/poster_crying"
+    },
+    "fnaf1_poster_itsme": {
+      "textures": "textures/fnaf1/blocks/poster_itsme"
+    },
+    "fnaf1_cabeza_freddy_stare": {
+      "textures": "textures/fnaf1/blocks/cabeza_freddy_stare"
+    },
+    "fnaf1_cabeza_bonnie_stare": {
+      "textures": "textures/fnaf1/blocks/cabeza_bonnie_stare"
+    },
+    "fnaf1_cabeza_endo_stare": {
+      "textures": "textures/fnaf1/blocks/cabeza_endo_stare"
+    },
+    "fnaf1_vidrio_oficina_roto": {
+      "textures": "textures/fnaf1/blocks/vidrio_oficina_roto"
+    },
+    "fnaf1_zocalo_pizzeria": {
+      "textures": "textures/fnaf1/blocks/zocalo_pizzeria"
+    },
+    "fnaf1_techo_pizzeria": {
+      "textures": "textures/fnaf1/blocks/techo_pizzeria"
+    },
+    "fnaf1_luces_pizzeria": {
+      "textures": "textures/fnaf1/blocks/luces_pizzeria"
+    },
+    "fnaf1_vacio_negro": {
+      "textures": "textures/fnaf1/blocks/vacio_negro"
+    },
+    "fnaf1_maquinita_0": {
+      "textures": "textures/fnaf1/blocks/maquinita_0"
+    },
+    "fnaf1_maquinita_1": {
+      "textures": "textures/fnaf1/blocks/maquinita_1"
+    },
+    "fnaf1_maquinita_2": {
+      "textures": "textures/fnaf1/blocks/maquinita_2"
+    },
+    "fnaf1_maquinita_pantalla_0": {
+      "textures": "textures/fnaf1/blocks/maquinita_pantalla_0"
+    },
+    "fnaf1_maquinita_pantalla_1": {
+      "textures": "textures/fnaf1/blocks/maquinita_pantalla_1"
+    },
+    "fnaf1_maquinita_pantalla_2": {
+      "textures": "textures/fnaf1/blocks/maquinita_pantalla_2"
+    },
+    "fnaf1_vitrina_premios": {
+      "textures": "textures/fnaf1/blocks/vitrina_premios"
+    },
+    "fnaf1_estante_peluches": {
+      "textures": "textures/fnaf1/blocks/estante_peluches"
+    },
+    "fnaf1_maquina_chicles": {
+      "textures": "textures/fnaf1/blocks/maquina_chicles"
+    },
+    "fnaf1_gorro_fiesta": {
+      "textures": "textures/fnaf1/blocks/gorro_fiesta"
+    },
+    "fnaf1_platos_fiesta": {
+      "textures": "textures/fnaf1/blocks/platos_fiesta"
+    },
+    "fnaf1_pastel": {
+      "textures": "textures/fnaf1/blocks/pastel"
+    },
+    "fnaf1_regalos_0": {
+      "textures": "textures/fnaf1/blocks/regalos_0"
+    },
+    "fnaf1_regalos_1": {
+      "textures": "textures/fnaf1/blocks/regalos_1"
+    },
+    "fnaf1_regalos_2": {
+      "textures": "textures/fnaf1/blocks/regalos_2"
+    },
+    "fnaf1_globos": {
+      "textures": "textures/fnaf1/blocks/globos"
+    },
+    "fnaf1_bocina_escenario": {
+      "textures": "textures/fnaf1/blocks/bocina_escenario"
+    },
+    "fnaf1_luces_escenario": {
+      "textures": "textures/fnaf1/blocks/luces_escenario"
+    },
+    "fnaf1_lente_escenario_0_0": {
+      "textures": "textures/fnaf1/blocks/lente_escenario_0_0"
+    },
+    "fnaf1_lente_escenario_0_1": {
+      "textures": "textures/fnaf1/blocks/lente_escenario_0_1"
+    },
+    "fnaf1_lente_escenario_1_0": {
+      "textures": "textures/fnaf1/blocks/lente_escenario_1_0"
+    },
+    "fnaf1_lente_escenario_1_1": {
+      "textures": "textures/fnaf1/blocks/lente_escenario_1_1"
+    },
+    "fnaf1_lente_escenario_2_0": {
+      "textures": "textures/fnaf1/blocks/lente_escenario_2_0"
+    },
+    "fnaf1_lente_escenario_2_1": {
+      "textures": "textures/fnaf1/blocks/lente_escenario_2_1"
+    },
+    "fnaf1_letrero_salida_0": {
+      "textures": "textures/fnaf1/blocks/letrero_salida_0"
+    },
+    "fnaf1_letrero_salida_1": {
+      "textures": "textures/fnaf1/blocks/letrero_salida_1"
+    },
+    "fnaf1_letrero_salida": {
+      "textures": "textures/fnaf1/blocks/letrero_salida"
+    },
+    "fnaf1_letrero_piso_mojado": {
+      "textures": "textures/fnaf1/blocks/letrero_piso_mojado"
+    },
+    "fnaf1_pizarra_menu": {
+      "textures": "textures/fnaf1/blocks/pizarra_menu"
+    },
+    "fnaf1_bano": {
+      "textures": "textures/fnaf1/blocks/bano"
+    },
+    "fnaf1_bote_basura_0": {
+      "textures": "textures/fnaf1/blocks/bote_basura_0"
+    },
+    "fnaf1_bote_basura_1": {
+      "textures": "textures/fnaf1/blocks/bote_basura_1"
+    },
+    "fnaf1_estante_metal": {
+      "textures": "textures/fnaf1/blocks/estante_metal"
+    },
+    "fnaf1_panel_herramientas": {
+      "textures": "textures/fnaf1/blocks/panel_herramientas"
+    },
+    "fnaf1_partes_robot": {
+      "textures": "textures/fnaf1/blocks/partes_robot"
+    },
+    "fnaf1_cocina_v5": {
+      "textures": "textures/fnaf1/blocks/cocina_v5"
+    },
+    "fnaf1_lampara_tubo": {
+      "textures": "textures/fnaf1/blocks/lampara_tubo"
+    },
+    "fnaf1_lampara_tubo_luz_0": {
+      "textures": "textures/fnaf1/blocks/lampara_tubo_luz_0"
+    },
+    "fnaf1_lampara_tubo_luz_1": {
+      "textures": "textures/fnaf1/blocks/lampara_tubo_luz_1"
+    },
+    "fnaf1_piso_pizzeria_0": {
+      "textures": "textures/fnaf1/blocks/piso_pizzeria_0"
+    },
+    "fnaf1_piso_pizzeria_1": {
+      "textures": "textures/fnaf1/blocks/piso_pizzeria_1"
+    },
+    "fnaf1_piso_pizzeria_2": {
+      "textures": "textures/fnaf1/blocks/piso_pizzeria_2"
+    },
+    "fnaf1_piso_pizzeria_3": {
+      "textures": "textures/fnaf1/blocks/piso_pizzeria_3"
+    },
+    "fnaf1_zocalo_gastado_0": {
+      "textures": "textures/fnaf1/blocks/zocalo_gastado_0"
+    },
+    "fnaf1_zocalo_gastado_1": {
+      "textures": "textures/fnaf1/blocks/zocalo_gastado_1"
+    },
+    "fnaf1_zocalo_gastado_2": {
+      "textures": "textures/fnaf1/blocks/zocalo_gastado_2"
+    },
+    "fnaf1_zocalo_gastado_3": {
+      "textures": "textures/fnaf1/blocks/zocalo_gastado_3"
+    },
+    "fnaf1_franja_gastada_0": {
+      "textures": "textures/fnaf1/blocks/franja_gastada_0"
+    },
+    "fnaf1_franja_gastada_1": {
+      "textures": "textures/fnaf1/blocks/franja_gastada_1"
+    },
+    "fnaf1_franja_gastada_2": {
+      "textures": "textures/fnaf1/blocks/franja_gastada_2"
+    },
+    "fnaf1_franja_gastada_3": {
+      "textures": "textures/fnaf1/blocks/franja_gastada_3"
+    },
+    "fnaf1_pared_gastada_0": {
+      "textures": "textures/fnaf1/blocks/pared_gastada_0"
+    },
+    "fnaf1_pared_gastada_1": {
+      "textures": "textures/fnaf1/blocks/pared_gastada_1"
+    },
+    "fnaf1_pared_gastada_2": {
+      "textures": "textures/fnaf1/blocks/pared_gastada_2"
+    },
+    "fnaf1_pared_gastada_3": {
+      "textures": "textures/fnaf1/blocks/pared_gastada_3"
+    },
+    "fnaf1_techo_gastado_0": {
+      "textures": "textures/fnaf1/blocks/techo_gastado_0"
+    },
+    "fnaf1_techo_gastado_1": {
+      "textures": "textures/fnaf1/blocks/techo_gastado_1"
+    },
+    "fnaf1_techo_gastado_2": {
+      "textures": "textures/fnaf1/blocks/techo_gastado_2"
+    },
+    "fnaf1_techo_gastado_3": {
+      "textures": "textures/fnaf1/blocks/techo_gastado_3"
+    },
+    "fnaf1_azulejo_bano_0": {
+      "textures": "textures/fnaf1/blocks/azulejo_bano_0"
+    },
+    "fnaf1_azulejo_bano_1": {
+      "textures": "textures/fnaf1/blocks/azulejo_bano_1"
+    },
+    "fnaf1_azulejo_bano_2": {
+      "textures": "textures/fnaf1/blocks/azulejo_bano_2"
+    },
+    "fnaf1_azulejo_franja_0": {
+      "textures": "textures/fnaf1/blocks/azulejo_franja_0"
+    },
+    "fnaf1_azulejo_franja_1": {
+      "textures": "textures/fnaf1/blocks/azulejo_franja_1"
+    },
+    "fnaf1_azulejo_franja_2": {
+      "textures": "textures/fnaf1/blocks/azulejo_franja_2"
+    },
+    "fnaf1_pintura_bano_0": {
+      "textures": "textures/fnaf1/blocks/pintura_bano_0"
+    },
+    "fnaf1_pintura_bano_1": {
+      "textures": "textures/fnaf1/blocks/pintura_bano_1"
+    },
+    "fnaf1_pintura_bano_2": {
+      "textures": "textures/fnaf1/blocks/pintura_bano_2"
+    },
+    "fnaf1_piso_bano_0": {
+      "textures": "textures/fnaf1/blocks/piso_bano_0"
+    },
+    "fnaf1_piso_bano_1": {
+      "textures": "textures/fnaf1/blocks/piso_bano_1"
+    },
+    "fnaf1_cubiculo_bano": {
+      "textures": "textures/fnaf1/blocks/cubiculo_bano"
+    },
+    "fnaf1_bano_agua_quieta": {
+      "textures": "textures/fnaf1/blocks/bano_agua_quieta"
+    },
+    "fnaf1_bano_agua_remolino": {
+      "textures": "textures/fnaf1/blocks/bano_agua_remolino"
+    },
+    "fnaf1_lavabo_v5": {
+      "textures": "textures/fnaf1/blocks/lavabo_v5"
+    },
+    "fnaf1_bano_chorro": {
+      "textures": "textures/fnaf1/blocks/bano_chorro"
+    },
+    "fnaf1_secador_led_0": {
+      "textures": "textures/fnaf1/blocks/secador_led_0"
+    },
+    "fnaf1_secador_led_1": {
+      "textures": "textures/fnaf1/blocks/secador_led_1"
+    },
+    "fnaf1_poster_cam2b_freddy": {
+      "textures": "textures/fnaf1/blocks/poster_cam2b_freddy"
+    },
+    "fnaf1_cinta_poster": {
+      "textures": "textures/fnaf1/blocks/cinta_poster"
+    },
+    "fnaf1_papeles_suelo": {
+      "textures": "textures/fnaf1/blocks/papeles_suelo"
+    },
+    "fnaf1_notas_pared": {
+      "textures": "textures/fnaf1/blocks/notas_pared"
+    },
+    "fnaf1_estrellas_esquina": {
+      "textures": "textures/fnaf1/blocks/estrellas_esquina"
+    },
+    "fnaf1_cables_colgantes": {
+      "textures": "textures/fnaf1/blocks/cables_colgantes"
+    },
+    "fnaf1_lambrin_bajo_0": {
+      "textures": "textures/fnaf1/blocks/lambrin_bajo_0"
+    },
+    "fnaf1_lambrin_bajo_1": {
+      "textures": "textures/fnaf1/blocks/lambrin_bajo_1"
+    },
+    "fnaf1_lambrin_bajo_2": {
+      "textures": "textures/fnaf1/blocks/lambrin_bajo_2"
+    },
+    "fnaf1_lambrin_alto_0": {
+      "textures": "textures/fnaf1/blocks/lambrin_alto_0"
+    },
+    "fnaf1_lambrin_alto_1": {
+      "textures": "textures/fnaf1/blocks/lambrin_alto_1"
+    },
+    "fnaf1_lambrin_alto_2": {
+      "textures": "textures/fnaf1/blocks/lambrin_alto_2"
+    },
+    "fnaf1_papel_vestibulo_0": {
+      "textures": "textures/fnaf1/blocks/papel_vestibulo_0"
+    },
+    "fnaf1_papel_vestibulo_1": {
+      "textures": "textures/fnaf1/blocks/papel_vestibulo_1"
+    },
+    "fnaf1_papel_vestibulo_2": {
+      "textures": "textures/fnaf1/blocks/papel_vestibulo_2"
+    },
+    "fnaf1_alfombra_maquinitas": {
+      "textures": "textures/fnaf1/blocks/alfombra_maquinitas"
+    },
+    "fnaf1_tapete_entrada": {
+      "textures": "textures/fnaf1/blocks/tapete_entrada"
+    },
+    "fnaf1_mostrador_recepcion": {
+      "textures": "textures/fnaf1/blocks/mostrador_recepcion"
+    },
+    "fnaf1_arco_vestibulo": {
+      "textures": "textures/fnaf1/blocks/arco_vestibulo"
+    },
+    "fnaf1_letreros_vestibulo": {
+      "textures": "textures/fnaf1/blocks/letreros_vestibulo"
+    },
+    "fnaf1_bienvenidos_0": {
+      "textures": "textures/fnaf1/blocks/bienvenidos_0"
+    },
+    "fnaf1_bienvenidos_1": {
+      "textures": "textures/fnaf1/blocks/bienvenidos_1"
+    },
+    "fnaf1_bienvenidos_2": {
+      "textures": "textures/fnaf1/blocks/bienvenidos_2"
+    },
+    "fnaf1_bienvenidos_3": {
+      "textures": "textures/fnaf1/blocks/bienvenidos_3"
+    },
+    "fnaf1_bienvenidos_4": {
+      "textures": "textures/fnaf1/blocks/bienvenidos_4"
+    },
+    "fnaf1_bienvenidos_5": {
+      "textures": "textures/fnaf1/blocks/bienvenidos_5"
+    },
+    "fnaf1_salida_grande_0_0": {
+      "textures": "textures/fnaf1/blocks/salida_grande_0_0"
+    },
+    "fnaf1_salida_grande_1_0": {
+      "textures": "textures/fnaf1/blocks/salida_grande_1_0"
+    },
+    "fnaf1_salida_grande_2_0": {
+      "textures": "textures/fnaf1/blocks/salida_grande_2_0"
+    },
+    "fnaf1_salida_grande_0_1": {
+      "textures": "textures/fnaf1/blocks/salida_grande_0_1"
+    },
+    "fnaf1_salida_grande_1_1": {
+      "textures": "textures/fnaf1/blocks/salida_grande_1_1"
+    },
+    "fnaf1_salida_grande_2_1": {
+      "textures": "textures/fnaf1/blocks/salida_grande_2_1"
+    },
+    "fnaf1_muebles_vestibulo": {
+      "textures": "textures/fnaf1/blocks/muebles_vestibulo"
+    },
+    "fnaf1_ladrillo_ext_0": {
+      "textures": "textures/fnaf1/blocks/ladrillo_ext_0"
+    },
+    "fnaf1_ladrillo_ext_1": {
+      "textures": "textures/fnaf1/blocks/ladrillo_ext_1"
+    },
+    "fnaf1_ladrillo_ext_2": {
+      "textures": "textures/fnaf1/blocks/ladrillo_ext_2"
+    },
+    "fnaf1_ladrillo_ext_3": {
+      "textures": "textures/fnaf1/blocks/ladrillo_ext_3"
+    },
+    "fnaf1_zocalo_ext_0": {
+      "textures": "textures/fnaf1/blocks/zocalo_ext_0"
+    },
+    "fnaf1_zocalo_ext_1": {
+      "textures": "textures/fnaf1/blocks/zocalo_ext_1"
+    },
+    "fnaf1_cornisa_ext_0": {
+      "textures": "textures/fnaf1/blocks/cornisa_ext_0"
+    },
+    "fnaf1_cornisa_ext_1": {
+      "textures": "textures/fnaf1/blocks/cornisa_ext_1"
+    },
+    "fnaf1_cornisa_ext_2": {
+      "textures": "textures/fnaf1/blocks/cornisa_ext_2"
+    },
+    "fnaf1_cornisa_ext_top": {
+      "textures": "textures/fnaf1/blocks/cornisa_ext_top"
+    },
+    "fnaf1_pilastra_ladrillo": {
+      "textures": "textures/fnaf1/blocks/pilastra_ladrillo"
+    },
+    "fnaf1_asfalto_ext_0": {
+      "textures": "textures/fnaf1/blocks/asfalto_ext_0"
+    },
+    "fnaf1_asfalto_ext_1": {
+      "textures": "textures/fnaf1/blocks/asfalto_ext_1"
+    },
+    "fnaf1_asfalto_ext_2": {
+      "textures": "textures/fnaf1/blocks/asfalto_ext_2"
+    },
+    "fnaf1_asfalto_ext_3": {
+      "textures": "textures/fnaf1/blocks/asfalto_ext_3"
+    },
+    "fnaf1_asfalto_ext_4": {
+      "textures": "textures/fnaf1/blocks/asfalto_ext_4"
+    },
+    "fnaf1_asfalto_ext_5": {
+      "textures": "textures/fnaf1/blocks/asfalto_ext_5"
+    },
+    "fnaf1_acera_ext_0": {
+      "textures": "textures/fnaf1/blocks/acera_ext_0"
+    },
+    "fnaf1_acera_ext_1": {
+      "textures": "textures/fnaf1/blocks/acera_ext_1"
+    },
+    "fnaf1_acera_ext_2": {
+      "textures": "textures/fnaf1/blocks/acera_ext_2"
+    },
+    "fnaf1_ventana_fachada_marco": {
+      "textures": "textures/fnaf1/blocks/ventana_fachada_marco"
+    },
+    "fnaf1_ventana_fachada_vidrio": {
+      "textures": "textures/fnaf1/blocks/ventana_fachada_vidrio"
+    },
+    "fnaf1_neon_ventana_open": {
+      "textures": "textures/fnaf1/blocks/neon_ventana_open"
+    },
+    "fnaf1_neon_ventana_pizza": {
+      "textures": "textures/fnaf1/blocks/neon_ventana_pizza"
+    },
+    "fnaf1_calco_ventana_help": {
+      "textures": "textures/fnaf1/blocks/calco_ventana_help"
+    },
+    "fnaf1_calco_ventana_hours": {
+      "textures": "textures/fnaf1/blocks/calco_ventana_hours"
+    },
+    "fnaf1_toldo_pizzeria": {
+      "textures": "textures/fnaf1/blocks/toldo_pizzeria"
+    },
+    "fnaf1_focos_marquesina": {
+      "textures": "textures/fnaf1/blocks/focos_marquesina"
+    },
+    "fnaf1_caja_marquesina": {
+      "textures": "textures/fnaf1/blocks/caja_marquesina"
+    },
+    "fnaf1_borde_marquesina": {
+      "textures": "textures/fnaf1/blocks/borde_marquesina"
+    },
+    "fnaf1_marquesina_f0_c0": {
+      "textures": "textures/fnaf1/blocks/marquesina_f0_c0"
+    },
+    "fnaf1_marquesina_f0_c1": {
+      "textures": "textures/fnaf1/blocks/marquesina_f0_c1"
+    },
+    "fnaf1_marquesina_f0_c2": {
+      "textures": "textures/fnaf1/blocks/marquesina_f0_c2"
+    },
+    "fnaf1_marquesina_f0_c3": {
+      "textures": "textures/fnaf1/blocks/marquesina_f0_c3"
+    },
+    "fnaf1_marquesina_f0_c4": {
+      "textures": "textures/fnaf1/blocks/marquesina_f0_c4"
+    },
+    "fnaf1_marquesina_f0_c5": {
+      "textures": "textures/fnaf1/blocks/marquesina_f0_c5"
+    },
+    "fnaf1_marquesina_f0_c6": {
+      "textures": "textures/fnaf1/blocks/marquesina_f0_c6"
+    },
+    "fnaf1_marquesina_f0_c7": {
+      "textures": "textures/fnaf1/blocks/marquesina_f0_c7"
+    },
+    "fnaf1_marquesina_f1_c0": {
+      "textures": "textures/fnaf1/blocks/marquesina_f1_c0"
+    },
+    "fnaf1_marquesina_f1_c1": {
+      "textures": "textures/fnaf1/blocks/marquesina_f1_c1"
+    },
+    "fnaf1_marquesina_f1_c2": {
+      "textures": "textures/fnaf1/blocks/marquesina_f1_c2"
+    },
+    "fnaf1_marquesina_f1_c3": {
+      "textures": "textures/fnaf1/blocks/marquesina_f1_c3"
+    },
+    "fnaf1_marquesina_f1_c4": {
+      "textures": "textures/fnaf1/blocks/marquesina_f1_c4"
+    },
+    "fnaf1_marquesina_f1_c5": {
+      "textures": "textures/fnaf1/blocks/marquesina_f1_c5"
+    },
+    "fnaf1_marquesina_f1_c6": {
+      "textures": "textures/fnaf1/blocks/marquesina_f1_c6"
+    },
+    "fnaf1_marquesina_f1_c7": {
+      "textures": "textures/fnaf1/blocks/marquesina_f1_c7"
+    },
+    "fnaf1_marquesina_f2_c0": {
+      "textures": "textures/fnaf1/blocks/marquesina_f2_c0"
+    },
+    "fnaf1_marquesina_f2_c1": {
+      "textures": "textures/fnaf1/blocks/marquesina_f2_c1"
+    },
+    "fnaf1_marquesina_f2_c2": {
+      "textures": "textures/fnaf1/blocks/marquesina_f2_c2"
+    },
+    "fnaf1_marquesina_f2_c3": {
+      "textures": "textures/fnaf1/blocks/marquesina_f2_c3"
+    },
+    "fnaf1_marquesina_f2_c4": {
+      "textures": "textures/fnaf1/blocks/marquesina_f2_c4"
+    },
+    "fnaf1_marquesina_f2_c5": {
+      "textures": "textures/fnaf1/blocks/marquesina_f2_c5"
+    },
+    "fnaf1_marquesina_f2_c6": {
+      "textures": "textures/fnaf1/blocks/marquesina_f2_c6"
+    },
+    "fnaf1_marquesina_f2_c7": {
+      "textures": "textures/fnaf1/blocks/marquesina_f2_c7"
+    },
+    "fnaf1_medallon_freddy_0": {
+      "textures": "textures/fnaf1/blocks/medallon_freddy_0"
+    },
+    "fnaf1_medallon_freddy_1": {
+      "textures": "textures/fnaf1/blocks/medallon_freddy_1"
+    },
+    "fnaf1_medallon_freddy_2": {
+      "textures": "textures/fnaf1/blocks/medallon_freddy_2"
+    },
+    "fnaf1_medallon_freddy_3": {
+      "textures": "textures/fnaf1/blocks/medallon_freddy_3"
+    },
+    "fnaf1_vitrina_ext_marco": {
+      "textures": "textures/fnaf1/blocks/vitrina_ext_marco"
+    },
+    "fnaf1_vitrina_ext_luz": {
+      "textures": "textures/fnaf1/blocks/vitrina_ext_luz"
+    },
+    "fnaf1_poster_ext_0_sup": {
+      "textures": "textures/fnaf1/blocks/poster_ext_0_sup"
+    },
+    "fnaf1_poster_ext_0_inf": {
+      "textures": "textures/fnaf1/blocks/poster_ext_0_inf"
+    },
+    "fnaf1_poster_ext_1_sup": {
+      "textures": "textures/fnaf1/blocks/poster_ext_1_sup"
+    },
+    "fnaf1_poster_ext_1_inf": {
+      "textures": "textures/fnaf1/blocks/poster_ext_1_inf"
+    },
+    "fnaf1_poster_ext_2_sup": {
+      "textures": "textures/fnaf1/blocks/poster_ext_2_sup"
+    },
+    "fnaf1_poster_ext_2_inf": {
+      "textures": "textures/fnaf1/blocks/poster_ext_2_inf"
+    },
+    "fnaf1_poster_ext_3_sup": {
+      "textures": "textures/fnaf1/blocks/poster_ext_3_sup"
+    },
+    "fnaf1_poster_ext_3_inf": {
+      "textures": "textures/fnaf1/blocks/poster_ext_3_inf"
+    },
+    "fnaf1_blade_metal": {
+      "textures": "textures/fnaf1/blocks/blade_metal"
+    },
+    "fnaf1_blade_pizza_0": {
+      "textures": "textures/fnaf1/blocks/blade_pizza_0"
+    },
+    "fnaf1_blade_pizza_1": {
+      "textures": "textures/fnaf1/blocks/blade_pizza_1"
+    },
+    "fnaf1_blade_pizza_2": {
+      "textures": "textures/fnaf1/blocks/blade_pizza_2"
+    },
+    "fnaf1_farol_pared": {
+      "textures": "textures/fnaf1/blocks/farol_pared"
+    },
+    "fnaf1_farol_foco_on": {
+      "textures": "textures/fnaf1/blocks/farol_foco_on"
+    },
+    "fnaf1_farol_foco_off": {
+      "textures": "textures/fnaf1/blocks/farol_foco_off"
+    },
+    "fnaf1_poste_luz_ext": {
+      "textures": "textures/fnaf1/blocks/poste_luz_ext"
+    },
+    "fnaf1_poste_lente_on": {
+      "textures": "textures/fnaf1/blocks/poste_lente_on"
+    },
+    "fnaf1_poste_lente_off": {
+      "textures": "textures/fnaf1/blocks/poste_lente_off"
+    },
+    "fnaf1_tope_est_conc": {
+      "textures": "textures/fnaf1/blocks/tope_est_conc"
+    },
+    "fnaf1_tope_est_amar": {
+      "textures": "textures/fnaf1/blocks/tope_est_amar"
+    },
+    "fnaf1_jardinera_ext": {
+      "textures": "textures/fnaf1/blocks/jardinera_ext"
+    },
+    "fnaf1_mobiliario_ext": {
+      "textures": "textures/fnaf1/blocks/mobiliario_ext"
+    },
+    "fnaf1_contenedor_ext": {
+      "textures": "textures/fnaf1/blocks/contenedor_ext"
+    },
+    "fnaf1_servicio_pared": {
+      "textures": "textures/fnaf1/blocks/servicio_pared"
+    },
+    "fnaf1_unidad_ac": {
+      "textures": "textures/fnaf1/blocks/unidad_ac"
+    },
+    "fnaf1_totem_marco": {
+      "textures": "textures/fnaf1/blocks/totem_marco"
+    },
+    "fnaf1_totem_0": {
+      "textures": "textures/fnaf1/blocks/totem_0"
+    },
+    "fnaf1_totem_1": {
+      "textures": "textures/fnaf1/blocks/totem_1"
+    },
+    "fnaf1_totem_2": {
+      "textures": "textures/fnaf1/blocks/totem_2"
+    },
+    "fnaf1_totem_3": {
+      "textures": "textures/fnaf1/blocks/totem_3"
+    },
+    "fnaf1_techo_azotea_0": {
+      "textures": "textures/fnaf1/blocks/techo_azotea_0"
+    },
+    "fnaf1_techo_azotea_1": {
+      "textures": "textures/fnaf1/blocks/techo_azotea_1"
+    },
+    "fnaf1_asfalto_ext_6": {
+      "textures": "textures/fnaf1/blocks/asfalto_ext_6"
+    },
+    "fnaf1_calco_ventana_dibujos": {
+      "textures": "textures/fnaf1/blocks/calco_ventana_dibujos"
+    },
+    "fnaf1_columna_portico": {
+      "textures": "textures/fnaf1/blocks/columna_portico"
+    },
+    "fnaf1_portico_techo": {
+      "textures": "textures/fnaf1/blocks/portico_techo"
+    },
+    "fnaf1_portico_neon_cian": {
+      "textures": "textures/fnaf1/blocks/portico_neon_cian"
+    },
+    "fnaf1_portico_neon_rojo": {
+      "textures": "textures/fnaf1/blocks/portico_neon_rojo"
+    },
+    "fnaf1_portico_plafon_luz": {
+      "textures": "textures/fnaf1/blocks/portico_plafon_luz"
+    },
+    "fnaf1_neon_soporte": {
+      "textures": "textures/fnaf1/blocks/neon_soporte"
+    },
+    "fnaf1_neon_tubo_cian": {
+      "textures": "textures/fnaf1/blocks/neon_tubo_cian"
+    },
+    "fnaf1_neon_tubo_rojo": {
+      "textures": "textures/fnaf1/blocks/neon_tubo_rojo"
+    },
+    "fnaf1_neon_tubo_oro": {
+      "textures": "textures/fnaf1/blocks/neon_tubo_oro"
+    },
+    "fnaf1_neon_tubo_cian_fl": {
+      "textures": "textures/fnaf1/blocks/neon_tubo_cian_fl"
+    },
+    "fnaf1_neon_tubo_rojo_fl": {
+      "textures": "textures/fnaf1/blocks/neon_tubo_rojo_fl"
+    },
+    "fnaf1_ala_neon_met": {
+      "textures": "textures/fnaf1/blocks/ala_neon_met"
+    },
+    "fnaf1_ala_neon_0_c0": {
+      "textures": "textures/fnaf1/blocks/ala_neon_0_c0"
+    },
+    "fnaf1_ala_neon_0_c1": {
+      "textures": "textures/fnaf1/blocks/ala_neon_0_c1"
+    },
+    "fnaf1_ala_neon_0_c2": {
+      "textures": "textures/fnaf1/blocks/ala_neon_0_c2"
+    },
+    "fnaf1_ala_neon_0_c3": {
+      "textures": "textures/fnaf1/blocks/ala_neon_0_c3"
+    },
+    "fnaf1_ala_neon_1_c0": {
+      "textures": "textures/fnaf1/blocks/ala_neon_1_c0"
+    },
+    "fnaf1_ala_neon_1_c1": {
+      "textures": "textures/fnaf1/blocks/ala_neon_1_c1"
+    },
+    "fnaf1_ala_neon_1_c2": {
+      "textures": "textures/fnaf1/blocks/ala_neon_1_c2"
+    },
+    "fnaf1_ala_neon_1_c3": {
+      "textures": "textures/fnaf1/blocks/ala_neon_1_c3"
+    },
+    "fnaf1_mural_eslogan_c0": {
+      "textures": "textures/fnaf1/blocks/mural_eslogan_c0"
+    },
+    "fnaf1_mural_eslogan_c1": {
+      "textures": "textures/fnaf1/blocks/mural_eslogan_c1"
+    },
+    "fnaf1_mural_eslogan_c2": {
+      "textures": "textures/fnaf1/blocks/mural_eslogan_c2"
+    },
+    "fnaf1_mural_eslogan_c3": {
+      "textures": "textures/fnaf1/blocks/mural_eslogan_c3"
+    },
+    "fnaf1_enredadera_ext_0": {
+      "textures": "textures/fnaf1/blocks/enredadera_ext_0"
+    },
+    "fnaf1_enredadera_ext_1": {
+      "textures": "textures/fnaf1/blocks/enredadera_ext_1"
+    },
+    "fnaf1_enredadera_ext_2": {
+      "textures": "textures/fnaf1/blocks/enredadera_ext_2"
+    },
+    "fnaf1_cerca_malla_red": {
+      "textures": "textures/fnaf1/blocks/cerca_malla_red"
+    },
+    "fnaf1_cerca_malla_tubo": {
+      "textures": "textures/fnaf1/blocks/cerca_malla_tubo"
+    },
+    "fnaf1_cerca_letrero_fazbear": {
+      "textures": "textures/fnaf1/blocks/cerca_letrero_fazbear"
+    },
+    "fnaf1_telefono_publico": {
+      "textures": "textures/fnaf1/blocks/telefono_publico"
+    },
+    "fnaf1_auto_retro_azul": {
+      "textures": "textures/fnaf1/blocks/auto_retro_azul"
+    },
+    "fnaf1_auto_retro_morado": {
+      "textures": "textures/fnaf1/blocks/auto_retro_morado"
+    },
+    "fnaf1_globos_negro": {
+      "textures": "textures/fnaf1/blocks/globos_negro"
+    },
+    "fnaf1_bote_basura_2": {
+      "textures": "textures/fnaf1/blocks/bote_basura_2"
+    },
+    "fnaf1_tapete_negro": {
+      "textures": "textures/fnaf1/blocks/tapete_negro"
+    },
+    "fnaf1_esquina_arco_muro": {
+      "textures": "textures/fnaf1/blocks/esquina_arco_muro"
+    },
+    "fnaf1_bienvenidos_6": {
+      "textures": "textures/fnaf1/blocks/bienvenidos_6"
+    },
+    "fnaf1_salida_grande_3_0": {
+      "textures": "textures/fnaf1/blocks/salida_grande_3_0"
+    },
+    "fnaf1_salida_grande_3_1": {
+      "textures": "textures/fnaf1/blocks/salida_grande_3_1"
+    },
+    "fnaf1_marquesina_bg_f0_c0": {
+      "textures": "textures/fnaf1/blocks/marquesina_bg_f0_c0"
+    },
+    "fnaf1_marquesina_bg_f0_c1": {
+      "textures": "textures/fnaf1/blocks/marquesina_bg_f0_c1"
+    },
+    "fnaf1_marquesina_bg_f0_c2": {
+      "textures": "textures/fnaf1/blocks/marquesina_bg_f0_c2"
+    },
+    "fnaf1_marquesina_bg_f0_c3": {
+      "textures": "textures/fnaf1/blocks/marquesina_bg_f0_c3"
+    },
+    "fnaf1_marquesina_bg_f0_c4": {
+      "textures": "textures/fnaf1/blocks/marquesina_bg_f0_c4"
+    },
+    "fnaf1_marquesina_bg_f0_c5": {
+      "textures": "textures/fnaf1/blocks/marquesina_bg_f0_c5"
+    },
+    "fnaf1_marquesina_bg_f0_c6": {
+      "textures": "textures/fnaf1/blocks/marquesina_bg_f0_c6"
+    },
+    "fnaf1_marquesina_bg_f0_c7": {
+      "textures": "textures/fnaf1/blocks/marquesina_bg_f0_c7"
+    },
+    "fnaf1_marquesina_bg_f1_c0": {
+      "textures": "textures/fnaf1/blocks/marquesina_bg_f1_c0"
+    },
+    "fnaf1_marquesina_bg_f1_c1": {
+      "textures": "textures/fnaf1/blocks/marquesina_bg_f1_c1"
+    },
+    "fnaf1_marquesina_bg_f1_c2": {
+      "textures": "textures/fnaf1/blocks/marquesina_bg_f1_c2"
+    },
+    "fnaf1_marquesina_bg_f1_c3": {
+      "textures": "textures/fnaf1/blocks/marquesina_bg_f1_c3"
+    },
+    "fnaf1_marquesina_bg_f1_c4": {
+      "textures": "textures/fnaf1/blocks/marquesina_bg_f1_c4"
+    },
+    "fnaf1_marquesina_bg_f1_c5": {
+      "textures": "textures/fnaf1/blocks/marquesina_bg_f1_c5"
+    },
+    "fnaf1_marquesina_bg_f1_c6": {
+      "textures": "textures/fnaf1/blocks/marquesina_bg_f1_c6"
+    },
+    "fnaf1_marquesina_bg_f1_c7": {
+      "textures": "textures/fnaf1/blocks/marquesina_bg_f1_c7"
+    },
+    "fnaf1_marquesina_bg_f2_c0": {
+      "textures": "textures/fnaf1/blocks/marquesina_bg_f2_c0"
+    },
+    "fnaf1_marquesina_bg_f2_c1": {
+      "textures": "textures/fnaf1/blocks/marquesina_bg_f2_c1"
+    },
+    "fnaf1_marquesina_bg_f2_c2": {
+      "textures": "textures/fnaf1/blocks/marquesina_bg_f2_c2"
+    },
+    "fnaf1_marquesina_bg_f2_c3": {
+      "textures": "textures/fnaf1/blocks/marquesina_bg_f2_c3"
+    },
+    "fnaf1_marquesina_bg_f2_c4": {
+      "textures": "textures/fnaf1/blocks/marquesina_bg_f2_c4"
+    },
+    "fnaf1_marquesina_bg_f2_c5": {
+      "textures": "textures/fnaf1/blocks/marquesina_bg_f2_c5"
+    },
+    "fnaf1_marquesina_bg_f2_c6": {
+      "textures": "textures/fnaf1/blocks/marquesina_bg_f2_c6"
+    },
+    "fnaf1_marquesina_bg_f2_c7": {
+      "textures": "textures/fnaf1/blocks/marquesina_bg_f2_c7"
+    },
+    "fnaf1_marquesina_f3_c0": {
+      "textures": "textures/fnaf1/blocks/marquesina_f3_c0"
+    },
+    "fnaf1_marquesina_bg_f3_c0": {
+      "textures": "textures/fnaf1/blocks/marquesina_bg_f3_c0"
+    },
+    "fnaf1_marquesina_f3_c1": {
+      "textures": "textures/fnaf1/blocks/marquesina_f3_c1"
+    },
+    "fnaf1_marquesina_bg_f3_c1": {
+      "textures": "textures/fnaf1/blocks/marquesina_bg_f3_c1"
+    },
+    "fnaf1_marquesina_f3_c2": {
+      "textures": "textures/fnaf1/blocks/marquesina_f3_c2"
+    },
+    "fnaf1_marquesina_bg_f3_c2": {
+      "textures": "textures/fnaf1/blocks/marquesina_bg_f3_c2"
+    },
+    "fnaf1_marquesina_f3_c3": {
+      "textures": "textures/fnaf1/blocks/marquesina_f3_c3"
+    },
+    "fnaf1_marquesina_bg_f3_c3": {
+      "textures": "textures/fnaf1/blocks/marquesina_bg_f3_c3"
+    },
+    "fnaf1_marquesina_f3_c4": {
+      "textures": "textures/fnaf1/blocks/marquesina_f3_c4"
+    },
+    "fnaf1_marquesina_bg_f3_c4": {
+      "textures": "textures/fnaf1/blocks/marquesina_bg_f3_c4"
+    },
+    "fnaf1_marquesina_f3_c5": {
+      "textures": "textures/fnaf1/blocks/marquesina_f3_c5"
+    },
+    "fnaf1_marquesina_bg_f3_c5": {
+      "textures": "textures/fnaf1/blocks/marquesina_bg_f3_c5"
+    },
+    "fnaf1_marquesina_f3_c6": {
+      "textures": "textures/fnaf1/blocks/marquesina_f3_c6"
+    },
+    "fnaf1_marquesina_bg_f3_c6": {
+      "textures": "textures/fnaf1/blocks/marquesina_bg_f3_c6"
+    },
+    "fnaf1_marquesina_f3_c7": {
+      "textures": "textures/fnaf1/blocks/marquesina_f3_c7"
+    },
+    "fnaf1_marquesina_bg_f3_c7": {
+      "textures": "textures/fnaf1/blocks/marquesina_bg_f3_c7"
+    },
+    "fnaf1_marquesina_f4_c0": {
+      "textures": "textures/fnaf1/blocks/marquesina_f4_c0"
+    },
+    "fnaf1_marquesina_bg_f4_c0": {
+      "textures": "textures/fnaf1/blocks/marquesina_bg_f4_c0"
+    },
+    "fnaf1_marquesina_f4_c1": {
+      "textures": "textures/fnaf1/blocks/marquesina_f4_c1"
+    },
+    "fnaf1_marquesina_bg_f4_c1": {
+      "textures": "textures/fnaf1/blocks/marquesina_bg_f4_c1"
+    },
+    "fnaf1_marquesina_f4_c2": {
+      "textures": "textures/fnaf1/blocks/marquesina_f4_c2"
+    },
+    "fnaf1_marquesina_bg_f4_c2": {
+      "textures": "textures/fnaf1/blocks/marquesina_bg_f4_c2"
+    },
+    "fnaf1_marquesina_f4_c3": {
+      "textures": "textures/fnaf1/blocks/marquesina_f4_c3"
+    },
+    "fnaf1_marquesina_bg_f4_c3": {
+      "textures": "textures/fnaf1/blocks/marquesina_bg_f4_c3"
+    },
+    "fnaf1_marquesina_f4_c4": {
+      "textures": "textures/fnaf1/blocks/marquesina_f4_c4"
+    },
+    "fnaf1_marquesina_bg_f4_c4": {
+      "textures": "textures/fnaf1/blocks/marquesina_bg_f4_c4"
+    },
+    "fnaf1_marquesina_f4_c5": {
+      "textures": "textures/fnaf1/blocks/marquesina_f4_c5"
+    },
+    "fnaf1_marquesina_bg_f4_c5": {
+      "textures": "textures/fnaf1/blocks/marquesina_bg_f4_c5"
+    },
+    "fnaf1_marquesina_f4_c6": {
+      "textures": "textures/fnaf1/blocks/marquesina_f4_c6"
+    },
+    "fnaf1_marquesina_bg_f4_c6": {
+      "textures": "textures/fnaf1/blocks/marquesina_bg_f4_c6"
+    },
+    "fnaf1_marquesina_f4_c7": {
+      "textures": "textures/fnaf1/blocks/marquesina_f4_c7"
+    },
+    "fnaf1_marquesina_bg_f4_c7": {
+      "textures": "textures/fnaf1/blocks/marquesina_bg_f4_c7"
+    },
+    "fnaf1_marquesina_f5_c0": {
+      "textures": "textures/fnaf1/blocks/marquesina_f5_c0"
+    },
+    "fnaf1_marquesina_bg_f5_c0": {
+      "textures": "textures/fnaf1/blocks/marquesina_bg_f5_c0"
+    },
+    "fnaf1_marquesina_f5_c1": {
+      "textures": "textures/fnaf1/blocks/marquesina_f5_c1"
+    },
+    "fnaf1_marquesina_bg_f5_c1": {
+      "textures": "textures/fnaf1/blocks/marquesina_bg_f5_c1"
+    },
+    "fnaf1_marquesina_f5_c2": {
+      "textures": "textures/fnaf1/blocks/marquesina_f5_c2"
+    },
+    "fnaf1_marquesina_bg_f5_c2": {
+      "textures": "textures/fnaf1/blocks/marquesina_bg_f5_c2"
+    },
+    "fnaf1_marquesina_f5_c3": {
+      "textures": "textures/fnaf1/blocks/marquesina_f5_c3"
+    },
+    "fnaf1_marquesina_bg_f5_c3": {
+      "textures": "textures/fnaf1/blocks/marquesina_bg_f5_c3"
+    },
+    "fnaf1_marquesina_f5_c4": {
+      "textures": "textures/fnaf1/blocks/marquesina_f5_c4"
+    },
+    "fnaf1_marquesina_bg_f5_c4": {
+      "textures": "textures/fnaf1/blocks/marquesina_bg_f5_c4"
+    },
+    "fnaf1_marquesina_f5_c5": {
+      "textures": "textures/fnaf1/blocks/marquesina_f5_c5"
+    },
+    "fnaf1_marquesina_bg_f5_c5": {
+      "textures": "textures/fnaf1/blocks/marquesina_bg_f5_c5"
+    },
+    "fnaf1_marquesina_f5_c6": {
+      "textures": "textures/fnaf1/blocks/marquesina_f5_c6"
+    },
+    "fnaf1_marquesina_bg_f5_c6": {
+      "textures": "textures/fnaf1/blocks/marquesina_bg_f5_c6"
+    },
+    "fnaf1_marquesina_f5_c7": {
+      "textures": "textures/fnaf1/blocks/marquesina_f5_c7"
+    },
+    "fnaf1_marquesina_bg_f5_c7": {
+      "textures": "textures/fnaf1/blocks/marquesina_bg_f5_c7"
+    },
+    "fnaf1_medallon_freddy_atras_0": {
+      "textures": "textures/fnaf1/blocks/medallon_freddy_atras_0"
+    },
+    "fnaf1_medallon_freddy_atras_1": {
+      "textures": "textures/fnaf1/blocks/medallon_freddy_atras_1"
+    },
+    "fnaf1_medallon_freddy_atras_2": {
+      "textures": "textures/fnaf1/blocks/medallon_freddy_atras_2"
+    },
+    "fnaf1_medallon_freddy_atras_3": {
+      "textures": "textures/fnaf1/blocks/medallon_freddy_atras_3"
+    },
+    "fnaf1_totem_atras_negro": {
+      "textures": "textures/fnaf1/blocks/totem_atras_negro"
+    },
+    "fnaf1_maquinita_jugando_0": {
+      "textures": "textures/fnaf1/blocks/maquinita_jugando_0"
+    },
+    "fnaf1_maquinita_jugando_1": {
+      "textures": "textures/fnaf1/blocks/maquinita_jugando_1"
+    },
+    "fnaf1_maquinita_jugando_2": {
+      "textures": "textures/fnaf1/blocks/maquinita_jugando_2"
+    },
+    "fnaf1_totem_atras_metal": {
+      "textures": "textures/fnaf1/blocks/totem_atras_metal"
+    },
+    "fnaf1_escenario_faldon": {
+      "textures": "textures/fnaf1/blocks/escenario_faldon"
+    },
+    "fnaf1_escenario_duela_0": {
+      "textures": "textures/fnaf1/blocks/escenario_duela_0"
+    },
+    "fnaf1_escenario_duela_1": {
+      "textures": "textures/fnaf1/blocks/escenario_duela_1"
+    },
+    "fnaf1_escenario_duela_2": {
+      "textures": "textures/fnaf1/blocks/escenario_duela_2"
+    },
+    "fnaf1_escenario_duela_3": {
+      "textures": "textures/fnaf1/blocks/escenario_duela_3"
+    },
+    "fnaf1_escenario_escalon": {
+      "textures": "textures/fnaf1/blocks/escenario_escalon"
+    },
+    "fnaf1_escenario_contrahuella_0": {
+      "textures": "textures/fnaf1/blocks/escenario_contrahuella_0"
+    },
+    "fnaf1_escenario_contrahuella_1": {
+      "textures": "textures/fnaf1/blocks/escenario_contrahuella_1"
+    },
+    "fnaf1_escenario_laton": {
+      "textures": "textures/fnaf1/blocks/escenario_laton"
+    },
+    "fnaf1_telon_escenario_0_0": {
+      "textures": "textures/fnaf1/blocks/telon_escenario_0_0"
+    },
+    "fnaf1_telon_escenario_0_1": {
+      "textures": "textures/fnaf1/blocks/telon_escenario_0_1"
+    },
+    "fnaf1_telon_escenario_0_2": {
+      "textures": "textures/fnaf1/blocks/telon_escenario_0_2"
+    },
+    "fnaf1_telon_escenario_0_3": {
+      "textures": "textures/fnaf1/blocks/telon_escenario_0_3"
+    },
+    "fnaf1_telon_escenario_1_0": {
+      "textures": "textures/fnaf1/blocks/telon_escenario_1_0"
+    },
+    "fnaf1_telon_escenario_1_1": {
+      "textures": "textures/fnaf1/blocks/telon_escenario_1_1"
+    },
+    "fnaf1_telon_escenario_1_2": {
+      "textures": "textures/fnaf1/blocks/telon_escenario_1_2"
+    },
+    "fnaf1_telon_escenario_1_3": {
+      "textures": "textures/fnaf1/blocks/telon_escenario_1_3"
+    },
+    "fnaf1_telon_escenario_2_0": {
+      "textures": "textures/fnaf1/blocks/telon_escenario_2_0"
+    },
+    "fnaf1_telon_escenario_2_1": {
+      "textures": "textures/fnaf1/blocks/telon_escenario_2_1"
+    },
+    "fnaf1_telon_escenario_2_2": {
+      "textures": "textures/fnaf1/blocks/telon_escenario_2_2"
+    },
+    "fnaf1_telon_escenario_2_3": {
+      "textures": "textures/fnaf1/blocks/telon_escenario_2_3"
+    },
+    "fnaf1_cortina_lateral": {
+      "textures": "textures/fnaf1/blocks/cortina_lateral"
+    },
+    "fnaf1_marco_escenario_jamba": {
+      "textures": "textures/fnaf1/blocks/marco_escenario_jamba"
+    },
+    "fnaf1_marco_escenario_0_off": {
+      "textures": "textures/fnaf1/blocks/marco_escenario_0_off"
+    },
+    "fnaf1_marco_escenario_0_0": {
+      "textures": "textures/fnaf1/blocks/marco_escenario_0_0"
+    },
+    "fnaf1_marco_escenario_0_1": {
+      "textures": "textures/fnaf1/blocks/marco_escenario_0_1"
+    },
+    "fnaf1_marco_escenario_0_2": {
+      "textures": "textures/fnaf1/blocks/marco_escenario_0_2"
+    },
+    "fnaf1_marco_escenario_1_off": {
+      "textures": "textures/fnaf1/blocks/marco_escenario_1_off"
+    },
+    "fnaf1_marco_escenario_1_0": {
+      "textures": "textures/fnaf1/blocks/marco_escenario_1_0"
+    },
+    "fnaf1_marco_escenario_1_1": {
+      "textures": "textures/fnaf1/blocks/marco_escenario_1_1"
+    },
+    "fnaf1_marco_escenario_1_2": {
+      "textures": "textures/fnaf1/blocks/marco_escenario_1_2"
+    },
+    "fnaf1_marco_escenario_2_off": {
+      "textures": "textures/fnaf1/blocks/marco_escenario_2_off"
+    },
+    "fnaf1_marco_escenario_2_0": {
+      "textures": "textures/fnaf1/blocks/marco_escenario_2_0"
+    },
+    "fnaf1_marco_escenario_2_1": {
+      "textures": "textures/fnaf1/blocks/marco_escenario_2_1"
+    },
+    "fnaf1_marco_escenario_2_2": {
+      "textures": "textures/fnaf1/blocks/marco_escenario_2_2"
+    },
+    "fnaf1_marco_escenario_3_off": {
+      "textures": "textures/fnaf1/blocks/marco_escenario_3_off"
+    },
+    "fnaf1_marco_escenario_3_0": {
+      "textures": "textures/fnaf1/blocks/marco_escenario_3_0"
+    },
+    "fnaf1_marco_escenario_3_1": {
+      "textures": "textures/fnaf1/blocks/marco_escenario_3_1"
+    },
+    "fnaf1_marco_escenario_3_2": {
+      "textures": "textures/fnaf1/blocks/marco_escenario_3_2"
+    },
+    "fnaf1_marco_escenario_4_off": {
+      "textures": "textures/fnaf1/blocks/marco_escenario_4_off"
+    },
+    "fnaf1_marco_escenario_4_0": {
+      "textures": "textures/fnaf1/blocks/marco_escenario_4_0"
+    },
+    "fnaf1_marco_escenario_5_off": {
+      "textures": "textures/fnaf1/blocks/marco_escenario_5_off"
+    },
+    "fnaf1_marco_escenario_5_0": {
+      "textures": "textures/fnaf1/blocks/marco_escenario_5_0"
+    },
+    "fnaf1_marco_escenario_5_1": {
+      "textures": "textures/fnaf1/blocks/marco_escenario_5_1"
+    },
+    "fnaf1_marco_escenario_5_2": {
+      "textures": "textures/fnaf1/blocks/marco_escenario_5_2"
+    },
+    "fnaf1_marco_escenario_6_off": {
+      "textures": "textures/fnaf1/blocks/marco_escenario_6_off"
+    },
+    "fnaf1_marco_escenario_6_0": {
+      "textures": "textures/fnaf1/blocks/marco_escenario_6_0"
+    },
+    "fnaf1_marco_escenario_6_1": {
+      "textures": "textures/fnaf1/blocks/marco_escenario_6_1"
+    },
+    "fnaf1_marco_escenario_6_2": {
+      "textures": "textures/fnaf1/blocks/marco_escenario_6_2"
+    },
+    "fnaf1_marco_escenario_7_off": {
+      "textures": "textures/fnaf1/blocks/marco_escenario_7_off"
+    },
+    "fnaf1_marco_escenario_7_0": {
+      "textures": "textures/fnaf1/blocks/marco_escenario_7_0"
+    },
+    "fnaf1_marco_escenario_7_1": {
+      "textures": "textures/fnaf1/blocks/marco_escenario_7_1"
+    },
+    "fnaf1_marco_escenario_7_2": {
+      "textures": "textures/fnaf1/blocks/marco_escenario_7_2"
+    },
+    "fnaf1_moldura_boca_canto": {
+      "textures": "textures/fnaf1/blocks/moldura_boca_canto"
+    },
+    "fnaf1_consola_show_1": {
+      "textures": "textures/fnaf1/blocks/consola_show_1"
+    },
+    "fnaf1_consola_show_0": {
+      "textures": "textures/fnaf1/blocks/consola_show_0"
+    },
+    "fnaf1_taburete_show": {
+      "textures": "textures/fnaf1/blocks/taburete_show"
+    },
+    "fnaf1_rack_show_0_0": {
+      "textures": "textures/fnaf1/blocks/rack_show_0_0"
+    },
+    "fnaf1_rack_show_0_1": {
+      "textures": "textures/fnaf1/blocks/rack_show_0_1"
+    },
+    "fnaf1_rack_show_1_0": {
+      "textures": "textures/fnaf1/blocks/rack_show_1_0"
+    },
+    "fnaf1_rack_show_1_1": {
+      "textures": "textures/fnaf1/blocks/rack_show_1_1"
+    },
+    "fnaf1_rack_show_lado": {
+      "textures": "textures/fnaf1/blocks/rack_show_lado"
+    },
+    "fnaf1_caja_show": {
+      "textures": "textures/fnaf1/blocks/caja_show"
+    },
+    "fnaf1_tablero_luces": {
+      "textures": "textures/fnaf1/blocks/tablero_luces"
+    },
+    "fnaf1_rollo_cable": {
+      "textures": "textures/fnaf1/blocks/rollo_cable"
+    },
+    "fnaf1_moldura_boca_pilar_0": {
+      "textures": "textures/fnaf1/blocks/moldura_boca_pilar_0"
+    },
+    "fnaf1_moldura_boca_pilar_1": {
+      "textures": "textures/fnaf1/blocks/moldura_boca_pilar_1"
+    },
+    "fnaf1_moldura_boca_pilar_2": {
+      "textures": "textures/fnaf1/blocks/moldura_boca_pilar_2"
+    },
+    "fnaf1_moldura_boca_cabecera": {
+      "textures": "textures/fnaf1/blocks/moldura_boca_cabecera"
+    },
+    "fnaf1_moldura_boca_esquina_0": {
+      "textures": "textures/fnaf1/blocks/moldura_boca_esquina_0"
+    },
+    "fnaf1_moldura_boca_esquina_1": {
+      "textures": "textures/fnaf1/blocks/moldura_boca_esquina_1"
+    },
+    "fnaf1_corcho_show": {
+      "textures": "textures/fnaf1/blocks/corcho_show"
+    },
+    "fnaf1_letrero_funcion_0_0": {
+      "textures": "textures/fnaf1/blocks/letrero_funcion_0_0"
+    },
+    "fnaf1_letrero_funcion_1_0": {
+      "textures": "textures/fnaf1/blocks/letrero_funcion_1_0"
+    },
+    "fnaf1_letrero_funcion_0_1": {
+      "textures": "textures/fnaf1/blocks/letrero_funcion_0_1"
+    },
+    "fnaf1_letrero_funcion_1_1": {
+      "textures": "textures/fnaf1/blocks/letrero_funcion_1_1"
+    },
+    "fnaf1_letrero_funcion_caja": {
+      "textures": "textures/fnaf1/blocks/letrero_funcion_caja"
+    },
+    "fnaf1_reloj_cabina": {
+      "textures": "textures/fnaf1/blocks/reloj_cabina"
+    },
+    "fnaf1_reflector_pie": {
+      "textures": "textures/fnaf1/blocks/reflector_pie"
+    },
+    "fnaf1_cables_piso": {
+      "textures": "textures/fnaf1/blocks/cables_piso"
+    },
+    "fnaf1_canaleta_show": {
+      "textures": "textures/fnaf1/blocks/canaleta_show"
+    },
+    "fnaf1_bocina_show": {
+      "textures": "textures/fnaf1/blocks/bocina_show"
+    }
+  }
+}

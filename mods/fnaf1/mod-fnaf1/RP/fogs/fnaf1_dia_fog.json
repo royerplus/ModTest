@@ -1,0 +1,16 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:fog_settings": {
+    "description": {
+      "identifier": "fnaf1:dia_fog"
+    },
+    "distance": {
+      "air": {
+        "fog_start": 30.0,
+        "fog_end": 92.0,
+        "fog_color": "#FFF3D6",
+        "render_distance_type": "fixed"
+      }
+    }
+  }
+}

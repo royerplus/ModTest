@@ -1,0 +1,2371 @@
+{
+  "namespace": "hud",
+  "hud_title_text": {
+    "bindings": [
+      {
+        "binding_name": "#hud_title_text_string",
+        "binding_condition": "always"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(((#hud_title_text_string - '§1§0§') = #hud_title_text_string) and ((#hud_title_text_string - '§1§2§') = #hud_title_text_string))",
+        "target_property_name": "#visible"
+      }
+    ]
+  },
+  "hud_actionbar_text": {
+    "$fnaf1_texto_barra": "$actionbar_text",
+    "visible": "(not ($fnaf1_texto_barra = '§r'))"
+  },
+  "fnaf1_hud_static_flipbook": {
+    "anim_type": "flip_book",
+    "initial_uv": [
+      0,
+      0
+    ],
+    "frame_count": 4,
+    "frame_step": 128,
+    "fps": 18,
+    "reversible": false,
+    "easing": "linear"
+  },
+  "fnaf1_monitor_layer": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "offset": [
+      0,
+      0
+    ],
+    "layer": 250,
+    "controls": [
+      {
+        "cam_live_static": {
+          "type": "image",
+          "texture": "textures/fnaf1/ui/cctv_static_strip",
+          "uv": "@hud.fnaf1_hud_static_flipbook",
+          "uv_size": [
+            128,
+            128
+          ],
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "alpha": 0.07,
+          "fill": true,
+          "layer": 245,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '§1§2§z') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "mon_f1": {
+          "type": "image",
+          "texture": "textures/fnaf1/ui/mon_f1",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 250,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '§1§0§1') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "keep_ratio": false,
+          "fill": false
+        }
+      },
+      {
+        "mon_f2": {
+          "type": "image",
+          "texture": "textures/fnaf1/ui/mon_f2",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 250,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '§1§0§2') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "keep_ratio": false,
+          "fill": false
+        }
+      },
+      {
+        "mon_f3": {
+          "type": "image",
+          "texture": "textures/fnaf1/ui/mon_f3",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 250,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '§1§0§3') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "keep_ratio": false,
+          "fill": false
+        }
+      },
+      {
+        "mon_f4": {
+          "type": "image",
+          "texture": "textures/fnaf1/ui/mon_f4",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 250,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '§1§0§4') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "keep_ratio": false,
+          "fill": false
+        }
+      },
+      {
+        "mon_f5": {
+          "type": "image",
+          "texture": "textures/fnaf1/ui/mon_f5",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 250,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '§1§0§5') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "keep_ratio": false,
+          "fill": false
+        }
+      },
+      {
+        "mon_f6": {
+          "type": "image",
+          "texture": "textures/fnaf1/ui/mon_f6",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 250,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '§1§0§6') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "keep_ratio": false,
+          "fill": false
+        }
+      }
+    ]
+  },
+  "fnaf1_cine_layer": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "offset": [
+      0,
+      0
+    ],
+    "layer": 265,
+    "controls": [
+      {
+        "cine_negro": {
+          "type": "image",
+          "texture": "textures/fnaf1/ui/cine/negro",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 264,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '§1§2§0') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "keep_ratio": false,
+          "fill": false
+        }
+      },
+      {
+        "cine_help_wanted": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 265,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '§1§0§h') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "bg": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/negro",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": false,
+                "fill": false,
+                "layer": 0
+              }
+            },
+            {
+              "img": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/help_wanted",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": true,
+                "fill": false,
+                "layer": 1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "cine_six_am_0": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 265,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '§1§0§7') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "bg": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/negro",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": false,
+                "fill": false,
+                "layer": 0
+              }
+            },
+            {
+              "img": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/six_am_0",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": true,
+                "fill": false,
+                "layer": 1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "cine_six_am_1": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 265,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '§1§0§8') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "bg": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/negro",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": false,
+                "fill": false,
+                "layer": 0
+              }
+            },
+            {
+              "img": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/six_am_1",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": true,
+                "fill": false,
+                "layer": 1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "cine_six_am_2": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 265,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '§1§0§9') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "bg": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/negro",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": false,
+                "fill": false,
+                "layer": 0
+              }
+            },
+            {
+              "img": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/six_am_2",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": true,
+                "fill": false,
+                "layer": 1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "cine_six_am_3": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 265,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '§1§0§i') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "bg": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/negro",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": false,
+                "fill": false,
+                "layer": 0
+              }
+            },
+            {
+              "img": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/six_am_3",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": true,
+                "fill": false,
+                "layer": 1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "cine_six_am_4": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 265,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '§1§0§j') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "bg": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/negro",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": false,
+                "fill": false,
+                "layer": 0
+              }
+            },
+            {
+              "img": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/six_am_4",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": true,
+                "fill": false,
+                "layer": 1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "cine_six_am_5": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 265,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '§1§2§1') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "bg": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/negro",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": false,
+                "fill": false,
+                "layer": 0
+              }
+            },
+            {
+              "img": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/six_am_5",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": true,
+                "fill": false,
+                "layer": 1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "cine_six_am_6": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 265,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '§1§2§2') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "bg": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/negro",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": false,
+                "fill": false,
+                "layer": 0
+              }
+            },
+            {
+              "img": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/six_am_6",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": true,
+                "fill": false,
+                "layer": 1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "cine_six_am_conf_0": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 265,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '§1§0§o') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "bg": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/negro",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": false,
+                "fill": false,
+                "layer": 0
+              }
+            },
+            {
+              "img": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/six_am_conf_0",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": true,
+                "fill": false,
+                "layer": 1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "cine_six_am_conf_1": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 265,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '§1§2§3') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "bg": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/negro",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": false,
+                "fill": false,
+                "layer": 0
+              }
+            },
+            {
+              "img": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/six_am_conf_1",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": true,
+                "fill": false,
+                "layer": 1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "cine_six_am_conf_2": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 265,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '§1§2§4') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "bg": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/negro",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": false,
+                "fill": false,
+                "layer": 0
+              }
+            },
+            {
+              "img": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/six_am_conf_2",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": true,
+                "fill": false,
+                "layer": 1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "cine_six_am_conf_3": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 265,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '§1§2§5') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "bg": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/negro",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": false,
+                "fill": false,
+                "layer": 0
+              }
+            },
+            {
+              "img": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/six_am_conf_3",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": true,
+                "fill": false,
+                "layer": 1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "cine_night_1": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 265,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '§1§2§a') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "bg": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/negro",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": false,
+                "fill": false,
+                "layer": 0
+              }
+            },
+            {
+              "img": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/night_1",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": true,
+                "fill": false,
+                "layer": 1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "cine_night_2": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 265,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '§1§2§b') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "bg": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/negro",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": false,
+                "fill": false,
+                "layer": 0
+              }
+            },
+            {
+              "img": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/night_2",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": true,
+                "fill": false,
+                "layer": 1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "cine_night_3": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 265,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '§1§2§c') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "bg": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/negro",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": false,
+                "fill": false,
+                "layer": 0
+              }
+            },
+            {
+              "img": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/night_3",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": true,
+                "fill": false,
+                "layer": 1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "cine_night_4": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 265,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '§1§2§d') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "bg": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/negro",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": false,
+                "fill": false,
+                "layer": 0
+              }
+            },
+            {
+              "img": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/night_4",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": true,
+                "fill": false,
+                "layer": 1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "cine_night_5": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 265,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '§1§2§e') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "bg": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/negro",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": false,
+                "fill": false,
+                "layer": 0
+              }
+            },
+            {
+              "img": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/night_5",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": true,
+                "fill": false,
+                "layer": 1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "cine_night_6": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 265,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '§1§2§f') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "bg": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/negro",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": false,
+                "fill": false,
+                "layer": 0
+              }
+            },
+            {
+              "img": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/night_6",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": true,
+                "fill": false,
+                "layer": 1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "cine_night_7": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 265,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '§1§2§g') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "bg": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/negro",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": false,
+                "fill": false,
+                "layer": 0
+              }
+            },
+            {
+              "img": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/night_7",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": true,
+                "fill": false,
+                "layer": 1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "cine_gameover_suit": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 265,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '§1§0§u') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "bg": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/negro",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": false,
+                "fill": false,
+                "layer": 0
+              }
+            },
+            {
+              "img": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/gameover_suit",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": true,
+                "fill": false,
+                "layer": 1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "cine_paycheck_n5": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 265,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '§1§0§p') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "bg": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/negro",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": false,
+                "fill": false,
+                "layer": 0
+              }
+            },
+            {
+              "img": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/paycheck_n5",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": true,
+                "fill": false,
+                "layer": 1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "cine_paycheck_n6": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 265,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '§1§0§q') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "bg": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/negro",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": false,
+                "fill": false,
+                "layer": 0
+              }
+            },
+            {
+              "img": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/paycheck_n6",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": true,
+                "fill": false,
+                "layer": 1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "cine_pink_slip": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 265,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '§1§0§r') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "bg": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/negro",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": false,
+                "fill": false,
+                "layer": 0
+              }
+            },
+            {
+              "img": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/pink_slip",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": true,
+                "fill": false,
+                "layer": 1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "cine_eyeless_bonnie_0": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 265,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '§1§0§e') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "bg": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/negro",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": false,
+                "fill": false,
+                "layer": 0
+              }
+            },
+            {
+              "img": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/eyeless_bonnie_0",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": true,
+                "fill": false,
+                "layer": 1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "cine_eyeless_bonnie_1": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 265,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '§1§0§t') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "bg": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/negro",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": false,
+                "fill": false,
+                "layer": 0
+              }
+            },
+            {
+              "img": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/eyeless_bonnie_1",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": true,
+                "fill": false,
+                "layer": 1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "cine_golden_face": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 267,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '§1§0§f') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "bg": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/negro",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": false,
+                "fill": false,
+                "layer": 0
+              }
+            },
+            {
+              "img": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/golden_freddy_face",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": true,
+                "fill": false,
+                "layer": 1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "cine_golden_glitch": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 267,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '§1§0§s') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "bg": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/negro",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": false,
+                "fill": false,
+                "layer": 0
+              }
+            },
+            {
+              "img": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/golden_freddy_face_glitch",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": true,
+                "fill": false,
+                "layer": 1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "cine_news_1": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 265,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '§1§0§k') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "bg": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/negro",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": false,
+                "fill": false,
+                "layer": 0
+              }
+            },
+            {
+              "img": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/news_1",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": true,
+                "fill": false,
+                "layer": 1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "cine_news_2": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 265,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '§1§0§l') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "bg": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/negro",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": false,
+                "fill": false,
+                "layer": 0
+              }
+            },
+            {
+              "img": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/news_2",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": true,
+                "fill": false,
+                "layer": 1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "cine_news_3": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 265,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '§1§0§m') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "bg": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/negro",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": false,
+                "fill": false,
+                "layer": 0
+              }
+            },
+            {
+              "img": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/news_3",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": true,
+                "fill": false,
+                "layer": 1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "cine_news_4": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 265,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '§1§0§n') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "bg": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/negro",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": false,
+                "fill": false,
+                "layer": 0
+              }
+            },
+            {
+              "img": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/news_4",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": true,
+                "fill": false,
+                "layer": 1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "cine_gameover_mask": {
+          "type": "image",
+          "texture": "textures/fnaf1/ui/cine/gameover_mask",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 269,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '§1§0§g') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "keep_ratio": false,
+          "fill": false
+        }
+      },
+      {
+        "cine_hall_itsme": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 272,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '§1§0§w') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "bg": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/negro",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": false,
+                "fill": false,
+                "layer": 0,
+                "alpha": 0.72
+              }
+            },
+            {
+              "img": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/hall_itsme",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": true,
+                "fill": false,
+                "layer": 1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "cine_hall_bonnie": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 272,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '§1§0§x') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "bg": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/negro",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": false,
+                "fill": false,
+                "layer": 0
+              }
+            },
+            {
+              "img": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/hall_bonnie",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": true,
+                "fill": false,
+                "layer": 1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "cine_hall_freddy": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 272,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '§1§0§y') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "bg": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/negro",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": false,
+                "fill": false,
+                "layer": 0
+              }
+            },
+            {
+              "img": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/hall_freddy",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": true,
+                "fill": false,
+                "layer": 1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "cine_hall_crying": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 272,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '§1§0§z') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "bg": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/negro",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": false,
+                "fill": false,
+                "layer": 0
+              }
+            },
+            {
+              "img": {
+                "type": "image",
+                "texture": "textures/fnaf1/ui/cine/hall_crying",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "keep_ratio": true,
+                "fill": false,
+                "layer": 1
+              }
+            }
+          ]
+        }
+      },
+      {
+        "cine_static_0": {
+          "type": "image",
+          "texture": "textures/fnaf1/ui/cine/static_0",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 275,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '§1§0§a') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "fill": true
+        }
+      },
+      {
+        "cine_static_1": {
+          "type": "image",
+          "texture": "textures/fnaf1/ui/cine/static_1",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 275,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '§1§0§b') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "fill": true
+        }
+      },
+      {
+        "cine_static_2": {
+          "type": "image",
+          "texture": "textures/fnaf1/ui/cine/static_2",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 275,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '§1§0§c') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "fill": true
+        }
+      },
+      {
+        "cine_static_3": {
+          "type": "image",
+          "texture": "textures/fnaf1/ui/cine/static_3",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 275,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '§1§0§d') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "fill": true
+        }
+      },
+      {
+        "cine_crt_vignette": {
+          "type": "image",
+          "texture": "textures/fnaf1/ui/cine/crt_vignette",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 278,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_condition": "always"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#hud_title_text_string - '§1§0§v') = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "keep_ratio": false,
+          "fill": false
+        }
+      }
+    ]
+  },
+  "root_panel": {
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "insert_front",
+        "value": [
+          {
+            "fnaf1_monitor_layer@hud.fnaf1_monitor_layer": {}
+          },
+          {
+            "fnaf1_cine_layer@hud.fnaf1_cine_layer": {}
+          }
+        ]
+      }
+    ]
+  }
+}

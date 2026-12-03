@@ -1,0 +1,42 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.fnaf1_archivador_ent": {
+      "geometry": "Geometry.default",
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "libro_obsidiana": "q.property('fnaf1:tiene_libro')"
+        }
+      ],
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    },
+    "controller.render.fnaf1_archivador_cajon_glow": {
+      "geometry": "Geometry.glow",
+      "materials": [
+        {
+          "*": "Material.glow"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "ignore_lighting": true,
+      "overlay_color": {
+        "r": 1.0,
+        "g": 0.86,
+        "b": 0.2,
+        "a": "v.pulso"
+      }
+    }
+  }
+}

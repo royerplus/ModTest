@@ -1,0 +1,84 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "fnaf1:lampara_colgante",
+      "menu_category": {
+        "category": "items"
+      },
+      "states": {
+        "fnaf1:encendida": [
+          1,
+          0
+        ]
+      }
+    },
+    "components": {
+      "minecraft:display_name": "Lampara Colgante",
+      "minecraft:geometry": "geometry.fnaf1_lampara_colgante",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "fnaf1_muebles_vestibulo",
+          "render_method": "opaque"
+        },
+        "foco": {
+          "texture": "fnaf1_muebles_vestibulo",
+          "render_method": "opaque",
+          "face_dimming": false,
+          "ambient_occlusion": false
+        }
+      },
+      "minecraft:collision_box": false,
+      "minecraft:selection_box": {
+        "origin": [
+          -3.2,
+          5.8,
+          -3.2
+        ],
+        "size": [
+          6.4,
+          10.2,
+          6.4
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.3
+      },
+      "minecraft:light_dampening": 0
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('fnaf1:encendida') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_muebles_vestibulo",
+              "render_method": "opaque"
+            },
+            "foco": {
+              "texture": "fnaf1_muebles_vestibulo",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:encendida') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_muebles_vestibulo",
+              "render_method": "opaque"
+            },
+            "foco": {
+              "texture": "fnaf1_muebles_vestibulo",
+              "render_method": "opaque",
+              "face_dimming": false,
+              "ambient_occlusion": false
+            }
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "fnaf1:pila_monitores",
+      "menu_category": {
+        "category": "items"
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "enabled_states": [
+            "minecraft:cardinal_direction"
+          ],
+          "y_rotation_offset": 180
+        }
+      },
+      "states": {
+        "fnaf1:encendida": [
+          1,
+          0
+        ]
+      }
+    },
+    "components": {
+      "minecraft:display_name": "Pila de Monitores CRT",
+      "minecraft:geometry": "geometry.fnaf1_pila_monitores",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "fnaf1_pila_monitores",
+          "render_method": "opaque"
+        },
+        "pantalla_a": {
+          "texture": "fnaf1_crt_pantalla_a",
+          "render_method": "opaque",
+          "face_dimming": false,
+          "ambient_occlusion": false
+        },
+        "pantalla_b": {
+          "texture": "fnaf1_crt_pantalla_b",
+          "render_method": "opaque",
+          "face_dimming": false,
+          "ambient_occlusion": false
+        }
+      },
+      "minecraft:collision_box": {
+        "origin": [
+          -6.5,
+          0,
+          -4.5
+        ],
+        "size": [
+          13,
+          16,
+          12.5
+        ]
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -6.5,
+          0,
+          -4.5
+        ],
+        "size": [
+          13,
+          16,
+          12.5
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 1.0
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:light_emission": 3,
+      "fnaf1:monitor_cc": {}
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              270,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:encendida') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_pila_monitores",
+              "render_method": "opaque"
+            },
+            "pantalla_a": {
+              "texture": "fnaf1_crt_pantalla_a",
+              "render_method": "opaque",
+              "face_dimming": false,
+              "ambient_occlusion": false
+            },
+            "pantalla_b": {
+              "texture": "fnaf1_crt_pantalla_b",
+              "render_method": "opaque",
+              "face_dimming": false,
+              "ambient_occlusion": false
+            }
+          },
+          "minecraft:light_emission": 3
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:encendida') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_pila_monitores",
+              "render_method": "opaque"
+            },
+            "pantalla_a": {
+              "texture": "fnaf1_crt_apagado",
+              "render_method": "opaque"
+            },
+            "pantalla_b": {
+              "texture": "fnaf1_crt_apagado",
+              "render_method": "opaque"
+            }
+          },
+          "minecraft:light_emission": 0
+        }
+      }
+    ]
+  }
+}

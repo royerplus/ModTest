@@ -1,0 +1,25 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.fnaf1_panel_custom_ready": {
+      "arrays": {
+        "textures": {
+          "Array.skins": [
+            "Texture.off",
+            "Texture.lit"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.skins[q.property('fnaf1:flash') ? 1 : 0]"
+      ],
+      "ignore_lighting": true
+    }
+  }
+}

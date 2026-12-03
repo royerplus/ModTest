@@ -1,0 +1,46 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "fnaf1:archivador_ent",
+      "materials": {
+        "default": "entity_alphatest",
+        "glow": "creeper"
+      },
+      "textures": {
+        "default": "textures/fnaf1/entity/archivador_ent"
+      },
+      "geometry": {
+        "default": "geometry.fnaf1_archivador_ent",
+        "glow": "geometry.fnaf1_archivador_cajon_glow"
+      },
+      "animations": {
+        "orientar": "animation.fnaf1.archivador_orientar",
+        "cerrado": "animation.fnaf1.archivador_cerrado",
+        "abrir": "animation.fnaf1.archivador_abrir",
+        "cerrar": "animation.fnaf1.archivador_cerrar",
+        "ctrl": "controller.animation.fnaf1_archivador_ent"
+      },
+      "scripts": {
+        "initialize": [
+          "v.fase = 0.0;",
+          "v.pulso = 0.0;"
+        ],
+        "pre_animation": [
+          "v.fase = math.mod(v.fase + 125.0 * q.delta_time, 360.0);",
+          "v.pulso = q.property('fnaf1:brillando') ? (0.48 + 0.34 * math.sin(v.fase)) : 0.0;"
+        ],
+        "animate": [
+          "orientar",
+          "ctrl"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.fnaf1_archivador_ent",
+        {
+          "controller.render.fnaf1_archivador_cajon_glow": "q.property('fnaf1:brillando')"
+        }
+      ]
+    }
+  }
+}

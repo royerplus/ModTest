@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "FNAF 1 Oficina Interactiva [RP]",
+    "description": "Texturas pixel-art, modelos 3D y animaciones de la Oficina de Freddy Fazbear's Pizza.",
+    "uuid": "f1a50201-8b2d-4c31-9e10-112233440001",
+    "version": [
+      1,
+      1,
+      6
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      100
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "f1a50201-8b2d-4c31-9e10-112233440002",
+      "version": [
+        1,
+        1,
+        6
+      ]
+    }
+  ]
+}

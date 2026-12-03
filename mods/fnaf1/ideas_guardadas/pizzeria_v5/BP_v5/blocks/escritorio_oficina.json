@@ -1,0 +1,143 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "fnaf1:escritorio_oficina",
+      "menu_category": {
+        "category": "items"
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "enabled_states": [
+            "minecraft:cardinal_direction"
+          ],
+          "y_rotation_offset": 180
+        }
+      },
+      "states": {
+        "fnaf1:pieza": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "components": {
+      "minecraft:display_name": "Escritorio Metalico de Guardia FNAF",
+      "minecraft:geometry": "geometry.fnaf1_escritorio_0",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "fnaf1_escritorio_oficina",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:collision_box": {
+        "origin": [
+          -8,
+          0,
+          -8
+        ],
+        "size": [
+          16,
+          16,
+          16
+        ]
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -8,
+          0,
+          -8
+        ],
+        "size": [
+          16,
+          16,
+          16
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 1.2
+      },
+      "minecraft:light_dampening": 0
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              270,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:pieza') == 0",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_escritorio_0",
+          "minecraft:light_dampening": 4
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:pieza') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_escritorio_1",
+          "minecraft:light_dampening": 4
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:pieza') == 2",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_escritorio_2",
+          "minecraft:light_dampening": 0
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:pieza') == 3",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_escritorio_3",
+          "minecraft:light_dampening": 0
+        }
+      }
+    ]
+  }
+}

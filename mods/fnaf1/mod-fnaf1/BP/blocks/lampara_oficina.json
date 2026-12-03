@@ -1,0 +1,124 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "fnaf1:lampara_oficina",
+      "menu_category": {
+        "category": "items"
+      },
+      "states": {
+        "fnaf1:encendida": [
+          1,
+          0
+        ]
+      }
+    },
+    "components": {
+      "minecraft:display_name": "Lampara de Oficina FNAF",
+      "minecraft:geometry": {
+        "identifier": "geometry.fnaf1_lampara_oficina",
+        "bone_visibility": {
+          "cono": true
+        }
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "fnaf1_lampara_oficina",
+          "render_method": "opaque",
+          "face_dimming": false
+        },
+        "foco": {
+          "texture": "fnaf1_lampara_foco",
+          "render_method": "opaque",
+          "face_dimming": false,
+          "ambient_occlusion": false
+        },
+        "cono": {
+          "texture": "fnaf1_cono_luz",
+          "render_method": "blend",
+          "face_dimming": false,
+          "ambient_occlusion": false
+        }
+      },
+      "minecraft:collision_box": false,
+      "minecraft:selection_box": {
+        "origin": [
+          -6.6,
+          7,
+          -6.6
+        ],
+        "size": [
+          13.2,
+          9,
+          13.2
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.4
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:light_emission": 13
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('fnaf1:encendida') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_lampara_oficina",
+              "render_method": "opaque",
+              "face_dimming": false
+            },
+            "foco": {
+              "texture": "fnaf1_lampara_foco",
+              "render_method": "opaque",
+              "face_dimming": false,
+              "ambient_occlusion": false
+            },
+            "cono": {
+              "texture": "fnaf1_cono_luz",
+              "render_method": "blend",
+              "face_dimming": false,
+              "ambient_occlusion": false
+            }
+          },
+          "minecraft:light_emission": 13,
+          "minecraft:geometry": {
+            "identifier": "geometry.fnaf1_lampara_oficina",
+            "bone_visibility": {
+              "cono": true
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:encendida') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_lampara_oficina",
+              "render_method": "opaque"
+            },
+            "foco": {
+              "texture": "fnaf1_lampara_foco_off",
+              "render_method": "opaque"
+            },
+            "cono": {
+              "texture": "fnaf1_cono_luz",
+              "render_method": "blend",
+              "face_dimming": false,
+              "ambient_occlusion": false
+            }
+          },
+          "minecraft:light_emission": 0,
+          "minecraft:geometry": {
+            "identifier": "geometry.fnaf1_lampara_oficina",
+            "bone_visibility": {
+              "cono": false
+            }
+          }
+        }
+      }
+    ]
+  }
+}

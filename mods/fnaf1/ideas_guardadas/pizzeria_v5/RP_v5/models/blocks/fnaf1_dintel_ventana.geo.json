@@ -1,0 +1,88 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.fnaf1_dintel_ventana",
+        "texture_width": 64,
+        "texture_height": 32
+      },
+      "bones": [
+        {
+          "name": "dintel",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -8,
+                0,
+                6.0
+              ],
+              "size": [
+                16,
+                1.8,
+                2.0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    14
+                  ],
+                  "uv_size": [
+                    32,
+                    8
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    14
+                  ],
+                  "uv_size": [
+                    32,
+                    8
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    16,
+                    14
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    16,
+                    14
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    16,
+                    14
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

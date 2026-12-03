@@ -1,0 +1,92 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "fnaf1:techo_gastado",
+      "menu_category": {
+        "category": "construction"
+      },
+      "states": {
+        "fnaf1:var": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "components": {
+      "minecraft:display_name": "Techo de Losetas Gastado",
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "fnaf1_techo_gastado_0",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:collision_box": true,
+      "minecraft:selection_box": {
+        "origin": [
+          -8,
+          0,
+          -8
+        ],
+        "size": [
+          16,
+          16,
+          16
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 1.5
+      },
+      "minecraft:light_dampening": 15
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('fnaf1:var') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_techo_gastado_0",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:var') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_techo_gastado_1",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:var') == 2",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_techo_gastado_2",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:var') == 3",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_techo_gastado_3",
+              "render_method": "opaque"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

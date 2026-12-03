@@ -1,0 +1,21 @@
+{
+  "resource_pack_name": "fnaf1",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "fnaf1_tablet_camaras": {
+      "textures": "textures/fnaf1/items/tablet_camaras"
+    },
+    "fnaf1_faz_token": {
+      "textures": "textures/fnaf1/items/faz_token"
+    },
+    "fnaf1_soda_fazbear": {
+      "textures": "textures/fnaf1/items/soda_fazbear"
+    },
+    "fnaf1_rebanada_pizza": {
+      "textures": "textures/fnaf1/items/rebanada_pizza"
+    },
+    "fnaf1_linterna_guardia": {
+      "textures": "textures/fnaf1/items/linterna_guardia"
+    }
+  }
+}

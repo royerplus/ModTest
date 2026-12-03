@@ -1,0 +1,80 @@
+[
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/crt_pantalla_a",
+    "atlas_tile": "fnaf1_crt_pantalla_a",
+    "ticks_per_frame": 3,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/crt_pantalla_b",
+    "atlas_tile": "fnaf1_crt_pantalla_b",
+    "ticks_per_frame": 4,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/reloj_led_0",
+    "atlas_tile": "fnaf1_reloj_led_0",
+    "ticks_per_frame": 10,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/reloj_led_1",
+    "atlas_tile": "fnaf1_reloj_led_1",
+    "ticks_per_frame": 10,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/reloj_led_2",
+    "atlas_tile": "fnaf1_reloj_led_2",
+    "ticks_per_frame": 10,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/reloj_led_3",
+    "atlas_tile": "fnaf1_reloj_led_3",
+    "ticks_per_frame": 10,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/reloj_led_4",
+    "atlas_tile": "fnaf1_reloj_led_4",
+    "ticks_per_frame": 10,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/reloj_led_5",
+    "atlas_tile": "fnaf1_reloj_led_5",
+    "ticks_per_frame": 10,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/reloj_led_6",
+    "atlas_tile": "fnaf1_reloj_led_6",
+    "ticks_per_frame": 10,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/reloj_led_7",
+    "atlas_tile": "fnaf1_reloj_led_7",
+    "ticks_per_frame": 20,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/panel_energia_1",
+    "atlas_tile": "fnaf1_panel_energia_1",
+    "ticks_per_frame": 9,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/caja_electrica",
+    "atlas_tile": "fnaf1_caja_electrica",
+    "ticks_per_frame": 12,
+    "blend_frames": false
+  },
+  {
+    "flipbook_texture": "textures/fnaf1/blocks/baliza_ambar",
+    "atlas_tile": "fnaf1_baliza_ambar",
+    "ticks_per_frame": 6,
+    "blend_frames": true
+  }
+]

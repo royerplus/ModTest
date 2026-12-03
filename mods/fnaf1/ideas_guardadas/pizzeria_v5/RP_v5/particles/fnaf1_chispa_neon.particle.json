@@ -1,0 +1,65 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "fnaf1:chispa_neon",
+      "basic_render_parameters": {
+        "material": "particles_blend",
+        "texture": "textures/fnaf1/particles/luz_alegre"
+      }
+    },
+    "components": {
+      "minecraft:emitter_rate_steady": {
+        "spawn_rate": 6,
+        "max_particles": 24
+      },
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 2.4
+      },
+      "minecraft:emitter_shape_box": {
+        "offset": [
+          0,
+          0,
+          0.3
+        ],
+        "half_dimensions": [
+          2.2,
+          0.9,
+          0.4
+        ],
+        "direction": [
+          0,
+          0.15,
+          0.2
+        ]
+      },
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": "1.2 + v.particle_random_1 * 0.8"
+      },
+      "minecraft:particle_initial_speed": "0.08 + v.particle_random_2 * 0.08",
+      "minecraft:particle_motion_dynamic": {
+        "linear_acceleration": [
+          0,
+          0.05,
+          0
+        ],
+        "linear_drag_coefficient": 1.5
+      },
+      "minecraft:particle_appearance_billboard": {
+        "size": [
+          "(0.065 + v.particle_random_2 * 0.04) * math.sin((v.particle_age / v.particle_lifetime) * 180)",
+          "(0.065 + v.particle_random_2 * 0.04) * math.sin((v.particle_age / v.particle_lifetime) * 180)"
+        ],
+        "facing_camera_mode": "rotate_xyz"
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": [
+          1.0,
+          "v.particle_random_3 < 0.5 ? 0.38 : 0.85",
+          "v.particle_random_3 < 0.5 ? 0.36 : 0.35",
+          "0.70 * math.sin((v.particle_age / v.particle_lifetime) * 180)"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:fog_settings": {
+    "description": {
+      "identifier": "fnaf1:cam6_fog"
+    },
+    "distance": {
+      "air": {
+        "fog_start": 0.0,
+        "fog_end": 0.25,
+        "fog_color": "#050608",
+        "render_distance_type": "fixed"
+      }
+    }
+  }
+}

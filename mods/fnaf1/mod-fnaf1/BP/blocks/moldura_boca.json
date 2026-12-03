@@ -1,0 +1,354 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "fnaf1:moldura_boca",
+      "menu_category": {
+        "category": "construction"
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "enabled_states": [
+            "minecraft:cardinal_direction"
+          ],
+          "y_rotation_offset": 180
+        }
+      },
+      "states": {
+        "fnaf1:pieza": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "fnaf1:capa": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    "components": {
+      "minecraft:display_name": "Marco de Ladrillo del Escenario",
+      "minecraft:geometry": "geometry.fnaf1_moldura_boca_pilar",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "fnaf1_pared_gastada_0",
+          "render_method": "opaque"
+        },
+        "canto": {
+          "texture": "fnaf1_moldura_boca_canto",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:collision_box": true,
+      "minecraft:selection_box": {
+        "origin": [
+          -8,
+          0,
+          -8
+        ],
+        "size": [
+          16,
+          16,
+          16
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 1.5
+      },
+      "minecraft:light_dampening": 15
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              270,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:pieza') == 0 && q.block_state('fnaf1:capa') == 0",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_moldura_boca_pilar_base",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_zocalo_gastado_0",
+              "render_method": "opaque"
+            },
+            "canto": {
+              "texture": "fnaf1_moldura_boca_canto",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:pieza') == 0 && q.block_state('fnaf1:capa') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_moldura_boca_pilar",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_franja_gastada_0",
+              "render_method": "opaque"
+            },
+            "canto": {
+              "texture": "fnaf1_moldura_boca_canto",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:pieza') == 0 && q.block_state('fnaf1:capa') == 2",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_moldura_boca_pilar",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_pared_gastada_0",
+              "render_method": "opaque"
+            },
+            "canto": {
+              "texture": "fnaf1_moldura_boca_canto",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:pieza') == 1 && q.block_state('fnaf1:capa') == 0",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_moldura_boca_pilar_base",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_zocalo_gastado_0",
+              "render_method": "opaque"
+            },
+            "canto": {
+              "texture": "fnaf1_moldura_boca_canto",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:pieza') == 1 && q.block_state('fnaf1:capa') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_moldura_boca_pilar",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_franja_gastada_0",
+              "render_method": "opaque"
+            },
+            "canto": {
+              "texture": "fnaf1_moldura_boca_canto",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:pieza') == 1 && q.block_state('fnaf1:capa') == 2",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_moldura_boca_pilar",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_pared_gastada_0",
+              "render_method": "opaque"
+            },
+            "canto": {
+              "texture": "fnaf1_moldura_boca_canto",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:pieza') == 2 && q.block_state('fnaf1:capa') == 0",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_moldura_boca_esquina_izq",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_zocalo_gastado_0",
+              "render_method": "opaque"
+            },
+            "canto": {
+              "texture": "fnaf1_moldura_boca_canto",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:pieza') == 2 && q.block_state('fnaf1:capa') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_moldura_boca_esquina_izq",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_franja_gastada_0",
+              "render_method": "opaque"
+            },
+            "canto": {
+              "texture": "fnaf1_moldura_boca_canto",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:pieza') == 2 && q.block_state('fnaf1:capa') == 2",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_moldura_boca_esquina_izq",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_pared_gastada_0",
+              "render_method": "opaque"
+            },
+            "canto": {
+              "texture": "fnaf1_moldura_boca_canto",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:pieza') == 3 && q.block_state('fnaf1:capa') == 0",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_moldura_boca_esquina_der",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_zocalo_gastado_0",
+              "render_method": "opaque"
+            },
+            "canto": {
+              "texture": "fnaf1_moldura_boca_canto",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:pieza') == 3 && q.block_state('fnaf1:capa') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_moldura_boca_esquina_der",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_franja_gastada_0",
+              "render_method": "opaque"
+            },
+            "canto": {
+              "texture": "fnaf1_moldura_boca_canto",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:pieza') == 3 && q.block_state('fnaf1:capa') == 2",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_moldura_boca_esquina_der",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_pared_gastada_0",
+              "render_method": "opaque"
+            },
+            "canto": {
+              "texture": "fnaf1_moldura_boca_canto",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:pieza') == 4 && q.block_state('fnaf1:capa') == 0",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_moldura_boca_cabecera",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_zocalo_gastado_0",
+              "render_method": "opaque"
+            },
+            "canto": {
+              "texture": "fnaf1_moldura_boca_canto",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:pieza') == 4 && q.block_state('fnaf1:capa') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_moldura_boca_cabecera",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_franja_gastada_0",
+              "render_method": "opaque"
+            },
+            "canto": {
+              "texture": "fnaf1_moldura_boca_canto",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:pieza') == 4 && q.block_state('fnaf1:capa') == 2",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_moldura_boca_cabecera",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_pared_gastada_0",
+              "render_method": "opaque"
+            },
+            "canto": {
+              "texture": "fnaf1_moldura_boca_canto",
+              "render_method": "opaque"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

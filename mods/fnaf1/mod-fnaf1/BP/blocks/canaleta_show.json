@@ -1,0 +1,38 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "fnaf1:canaleta_show",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:display_name": "Canaleta de Cables",
+      "minecraft:geometry": "geometry.fnaf1_canaleta_show",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "fnaf1_canaleta_show",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:collision_box": false,
+      "minecraft:selection_box": {
+        "origin": [
+          -4,
+          9,
+          -8
+        ],
+        "size": [
+          8,
+          7,
+          16
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.4
+      },
+      "minecraft:light_dampening": 0
+    }
+  }
+}

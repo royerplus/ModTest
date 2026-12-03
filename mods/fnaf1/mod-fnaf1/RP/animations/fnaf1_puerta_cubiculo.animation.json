@@ -1,0 +1,131 @@
+{
+  "format_version": "1.10.0",
+  "animations": {
+    "animation.fnaf1.cubiculo_orientar": {
+      "loop": true,
+      "bones": {
+        "orient": {
+          "rotation": [
+            0,
+            "q.property('fnaf1:dir') * 90 - q.body_y_rotation",
+            0
+          ]
+        }
+      }
+    },
+    "animation.fnaf1.cubiculo_cerrada": {
+      "loop": true,
+      "bones": {
+        "hoja": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.fnaf1.cubiculo_abierta": {
+      "loop": true,
+      "bones": {
+        "hoja": {
+          "rotation": [
+            0,
+            -96,
+            0
+          ]
+        }
+      }
+    },
+    "animation.fnaf1.cubiculo_abrir": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 0.62,
+      "bones": {
+        "hoja": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.07": [
+              0,
+              -6,
+              0
+            ],
+            "0.22": [
+              0,
+              -62,
+              0
+            ],
+            "0.34": [
+              0,
+              -100,
+              0
+            ],
+            "0.42": [
+              0,
+              -91,
+              0
+            ],
+            "0.50": [
+              0,
+              -98,
+              0
+            ],
+            "0.56": [
+              0,
+              -95,
+              0
+            ],
+            "0.62": [
+              0,
+              -96,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "animation.fnaf1.cubiculo_cerrar": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 0.5,
+      "bones": {
+        "hoja": {
+          "rotation": {
+            "0.0": [
+              0,
+              -96,
+              0
+            ],
+            "0.24": [
+              0,
+              2.5,
+              0
+            ],
+            "0.30": [
+              0,
+              -7,
+              0
+            ],
+            "0.37": [
+              0,
+              1.5,
+              0
+            ],
+            "0.43": [
+              0,
+              -2,
+              0
+            ],
+            "0.5": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.fnaf1_panel_custom_num": {
+      "arrays": {
+        "textures": {
+          "Array.nums": [
+            "Texture.n0",
+            "Texture.n1",
+            "Texture.n2",
+            "Texture.n3",
+            "Texture.n4",
+            "Texture.n5",
+            "Texture.n6",
+            "Texture.n7",
+            "Texture.n8",
+            "Texture.n9",
+            "Texture.n10",
+            "Texture.n11",
+            "Texture.n12",
+            "Texture.n13",
+            "Texture.n14",
+            "Texture.n15",
+            "Texture.n16",
+            "Texture.n17",
+            "Texture.n18",
+            "Texture.n19",
+            "Texture.n20"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.nums[q.property('fnaf1:valor')]"
+      ],
+      "ignore_lighting": true
+    }
+  }
+}

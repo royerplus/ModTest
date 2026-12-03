@@ -1,0 +1,301 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "fnaf1:telon_escenario",
+      "menu_category": {
+        "category": "items"
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "enabled_states": [
+            "minecraft:cardinal_direction"
+          ],
+          "y_rotation_offset": 180
+        }
+      },
+      "states": {
+        "fnaf1:pieza": [
+          0,
+          1,
+          2
+        ],
+        "fnaf1:var": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "components": {
+      "minecraft:display_name": "Telon del Escenario",
+      "minecraft:geometry": "geometry.fnaf1_telon_escenario_0",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "fnaf1_telon_escenario_0_0",
+          "render_method": "opaque"
+        },
+        "laton": {
+          "texture": "fnaf1_escenario_laton",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:collision_box": false,
+      "minecraft:selection_box": {
+        "origin": [
+          -8,
+          0,
+          4
+        ],
+        "size": [
+          16,
+          16,
+          4
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.6
+      },
+      "minecraft:light_dampening": 0
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              270,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:pieza') == 0 && q.block_state('fnaf1:var') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_telon_escenario_0_0",
+              "render_method": "opaque"
+            },
+            "laton": {
+              "texture": "fnaf1_escenario_laton",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:pieza') == 0 && q.block_state('fnaf1:var') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_telon_escenario_0_1",
+              "render_method": "opaque"
+            },
+            "laton": {
+              "texture": "fnaf1_escenario_laton",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:pieza') == 0 && q.block_state('fnaf1:var') == 2",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_telon_escenario_0_2",
+              "render_method": "opaque"
+            },
+            "laton": {
+              "texture": "fnaf1_escenario_laton",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:pieza') == 0 && q.block_state('fnaf1:var') == 3",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_telon_escenario_0_3",
+              "render_method": "opaque"
+            },
+            "laton": {
+              "texture": "fnaf1_escenario_laton",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:pieza') == 1 && q.block_state('fnaf1:var') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_telon_escenario_1_0",
+              "render_method": "opaque"
+            },
+            "laton": {
+              "texture": "fnaf1_escenario_laton",
+              "render_method": "opaque"
+            }
+          },
+          "minecraft:geometry": "geometry.fnaf1_telon_escenario_1"
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:pieza') == 1 && q.block_state('fnaf1:var') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_telon_escenario_1_1",
+              "render_method": "opaque"
+            },
+            "laton": {
+              "texture": "fnaf1_escenario_laton",
+              "render_method": "opaque"
+            }
+          },
+          "minecraft:geometry": "geometry.fnaf1_telon_escenario_1"
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:pieza') == 1 && q.block_state('fnaf1:var') == 2",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_telon_escenario_1_2",
+              "render_method": "opaque"
+            },
+            "laton": {
+              "texture": "fnaf1_escenario_laton",
+              "render_method": "opaque"
+            }
+          },
+          "minecraft:geometry": "geometry.fnaf1_telon_escenario_1"
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:pieza') == 1 && q.block_state('fnaf1:var') == 3",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_telon_escenario_1_3",
+              "render_method": "opaque"
+            },
+            "laton": {
+              "texture": "fnaf1_escenario_laton",
+              "render_method": "opaque"
+            }
+          },
+          "minecraft:geometry": "geometry.fnaf1_telon_escenario_1"
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:pieza') == 2 && q.block_state('fnaf1:var') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_telon_escenario_2_0",
+              "render_method": "opaque"
+            },
+            "laton": {
+              "texture": "fnaf1_escenario_laton",
+              "render_method": "opaque"
+            }
+          },
+          "minecraft:geometry": "geometry.fnaf1_telon_escenario_2"
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:pieza') == 2 && q.block_state('fnaf1:var') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_telon_escenario_2_1",
+              "render_method": "opaque"
+            },
+            "laton": {
+              "texture": "fnaf1_escenario_laton",
+              "render_method": "opaque"
+            }
+          },
+          "minecraft:geometry": "geometry.fnaf1_telon_escenario_2"
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:pieza') == 2 && q.block_state('fnaf1:var') == 2",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_telon_escenario_2_2",
+              "render_method": "opaque"
+            },
+            "laton": {
+              "texture": "fnaf1_escenario_laton",
+              "render_method": "opaque"
+            }
+          },
+          "minecraft:geometry": "geometry.fnaf1_telon_escenario_2"
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:pieza') == 2 && q.block_state('fnaf1:var') == 3",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_telon_escenario_2_3",
+              "render_method": "opaque"
+            },
+            "laton": {
+              "texture": "fnaf1_escenario_laton",
+              "render_method": "opaque"
+            }
+          },
+          "minecraft:geometry": "geometry.fnaf1_telon_escenario_2"
+        }
+      }
+    ]
+  }
+}

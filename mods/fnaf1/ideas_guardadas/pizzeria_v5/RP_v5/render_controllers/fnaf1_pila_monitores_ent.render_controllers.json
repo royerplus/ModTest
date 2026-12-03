@@ -1,0 +1,37 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.fnaf1_pila_monitores_ent": {
+      "arrays": {
+        "textures": {
+          "Array.skins": [
+            "Texture.off",
+            "Texture.on_0",
+            "Texture.on_1",
+            "Texture.on_2",
+            "Texture.on_3",
+            "Texture.gold_0",
+            "Texture.gold_1",
+            "Texture.gold_2",
+            "Texture.gold_3"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.skins[v.skin_idx]"
+      ],
+      "overlay_color": {
+        "r": 1.0,
+        "g": 0.9,
+        "b": 0.24,
+        "a": "v.pulso"
+      }
+    }
+  }
+}

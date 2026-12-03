@@ -1,0 +1,74 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.fnaf1.archivador_orientar": {
+      "loop": true,
+      "bones": {
+        "orient": {
+          "rotation": [
+            0,
+            "q.property('fnaf1:yaw') - q.body_y_rotation",
+            0
+          ]
+        }
+      }
+    },
+    "animation.fnaf1.archivador_cerrado": {
+      "loop": true,
+      "bones": {
+        "cajon_inf": {
+          "position": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.fnaf1.archivador_abrir": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 0.26,
+      "bones": {
+        "cajon_inf": {
+          "position": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.18": [
+              0,
+              0,
+              -9.5
+            ],
+            "0.26": [
+              0,
+              0,
+              -9.0
+            ]
+          }
+        }
+      }
+    },
+    "animation.fnaf1.archivador_cerrar": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 0.22,
+      "bones": {
+        "cajon_inf": {
+          "position": {
+            "0.0": [
+              0,
+              0,
+              -9.0
+            ],
+            "0.22": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    }
+  }
+}

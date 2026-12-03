@@ -1,0 +1,17 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.fnaf1.tablet_orientar": {
+      "loop": true,
+      "bones": {
+        "orient": {
+          "rotation": [
+            0,
+            "q.property('fnaf1:yaw') - q.body_y_rotation",
+            0
+          ]
+        }
+      }
+    }
+  }
+}

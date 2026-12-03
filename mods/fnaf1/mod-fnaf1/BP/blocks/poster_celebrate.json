@@ -1,0 +1,195 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "fnaf1:poster_celebrate",
+      "menu_category": {
+        "category": "items"
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "enabled_states": [
+            "minecraft:cardinal_direction"
+          ],
+          "y_rotation_offset": 180
+        }
+      },
+      "states": {
+        "fnaf1:variante": [
+          0,
+          1,
+          2
+        ],
+        "fnaf1:grande": [
+          0,
+          1,
+          2
+        ],
+        "fnaf1:estilo": [
+          0,
+          1
+        ]
+      }
+    },
+    "components": {
+      "minecraft:display_name": "Poster CELEBRATE! FNAF",
+      "minecraft:geometry": "geometry.fnaf1_poster",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "fnaf1_poster_celebrate",
+          "render_method": "opaque"
+        },
+        "cinta": {
+          "texture": "fnaf1_cinta_poster",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:collision_box": false,
+      "minecraft:selection_box": {
+        "origin": [
+          -7.5,
+          0.5,
+          7.0
+        ],
+        "size": [
+          15,
+          15,
+          1.0
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.4
+      },
+      "minecraft:light_dampening": 0,
+      "fnaf1:poster_cc": {}
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              270,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:grande') == 0",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_poster"
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:grande') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_poster_pasillo_izq"
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:grande') == 2",
+        "components": {
+          "minecraft:geometry": "geometry.fnaf1_poster_pasillo_der"
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:variante') == 0 && q.block_state('fnaf1:estilo') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_poster_celebrate",
+              "render_method": "opaque"
+            },
+            "cinta": {
+              "texture": "fnaf1_cinta_poster",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:variante') == 0 && q.block_state('fnaf1:estilo') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_poster_cam2b_freddy",
+              "render_method": "opaque"
+            },
+            "cinta": {
+              "texture": "fnaf1_cinta_poster",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:variante') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_poster_headrip",
+              "render_method": "opaque"
+            },
+            "cinta": {
+              "texture": "fnaf1_cinta_poster",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('fnaf1:variante') == 2",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "fnaf1_poster_golden",
+              "render_method": "opaque"
+            },
+            "cinta": {
+              "texture": "fnaf1_cinta_poster",
+              "render_method": "opaque"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

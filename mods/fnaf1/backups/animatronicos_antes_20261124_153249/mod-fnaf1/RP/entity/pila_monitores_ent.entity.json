@@ -1,0 +1,49 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "fnaf1:pila_monitores_ent",
+      "materials": {
+        "default": "creeper"
+      },
+      "textures": {
+        "off": "textures/fnaf1/entity/pila_monitores_off",
+        "on_0": "textures/fnaf1/entity/pila_monitores_on_0",
+        "on_1": "textures/fnaf1/entity/pila_monitores_on_1",
+        "on_2": "textures/fnaf1/entity/pila_monitores_on_2",
+        "on_3": "textures/fnaf1/entity/pila_monitores_on_3",
+        "gold_0": "textures/fnaf1/entity/pila_monitores_gold_0",
+        "gold_1": "textures/fnaf1/entity/pila_monitores_gold_1",
+        "gold_2": "textures/fnaf1/entity/pila_monitores_gold_2",
+        "gold_3": "textures/fnaf1/entity/pila_monitores_gold_3"
+      },
+      "geometry": {
+        "default": "geometry.fnaf1_pila_monitores_ent"
+      },
+      "animations": {
+        "orientar": "animation.fnaf1.pila_monitores_orientar"
+      },
+      "scripts": {
+        "initialize": [
+          "v.tiempo = 0.0;",
+          "v.fase = 0.0;",
+          "v.pulso = 0.0;",
+          "v.skin_idx = 1;"
+        ],
+        "pre_animation": [
+          "v.tiempo = v.tiempo + q.delta_time;",
+          "v.fase = v.fase + 110.0 * q.delta_time;",
+          "v.pulso = q.property('fnaf1:brillando') ? (0.38 + 0.36 * math.sin(v.fase)) : 0.0;",
+          "v.frm = math.floor(math.mod(v.tiempo * 4.5, 4.0));",
+          "v.skin_idx = !q.property('fnaf1:encendida') ? 0 : (q.property('fnaf1:brillando') ? (5 + v.frm) : (1 + v.frm));"
+        ],
+        "animate": [
+          "orientar"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.fnaf1_pila_monitores_ent"
+      ]
+    }
+  }
+}

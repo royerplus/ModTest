@@ -1,0 +1,70 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "fnaf1:letra_ono",
+      "basic_render_parameters": {
+        "material": "particles_blend",
+        "texture": "textures/fnaf1/particles/fuente_voz"
+      }
+    },
+    "components": {
+      "minecraft:emitter_rate_instant": {
+        "num_particles": 1
+      },
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 0.05
+      },
+      "minecraft:emitter_shape_point": {
+        "offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": "v.vida"
+      },
+      "minecraft:particle_initial_speed": 0.0,
+      "minecraft:particle_initialization": {
+        "per_update_expression": "v.a = math.clamp((v.particle_age - v.ret) / math.max(0.05, v.sub_t), 0, 1); v.b = v.a - 1; v.c = 2 - 2 * v.a; v.eh = (v.a < 0.5) ? (4 * v.a * v.a * v.a) : (1 - v.c * v.c * v.c / 2); v.ey = 1 + 2.70158 * v.b * v.b * v.b + 1.70158 * v.b * v.b; v.f = math.max(0, v.particle_age - v.tc) * (1 - v.sin_caida); v.der = (v.particle_random_1 - 0.5) * 0.35; v.flota = v.flota_a * math.sin(v.particle_age * 220 + v.fase) * v.a; v.sube = v.sube_extra * math.max(0, v.particle_age - v.ret); v.vib = v.vibra * math.max(0, 1 - v.particle_age / 0.38) * 0.022 * math.sin(v.particle_age * 4200 + v.fase);",
+        "per_render_expression": "v.fr = math.max(0, v.particle_age - v.tc); v.ent = math.clamp((v.particle_age - v.ret) / math.max(0.01, v.ent_t), 0, 1); v.alfa = v.ent * math.clamp(1 - v.fr / math.max(0.05, v.dc), 0, 1); v.pop = math.clamp((v.particle_age - v.ret) / math.max(0.04, v.sub_t * 0.85), 0, 1); v.pb = v.pop - 1; v.crec = 0.35 + 0.65 * (1 + 2.2 * v.pb * v.pb * v.pb + 1.2 * v.pb * v.pb); v.tam = v.esc * v.crec * (1 - 0.22 * math.clamp(v.fr / math.max(0.05, v.dc), 0, 1)); v.brillo = 1 - v.pulso * 0.18 * (0.5 + 0.5 * math.sin(v.particle_age * 420 + v.fase));"
+      },
+      "minecraft:particle_motion_parametric": {
+        "relative_position": [
+          "v.sx * v.eh + v.rx * (v.der * v.f + v.vib)",
+          "v.sy * v.ey + v.flota + v.sube - 0.85 * v.f * v.f",
+          "v.sz * v.eh + v.rz * (v.der * v.f + v.vib)"
+        ],
+        "rotation": "(v.particle_random_2 - 0.5) * 160 * v.f + (1 - v.a) * (v.particle_random_3 - 0.5) * 36"
+      },
+      "minecraft:particle_appearance_billboard": {
+        "size": [
+          "v.tam",
+          "v.tam"
+        ],
+        "facing_camera_mode": "rotate_xyz",
+        "uv": {
+          "texture_width": 384,
+          "texture_height": 192,
+          "uv": [
+            "v.gu",
+            "v.gv"
+          ],
+          "uv_size": [
+            24,
+            24
+          ]
+        }
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": [
+          "v.cr * v.brillo",
+          "v.cg * v.brillo",
+          "v.cb * v.brillo",
+          "v.alfa"
+        ]
+      }
+    }
+  }
+}

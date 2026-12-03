@@ -1,0 +1,64 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.fnaf1_panel_custom_num",
+        "texture_width": 96,
+        "texture_height": 96,
+        "visible_bounds_width": 1.2,
+        "visible_bounds_height": 1.2,
+        "visible_bounds_offset": [
+          0,
+          0.3,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "orient",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "num",
+          "parent": "orient",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3.6,
+                0.0,
+                -0.1
+              ],
+              "size": [
+                7.2,
+                7.2,
+                0.2
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    96,
+                    96
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
