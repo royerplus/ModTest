@@ -50,6 +50,8 @@ export interface UiButtonRect {
   readonly iconU?: number;
   readonly iconV?: number;
   readonly labelColor?: RgbaColor;
+  /** Optional horizontal UV shift for button label (e.g., `+0.03` when paired with a left-side icon). */
+  readonly labelOffsetU?: number;
   readonly onClick: () => void;
 }
 
@@ -64,8 +66,8 @@ export interface UiTextLabel {
 export interface UiIconPlacement {
   readonly u: number;
   readonly v: number;
-  /** `0` = `icons.png` (`16×8`), `1` = `items.png` (`16×32` for `WndBag`). */
-  readonly atlasVariant: 0 | 1;
+  /** `0` = `icons.png` (`16×8`), `1` = `items.png` (`16×32`, large for `WndBag`), `2` = `items.png` (compact for `WndQuickBar`). */
+  readonly atlasVariant: 0 | 1 | 2;
   readonly iconU: number;
   readonly iconV: number;
 }
@@ -315,18 +317,42 @@ export class WorldSpaceUIController {
     const textPrimitives: BedrockTextPrimitiveLike[] = [];
 
     // Spawn interactive button/card entities + button labels
+    // Slab half-depth is `0.0125m` (`depth = 0.4` geo units), so exact non-occluding Z layers are:
+    //   backdrop: 0.000m (front +0.0125m) -> button/card: +0.035m (front +0.0475m)
+    //   -> icon: +0.068m (front +0.0805m) -> panel labels: +0.070m -> button labels: +0.095m
+    const isLobbyPanel = spec.width >= 2.5;
+    const maxButtonTextScale = isLobbyPanel ? 0.74 : 0.36;
     for (let i = 0; i < spec.buttons.length; i++) {
       const btn = spec.buttons[i]!;
       const uMid = (btn.u0 + btn.u1) * 0.5;
       const vMid = (btn.v0 + btn.v1) * 0.5;
-      const btnWorld = panelUvToWorld(anchor, spec.width, spec.height, uMid, vMid, 0.03);
+      const btnPhysicalWidth = (btn.u1 - btn.u0) * spec.width;
+      const btnWorld = panelUvToWorld(anchor, spec.width, spec.height, uMid, vMid, 0.035);
 
       if (btn.entityTypeId) {
         const child = this.dimension.spawnEntity(btn.entityTypeId, btnWorld);
         child.setRotation({ x: 0, y: anchor.yawDeg });
         child.setProperty(ENTITY_PROPERTY_IDS.HOVERED, false);
         child.setProperty(ENTITY_PROPERTY_IDS.IN_FOV, true);
-        if (btn.entityVariant !== undefined) {
+        if (btn.entityTypeId === ENTITY_IDS.UI_BUTTON) {
+          let variant: number;
+          if (!isLobbyPanel) {
+            // Exact non-overlapping dungeon modal button slabs:
+            //   4 = full-row (1.15m), 2 = 2-col (0.65m), 5 = 3-col (0.4375m), 6 = 4-col (0.3375m)
+            if (btnPhysicalWidth >= 0.9) variant = 4;
+            else if (btnPhysicalWidth >= 0.56) variant = 2;
+            else if (btnPhysicalWidth >= 0.39) variant = 5;
+            else variant = 6;
+          } else {
+            variant =
+              btn.entityVariant === 3
+                ? 3
+                : btn.entityVariant === 2 || btnPhysicalWidth < 0.85
+                  ? 2
+                  : (btn.entityVariant ?? 0);
+          }
+          child.setProperty(ENTITY_PROPERTY_IDS.VARIANT, variant);
+        } else if (btn.entityVariant !== undefined) {
           child.setProperty(ENTITY_PROPERTY_IDS.VARIANT, btn.entityVariant);
         }
         if (btn.iconU !== undefined) {
@@ -341,24 +367,76 @@ export class WorldSpaceUIController {
       }
 
       if (btn.label) {
-        const prim = this.addPanelText(
+        // Place hero card labels neatly along the lower rim, and inventory slot badges (no entityTypeId)
+        // cleanly at the bottom-right corner of the item icon, just like original SPD!
+        // Auto-fit scale empirically measured on Bedrock 1.26.60 for SPD `pixel_font.ttf` (`~0.108m/char` at `scale=1.0`),
+        // with `+0.16 * scale` upward lift because Bedrock anchors TextPrimitive near its top edge.
+        const isItemSlotBadge = btn.entityTypeId === undefined;
+        const labelU = isItemSlotBadge ? btn.u1 - 0.025 : uMid + (btn.labelOffsetU ?? 0);
+        const labelV =
+          btn.entityTypeId === ENTITY_IDS.UI_HERO_CARD
+            ? btn.v1 - 0.035
+            : isItemSlotBadge
+              ? btn.v1 - 0.02
+              : vMid;
+        const iconMargin = isLobbyPanel
+          ? btn.labelOffsetU
+            ? 0.44
+            : 0.18
+          : btn.labelOffsetU
+            ? 0.19
+            : 0.07;
+        const availW = Math.max(0.22, btnPhysicalWidth - iconMargin);
+        const estW = Math.max(isItemSlotBadge ? 2 : 4, btn.label.length) * 0.108;
+        const capScale = isItemSlotBadge
+          ? 0.3
+          : btn.entityVariant === 3
+            ? maxButtonTextScale * 1.04
+            : maxButtonTextScale;
+        const fitScale = Math.max(0.18, Math.min(capScale, availW / estW));
+        const basePos = panelUvToWorld(anchor, spec.width, spec.height, labelU, labelV, 0.095);
+        const liftY = 0.16 * fitScale;
+        const textPos: Vec3 = {
+          x: basePos.x + anchor.basis.up.x * liftY,
+          y: basePos.y + anchor.basis.up.y * liftY,
+          z: basePos.z + anchor.basis.up.z * liftY,
+        };
+        const shadowOff = 0.012 * fitScale;
+        const shadowPos: Vec3 = {
+          x: textPos.x + anchor.basis.right.x * shadowOff - anchor.basis.up.x * shadowOff - anchor.basis.normal.x * 0.006,
+          y: textPos.y + anchor.basis.right.y * shadowOff - anchor.basis.up.y * shadowOff - anchor.basis.normal.y * 0.006,
+          z: textPos.z + anchor.basis.right.z * shadowOff - anchor.basis.up.z * shadowOff - anchor.basis.normal.z * 0.006,
+        };
+        const shadowPrim = this.addPanelText(
           player,
-          panelUvToWorld(anchor, spec.width, spec.height, uMid, vMid, 0.045),
+          shadowPos,
           anchor.yawDeg,
           btn.label,
-          0.55,
+          fitScale,
+          { red: 0.04, green: 0.04, blue: 0.06, alpha: 1 },
+        );
+        if (shadowPrim) textPrimitives.push(shadowPrim);
+        const prim = this.addPanelText(
+          player,
+          textPos,
+          anchor.yawDeg,
+          btn.label,
+          fitScale,
           btn.labelColor ??
-            (btn.enabled === false
-              ? { red: 0.55, green: 0.55, blue: 0.55, alpha: 1 }
-              : { red: 1, green: 0.96, blue: 0.85, alpha: 1 }),
+            (isItemSlotBadge
+              ? { red: 1.0, green: 0.94, blue: 0.45, alpha: 1 }
+              : btn.enabled === false
+                ? { red: 0.55, green: 0.55, blue: 0.55, alpha: 1 }
+                : { red: 1, green: 0.96, blue: 0.85, alpha: 1 }),
         );
         if (prim) textPrimitives.push(prim);
       }
     }
 
     // Spawn decorative / inventory icons (supports dual-atlas `variant=0` `icons.png` & `variant=1` `items.png`!)
+    // Placed at `+0.068m` cleanly in front of buttons (`+0.0475m`) and behind button labels (`+0.095m`).
     for (const icon of spec.icons ?? []) {
-      const iconPos = panelUvToWorld(anchor, spec.width, spec.height, icon.u, icon.v, 0.035);
+      const iconPos = panelUvToWorld(anchor, spec.width, spec.height, icon.u, icon.v, 0.068);
       const iconEnt = this.dimension.spawnEntity(ENTITY_IDS.UI_ICON, iconPos);
       iconEnt.setRotation({ x: 0, y: anchor.yawDeg });
       iconEnt.setProperty(ENTITY_PROPERTY_IDS.VARIANT, icon.atlasVariant);
@@ -368,15 +446,41 @@ export class WorldSpaceUIController {
       childEntities.push(iconEnt);
     }
 
-    // Spawn static/dynamic TextPrimitive labels
+    // Spawn static/dynamic TextPrimitive labels cleanly in front of backdrop (`+0.070m` > `+0.0125m`)
+    // with authentic SPD pixel drop-shadow and vertical baseline centering across ALL windows!
     for (const lbl of spec.labels ?? []) {
-      const pos = panelUvToWorld(anchor, spec.width, spec.height, lbl.u, lbl.v, 0.04);
-      const prim = this.addPanelText(
+      const basePos = panelUvToWorld(anchor, spec.width, spec.height, lbl.u, lbl.v, 0.07);
+      const maxLineW = isLobbyPanel ? Math.max(1.2, spec.width - 0.55) : Math.max(0.85, spec.width - 0.24);
+      const rawScale = (lbl.scale ?? (isLobbyPanel ? 0.68 : 0.42)) * 0.9;
+      const estW = Math.max(6, lbl.text.length) * 0.108;
+      const fitScale = Math.max(0.18, Math.min(rawScale, maxLineW / estW));
+      const liftY = 0.16 * fitScale;
+      const textPos: Vec3 = {
+        x: basePos.x + anchor.basis.up.x * liftY,
+        y: basePos.y + anchor.basis.up.y * liftY,
+        z: basePos.z + anchor.basis.up.z * liftY,
+      };
+      const shadowOff = 0.016 * fitScale;
+      const shadowPos: Vec3 = {
+        x: textPos.x + anchor.basis.right.x * shadowOff - anchor.basis.up.x * shadowOff - anchor.basis.normal.x * 0.006,
+        y: textPos.y + anchor.basis.right.y * shadowOff - anchor.basis.up.y * shadowOff - anchor.basis.normal.y * 0.006,
+        z: textPos.z + anchor.basis.right.z * shadowOff - anchor.basis.up.z * shadowOff - anchor.basis.normal.z * 0.006,
+      };
+      const shadowPrim = this.addPanelText(
         player,
-        pos,
+        shadowPos,
         anchor.yawDeg,
         lbl.text,
-        lbl.scale ?? 0.6,
+        fitScale,
+        { red: 0.04, green: 0.04, blue: 0.06, alpha: 1 },
+      );
+      if (shadowPrim) textPrimitives.push(shadowPrim);
+      const prim = this.addPanelText(
+        player,
+        textPos,
+        anchor.yawDeg,
+        lbl.text,
+        fitScale,
         lbl.color ?? { red: 1, green: 1, blue: 1, alpha: 1 },
       );
       if (prim) textPrimitives.push(prim);
@@ -592,15 +696,24 @@ export class WorldSpaceUIController {
     const mgr = this.runtime.world.primitiveShapesManager;
     if (mgr.getShapes().length >= mgr.maxShapes) return null;
 
-    const prim = this.runtime.factories.createTextPrimitive(location, text);
-    prim.useRotation = true;
-    prim.rotation = { x: 0, y: yawDeg, z: 0 };
-    prim.depthTest = true;
-    prim.scale = scale;
-    prim.color = color;
-    prim.backgroundColorOverride = { red: 0, green: 0, blue: 0, alpha: 0 };
-    prim.visibleTo = [player];
-    mgr.addText(prim, this.dimension);
-    return prim;
+    try {
+      const prim = this.runtime.factories.createTextPrimitive(location, text);
+      // Empirically verified on real Bedrock 1.26.60.5: TextPrimitive with `useRotation=true`
+      // faces `-Z` (North) at `rotation.y = 0` and `+Z` (South) at `rotation.y = 180` (opposite
+      // Bedrock entity yaw!), and is backface-culled when facing away!
+      const textYawDeg = (((yawDeg + 180) % 360) + 360) % 360;
+      prim.useRotation = true;
+      prim.rotation = { x: 0, y: textYawDeg, z: 0 };
+      prim.depthTest = true;
+      prim.scale = scale;
+      prim.color = color;
+      prim.backgroundColorOverride = { red: 0, green: 0, blue: 0, alpha: 0 };
+      prim.visibleTo = [player];
+      mgr.addText(prim, this.dimension);
+      return prim;
+    } catch (err) {
+      console.warn(`[SPD_UI] addPanelText failed: ${String(err)}`);
+      return null;
+    }
   }
 }

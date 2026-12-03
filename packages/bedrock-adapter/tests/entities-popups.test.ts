@@ -122,8 +122,9 @@ describe('M3 F15 — EntitySyncManager & FloatingDamagePopups', () => {
 
     const itemEnt = sync.getHeapEntity({ x: 2, y: 3 })!;
     expect(itemEnt.typeId).toBe(ENTITY_IDS.ITEM_DROP);
-    expect(itemEnt.getProperty(ENTITY_PROPERTY_IDS.ICON_U)).toBe(0);
-    expect(itemEnt.getProperty(ENTITY_PROPERTY_IDS.ICON_V)).toBe(3);
+    // Upstream ItemSpriteSheet.GOLD = xy(3, 2) -> (u=2, v=1)
+    expect(itemEnt.getProperty(ENTITY_PROPERTY_IDS.ICON_U)).toBe(2);
+    expect(itemEnt.getProperty(ENTITY_PROPERTY_IDS.ICON_V)).toBe(1);
     expect(sync.getHeapPosByEntityId(itemEnt.id)).toEqual({ x: 2, y: 3 });
 
     const chestEnt = sync.getHeapEntity({ x: 3, y: 3 })!;

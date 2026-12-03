@@ -3,16 +3,16 @@
   "minecraft:entity": {
     "components": {
       "minecraft:collision_box": {
-        "height": 0.4,
+        "height": 0.35,
         "width": 0.9
       },
       "minecraft:custom_hit_test": {
         "hitboxes": [
           {
-            "height": 0.45,
+            "height": 0.35,
             "pivot": [
               0.0,
-              0.225,
+              0.0,
               0.0
             ],
             "width": 1.0

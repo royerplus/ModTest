@@ -249,6 +249,13 @@ export class ArenaManager {
       { x: b.maxX - 1, y: b.maxY - 1, z: b.maxZ - 1 },
       'minecraft:air',
     );
+    // Keep world locked to midnight so `spd:void_black` walls render pure `#000000` (zero sunset tint)
+    try {
+      dim.runCommand('time set midnight');
+      dim.runCommand('gamerule doDaylightCycle false');
+    } catch {
+      // ignore in restricted/mock contexts
+    }
     this.lobbyBuilt = true;
   }
 

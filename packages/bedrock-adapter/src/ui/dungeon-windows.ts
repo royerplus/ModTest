@@ -14,12 +14,43 @@ import {
   ENTITY_IDS,
   SPATIAL_CONSTANTS,
   t,
+  titleCase,
   type BagId,
   type ItemSnapshot,
   type LocaleCode,
   type PlayerCommand,
   type WindowDescriptor,
 } from '@spd/shared';
+
+const BAG_NAME_KEYS: Readonly<Record<BagId, string>> = {
+  backpack: 'items.bags.bag.name',
+  velvet_pouch: 'items.bags.velvetpouch.name',
+  scroll_holder: 'items.bags.scrollholder.name',
+  potion_bandolier: 'items.bags.potionbandolier.name',
+  magical_holster: 'items.bags.magicalholster.name',
+};
+
+function getBagLabel(bagId: BagId, locale: LocaleCode): string {
+  const key = BAG_NAME_KEYS[bagId] ?? 'items.bags.bag.name';
+  return titleCase(t(key, undefined, locale), locale);
+}
+
+function getStrengthAbbr(locale: LocaleCode): string {
+  return locale === 'es' ? 'FUE' : locale === 'en' ? 'STR' : 'FOR';
+}
+
+function wrapTwoLines(text: string, maxChars: number): [string, string] {
+  const clean = text.trim();
+  if (clean.length <= maxChars) return [clean, ''];
+  const idx = clean.lastIndexOf(' ', maxChars);
+  const split = idx > Math.floor(maxChars * 0.45) ? idx : maxChars;
+  const line1 = clean.slice(0, split).trim();
+  const rest = clean.slice(split).trim();
+  if (rest.length <= maxChars) return [line1, rest];
+  const cut = rest.lastIndexOf(' ', maxChars - 1);
+  const line2 = cut > 8 ? `${rest.slice(0, cut).trim()}...` : `${rest.slice(0, maxChars - 1).trim()}...`;
+  return [line1, line2];
+}
 import type { BedrockPlayerLike } from '../runtime/bedrock-types.ts';
 import { resolveItemSpriteUv } from '../entities/entity-sync-manager.ts';
 import { openAboutCreditsScreen, openLanguageSelector } from './lobby-menus.ts';
@@ -246,12 +277,12 @@ export function openWindowDescriptor(
         const item = visibleItems[i]!;
         const col = i % cols;
         const row = Math.floor(i / cols);
-        const u0 = 0.08 + col * 0.17;
-        const v0 = 0.2 + row * 0.15;
+        const u0 = 0.11 + col * 0.158;
+        const v0 = 0.22 + row * 0.14;
         const uv = resolveItemSpriteUv(item.spriteId);
         icons.push({
-          u: u0 + 0.075,
-          v: v0 + 0.065,
+          u: u0 + 0.072,
+          v: v0 + 0.064,
           atlasVariant: 1, // `items.png` (`16×32`)!
           iconU: uv.u,
           iconV: uv.v,
@@ -261,41 +292,82 @@ export function openWindowDescriptor(
           label: item.quantity > 1 ? `x${item.quantity}` : item.level > 0 ? `+${item.level}` : '',
           u0,
           v0,
-          u1: u0 + 0.15,
-          v1: v0 + 0.13,
+          u1: u0 + 0.144,
+          v1: v0 + 0.128,
           onClick: () => cb.onOpenWindow({ kind: 'use_item', item }),
         });
       }
 
-      // Sub-bag tabs along bottom (`backpack`, `velvet_pouch`, etc.) + Close
-      const tabCount = Math.max(1, descriptor.availableBags.length);
-      const tabWidth = 0.66 / tabCount;
-      for (let i = 0; i < descriptor.availableBags.length; i++) {
-        const bagId = descriptor.availableBags[i]!;
-        const active = bagId === descriptor.activeBag;
+      // Sub-bag tabs along bottom (`backpack`, `velvet_pouch`, etc.) + Close — strictly inside `[0.07..0.93]`!
+      const bags = descriptor.availableBags;
+      if (bags.length <= 2) {
+        const slots = bags.length + 1; // 2 or 3 equal-width buttons
+        const gap = 0.025;
+        const totalW = 0.86;
+        const slotW = (totalW - gap * (slots - 1)) / slots;
+        for (let i = 0; i < bags.length; i++) {
+          const bagId = bags[i]!;
+          const active = bagId === descriptor.activeBag;
+          const u0 = 0.07 + i * (slotW + gap);
+          buttons.push({
+            id: `bag_tab_${bagId}`,
+            label: getBagLabel(bagId, locale),
+            u0,
+            v0: 0.79,
+            u1: u0 + slotW,
+            v1: 0.915,
+            entityTypeId: ENTITY_IDS.UI_BUTTON,
+            entityVariant: active ? 0 : 1,
+            labelColor: active
+              ? { red: 1.0, green: 0.92, blue: 0.4, alpha: 1 }
+              : { red: 0.94, green: 0.94, blue: 0.94, alpha: 1 },
+            onClick: () => cb.onSelectBagTab?.(bagId),
+          });
+        }
+        const closeU0 = 0.07 + bags.length * (slotW + gap);
         buttons.push({
-          id: `bag_tab_${bagId}`,
-          label: t(`items.bags.${bagId}.name`, undefined, locale).slice(0, 10),
-          u0: 0.06 + i * tabWidth,
-          v0: 0.83,
-          u1: 0.06 + (i + 1) * tabWidth - 0.02,
-          v1: 0.95,
+          id: 'close',
+          label: t('mod.window.close', undefined, locale),
+          u0: closeU0,
+          v0: 0.79,
+          u1: closeU0 + slotW,
+          v1: 0.915,
           entityTypeId: ENTITY_IDS.UI_BUTTON,
-          entityVariant: active ? 0 : 1,
-          onClick: () => cb.onSelectBagTab?.(bagId),
+          entityVariant: 1,
+          onClick: () => ui.closePanel(player, true),
+        });
+      } else {
+        const tabWidth = 0.66 / bags.length;
+        for (let i = 0; i < bags.length; i++) {
+          const bagId = bags[i]!;
+          const active = bagId === descriptor.activeBag;
+          buttons.push({
+            id: `bag_tab_${bagId}`,
+            label: getBagLabel(bagId, locale).split(' ')[0] ?? getBagLabel(bagId, locale),
+            u0: 0.07 + i * tabWidth,
+            v0: 0.79,
+            u1: 0.07 + (i + 1) * tabWidth - 0.018,
+            v1: 0.915,
+            entityTypeId: ENTITY_IDS.UI_BUTTON,
+            entityVariant: active ? 0 : 1,
+            labelColor: active
+              ? { red: 1.0, green: 0.92, blue: 0.4, alpha: 1 }
+              : { red: 0.94, green: 0.94, blue: 0.94, alpha: 1 },
+            onClick: () => cb.onSelectBagTab?.(bagId),
+          });
+        }
+        buttons.push({
+          id: 'close',
+          label: 'X',
+          u0: 0.75,
+          v0: 0.79,
+          u1: 0.93,
+          v1: 0.915,
+          entityTypeId: ENTITY_IDS.UI_BUTTON,
+          entityVariant: 1,
+          onClick: () => ui.closePanel(player, true),
         });
       }
-      buttons.push({
-        id: 'close',
-        label: 'X',
-        u0: 0.78,
-        v0: 0.83,
-        u1: 0.94,
-        v1: 0.95,
-        entityTypeId: ENTITY_IDS.UI_BUTTON,
-        entityVariant: 1,
-        onClick: () => ui.closePanel(player, true),
-      });
 
       ui.openPanel(player, {
         id: `wnd_bag_${descriptor.activeBag}`,
@@ -307,10 +379,10 @@ export function openWindowDescriptor(
         icons,
         labels: [
           {
-            text: `${t(`items.bags.${descriptor.activeBag}.name`, undefined, locale)}  •  ${descriptor.gold}g`,
+            text: `${getBagLabel(descriptor.activeBag, locale)}  •  ${descriptor.gold}g`,
             u: 0.5,
-            v: 0.1,
-            scale: 0.58,
+            v: 0.13,
+            scale: 0.54,
             color: { red: 1.0, green: 0.88, blue: 0.35, alpha: 1 },
           },
         ],
@@ -392,31 +464,38 @@ export function openWindowDescriptor(
 
     case 'hero': {
       const h = descriptor.hero;
+      const heroTitle = titleCase(t(`actors.hero.heroclass.${h.heroClass}`, undefined, locale), locale);
+      const lvlTag = t('mod.hud.level', undefined, locale);
+      const hpTag = t('mod.hud.hp', undefined, locale);
+      const expTag = t('mod.hud.exp', undefined, locale);
+      const depthTag = t('mod.hud.depth', undefined, locale);
+      const buffsTag = t('windows.wndhero.buffs', undefined, locale);
       const labels: UiTextLabel[] = [
         {
-          text: `${t(`actors.hero.heroclass.${h.heroClass}`, undefined, locale)}  Lv.${h.level}`,
+          text: `${heroTitle}  •  ${lvlTag} ${h.level}`,
           u: 0.5,
-          v: 0.12,
-          scale: 0.65,
+          v: 0.145,
+          scale: 0.58,
           color: { red: 1.0, green: 0.9, blue: 0.4, alpha: 1 },
         },
         {
-          text: `HP ${h.hp}/${h.maxHp}${h.shield > 0 ? ` (+${h.shield})` : ''}  •  STR ${h.strength}`,
+          text: `${hpTag} ${h.hp}/${h.maxHp}${h.shield > 0 ? ` (+${h.shield})` : ''}  •  ${getStrengthAbbr(locale)} ${h.strength}`,
           u: 0.5,
-          v: 0.3,
-          scale: 0.5,
+          v: 0.315,
+          scale: 0.48,
         },
         {
-          text: `XP ${h.exp}/${h.maxExp}  •  Depth ${descriptor.depth}  •  ${h.gold}g`,
+          text: `${expTag} ${h.exp}/${h.maxExp}  •  ${depthTag} ${descriptor.depth}  •  ${h.gold}g`,
           u: 0.5,
-          v: 0.46,
-          scale: 0.46,
+          v: 0.465,
+          scale: 0.45,
         },
         {
-          text: `Buffs: ${h.buffs.map((b) => t(b.nameKey, undefined, locale)).join(', ') || '-'}`,
+          text: `${buffsTag}: ${h.buffs.map((b) => titleCase(t(b.nameKey, undefined, locale), locale)).join(', ') || '-'}`,
           u: 0.5,
-          v: 0.62,
+          v: 0.615,
           scale: 0.42,
+          color: { red: 0.82, green: 0.92, blue: 1.0, alpha: 1 },
         },
       ];
 
@@ -431,9 +510,9 @@ export function openWindowDescriptor(
             id: 'close',
             label: t('mod.window.close', undefined, locale),
             u0: 0.28,
-            v0: 0.78,
+            v0: 0.77,
             u1: 0.72,
-            v1: 0.92,
+            v1: 0.91,
             entityTypeId: ENTITY_IDS.UI_BUTTON,
             entityVariant: 1,
             onClick: () => ui.closePanel(player, true),
@@ -504,22 +583,47 @@ export function openWindowDescriptor(
     }
 
     case 'quick_bar': {
-      // Touch & mouse 2D toolbar access: 6 quickslots + Wait / Search / Bag / Hero / Menu
+      // Touch & mouse 2D toolbar access: 6 quickslots (with real SPD item icons!) + Wait / Search / Bag / Hero / Close
+      const icons: UiIconPlacement[] = [];
       const buttons: UiButtonRect[] = descriptor.quickslots.slice(0, 6).map((qs, idx) => {
         const col = idx % 3;
         const row = Math.floor(idx / 3);
-        const u0 = 0.08 + col * 0.29;
-        const v0 = 0.2 + row * 0.22;
+        const u0 = 0.08 + col * 0.287;
+        const v0 = 0.21 + row * 0.175;
+        const hasSprite = qs.itemId !== null && qs.spriteId !== null;
+        if (hasSprite && qs.spriteId) {
+          const uv = resolveItemSpriteUv(qs.spriteId);
+          icons.push({
+            u: u0 + 0.052,
+            v: v0 + 0.071,
+            atlasVariant: 2,
+            iconU: uv.u,
+            iconV: uv.v,
+          });
+        }
+        let slotLabel: string;
+        if (!qs.itemId) {
+          slotLabel = `#${qs.slotIndex + 1} -`;
+        } else if (qs.charges !== undefined && qs.maxCharges !== undefined) {
+          slotLabel = `#${qs.slotIndex + 1} ${qs.charges}/${qs.maxCharges}`;
+        } else if (qs.count !== undefined && qs.count > 0) {
+          slotLabel = `#${qs.slotIndex + 1} x${qs.count}`;
+        } else if (qs.kind === 'depleted') {
+          slotLabel = `#${qs.slotIndex + 1} (0)`;
+        } else {
+          slotLabel = `#${qs.slotIndex + 1}`;
+        }
         return {
           id: `qs_${qs.slotIndex}`,
-          label: qs.itemId ? `#${qs.slotIndex + 1} ${qs.kind}` : `#${qs.slotIndex + 1} -`,
+          label: slotLabel,
           u0,
           v0,
-          u1: u0 + 0.26,
-          v1: v0 + 0.18,
+          u1: u0 + 0.265,
+          v1: v0 + 0.142,
           enabled: qs.itemId !== null,
           entityTypeId: ENTITY_IDS.UI_BUTTON,
           entityVariant: qs.selected ? 0 : 1,
+          labelOffsetU: hasSprite ? 0.052 : 0,
           onClick: () => {
             ui.closePanel(player, false);
             cb.onCommand({ type: 'use_quickslot', slotIndex: qs.slotIndex });
@@ -531,10 +635,10 @@ export function openWindowDescriptor(
         {
           id: 'wait',
           label: t('mod.hud.wait', undefined, locale),
-          u0: 0.06,
-          v0: 0.68,
-          u1: 0.28,
-          v1: 0.81,
+          u0: 0.07,
+          v0: 0.59,
+          u1: 0.275,
+          v1: 0.72,
           entityTypeId: ENTITY_IDS.UI_BUTTON,
           entityVariant: 1,
           onClick: () => {
@@ -545,10 +649,10 @@ export function openWindowDescriptor(
         {
           id: 'search',
           label: t('mod.hud.search', undefined, locale),
-          u0: 0.3,
-          v0: 0.68,
-          u1: 0.52,
-          v1: 0.81,
+          u0: 0.295,
+          v0: 0.59,
+          u1: 0.5,
+          v1: 0.72,
           entityTypeId: ENTITY_IDS.UI_BUTTON,
           entityVariant: 1,
           onClick: () => {
@@ -559,21 +663,21 @@ export function openWindowDescriptor(
         {
           id: 'bag',
           label: t('mod.window.bag', undefined, locale),
-          u0: 0.54,
-          v0: 0.68,
-          u1: 0.74,
-          v1: 0.81,
+          u0: 0.52,
+          v0: 0.59,
+          u1: 0.725,
+          v1: 0.72,
           entityTypeId: ENTITY_IDS.UI_BUTTON,
           entityVariant: 0,
           onClick: () => cb.onOpenBag?.(),
         },
         {
           id: 'hero',
-          label: t('mod.window.hero', undefined, locale),
-          u0: 0.76,
-          v0: 0.68,
-          u1: 0.94,
-          v1: 0.81,
+          label: t('windows.wndhero.stats', undefined, locale),
+          u0: 0.745,
+          v0: 0.59,
+          u1: 0.95,
+          v1: 0.72,
           entityTypeId: ENTITY_IDS.UI_BUTTON,
           entityVariant: 1,
           onClick: () => cb.onOpenHero?.(),
@@ -581,10 +685,10 @@ export function openWindowDescriptor(
         {
           id: 'close',
           label: t('mod.window.close', undefined, locale),
-          u0: 0.32,
-          v0: 0.84,
-          u1: 0.68,
-          v1: 0.95,
+          u0: 0.3,
+          v0: 0.78,
+          u1: 0.7,
+          v1: 0.91,
           entityTypeId: ENTITY_IDS.UI_BUTTON,
           entityVariant: 1,
           onClick: () => ui.closePanel(player, true),
@@ -598,12 +702,13 @@ export function openWindowDescriptor(
         anchor: 'wall_safe',
         backdropEntityId: ENTITY_IDS.UI_PANEL,
         buttons,
+        icons,
         labels: [
           {
             text: t('mod.window.quick_bar', undefined, locale),
             u: 0.5,
-            v: 0.1,
-            scale: 0.6,
+            v: 0.125,
+            scale: 0.54,
             color: { red: 1.0, green: 0.9, blue: 0.4, alpha: 1 },
           },
         ],
@@ -624,10 +729,10 @@ export function openWindowDescriptor(
           {
             id: 'resume',
             label: t('mod.window.resume', undefined, locale),
-            u0: 0.16,
-            v0: 0.24,
-            u1: 0.84,
-            v1: 0.38,
+            u0: 0.14,
+            v0: 0.23,
+            u1: 0.86,
+            v1: 0.365,
             entityTypeId: ENTITY_IDS.UI_BUTTON,
             entityVariant: 0,
             onClick: () => ui.closePanel(player, true),
@@ -635,10 +740,10 @@ export function openWindowDescriptor(
           {
             id: 'language',
             label: t('mod.title.language', undefined, locale),
-            u0: 0.16,
-            v0: 0.42,
-            u1: 0.84,
-            v1: 0.56,
+            u0: 0.14,
+            v0: 0.4,
+            u1: 0.86,
+            v1: 0.535,
             entityTypeId: ENTITY_IDS.UI_BUTTON,
             entityVariant: 1,
             onClick: () =>
@@ -657,10 +762,10 @@ export function openWindowDescriptor(
           {
             id: 'quickbar',
             label: t('mod.window.quick_bar', undefined, locale),
-            u0: 0.16,
-            v0: 0.6,
-            u1: 0.84,
-            v1: 0.74,
+            u0: 0.14,
+            v0: 0.57,
+            u1: 0.86,
+            v1: 0.705,
             entityTypeId: ENTITY_IDS.UI_BUTTON,
             entityVariant: 1,
             onClick: () => cb.onOpenQuickBar?.(),
@@ -668,10 +773,10 @@ export function openWindowDescriptor(
           {
             id: 'main_menu',
             label: t('mod.window.main_menu', undefined, locale),
-            u0: 0.16,
-            v0: 0.78,
-            u1: 0.84,
-            v1: 0.92,
+            u0: 0.14,
+            v0: 0.74,
+            u1: 0.86,
+            v1: 0.875,
             entityTypeId: ENTITY_IDS.UI_BUTTON,
             entityVariant: 1,
             onClick: () => {
@@ -682,10 +787,10 @@ export function openWindowDescriptor(
         ],
         labels: [
           {
-            text: `${t('mod.window.game_menu', undefined, locale)} • Depth ${descriptor.depth}`,
+            text: `${t('mod.window.game_menu', undefined, locale)} • ${t('mod.hud.depth', undefined, locale)} ${descriptor.depth}`,
             u: 0.5,
-            v: 0.12,
-            scale: 0.62,
+            v: 0.13,
+            scale: 0.54,
             color: { red: 1.0, green: 0.9, blue: 0.4, alpha: 1 },
           },
         ],
@@ -737,20 +842,20 @@ export function openWindowDescriptor(
             text: t('mod.window.death', undefined, locale),
             u: 0.5,
             v: 0.14,
-            scale: 0.72,
+            scale: 0.62,
             color: { red: 1.0, green: 0.25, blue: 0.25, alpha: 1 },
           },
           {
             text: t(descriptor.causeKey, undefined, locale),
             u: 0.5,
             v: 0.36,
-            scale: 0.46,
+            scale: 0.44,
           },
           {
-            text: `Depth ${descriptor.depth} • Lv.${descriptor.level} • ${descriptor.gold}g`,
+            text: `${t('mod.hud.depth', undefined, locale)} ${descriptor.depth} • ${t('mod.hud.level', undefined, locale)} ${descriptor.level} • ${descriptor.gold}g`,
             u: 0.5,
             v: 0.54,
-            scale: 0.48,
+            scale: 0.46,
           },
         ],
         cancelable: false,
@@ -787,40 +892,59 @@ export function openWindowDescriptor(
 
     case 'hero_info': {
       const cls = descriptor.heroClass;
+      const [desc1, desc2] = wrapTwoLines(t(`mod.hero_select.${cls}.desc`, undefined, locale), 54);
+      const gearText = `${t('mod.hero_select.starter_gear', undefined, locale)}: ${t(`mod.hero_select.${cls}.gear`, undefined, locale)}`;
+      const labels: UiTextLabel[] = [
+        {
+          text: t(`mod.hero_select.${cls}.name`, undefined, locale),
+          u: 0.5,
+          v: 0.14,
+          scale: 0.82,
+          color: { red: 1.0, green: 0.9, blue: 0.4, alpha: 1 },
+        },
+        {
+          text: desc1,
+          u: 0.5,
+          v: 0.36,
+          scale: 0.58,
+        },
+      ];
+      if (desc2) {
+        labels.push({
+          text: desc2,
+          u: 0.5,
+          v: 0.46,
+          scale: 0.58,
+        });
+      }
+      labels.push({
+        text: gearText,
+        u: 0.5,
+        v: 0.62,
+        scale: 0.54,
+        color: { red: 0.78, green: 0.92, blue: 1.0, alpha: 1 },
+      });
       ui.openPanel(player, {
         id: `wnd_hero_info_${cls}`,
-        width: 3.4,
-        height: 2.1,
+        width: 4.5,
+        height: 3.2,
         anchor: 'lobby',
-        backdropEntityId: ENTITY_IDS.UI_PANEL,
+        backdropEntityId: ENTITY_IDS.UI_TITLE_PANEL,
+        backdropVariant: 1,
         buttons: [
           {
             id: 'close',
             label: t('mod.hero_select.back', undefined, locale),
-            u0: 0.3,
-            v0: 0.8,
-            u1: 0.7,
-            v1: 0.92,
+            u0: 0.357,
+            v0: 0.82,
+            u1: 0.643,
+            v1: 0.925,
             entityTypeId: ENTITY_IDS.UI_BUTTON,
             entityVariant: 1,
             onClick: () => ui.closePanel(player, true),
           },
         ],
-        labels: [
-          {
-            text: t(`mod.hero_select.${cls}.name`, undefined, locale),
-            u: 0.5,
-            v: 0.14,
-            scale: 0.72,
-            color: { red: 1.0, green: 0.9, blue: 0.4, alpha: 1 },
-          },
-          {
-            text: t(`mod.hero_select.${cls}.desc`, undefined, locale).slice(0, 96),
-            u: 0.5,
-            v: 0.42,
-            scale: 0.46,
-          },
-        ],
+        labels,
         cancelable: true,
         playOpenSfx: true,
       });

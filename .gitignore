@@ -8,6 +8,7 @@ dist/
 # Local caches & agent metadata
 .cache/
 .agents/
+.tmp-qa-snaps/
 
 # Python artifacts
 __pycache__/

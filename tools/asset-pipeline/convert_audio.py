@@ -451,10 +451,6 @@ def build_all_audio(assets_dir: Path, bp_dir: Path, rp_dir: Path, ffmpeg: str) -
         },
         "individual_event_sounds": {
             "events": {
-                "music.game": silent_evt,
-                "music.game.creative": silent_evt,
-                "music.game.water": silent_evt,
-                "music.menu": silent_evt,
                 "ambient.cave": silent_evt,
                 "attack.nodamage": silent_evt,
                 "attack.strong": silent_evt,

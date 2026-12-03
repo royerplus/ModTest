@@ -18,7 +18,7 @@ from pathlib import Path
 import sys
 from typing import Any
 
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFont
 
 PIPELINE_DIR = Path(__file__).resolve().parent
 if str(PIPELINE_DIR) not in sys.path:
@@ -63,31 +63,47 @@ def save_png_deterministic(img: Image.Image, path: Path) -> None:
     img.convert("RGBA").save(path, format="PNG", compress_level=6, optimize=False)
 
 
-def build_damage_digit_atlas() -> Image.Image:
-    """Build 256x16 RGBA atlas (16 cells of 16x16) with bold 1px-outlined white glyphs for tinting."""
+def build_damage_digit_atlas(ttf_path: Path | None = None) -> Image.Image:
+    """Build 256x16 RGBA atlas (16 cells of 16x16) with bold 1px-outlined white SPD pixel glyphs for tinting."""
     atlas = Image.new("RGBA", (256, 16), (0, 0, 0, 0))
     px = atlas.load()
+    ttf_font = ImageFont.truetype(str(ttf_path), 14) if (ttf_path and ttf_path.is_file()) else None
     for idx, ch in enumerate(DIGIT_ORDER):
-        rows = GLYPHS_5X7[ch]
-        ox = idx * 16 + 3
-        oy = 1
-        # Collect lit pixels (2x2 scaled from 5x7 -> 10x14)
         fg: set[tuple[int, int]] = set()
-        for ry, row in enumerate(rows):
-            for rx, bit in enumerate(row):
-                if bit == "#":
-                    for dy in (0, 1):
-                        for dx in (0, 1):
-                            fg.add((ox + rx * 2 + dx, oy + ry * 2 + dy))
+        if ttf_font is not None and ch != " ":
+            scratch = Image.new("L", (24, 24), 0)
+            draw = ImageDraw.Draw(scratch)
+            bb = ttf_font.getbbox(ch)
+            if bb is not None:
+                gw = bb[2] - bb[0]
+                gh = bb[3] - bb[1]
+                dx = (16 - gw) // 2 - bb[0]
+                dy = (16 - gh) // 2 - bb[1]
+                draw.text((dx, dy), ch, fill=255, font=ttf_font)
+                spx = scratch.load()
+                for y in range(1, 15):
+                    for x in range(1, 15):
+                        if spx[x, y] >= 110:
+                            fg.add((idx * 16 + x, y))
+        else:
+            rows = GLYPHS_5X7[ch]
+            ox = idx * 16 + 3
+            oy = 1
+            for ry, row in enumerate(rows):
+                for rx, bit in enumerate(row):
+                    if bit == "#":
+                        for dy in (0, 1):
+                            for dx in (0, 1):
+                                fg.add((ox + rx * 2 + dx, oy + ry * 2 + dy))
         # Dark 1px outline for sharp readability in dark Sewers
         for x, y in fg:
             for ndy in (-1, 0, 1):
                 for ndx in (-1, 0, 1):
                     nx, ny = x + ndx, y + ndy
-                    if 0 <= nx < 256 and 0 <= ny < 16 and (nx, ny) not in fg:
+                    if idx * 16 <= nx < (idx + 1) * 16 and 0 <= ny < 16 and (nx, ny) not in fg:
                         px[nx, ny] = (12, 12, 16, 255)
         for x, y in fg:
-            if 0 <= x < 256 and 0 <= y < 16:
+            if idx * 16 <= x < (idx + 1) * 16 and 0 <= y < 16:
                 px[x, y] = (255, 255, 255, 255)
     return atlas
 
@@ -194,7 +210,7 @@ def build_ui_and_particle_textures(assets_dir: Path, bp_dir: Path, rp_dir: Path)
 
     # 6. Particle textures (damage_digits, damage_icons from real 128x64 effects/text_icons.png, + 6 elemental FX sprites)
     part_count = 0
-    save_png_deterministic(build_damage_digit_atlas(), part_dst / "damage_digits.png")
+    save_png_deterministic(build_damage_digit_atlas(assets_dir / "fonts" / "pixel_font.ttf"), part_dst / "damage_digits.png")
     part_count += 1
 
     with Image.open(assets_dir / "effects" / "text_icons.png") as text_icons:
@@ -474,7 +490,7 @@ def build_all_fogs_and_lighting(rp_dir: Path) -> int:
     fogs_dir.mkdir(parents=True, exist_ok=True)
 
     fog_specs = (
-        ("spd_fog_title_void.fog.json", "spd:fog_title_void", "#000000", 4.5, 11.0, 0.18, [0.0, 0.0, 0.0], [0.22, 0.22, 0.22]),
+        ("spd_fog_title_void.fog.json", "spd:fog_title_void", "#000000", 3.6, 4.3, 0.28, [0.0, 0.0, 0.0], [0.35, 0.35, 0.35]),
         ("spd_fog_sewers_normal.fog.json", "spd:fog_sewers_normal", "#0c1411", 10.0, 26.0, 0.035, [0.012, 0.020, 0.017], [0.022, 0.020, 0.022]),
         ("spd_fog_sewers_dark.fog.json", "spd:fog_sewers_dark", "#060908", 5.0, 14.0, 0.075, [0.008, 0.012, 0.011], [0.055, 0.055, 0.058]),
         ("spd_fog_torch.fog.json", "spd:fog_torch", "#151913", 13.0, 32.0, 0.022, [0.018, 0.019, 0.013], [0.016, 0.015, 0.018]),
@@ -538,6 +554,126 @@ def build_all_fogs_and_lighting(rp_dir: Path) -> int:
     return len(fog_specs)
 
 
+def build_spd_pixel_fonts(assets_dir: Path, rp_dir: Path) -> int:
+    """Compile upstream SPD `fonts/pixel_font.ttf` into crisp Bedrock bitmap font atlases.
+
+    Emits:
+      - `RP/font/default8.png`  (256x256, 16x16 cells, exact CP437 codepoints)
+      - `RP/font/glyph_00.png`  (256x256, 16x16 cells, exact Unicode U+0000..U+00FF)
+
+    Glyphs are rendered crisp with binary alpha and flush-left alignment inside each 16x16 cell
+    so Bedrock's proportional font kerner produces authentic Shattered Pixel Dungeon typography
+    across ASCII, Spanish (`áéíóúüñ¡¿`), Portuguese (`ãõçâêô`), and French (`àèêëîïôùûç`).
+    """
+    ttf_path = assets_dir / "fonts" / "pixel_font.ttf"
+    if not ttf_path.is_file():
+        raise FileNotFoundError(f"Missing upstream SPD pixel font: {ttf_path}")
+
+    # Native pixel-perfect 16px grid of upstream SPD `pixel_font.ttf` (gives 2px bold strokes
+    # and distinct 'f' top-hook vs 't' bottom-foot!). Tall uppercase-accented glyphs step down
+    # cleanly to 14px / 12px so zero diacritics ever clip at cell borders.
+    font_16 = ImageFont.truetype(str(ttf_path), 16)
+    font_14 = ImageFont.truetype(str(ttf_path), 14)
+    font_12 = ImageFont.truetype(str(ttf_path), 12)
+    cell = 16
+
+    def render_glyph_cell(ch: str) -> Image.Image:
+        scratch = Image.new("L", (24, 24), 0)
+        draw = ImageDraw.Draw(scratch)
+        used_font = font_16
+        dy = -1  # Aligns size-16 baseline y=15 -> y=14 and descenders [5..17] -> [4..16]
+        bbox = used_font.getbbox(ch)
+        if bbox is None:
+            return Image.new("RGBA", (cell, cell), (0, 0, 0, 0))
+        gw = bbox[2] - bbox[0]
+        gh = bbox[3] - bbox[1]
+        if gw > cell - 1 or gh > cell:
+            used_font = font_14
+            dy = 0
+            bbox = used_font.getbbox(ch)
+            if bbox is None:
+                return Image.new("RGBA", (cell, cell), (0, 0, 0, 0))
+            gw = bbox[2] - bbox[0]
+            gh = bbox[3] - bbox[1]
+        if gw > cell - 1 or gh > cell:
+            used_font = font_12
+            dy = 1
+            bbox = used_font.getbbox(ch)
+            if bbox is None:
+                return Image.new("RGBA", (cell, cell), (0, 0, 0, 0))
+        # Clamp vertical placement minimally only if a diacritic/cedilla would clip outside 0..16
+        if bbox[1] + dy < 0:
+            dy = -bbox[1]
+        elif bbox[3] + dy > cell:
+            dy = cell - bbox[3]
+        draw.text((2 - bbox[0], dy), ch, fill=255, font=used_font)
+        # Find tight horizontal bounds of lit pixels after crisp threshold
+        spx = scratch.load()
+        min_x = 24
+        max_x = -1
+        for y in range(cell):
+            for x in range(24):
+                if spx[x, y] >= 100:
+                    if x < min_x:
+                        min_x = x
+                    if x > max_x:
+                        max_x = x
+        out = Image.new("RGBA", (cell, cell), (0, 0, 0, 0))
+        if max_x < min_x:
+            return out
+        opx = out.load()
+        shift_x = min_x  # flush-left x=0 for Bedrock proportional width scan
+        for y in range(cell):
+            for x in range(min_x, min(max_x + 1, min_x + cell)):
+                if spx[x, y] >= 100:
+                    opx[x - shift_x, y] = (255, 255, 255, 255)
+        return out
+
+    def build_sheet(codepoint_to_char: list[str | None]) -> Image.Image:
+        sheet = Image.new("RGBA", (cell * 16, cell * 16), (0, 0, 0, 0))
+        for idx, ch in enumerate(codepoint_to_char):
+            if not ch or ch == " " or ord(ch) < 0x20:
+                continue
+            glyph = render_glyph_cell(ch)
+            col = idx % 16
+            row = idx // 16
+            sheet.paste(glyph, (col * cell, row * cell))
+        return sheet
+
+    # 1. default8.png (exact CP437 byte -> Unicode char mapping)
+    cp437_chars: list[str | None] = []
+    for b in range(256):
+        if b < 0x20 or b == 0x7F:
+            cp437_chars.append(None)
+        else:
+            try:
+                cp437_chars.append(bytes([b]).decode("cp437"))
+            except UnicodeDecodeError:
+                cp437_chars.append(None)
+    default8_img = build_sheet(cp437_chars)
+
+    # 2. glyph_00.png (exact Unicode U+0000..U+00FF Latin-1 Supplement)
+    latin1_chars: list[str | None] = [
+        chr(cp) if (0x20 <= cp <= 0x7E or 0xA0 <= cp <= 0xFF) else None
+        for cp in range(256)
+    ]
+    glyph00_img = build_sheet(latin1_chars)
+
+    # 3. glyph_20.png (exact Unicode U+2000..U+20FF general punctuation: •, –, —, …, ‘, ’, “, ”)
+    punct_chars: list[str | None] = [
+        chr(0x2000 + cp) if (0x2010 <= 0x2000 + cp <= 0x203A) else None
+        for cp in range(256)
+    ]
+    glyph20_img = build_sheet(punct_chars)
+
+    font_dir = rp_dir / "font"
+    font_dir.mkdir(parents=True, exist_ok=True)
+    save_png_deterministic(default8_img, font_dir / "default8.png")
+    save_png_deterministic(glyph00_img, font_dir / "glyph_00.png")
+    save_png_deterministic(glyph20_img, font_dir / "glyph_20.png")
+    return 3
+
+
 def build_camera_presets(bp_dir: Path) -> int:
     """Generate `BP/cameras/presets/spd_cinematic.json` (`spd:cinematic` inheriting `minecraft:free`).
 
@@ -581,13 +717,15 @@ def main(argv: list[str] | None = None) -> int:
     rp_dir = packs_dir / "resource_pack"
 
     tex_stats = build_ui_and_particle_textures(assets_dir, bp_dir, rp_dir)
+    font_count = build_spd_pixel_fonts(assets_dir, rp_dir)
     part_count = build_all_particles(rp_dir)
     fog_count = build_all_fogs_and_lighting(rp_dir)
     cam_count = build_camera_presets(bp_dir)
 
     print(
         f"[build_ui_textures] Generated {tex_stats['ui_textures']} UI textures + "
-        f"{tex_stats['splash_textures']} splashes + {tex_stats['particle_textures']} particle sprites, "
+        f"{tex_stats['splash_textures']} splashes + {tex_stats['particle_textures']} particle sprites + "
+        f"{font_count} SPD pixel fonts, "
         f"{part_count} particles, {fog_count} fogs + lighting/global.json, and {cam_count} camera preset."
     )
     return 0

@@ -2,6 +2,14 @@
   "format_version": "1.10.0",
   "render_controllers": {
     "controller.render.spd.ui_title_panel": {
+      "arrays": {
+        "textures": {
+          "Array.skins": [
+            "Texture.default",
+            "Texture.window"
+          ]
+        }
+      },
       "geometry": "Geometry.default",
       "ignore_lighting": true,
       "materials": [
@@ -21,7 +29,7 @@
         }
       ],
       "textures": [
-        "Texture.default"
+        "Array.skins[query.property('spd:variant') == 1 ? 1 : 0]"
       ]
     }
   }

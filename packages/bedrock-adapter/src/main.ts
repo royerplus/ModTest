@@ -306,6 +306,12 @@ system.afterEvents.scriptEventReceive.subscribe((ev) => {
 
   if (id === 'spd:lobby') {
     void controller.enterLobby(adaptedPlayer);
+  } else if (id === 'spd:heroselect') {
+    controller.showLobbyHeroSelect(adaptedPlayer);
+  } else if (id === 'spd:langs') {
+    controller.showLobbyLanguageSelector(adaptedPlayer);
+  } else if (id === 'spd:about') {
+    controller.showLobbyAbout(adaptedPlayer);
   } else if (id === 'spd:start') {
     const raw = ev.message.trim().toLowerCase() as HeroClassId;
     const heroClass: HeroClassId = (HERO_CLASS_IDS as readonly string[]).includes(raw)

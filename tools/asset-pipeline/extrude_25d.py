@@ -603,6 +603,7 @@ def make_beveled_slab_geo(
     side_offset_x: int | None = None,
     uv_rect: tuple[int, int, int, int] | None = None,
     include_sides: bool = True,
+    center_y: bool = False,
 ) -> dict[str, Any]:
     """Build a thin beveled 2.5D world-space slab geometry (`1.21.0` per-face UV)."""
     if uv_rect is None:
@@ -621,8 +622,10 @@ def make_beveled_slab_geo(
         uv["west"] = {"uv": [so + u0, v0], "uv_size": [edge_t, vh]}
         uv["up"] = {"uv": [so + u0, v0], "uv_size": [uw, edge_t]}
         uv["down"] = {"uv": [so + u0, v0 + vh], "uv_size": [uw, -edge_t]}
+    origin_y = round(-size_h / 2.0, 4) if center_y else 0.0
+    effective_bounds_y = 0.0 if center_y else bounds_y
     cube = {
-        "origin": [round(-size_w / 2.0, 4), 0.0, round(-depth / 2.0, 4)],
+        "origin": [round(-size_w / 2.0, 4), origin_y, round(-depth / 2.0, 4)],
         "size": [round(size_w, 4), round(size_h, 4), round(depth, 4)],
         "uv": uv,
     }
@@ -636,7 +639,7 @@ def make_beveled_slab_geo(
                     "texture_height": tex_h,
                     "visible_bounds_width": bounds_w,
                     "visible_bounds_height": bounds_h,
-                    "visible_bounds_offset": [0, bounds_y, 0],
+                    "visible_bounds_offset": [0, effective_bounds_y, 0],
                 },
                 "bones": [
                     {"name": "root", "pivot": [0, 0, 0]},
@@ -1159,6 +1162,7 @@ def build_bp_entity(
     cannot_be_attacked: bool = False,
     component_groups: dict[str, Any] | None = None,
     events: dict[str, Any] | None = None,
+    center_hit_box: bool = False,
 ) -> dict[str, Any]:
     """Emit a strict Bedrock 1.26.60 BP entity JSON (ZERO legacy `minecraft:pushable`!)."""
     components: dict[str, Any] = {
@@ -1184,9 +1188,10 @@ def build_bp_entity(
     }
     if custom_hit_box is not None:
         hw, hh = custom_hit_box
+        pivot_y = 0.0 if center_hit_box else round(hh / 2.0, 4)
         components["minecraft:custom_hit_test"] = {
             "hitboxes": [
-                {"width": hw, "height": hh, "pivot": [0.0, round(hh / 2.0, 4), 0.0]}
+                {"width": hw, "height": hh, "pivot": [0.0, pivot_y, 0.0]}
             ]
         }
     if cannot_be_attacked:
@@ -2046,7 +2051,8 @@ def generate_ui_and_door_entities(
             front_h=96,
             size_w=25.6,
             size_h=17.6,
-            depth=1.5,
+            depth=0.4,
+            center_y=True,
         ),
         compact=True,
     )
@@ -2120,37 +2126,79 @@ def generate_ui_and_door_entities(
         },
     )
 
-    # --- 2. spd:ui_title_panel (Composite archs + back_clusters + TITLE_LAND + Chrome.WINDOW) ---
-    title_w, title_h = 256, 160
-    title_canvas = Image.new("RGBA", (title_w, title_h), (14, 16, 24, 255))
+    # --- 2. spd:ui_title_panel (Authentic SPD TitleScene: 4 parallax arch layers fading seamlessly
+    #        into pitch-black void + glowing rune TITLE_LAND banner, NO outer box border on variant=0!) ---
+    title_w, title_h = 256, 184
+    raw_arches = Image.new("RGBA", (title_w, title_h), (8, 10, 16, 255))
     back_clusters = load_rgba(
         assets_dir / "splashes" / "title" / "back_clusters.png"
+    ).resize((title_w, title_h), Image.Resampling.BILINEAR)
+    mid_mixed = load_rgba(
+        assets_dir / "splashes" / "title" / "mid_mixed.png"
     ).resize((title_w, title_h), Image.Resampling.BILINEAR)
     archs = load_rgba(
         assets_dir / "splashes" / "title" / "archs.png"
     ).crop((0, 0, 512, 256)).resize((title_w, title_h), Image.Resampling.BILINEAR)
-    title_canvas = Image.alpha_composite(title_canvas, back_clusters)
-    title_canvas = Image.alpha_composite(title_canvas, archs)
+    front_small = load_rgba(
+        assets_dir / "splashes" / "title" / "front_small.png"
+    ).resize((title_w, title_h), Image.Resampling.BILINEAR)
 
-    # Outer Chrome.WINDOW frame rim (leaving interior transparent so backdrop shines through)
+    raw_arches = Image.alpha_composite(raw_arches, back_clusters)
+    raw_arches = Image.alpha_composite(raw_arches, mid_mixed)
+    raw_arches = Image.alpha_composite(raw_arches, archs)
+    raw_arches = Image.alpha_composite(raw_arches, front_small)
+
+    # Variant 1: Framed Lobby Window (for Hero Select, WndLangs, WndAbout) with Chrome.WINDOW rim
+    window_bg = raw_arches.copy()
     frame_full = nine_slice_expand(chrome_rgba, (0, 0, 20, 20), 6, title_w, title_h)
     fpx = frame_full.load()
-    tpx = title_canvas.load()
+    wpx = window_bg.load()
     for y in range(title_h):
         for x in range(title_w):
             if x < 6 or x >= title_w - 6 or y < 6 or y >= title_h - 6:
                 fr, fg, fb, fa = fpx[x, y]
                 if fa >= 128:
-                    tpx[x, y] = (fr, fg, fb, 255)
+                    wpx[x, y] = (fr, fg, fb, 255)
             else:
-                tr, tg, tb, _ = tpx[x, y]
-                tpx[x, y] = (tr, tg, tb, 255)
+                tr, tg, tb, _ = wpx[x, y]
+                # Subtle dark wash so Hero cards & text pop cleanly inside the stone frame
+                wpx[x, y] = (int(tr * 0.72), int(tg * 0.72), int(tb * 0.78), 255)
 
-    # Composite real SPD TITLE_LAND (0, 100, 240, 57) centered in upper board
+    save_png_deterministic(
+        build_double_width_bevel_atlas(window_bg),
+        rp_dir / "textures" / "entity" / "spd" / "ui_title_panel_window.png",
+    )
+
+    # Variant 0: Seamless borderless SPD Title backdrop fading cleanly to pitch black at edges
+    title_canvas = raw_arches.copy()
+    tpx = title_canvas.load()
+    for y in range(title_h):
+        vy = min(y / 18.0, (title_h - 1 - y) / 18.0, 1.0)
+        for x in range(title_w):
+            vx = min(x / 20.0, (title_w - 1 - x) / 20.0, 1.0)
+            fade = max(0.0, min(1.0, vx * vy))
+            # Slightly darken lower arch zone behind buttons just like original SPD TitleScene
+            lower_dim = 0.78 if y > 72 else 0.95
+            scale_c = fade * lower_dim
+            tr, tg, tb, _ = tpx[x, y]
+            tpx[x, y] = (int(tr * scale_c), int(tg * scale_c), int(tb * scale_c), 255)
+
+    # Composite real SPD TITLE_LAND (0, 100, 240, 57) + authentic glowing green runes (240, 100, 240, 57)
     title_banner = banners_rgba.crop((0, 100, 240, 157))
+    title_runes = banners_rgba.crop((240, 100, 480, 157)).copy()
+    rpx = title_runes.load()
+    for ry in range(title_runes.size[1]):
+        for rx in range(title_runes.size[0]):
+            rr, rg, rb, ra = rpx[rx, ry]
+            if ra > 0:
+                rpx[rx, ry] = (rr, rg, rb, int(ra * 0.65))
     banner_layer = Image.new("RGBA", (title_w, title_h), (0, 0, 0, 0))
-    banner_layer.paste(title_banner, ((title_w - 240) // 2, 16))
+    bx = (title_w - 240) // 2
+    banner_layer.paste(title_banner, (bx, 8))
+    runes_layer = Image.new("RGBA", (title_w, title_h), (0, 0, 0, 0))
+    runes_layer.paste(title_runes, (bx, 8))
     title_canvas = Image.alpha_composite(title_canvas, banner_layer)
+    title_canvas = Image.alpha_composite(title_canvas, runes_layer)
 
     save_png_deterministic(
         build_double_width_bevel_atlas(title_canvas),
@@ -2164,12 +2212,13 @@ def generate_ui_and_door_entities(
             tex_h=title_h,
             front_w=title_w,
             front_h=title_h,
-            size_w=56.0,
-            size_h=35.0,
-            depth=1.5,
-            bounds_w=5,
-            bounds_h=4,
-            bounds_y=1.5,
+            size_w=72.0,
+            size_h=51.2,
+            depth=0.4,
+            bounds_w=6,
+            bounds_h=5,
+            bounds_y=0.0,
+            center_y=True,
         ),
         compact=True,
     )
@@ -2209,7 +2258,10 @@ def generate_ui_and_door_entities(
                 "description": {
                     "identifier": "spd:ui_title_panel",
                     "materials": {"default": "entity_alphatest"},
-                    "textures": {"default": "textures/entity/spd/ui_title_panel"},
+                    "textures": {
+                        "default": "textures/entity/spd/ui_title_panel",
+                        "window": "textures/entity/spd/ui_title_panel_window",
+                    },
                     "geometry": {"default": "geometry.spd.ui_title_panel"},
                     "render_controllers": ["controller.render.spd.ui_title_panel"],
                 }
@@ -2222,9 +2274,14 @@ def generate_ui_and_door_entities(
             "format_version": "1.10.0",
             "render_controllers": {
                 "controller.render.spd.ui_title_panel": {
+                    "arrays": {
+                        "textures": {
+                            "Array.skins": ["Texture.default", "Texture.window"]
+                        }
+                    },
                     "geometry": "Geometry.default",
                     "materials": [{"*": "Material.default"}],
-                    "textures": ["Texture.default"],
+                    "textures": ["Array.skins[query.property('spd:variant') == 1 ? 1 : 0]"],
                     "ignore_lighting": True,
                     "part_visibility": [{"*": "query.property('spd:in_fov')"}],
                     "overlay_color": hover_overlay,
@@ -2276,10 +2333,11 @@ def generate_ui_and_door_entities(
             tex_h=card_h,
             front_w=card_w,
             front_h=card_h,
-            # Exact 4:3 matching 160x120 cropped class splashes (zero 1.71x squish!)
-            size_w=16.0,
-            size_h=12.0,
-            depth=1.5,
+            # Exact 4:3 matching 160x120 cropped class splashes (`1.10m x 0.825m` on 4.5m x 3.2m Lobby wall)
+            size_w=17.6,
+            size_h=13.2,
+            depth=0.4,
+            center_y=True,
         ),
         compact=True,
     )
@@ -2344,30 +2402,119 @@ def generate_ui_and_door_entities(
         },
     )
 
-    # --- 4. spd:ui_button (Chrome.GREY_BUTTON normal + Chrome.RED_BUTTON hovered) ---
+    # --- 4. spd:ui_button (Authentic SPD Chrome.TOAST dark beveled slate + golden hover highlight) ---
     btn_w, btn_h = 96, 24
-    btn_grey = nine_slice_expand(chrome_rgba, (38, 6, 6, 6), 2, btn_w, btn_h)
-    btn_red = nine_slice_expand(chrome_rgba, (38, 0, 6, 6), 2, btn_w, btn_h)
+    # Chrome.TOAST `(20, 0, 9, 9, 4)` gives the authentic dark-slate SPD TitleScene button frame!
+    btn_dark = nine_slice_expand(chrome_rgba, (20, 0, 9, 9), 4, btn_w, btn_h)
+    # Build crisp golden-lit hover variant from the same SPD 9-slice
+    btn_hover = btn_dark.copy()
+    hpx = btn_hover.load()
+    for y in range(btn_h):
+        is_border = y < 4 or y >= btn_h - 4
+        for x in range(btn_w):
+            r, g, b, a = hpx[x, y]
+            if a >= 128:
+                if is_border or x < 4 or x >= btn_w - 4:
+                    hpx[x, y] = (
+                        min(255, int(r * 1.45 + 42)),
+                        min(255, int(g * 1.32 + 28)),
+                        min(255, int(b * 0.95 + 6)),
+                        255,
+                    )
+                else:
+                    hpx[x, y] = (
+                        min(255, r + 22),
+                        min(255, g + 20),
+                        min(255, b + 14),
+                        255,
+                    )
     save_png_deterministic(
-        build_double_width_bevel_atlas(btn_grey),
+        build_double_width_bevel_atlas(btn_dark),
         rp_dir / "textures" / "entity" / "spd" / "ui_button_normal.png",
     )
     save_png_deterministic(
-        build_double_width_bevel_atlas(btn_red),
+        build_double_width_bevel_atlas(btn_hover),
         rp_dir / "textures" / "entity" / "spd" / "ui_button_hovered.png",
     )
+    btn_geo_std = make_beveled_slab_geo(
+        geo_identifier="geometry.spd.ui_button",
+        tex_w=btn_w * 2,
+        tex_h=btn_h,
+        front_w=btn_w,
+        front_h=btn_h,
+        size_w=20.4,
+        size_h=5.4,
+        depth=0.4,
+        center_y=True,
+    )["minecraft:geometry"][0]
+    btn_geo_compact = make_beveled_slab_geo(
+        geo_identifier="geometry.spd.ui_button_compact",
+        tex_w=btn_w * 2,
+        tex_h=btn_h,
+        front_w=btn_w,
+        front_h=btn_h,
+        size_w=10.4,
+        size_h=2.8,
+        depth=0.4,
+        center_y=True,
+    )["minecraft:geometry"][0]
+    btn_geo_wide = make_beveled_slab_geo(
+        geo_identifier="geometry.spd.ui_button_wide",
+        tex_w=btn_w * 2,
+        tex_h=btn_h,
+        front_w=btn_w,
+        front_h=btn_h,
+        size_w=30.4,
+        size_h=6.2,
+        depth=0.4,
+        center_y=True,
+    )["minecraft:geometry"][0]
+    btn_geo_row = make_beveled_slab_geo(
+        geo_identifier="geometry.spd.ui_button_row",
+        tex_w=btn_w * 2,
+        tex_h=btn_h,
+        front_w=btn_w,
+        front_h=btn_h,
+        size_w=18.4,
+        size_h=2.5,
+        depth=0.4,
+        center_y=True,
+    )["minecraft:geometry"][0]
+    btn_geo_third = make_beveled_slab_geo(
+        geo_identifier="geometry.spd.ui_button_third",
+        tex_w=btn_w * 2,
+        tex_h=btn_h,
+        front_w=btn_w,
+        front_h=btn_h,
+        size_w=7.0,
+        size_h=2.5,
+        depth=0.4,
+        center_y=True,
+    )["minecraft:geometry"][0]
+    btn_geo_quarter = make_beveled_slab_geo(
+        geo_identifier="geometry.spd.ui_button_quarter",
+        tex_w=btn_w * 2,
+        tex_h=btn_h,
+        front_w=btn_w,
+        front_h=btn_h,
+        size_w=5.4,
+        size_h=2.4,
+        depth=0.4,
+        center_y=True,
+    )["minecraft:geometry"][0]
     write_json_deterministic(
         rp_dir / "models" / "entity" / "spd_ui_button.geo.json",
-        make_beveled_slab_geo(
-            geo_identifier="geometry.spd.ui_button",
-            tex_w=btn_w * 2,
-            tex_h=btn_h,
-            front_w=btn_w,
-            front_h=btn_h,
-            size_w=16.0,
-            size_h=5.0,
-            depth=1.5,
-        ),
+        {
+            "format_version": "1.21.0",
+            "minecraft:geometry": [
+                btn_geo_std,
+                btn_geo_compact,
+                btn_geo_wide,
+                btn_geo_row,
+                btn_geo_third,
+                btn_geo_quarter,
+            ],
+        },
         compact=True,
     )
     write_json_deterministic(
@@ -2387,8 +2534,9 @@ def generate_ui_and_door_entities(
             },
             families=("spd", "spd_ui"),
             collision_w=0.9,
-            collision_h=0.4,
-            custom_hit_box=(1.0, 0.45),
+            collision_h=0.35,
+            custom_hit_box=(1.0, 0.35),
+            center_hit_box=True,
         ),
     )
     write_json_deterministic(
@@ -2403,7 +2551,14 @@ def generate_ui_and_door_entities(
                         "default": "textures/entity/spd/ui_button_normal",
                         "hovered": "textures/entity/spd/ui_button_hovered",
                     },
-                    "geometry": {"default": "geometry.spd.ui_button"},
+                    "geometry": {
+                        "default": "geometry.spd.ui_button",
+                        "compact": "geometry.spd.ui_button_compact",
+                        "wide": "geometry.spd.ui_button_wide",
+                        "row": "geometry.spd.ui_button_row",
+                        "third": "geometry.spd.ui_button_third",
+                        "quarter": "geometry.spd.ui_button_quarter",
+                    },
                     "render_controllers": ["controller.render.spd.ui_button"],
                 }
             },
@@ -2416,11 +2571,21 @@ def generate_ui_and_door_entities(
             "render_controllers": {
                 "controller.render.spd.ui_button": {
                     "arrays": {
+                        "geometries": {
+                            "Array.geos": [
+                                "Geometry.default",
+                                "Geometry.compact",
+                                "Geometry.wide",
+                                "Geometry.row",
+                                "Geometry.third",
+                                "Geometry.quarter",
+                            ]
+                        },
                         "textures": {
                             "Array.btn": ["Texture.default", "Texture.hovered"]
-                        }
+                        },
                     },
-                    "geometry": "Geometry.default",
+                    "geometry": "Array.geos[query.property('spd:variant') == 6 ? 5 : (query.property('spd:variant') == 5 ? 4 : (query.property('spd:variant') == 4 ? 3 : (query.property('spd:variant') == 3 ? 2 : (query.property('spd:variant') == 2 ? 1 : 0))))]",
                     "materials": [{"*": "Material.default"}],
                     "textures": ["Array.btn[query.property('spd:hovered') ? 1 : 0]"],
                     "ignore_lighting": True,
@@ -2436,11 +2601,33 @@ def generate_ui_and_door_entities(
     icon_out = Image.new("RGBA", icons_rgba.size, (0, 0, 0, 0))
     ipx = icons_rgba.load()
     opx = icon_out.load()
-    for y in range(icons_rgba.size[1]):
+    # Copy rows 1..7 directly (16px aligned in upstream icons.png)
+    for y in range(16, icons_rgba.size[1]):
         for x in range(icons_rgba.size[0]):
             r, g, b, a = ipx[x, y]
             if a >= 128:
                 opx[x, y] = (r, g, b, 255)
+    # Row 0 of upstream icons.png uses a 17px stride (`ENTER, GOLD, RANKINGS, SHPX, NEWS, CHANGES, PREFS, MAP, JOURNAL`).
+    # Re-pack each exact sprite cleanly centered into its own strict 16x16 cell so zero neighbor bleed occurs!
+    row0_packed_rects = (
+        (1, 1, 14, 14),    # 0: ENTER
+        (18, 1, 15, 14),   # 1: GOLD
+        (35, 1, 15, 14),   # 2: RANKINGS
+        (52, 1, 14, 14),   # 3: SHPX
+        (69, 1, 14, 13),   # 4: NEWS
+        (86, 1, 13, 13),   # 5: CHANGES
+        (103, 1, 12, 12),  # 6: PREFS
+        (120, 1, 14, 14),  # 7: MAP
+        (137, 1, 15, 13),  # 8: JOURNAL
+    )
+    for cell_idx, (sx, sy, sw, sh) in enumerate(row0_packed_rects):
+        dst_ox = cell_idx * 16 + (16 - sw) // 2
+        dst_oy = (16 - sh) // 2
+        for dy in range(sh):
+            for dx in range(sw):
+                r, g, b, a = ipx[sx + dx, sy + dy]
+                if a >= 128:
+                    opx[dst_ox + dx, dst_oy + dy] = (r, g, b, 255)
     save_png_deterministic(
         icon_out,
         rp_dir / "textures" / "entity" / "spd" / "ui_icon.png",
@@ -2465,12 +2652,13 @@ def generate_ui_and_door_entities(
         tex_h=icons_rgba.size[1],
         front_w=icons_rgba.size[0],
         front_h=icons_rgba.size[1],
-        size_w=8.0,
-        size_h=8.0,
+        size_w=3.8,
+        size_h=3.8,
         depth=0.25,
         side_offset_x=0,
         uv_rect=(0, 0, 16, 16),
         include_sides=False,
+        center_y=True,
     )["minecraft:geometry"][0]
     items_geo = make_beveled_slab_geo(
         geo_identifier="geometry.spd.ui_icon_item",
@@ -2478,18 +2666,33 @@ def generate_ui_and_door_entities(
         tex_h=items_rgba.size[1],
         front_w=items_rgba.size[0],
         front_h=items_rgba.size[1],
-        size_w=8.0,
-        size_h=8.0,
+        size_w=3.0,
+        size_h=3.0,
         depth=0.25,
         side_offset_x=0,
         uv_rect=(0, 0, 16, 16),
         include_sides=False,
+        center_y=True,
+    )["minecraft:geometry"][0]
+    items_small_geo = make_beveled_slab_geo(
+        geo_identifier="geometry.spd.ui_icon_item_small",
+        tex_w=items_rgba.size[0],
+        tex_h=items_rgba.size[1],
+        front_w=items_rgba.size[0],
+        front_h=items_rgba.size[1],
+        size_w=2.0,
+        size_h=2.0,
+        depth=0.25,
+        side_offset_x=0,
+        uv_rect=(0, 0, 16, 16),
+        include_sides=False,
+        center_y=True,
     )["minecraft:geometry"][0]
     write_json_deterministic(
         rp_dir / "models" / "entity" / "spd_ui_icon.geo.json",
         {
             "format_version": "1.21.0",
-            "minecraft:geometry": [icons_geo, items_geo],
+            "minecraft:geometry": [icons_geo, items_geo, items_small_geo],
         },
         compact=True,
     )
@@ -2542,6 +2745,7 @@ def generate_ui_and_door_entities(
                     "geometry": {
                         "default": "geometry.spd.ui_icon",
                         "items": "geometry.spd.ui_icon_item",
+                        "items_small": "geometry.spd.ui_icon_item_small",
                     },
                     "render_controllers": ["controller.render.spd.ui_icon"],
                 }
@@ -2556,21 +2760,21 @@ def generate_ui_and_door_entities(
                 "controller.render.spd.ui_icon": {
                     "arrays": {
                         "geometries": {
-                            "Array.geos": ["Geometry.default", "Geometry.items"]
+                            "Array.geos": ["Geometry.default", "Geometry.items", "Geometry.items_small"]
                         },
                         "textures": {
                             "Array.tex": ["Texture.default", "Texture.items"]
                         },
                     },
-                    "geometry": "Array.geos[(query.property('spd:variant') == 1) ? 1 : 0]",
+                    "geometry": "Array.geos[(query.property('spd:variant') == 2) ? 2 : ((query.property('spd:variant') == 1) ? 1 : 0)]",
                     "materials": [{"*": "Material.default"}],
-                    "textures": ["Array.tex[(query.property('spd:variant') == 1) ? 1 : 0]"],
+                    "textures": ["Array.tex[(query.property('spd:variant') >= 1) ? 1 : 0]"],
                     "ignore_lighting": True,
                     "part_visibility": [{"*": "query.property('spd:in_fov')"}],
                     "uv_anim": {
                         "offset": [
                             "query.property('spd:icon_u') / 16.0",
-                            f"(query.property('spd:variant') == 1) ? (query.property('spd:icon_v') / {float(items_rows):.1f}) : (query.property('spd:icon_v') / {float(icons_rows):.1f})",
+                            f"(query.property('spd:variant') >= 1) ? (query.property('spd:icon_v') / {float(items_rows):.1f}) : (query.property('spd:icon_v') / {float(icons_rows):.1f})",
                         ],
                         "scale": [1.0, 1.0],
                     },

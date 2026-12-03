@@ -324,7 +324,7 @@ export class FloatingDamagePopups {
     const prim = this.runtime.factories.createTextPrimitive(anchor, text);
     prim.useRotation = false; // camera-facing 1st-person billboard
     prim.depthTest = true; // MUST explicitly set `true` (BDS default is `false`!)
-    prim.scale = 0.75;
+    prim.scale = 0.42;
     prim.color = color;
     prim.backgroundColorOverride = { red: 0, green: 0, blue: 0, alpha: 0 };
     if (players.length > 0) {

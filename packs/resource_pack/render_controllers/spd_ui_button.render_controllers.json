@@ -3,6 +3,16 @@
   "render_controllers": {
     "controller.render.spd.ui_button": {
       "arrays": {
+        "geometries": {
+          "Array.geos": [
+            "Geometry.default",
+            "Geometry.compact",
+            "Geometry.wide",
+            "Geometry.row",
+            "Geometry.third",
+            "Geometry.quarter"
+          ]
+        },
         "textures": {
           "Array.btn": [
             "Texture.default",
@@ -10,7 +20,7 @@
           ]
         }
       },
-      "geometry": "Geometry.default",
+      "geometry": "Array.geos[query.property('spd:variant') == 6 ? 5 : (query.property('spd:variant') == 5 ? 4 : (query.property('spd:variant') == 4 ? 3 : (query.property('spd:variant') == 3 ? 2 : (query.property('spd:variant') == 2 ? 1 : 0))))]",
       "ignore_lighting": true,
       "materials": [
         {

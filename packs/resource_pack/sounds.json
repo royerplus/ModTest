@@ -73,26 +73,6 @@
         "pitch": 1.0,
         "sound": "spd.silent",
         "volume": 0.0
-      },
-      "music.game": {
-        "pitch": 1.0,
-        "sound": "spd.silent",
-        "volume": 0.0
-      },
-      "music.game.creative": {
-        "pitch": 1.0,
-        "sound": "spd.silent",
-        "volume": 0.0
-      },
-      "music.game.water": {
-        "pitch": 1.0,
-        "sound": "spd.silent",
-        "volume": 0.0
-      },
-      "music.menu": {
-        "pitch": 1.0,
-        "sound": "spd.silent",
-        "volume": 0.0
       }
     }
   }

@@ -6,7 +6,8 @@
         "geometries": {
           "Array.geos": [
             "Geometry.default",
-            "Geometry.items"
+            "Geometry.items",
+            "Geometry.items_small"
           ]
         },
         "textures": {
@@ -16,7 +17,7 @@
           ]
         }
       },
-      "geometry": "Array.geos[(query.property('spd:variant') == 1) ? 1 : 0]",
+      "geometry": "Array.geos[(query.property('spd:variant') == 2) ? 2 : ((query.property('spd:variant') == 1) ? 1 : 0)]",
       "ignore_lighting": true,
       "materials": [
         {
@@ -35,12 +36,12 @@
         }
       ],
       "textures": [
-        "Array.tex[(query.property('spd:variant') == 1) ? 1 : 0]"
+        "Array.tex[(query.property('spd:variant') >= 1) ? 1 : 0]"
       ],
       "uv_anim": {
         "offset": [
           "query.property('spd:icon_u') / 16.0",
-          "(query.property('spd:variant') == 1) ? (query.property('spd:icon_v') / 32.0) : (query.property('spd:icon_v') / 8.0)"
+          "(query.property('spd:variant') >= 1) ? (query.property('spd:icon_v') / 32.0) : (query.property('spd:icon_v') / 8.0)"
         ],
         "scale": [
           1.0,

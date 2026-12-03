@@ -4,7 +4,8 @@
     "description": {
       "geometry": {
         "default": "geometry.spd.ui_icon",
-        "items": "geometry.spd.ui_icon_item"
+        "items": "geometry.spd.ui_icon_item",
+        "items_small": "geometry.spd.ui_icon_item_small"
       },
       "identifier": "spd:ui_icon",
       "materials": {

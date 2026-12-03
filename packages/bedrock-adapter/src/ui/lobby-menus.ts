@@ -14,12 +14,27 @@ import {
   HERO_CLASS_IDS,
   LOCALE_NATIVE_NAMES,
   t,
+  titleCase,
   type HeroClassId,
   type LocaleCode,
 } from '@spd/shared';
+
+function wrapTwoLines(text: string, maxCharsPerLine: number): [string, string] {
+  const clean = text.trim();
+  if (clean.length <= maxCharsPerLine) return [clean, ''];
+  const splitAt = clean.lastIndexOf(' ', maxCharsPerLine);
+  const idx = splitAt > Math.floor(maxCharsPerLine * 0.45) ? splitAt : maxCharsPerLine;
+  const line1 = clean.slice(0, idx).trim();
+  const rest = clean.slice(idx).trim();
+  if (rest.length <= maxCharsPerLine) return [line1, rest];
+  const cut2 = rest.lastIndexOf(' ', maxCharsPerLine - 1);
+  const line2 = cut2 > 8 ? `${rest.slice(0, cut2).trim()}...` : `${rest.slice(0, maxCharsPerLine - 1).trim()}...`;
+  return [line1, line2];
+}
 import type { BedrockPlayerLike } from '../runtime/bedrock-types.ts';
 import type {
   UiButtonRect,
+  UiIconPlacement,
   UiTextLabel,
   WorldSpacePanelSpec,
   WorldSpaceUIController,
@@ -47,112 +62,128 @@ export function buildTitleScreenSpec(
   callbacks: TitleScreenCallbacks,
   playOpenSfx = true,
 ): WorldSpacePanelSpec {
+  // Exact 1:1 UV match to `spd:ui_title_panel` (`3.5m × 2.5m`, borderless dungeon arches + logo at `v=0.04..0.35`),
+  // wide main button (`variant=3`, `1.50m × 0.30m` -> `Δu=0.429, Δv=0.12`), and 2-col dark-slate SPD buttons
+  // (`variant=0/1`, `1.00m × 0.2625m` -> `Δu=0.286, Δv=0.105`) paired with authentic `icons.png` sprites!
   const buttons: UiButtonRect[] = [
     {
       id: 'enter_dungeon',
       label: t('scenes.titlescene.enter', undefined, locale),
-      u0: 0.2,
-      v0: 0.34,
-      u1: 0.8,
-      v1: 0.48,
+      u0: 0.286,
+      v0: 0.415,
+      u1: 0.714,
+      v1: 0.535,
       entityTypeId: ENTITY_IDS.UI_BUTTON,
-      entityVariant: 0,
-      labelColor: { red: 1.0, green: 0.9, blue: 0.4, alpha: 1 },
+      entityVariant: 3,
+      labelOffsetU: 0.04,
+      labelColor: { red: 1.0, green: 0.92, blue: 0.45, alpha: 1 },
       onClick: callbacks.onEnterDungeon,
     },
     {
       id: 'language',
-      label: `${t('mod.title.language', undefined, locale)}: ${LOCALE_NATIVE_NAMES[locale]}`,
-      u0: 0.12,
-      v0: 0.51,
-      u1: 0.48,
-      v1: 0.62,
+      label: LOCALE_NATIVE_NAMES[locale],
+      u0: 0.17,
+      v0: 0.565,
+      u1: 0.456,
+      v1: 0.67,
       entityTypeId: ENTITY_IDS.UI_BUTTON,
       entityVariant: 1,
+      labelOffsetU: 0.032,
       onClick: callbacks.onOpenLanguage,
     },
     {
       id: 'journal',
       label: t('scenes.titlescene.journal', undefined, locale),
-      u0: 0.52,
-      v0: 0.51,
-      u1: 0.88,
-      v1: 0.62,
+      u0: 0.544,
+      v0: 0.565,
+      u1: 0.83,
+      v1: 0.67,
       entityTypeId: ENTITY_IDS.UI_BUTTON,
       entityVariant: 1,
+      labelOffsetU: 0.032,
       onClick: callbacks.onOpenJournal,
     },
     {
       id: 'rankings',
       label: t('scenes.titlescene.rankings', undefined, locale),
-      u0: 0.12,
-      v0: 0.65,
-      u1: 0.48,
-      v1: 0.76,
+      u0: 0.17,
+      v0: 0.695,
+      u1: 0.456,
+      v1: 0.8,
       entityTypeId: ENTITY_IDS.UI_BUTTON,
       entityVariant: 1,
+      labelOffsetU: 0.032,
       onClick: callbacks.onOpenRankings,
     },
     {
       id: 'badges',
-      label: t('scenes.titlescene.badges', undefined, locale),
-      u0: 0.52,
-      v0: 0.65,
-      u1: 0.88,
-      v1: 0.76,
+      label: t('scenes.titlescene.changes', undefined, locale),
+      u0: 0.544,
+      v0: 0.695,
+      u1: 0.83,
+      v1: 0.8,
       entityTypeId: ENTITY_IDS.UI_BUTTON,
       entityVariant: 1,
+      labelOffsetU: 0.032,
       onClick: callbacks.onOpenBadges,
     },
     {
       id: 'settings',
       label: t('scenes.titlescene.settings', undefined, locale),
-      u0: 0.12,
-      v0: 0.79,
-      u1: 0.48,
-      v1: 0.9,
+      u0: 0.17,
+      v0: 0.825,
+      u1: 0.456,
+      v1: 0.93,
       entityTypeId: ENTITY_IDS.UI_BUTTON,
       entityVariant: 1,
+      labelOffsetU: 0.032,
       onClick: callbacks.onOpenSettings,
     },
     {
       id: 'about',
       label: t('scenes.titlescene.about', undefined, locale),
-      u0: 0.52,
-      v0: 0.79,
-      u1: 0.88,
-      v1: 0.9,
+      u0: 0.544,
+      v0: 0.825,
+      u1: 0.83,
+      v1: 0.93,
       entityTypeId: ENTITY_IDS.UI_BUTTON,
       entityVariant: 1,
+      labelOffsetU: 0.032,
       onClick: callbacks.onOpenAbout,
     },
   ];
 
+  // Authentic upstream SPD `interfaces/icons.png` sprites (`16×8` grid) inside every Title button
+  const icons: UiIconPlacement[] = [
+    { u: 0.335, v: 0.475, atlasVariant: 0, iconU: 0, iconV: 0 }, // Icons.ENTER (stairs)
+    { u: 0.215, v: 0.618, atlasVariant: 0, iconU: 5, iconV: 1 }, // Icons.LANGS
+    { u: 0.589, v: 0.618, atlasVariant: 0, iconU: 8, iconV: 0 }, // Icons.JOURNAL
+    { u: 0.215, v: 0.748, atlasVariant: 0, iconU: 2, iconV: 0 }, // Icons.RANKINGS
+    { u: 0.589, v: 0.748, atlasVariant: 0, iconU: 5, iconV: 0 }, // Icons.CHANGES
+    { u: 0.215, v: 0.878, atlasVariant: 0, iconU: 6, iconV: 0 }, // Icons.PREFS
+    { u: 0.589, v: 0.878, atlasVariant: 0, iconU: 3, iconV: 0 }, // Icons.SHPX
+  ];
+
+  // Pixel-art `SHATTERED PIXEL DUNGEON` logo + green runes are baked into `ui_title_panel.png`.
   const labels: UiTextLabel[] = [
     {
-      text: 'SHATTERED PIXEL DUNGEON',
+      text: 'v4.0.3 • Bedrock 2.5D',
       u: 0.5,
-      v: 0.14,
-      scale: 0.85,
-      color: { red: 1.0, green: 0.88, blue: 0.35, alpha: 1 },
-    },
-    {
-      text: 'Bedrock 2.5D • v4.0.3 (GPLv3)',
-      u: 0.5,
-      v: 0.24,
-      scale: 0.45,
-      color: { red: 0.78, green: 0.82, blue: 0.9, alpha: 1 },
+      v: 0.37,
+      scale: 0.55,
+      color: { red: 0.76, green: 0.82, blue: 0.88, alpha: 1 },
     },
   ];
 
   return {
     id: 'title_screen',
-    width: 4.0,
-    height: 2.4,
+    width: 4.5,
+    height: 3.2,
     anchor: 'lobby',
     backdropEntityId: ENTITY_IDS.UI_TITLE_PANEL,
     backdropVariant: 0,
     buttons,
+    icons,
     labels,
     cancelable: false,
     playOpenSfx,
@@ -176,39 +207,43 @@ export function buildHeroSelectSpec(
 ): WorldSpacePanelSpec {
   const buttons: UiButtonRect[] = [];
 
-  // 6-class 3×2 card grid (`spd:ui_hero_card`, `spd:variant = 0..5`)
+  // 6-class 3×2 card grid (`spd:ui_hero_card`, `0.85m × 0.6375m` -> `Δu=0.243, Δv=0.255`)
+  const colCenters = [0.21, 0.5, 0.79];
+  const rowCenters = [0.265, 0.54];
+  const halfU = 0.1215;
+  const halfV = 0.1275;
   for (let i = 0; i < HERO_CLASS_IDS.length; i++) {
     const cls = HERO_CLASS_IDS[i]!;
     const col = i % 3;
     const row = Math.floor(i / 3);
-    const u0 = 0.08 + col * 0.29;
-    const v0 = 0.18 + row * 0.27;
+    const uMid = colCenters[col]!;
+    const vMid = rowCenters[row]!;
     const isSelected = cls === selectedClass;
     buttons.push({
       id: `hero_${cls}`,
-      label: t(`actors.hero.heroclass.${cls}`, undefined, locale),
-      u0,
-      v0,
-      u1: u0 + 0.26,
-      v1: v0 + 0.22,
+      label: titleCase(t(`actors.hero.heroclass.${cls}`, undefined, locale), locale),
+      u0: uMid - halfU,
+      v0: vMid - halfV,
+      u1: uMid + halfU,
+      v1: vMid + halfV,
       entityTypeId: ENTITY_IDS.UI_HERO_CARD,
       entityVariant: i,
       labelColor: isSelected
         ? { red: 1.0, green: 0.92, blue: 0.3, alpha: 1 }
-        : { red: 0.92, green: 0.92, blue: 0.92, alpha: 1 },
+        : { red: 0.95, green: 0.95, blue: 0.95, alpha: 1 },
       onClick: () => callbacks.onSelectClass(cls),
     });
   }
 
-  // Bottom action row: Back | Class Info | Start Game
+  // Bottom action row: Back | Class Info | Start Game (full-size Lobby buttons: `1.275m × 0.3375m`)
   buttons.push(
     {
       id: 'back',
       label: t('mod.hero_select.back', undefined, locale),
-      u0: 0.08,
-      v0: 0.8,
-      u1: 0.28,
-      v1: 0.93,
+      u0: 0.052,
+      v0: 0.84,
+      u1: 0.338,
+      v1: 0.945,
       entityTypeId: ENTITY_IDS.UI_BUTTON,
       entityVariant: 1,
       onClick: callbacks.onBack,
@@ -216,10 +251,10 @@ export function buildHeroSelectSpec(
     {
       id: 'hero_info',
       label: t('mod.window.inspect', undefined, locale),
-      u0: 0.31,
-      v0: 0.8,
-      u1: 0.56,
-      v1: 0.93,
+      u0: 0.357,
+      v0: 0.84,
+      u1: 0.643,
+      v1: 0.945,
       entityTypeId: ENTITY_IDS.UI_BUTTON,
       entityVariant: 1,
       onClick: () => callbacks.onInspectClass(selectedClass),
@@ -227,41 +262,51 @@ export function buildHeroSelectSpec(
     {
       id: 'start_game',
       label: t('mod.hero_select.start', undefined, locale),
-      u0: 0.59,
-      v0: 0.8,
-      u1: 0.92,
-      v1: 0.93,
+      u0: 0.662,
+      v0: 0.84,
+      u1: 0.948,
+      v1: 0.945,
       entityTypeId: ENTITY_IDS.UI_BUTTON,
       entityVariant: 0,
-      labelColor: { red: 0.4, green: 1.0, blue: 0.5, alpha: 1 },
+      labelColor: { red: 0.45, green: 1.0, blue: 0.55, alpha: 1 },
       onClick: () => callbacks.onStartGame(selectedClass),
     },
   );
 
   const selectedName = t(`mod.hero_select.${selectedClass}.name`, undefined, locale);
   const selectedDesc = t(`mod.hero_select.${selectedClass}.desc`, undefined, locale);
+  const [descLine1, descLine2] = wrapTwoLines(`${selectedName}: ${selectedDesc}`, 56);
 
   const labels: UiTextLabel[] = [
     {
       text: t('mod.hero_select.title', undefined, locale),
       u: 0.5,
       v: 0.08,
-      scale: 0.72,
+      scale: 0.95,
       color: { red: 1.0, green: 0.9, blue: 0.4, alpha: 1 },
     },
     {
-      text: `${selectedName}: ${selectedDesc.slice(0, 72)}`,
+      text: descLine1,
       u: 0.5,
-      v: 0.73,
-      scale: 0.42,
-      color: { red: 0.88, green: 0.92, blue: 1.0, alpha: 1 },
+      v: descLine2 ? 0.725 : 0.75,
+      scale: 0.6,
+      color: { red: 0.92, green: 0.95, blue: 1.0, alpha: 1 },
     },
   ];
+  if (descLine2) {
+    labels.push({
+      text: descLine2,
+      u: 0.5,
+      v: 0.778,
+      scale: 0.6,
+      color: { red: 0.84, green: 0.88, blue: 0.96, alpha: 1 },
+    });
+  }
 
   return {
     id: 'hero_select',
-    width: 4.2,
-    height: 2.5,
+    width: 4.5,
+    height: 3.2,
     anchor: 'lobby',
     backdropEntityId: ENTITY_IDS.UI_TITLE_PANEL,
     backdropVariant: 1,
@@ -290,18 +335,19 @@ export function openLanguageSelector(
   onClose: () => void,
   anchor: 'lobby' | 'wall_safe' = 'lobby',
 ): void {
+  const isLobby = anchor === 'lobby';
   const buttons: UiButtonRect[] = AVAILABLE_LOCALES.map((loc, idx) => {
     const v0 = 0.22 + idx * 0.14;
     const active = loc === currentLocale;
     return {
       id: `lang_${loc}`,
       label: active ? `> ${LOCALE_NATIVE_NAMES[loc]} <` : LOCALE_NATIVE_NAMES[loc],
-      u0: 0.18,
+      u0: isLobby ? 0.357 : 0.18,
       v0,
-      u1: 0.82,
-      v1: v0 + 0.11,
+      u1: isLobby ? 0.643 : 0.82,
+      v1: v0 + 0.105,
       entityTypeId: ENTITY_IDS.UI_BUTTON,
-      entityVariant: active ? 0 : 1,
+      entityVariant: isLobby ? (active ? 0 : 1) : 2,
       labelColor: active
         ? { red: 1.0, green: 0.9, blue: 0.35, alpha: 1 }
         : { red: 0.95, green: 0.95, blue: 0.95, alpha: 1 },
@@ -312,28 +358,29 @@ export function openLanguageSelector(
   buttons.push({
     id: 'close',
     label: t('mod.lang.back', undefined, currentLocale),
-    u0: 0.3,
+    u0: isLobby ? 0.357 : 0.25,
     v0: 0.82,
-    u1: 0.7,
-    v1: 0.93,
+    u1: isLobby ? 0.643 : 0.75,
+    v1: 0.925,
     entityTypeId: ENTITY_IDS.UI_BUTTON,
-    entityVariant: 1,
+    entityVariant: isLobby ? 1 : 2,
     onClick: onClose,
   });
 
   ui.openPanel(player, {
     id: 'wnd_langs',
-    width: anchor === 'lobby' ? 3.2 : 1.5,
-    height: anchor === 'lobby' ? 2.1 : 1.1,
+    width: isLobby ? 4.5 : 1.6,
+    height: isLobby ? 3.2 : 1.1,
     anchor,
-    backdropEntityId: ENTITY_IDS.UI_PANEL,
+    backdropEntityId: isLobby ? ENTITY_IDS.UI_TITLE_PANEL : ENTITY_IDS.UI_PANEL,
+    backdropVariant: isLobby ? 1 : 0,
     buttons,
     labels: [
       {
         text: t('mod.lang.title', undefined, currentLocale),
         u: 0.5,
         v: 0.1,
-        scale: 0.7,
+        scale: isLobby ? 0.95 : 0.7,
         color: { red: 1.0, green: 0.9, blue: 0.4, alpha: 1 },
       },
     ],
@@ -350,22 +397,24 @@ export function openAboutCreditsScreen(
   onClose: () => void,
   anchor: 'lobby' | 'wall_safe' = 'lobby',
 ): void {
+  const isLobby = anchor === 'lobby';
   ui.openPanel(player, {
     id: 'wnd_about',
-    width: anchor === 'lobby' ? 3.8 : 1.6,
-    height: anchor === 'lobby' ? 2.3 : 1.15,
+    width: isLobby ? 4.5 : 1.6,
+    height: isLobby ? 3.2 : 1.1,
     anchor,
-    backdropEntityId: ENTITY_IDS.UI_PANEL,
+    backdropEntityId: isLobby ? ENTITY_IDS.UI_TITLE_PANEL : ENTITY_IDS.UI_PANEL,
+    backdropVariant: isLobby ? 1 : 0,
     buttons: [
       {
         id: 'close',
         label: t('mod.about.back', undefined, locale),
-        u0: 0.32,
+        u0: isLobby ? 0.357 : 0.25,
         v0: 0.82,
-        u1: 0.68,
-        v1: 0.93,
+        u1: isLobby ? 0.643 : 0.75,
+        v1: 0.925,
         entityTypeId: ENTITY_IDS.UI_BUTTON,
-        entityVariant: 1,
+        entityVariant: isLobby ? 1 : 2,
         onClick: onClose,
       },
     ],
@@ -374,32 +423,32 @@ export function openAboutCreditsScreen(
         text: t('mod.about.title', undefined, locale),
         u: 0.5,
         v: 0.1,
-        scale: 0.7,
+        scale: isLobby ? 0.95 : 0.7,
         color: { red: 1.0, green: 0.9, blue: 0.4, alpha: 1 },
       },
       {
         text: t('mod.about.license', undefined, locale),
         u: 0.5,
         v: 0.28,
-        scale: 0.5,
+        scale: isLobby ? 0.72 : 0.5,
       },
       {
         text: t('mod.about.spd_credit', undefined, locale),
         u: 0.5,
         v: 0.42,
-        scale: 0.46,
+        scale: isLobby ? 0.66 : 0.46,
       },
       {
         text: t('mod.about.freesound_credit', undefined, locale),
         u: 0.5,
         v: 0.56,
-        scale: 0.42,
+        scale: isLobby ? 0.6 : 0.42,
       },
       {
         text: t('mod.about.derivative_notice', undefined, locale),
         u: 0.5,
         v: 0.68,
-        scale: 0.42,
+        scale: isLobby ? 0.6 : 0.42,
       },
     ],
     cancelable: anchor === 'wall_safe',

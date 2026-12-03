@@ -16,9 +16,10 @@
 | **Unit & 500-Seed Fuzz Suite** | `node tools/run-scripts.mjs test:unit` | **105 / 105 PASS** | 20 suites (`0` fail, `0` skipped), including 500-seed / 2,500-floor Sewers BFS reachability fuzz and early-execution `World::getDimension` regression check. |
 | **Opaque-Box E2E Suite (Tiers 1–4)** | `node tools/run-scripts.mjs test:e2e` | **267 / 267 PASS** | 18 suites (`0` fail, `0` skipped, ~4.3 s): `115` Tier 1 + `115` Tier 2 + `25` Tier 3 + `12` Tier 4 (`S01`–`S12`). |
 | **Combined Automated Tests** | `test:unit` + `test:e2e` | **372 / 372 PASS** | 100 % deterministic, zero skipped/todo tests. |
-| **Strict Pack Validator** | `node tools/run-scripts.mjs validate` | **PASS (0 errors)** | `19` BP blocks, `14` block geos, `33` BP/RP entities/geos/RCs, `102` `.ogg` audio files (`31` music + `67` SFX + `3` UI + silent), `8` particles, `5` fogs, `43` UI/splash PNGs, `3` custom JSON UI files, `main.js` (`3,199,030` bytes). |
-| **Deterministic `.mcaddon` Bundler** | `node tools/run-scripts.mjs pack` (×2) | **PASS (Byte-Identical)** | Double-pass SHA-256 identical: `DC33C732959BD06DDAB94A0EE791F8E4A6EF83663AAC8A16C7133FD6B597CA36` (`27.57 MiB` = `28,908,679` bytes; `SPD_BP.mcpack` `0.80 MiB` / 63 files, `SPD_RP.mcpack` `26.77 MiB` / 457 files). |
+| **Strict Pack Validator** | `node tools/run-scripts.mjs validate` | **PASS (0 errors)** | `19` BP blocks, `14` block geos, `33` BP/RP entities/geos/RCs, `102` `.ogg` audio files (`31` music + `67` SFX + `3` UI + silent), `8` particles, `5` fogs, `43` UI/splash PNGs, `3` SPD pixel font sheets (`default8.png`, `glyph_00.png`, `glyph_20.png`), `3` custom JSON UI files, `main.js` (`3,206,312` bytes). |
+| **Deterministic `.mcaddon` Bundler** | `node tools/run-scripts.mjs pack` (×2) | **PASS (Byte-Identical)** | Double-pass SHA-256 identical: `7CAE3B2C53F743660DB518191C8427E158123E8B485369E34D78E73B536C31D1` (`27.70 MiB`; `SPD_BP.mcpack` `0.81 MiB` / 63 files, `SPD_RP.mcpack` `26.89 MiB` / 461 files). |
 | **Real BDS `1.26.65.1` Smoke Test** | `python tools/bds_smoke_test.py` | **PASS (0 errors)** | `mode: GAME_RUNTIME_M4`, `19/19` blocks placed, `33/33` entities spawned, `102` server sound defs (`31` music), `TextPrimitive=True`, `sessionRoundTripOk=True` (all 6 classes), 4 locales (`es`/`en`/`pt`/`fr`), `Quit=True`, `0` lingering `bedrock_server.exe` processes. |
+| **Live Client `1.26.60.5` Visual QA** | Live BDS + Desktop Capture Loop | **PASS (Visually Verified)** | Verified live screenshots across Title Screen, Hero Select (6 classes), Language Selector, About/Credits, Sewers 1st-Person, `WndBag`, `WndHero`, `WndGame`, and `WndQuickBar`. |
 
 ---
 
@@ -45,6 +46,12 @@ Running real BDS `1.26.65.1` execution and strict opaque-box E2E tests surfaced 
    - *Symptom:* Tier 1/3/4 E2E caught `lobby-menus.ts`, `dungeon-windows.ts`, and `game-runtime-controller.ts` looking up non-existent `mod.ui.*` i18n keys instead of the localized 4-language `mod.*` keys compiled by `build_i18n.py` (`mod.title.language`, `mod.lang.title`, `mod.lang.back`, `mod.hero_select.*`, `mod.window.*`, `mod.hud.*`, `mod.about.*`, `mod.chasm.title`).
    - *Fix:* Aligned all 3 runtime modules to the canonical localized `mod.*` keys across `es`, `en`, `pt`, and `fr`, rebuilt `packs/behavior_pack/scripts/main.js`, re-packed `dist/ShatteredPixelDungeon_Bedrock.mcaddon`, and re-verified on real BDS `1.26.65.1`.
 
+3. **Live Client `1.26.60.5` Visual Fidelity & Typography Calibration (9+ live screenshot rounds)**:
+   - *Typography:* Compiled upstream SPD `fonts/pixel_font.ttf` at its native pixel-perfect `16px` grid into `RP/font/{default8.png,glyph_00.png,glyph_20.png}` + `damage_digits.png`, keeping `'f'` vs `'t'` and Spanish/Portuguese/French diacritics (`áéíóúüñ¡¿`) crisp and unclipped with dark drop-shadows.
+   - *World-Space `TextPrimitive` & Slabs:* Fixed `TextPrimitive` `+180°` yaw inversion (backface-culling), centered UI slab geometries (`center_y=True`, `depth=0.4`, `center_hit_box=True`), and added 6 exact beveled `Chrome.TOAST` button geometries (`default`, `compact`, `wide`, `row`, `third`, `quarter`) + compact `items_small` icons for `WndQuickBar`.
+   - *Authentic SPD Title, Hero Select & Dungeon Windows:* Borderless 4-layer dungeon arches + glowing green rune overlay + pure `#000000` midnight void (`time set midnight` + tightened `spd:fog_title_void`), repacked row-0 `icons.png` cells (zero neighbor bleed), exact upstream `ItemSpriteSheet.java` UV mapping for all weapons/armor/potions/scrolls/rings/seeds/food/bags, 2-line word-wrapped descriptions, `titleCase` class/bag names, and full localization across `WndBag`, `WndHero`, `WndGame`, `WndQuickBar`, and `WndDeath`.
+   - *Custom Bedrock JSON UI (`RP/ui/spd_hud.json`):* Split multi-slice expressions into 1-slice bindings (Bedrock JSON UI silently drops labels with 2+ slice subtractions), cropped `status_pane.png` (`[0,0,84,38]` + HP/EXP bars) and `boss_hp.png` (`[0,0,64,15]`), hid empty `........` buffs, and styled `menu_pane` + `toolbar` on dark beveled SPD chrome.
+
 ---
 
 ## 4. Zero-Cut Original Content Inventory
@@ -59,6 +66,6 @@ Running real BDS `1.26.65.1` execution and strict opaque-box E2E tests surfaced 
 
 ## 5. Playable Build Artifact
 
-- **Installable Add-On:** `dist/ShatteredPixelDungeon_Bedrock.mcaddon` (`27.57 MiB`, SHA-256 `DC33C732959BD06DDAB94A0EE791F8E4A6EF83663AAC8A16C7133FD6B597CA36`)
-- **Individual Packs:** `dist/SPD_BP.mcpack` (`0.80 MiB`) + `dist/SPD_RP.mcpack` (`26.77 MiB`)
+- **Installable Add-On:** `dist/ShatteredPixelDungeon_Bedrock.mcaddon` (`27.70 MiB`, SHA-256 `7CAE3B2C53F743660DB518191C8427E158123E8B485369E34D78E73B536C31D1`)
+- **Individual Packs:** `dist/SPD_BP.mcpack` (`0.81 MiB`) + `dist/SPD_RP.mcpack` (`26.89 MiB`)
 - **Experimental Toggles Required:** **NONE (`0`)**

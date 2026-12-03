@@ -323,6 +323,19 @@ export class GameRuntimeController {
     this.input.clearTargetLock(player);
 
     await this.arena.buildVoidLobby();
+    // Purge any stale persisted UI entities in the Lobby chunk from an abrupt prior exit
+    try {
+      const staleUi = this.arena.getDimension().getEntities({
+        families: ['spd_ui'],
+        location: { x: 0.5, y: 101.62, z: -3.0 },
+        maxDistance: 12,
+      });
+      for (const ent of staleUi) {
+        if (ent.isValid) ent.remove();
+      }
+    } catch {
+      // ignore if dimension query unavailable
+    }
     this.arena.lockPlayerInLobby(player);
     this.fog.applyVisionState(player, { mode: 'lobby' }, true);
     this.hud.clearLobbyHud(player);
@@ -762,7 +775,7 @@ export class GameRuntimeController {
     );
   }
 
-  private showLobbyHeroSelect(player: BedrockPlayerLike): void {
+  showLobbyHeroSelect(player: BedrockPlayerLike): void {
     const state = this.getOrCreatePlayerState(player.id);
     openHeroSelectScreen(this.ui, player, state.locale, state.selectedHeroClass, {
       onSelectClass: (heroClass) => {
@@ -787,6 +800,32 @@ export class GameRuntimeController {
       },
       onBack: () => this.showLobbyTitleScreen(player, true),
     });
+  }
+
+  showLobbyLanguageSelector(player: BedrockPlayerLike): void {
+    const state = this.getOrCreatePlayerState(player.id);
+    openLanguageSelector(
+      this.ui,
+      player,
+      state.locale,
+      (nextLocale) => {
+        this.setPlayerLocale(player, nextLocale);
+        this.showLobbyTitleScreen(player, true);
+      },
+      () => this.showLobbyTitleScreen(player, true),
+      'lobby',
+    );
+  }
+
+  showLobbyAbout(player: BedrockPlayerLike): void {
+    const state = this.getOrCreatePlayerState(player.id);
+    openAboutCreditsScreen(
+      this.ui,
+      player,
+      state.locale,
+      () => this.showLobbyTitleScreen(player, true),
+      'lobby',
+    );
   }
 
   private openDungeonWindow(

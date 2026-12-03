@@ -13,7 +13,8 @@
         "controller.render.spd.ui_title_panel"
       ],
       "textures": {
-        "default": "textures/entity/spd/ui_title_panel"
+        "default": "textures/entity/spd/ui_title_panel",
+        "window": "textures/entity/spd/ui_title_panel_window"
       }
     }
   }

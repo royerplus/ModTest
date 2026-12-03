@@ -3,7 +3,12 @@
   "minecraft:client_entity": {
     "description": {
       "geometry": {
-        "default": "geometry.spd.ui_button"
+        "compact": "geometry.spd.ui_button_compact",
+        "default": "geometry.spd.ui_button",
+        "quarter": "geometry.spd.ui_button_quarter",
+        "row": "geometry.spd.ui_button_row",
+        "third": "geometry.spd.ui_button_third",
+        "wide": "geometry.spd.ui_button_wide"
       },
       "identifier": "spd:ui_button",
       "materials": {
