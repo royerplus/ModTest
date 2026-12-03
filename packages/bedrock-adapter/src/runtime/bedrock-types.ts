@@ -40,6 +40,41 @@ export const INPUT_PERMISSION_CATEGORY = {
 export type InputPermissionCategoryCode =
   (typeof INPUT_PERMISSION_CATEGORY)[keyof typeof INPUT_PERMISSION_CATEGORY];
 
+/** Exact numeric values matching `@minecraft/server@2.11.0` `HudElement`. */
+export const HUD_ELEMENT = {
+  PaperDoll: 0,
+  Armor: 1,
+  ToolTips: 2,
+  TouchControls: 3,
+  Crosshair: 4,
+  Hotbar: 5,
+  Health: 6,
+  ProgressBar: 7,
+  Hunger: 8,
+  AirBubbles: 9,
+  HorseHealth: 10,
+  StatusEffects: 11,
+  ItemText: 12,
+} as const;
+
+export type HudElementCode = (typeof HUD_ELEMENT)[keyof typeof HUD_ELEMENT];
+
+export const HUD_VISIBILITY = {
+  Hide: 0,
+  Reset: 1,
+} as const;
+
+export type HudVisibilityCode = (typeof HUD_VISIBILITY)[keyof typeof HUD_VISIBILITY];
+
+export type InputModeKind =
+  | 'Gamepad'
+  | 'KeyboardAndMouse'
+  | 'MotionController'
+  | 'Touch';
+
+export type InputButtonKind = 'Jump' | 'Sneak';
+export type ButtonStateKind = 'Pressed' | 'Released';
+
 export type CameraShakeKind = 'Positional' | 'Rotational';
 
 export type EasingKind =
@@ -93,6 +128,17 @@ export interface BedrockBlockRaycastHitLike {
   readonly faceLocation: Vec3;
 }
 
+export interface BedrockEntityRaycastOptionsLike {
+  maxDistance?: number;
+  type?: string;
+  families?: string[];
+}
+
+export interface BedrockEntityRaycastHitLike {
+  readonly entity: BedrockEntityLike;
+  readonly distance: number;
+}
+
 export interface BedrockMolangVariableMapLike {
   setFloat(variableName: string, number: number): void;
   setColorRGB(variableName: string, color: RgbColor): void;
@@ -104,7 +150,7 @@ export interface BedrockTextPrimitiveLike {
   location: Vec3;
   rotation: Vec3;
   scale: number;
-  text: string;
+  text: string | { text?: string; translate?: string };
   useRotation: boolean;
   depthTest: boolean;
   backfaceVisible: boolean;
@@ -156,6 +202,32 @@ export interface BedrockInputPermissionsLike {
     isEnabled: boolean,
   ): void;
   isPermissionCategoryEnabled(permissionCategory: InputPermissionCategoryCode): boolean;
+}
+
+export interface BedrockInputInfoLike {
+  readonly lastInputModeUsed: InputModeKind;
+  getMovementVector(): Vec2;
+  getButtonState(button: InputButtonKind): ButtonStateKind;
+}
+
+export interface BedrockTitleDisplayOptionsLike {
+  fadeInDuration: number;
+  stayDuration: number;
+  fadeOutDuration: number;
+  subtitle?: string;
+}
+
+export interface BedrockScreenDisplayLike {
+  hideAllExcept(hudElements?: HudElementCode[]): void;
+  resetHudElementsVisibility(): void;
+  setHudVisibility(visible: HudVisibilityCode, hudElements?: HudElementCode[]): void;
+  setTitle(title: string, options?: BedrockTitleDisplayOptionsLike): void;
+  updateSubtitle(subtitle: string): void;
+  setActionBar(text: string): void;
+}
+
+export interface BedrockLocatorBarLike {
+  removeAllWaypoints(): void;
 }
 
 export interface BedrockCameraEaseOptionsLike {
@@ -260,8 +332,14 @@ export interface BedrockPlayerLike extends BedrockEntityLike {
   readonly camera: BedrockCameraLike;
   readonly fogSettings: BedrockFogSettingsLike;
   readonly inputPermissions: BedrockInputPermissionsLike;
+  readonly inputInfo: BedrockInputInfoLike;
+  readonly onScreenDisplay: BedrockScreenDisplayLike;
+  readonly locatorBar?: BedrockLocatorBarLike;
   getHeadLocation(): Vec3;
   getViewDirection(): Vec3;
+  getEntitiesFromViewDirection(
+    options?: BedrockEntityRaycastOptionsLike,
+  ): BedrockEntityRaycastHitLike[];
   playSound(
     soundId: string,
     soundOptions?: BedrockPlayerSoundOptionsLike,
@@ -321,8 +399,78 @@ export interface BedrockTickingAreaManagerLike {
   removeTickingArea(identifier: string): void;
 }
 
+export interface EventSignalLike<TEvent> {
+  subscribe(callback: (event: TEvent) => void): unknown;
+  unsubscribe(callback: (event: TEvent) => void): void;
+}
+
+export interface PlayerSwingStartEventLike {
+  readonly player: BedrockPlayerLike;
+  readonly swingSource: string;
+}
+
+export interface EntityHitEntityEventLike {
+  readonly damagingEntity: BedrockEntityLike;
+  readonly hitEntity: BedrockEntityLike;
+}
+
+export interface PlayerInteractWithEntityEventLike {
+  readonly player: BedrockPlayerLike;
+  readonly target: BedrockEntityLike;
+}
+
+export interface PlayerInteractWithBlockEventLike {
+  readonly player: BedrockPlayerLike;
+  readonly block: BedrockBlockLike;
+  readonly blockFace: string;
+}
+
+export interface PlayerButtonInputEventLike {
+  readonly player: BedrockPlayerLike;
+  readonly button: InputButtonKind;
+  readonly newButtonState: ButtonStateKind;
+}
+
+export interface PlayerHotbarSlotChangeEventLike {
+  readonly player: BedrockPlayerLike;
+  readonly newSlotSelected: number;
+  readonly previousSlotSelected: number;
+}
+
+export interface PlayerSpawnEventLike {
+  readonly player: BedrockPlayerLike;
+  readonly initialSpawn: boolean;
+}
+
+export interface PlayerLeaveEventLike {
+  readonly playerId: string;
+  readonly playerName: string;
+}
+
+export interface ScriptEventReceiveEventLike {
+  readonly id: string;
+  readonly message: string;
+  readonly sourceEntity?: unknown;
+}
+
+export interface BedrockWorldAfterEventsLike {
+  readonly playerSwingStart: EventSignalLike<PlayerSwingStartEventLike>;
+  readonly entityHitEntity: EventSignalLike<EntityHitEntityEventLike>;
+  readonly playerInteractWithEntity: EventSignalLike<PlayerInteractWithEntityEventLike>;
+  readonly playerInteractWithBlock: EventSignalLike<PlayerInteractWithBlockEventLike>;
+  readonly playerButtonInput: EventSignalLike<PlayerButtonInputEventLike>;
+  readonly playerHotbarSelectedSlotChange: EventSignalLike<PlayerHotbarSlotChangeEventLike>;
+  readonly playerSpawn: EventSignalLike<PlayerSpawnEventLike>;
+  readonly playerLeave: EventSignalLike<PlayerLeaveEventLike>;
+}
+
+export interface BedrockSystemAfterEventsLike {
+  readonly scriptEventReceive: EventSignalLike<ScriptEventReceiveEventLike>;
+}
+
 export interface BedrockSystemLike {
   readonly currentTick: number;
+  readonly afterEvents?: BedrockSystemAfterEventsLike;
   runTimeout(callback: () => void, tickDelay?: number): number;
   runInterval(callback: () => void, tickInterval?: number): number;
   clearRun(runId: number): void;
@@ -331,9 +479,12 @@ export interface BedrockSystemLike {
 export interface BedrockWorldLike {
   readonly primitiveShapesManager: BedrockPrimitiveShapesManagerLike;
   readonly tickingAreaManager: BedrockTickingAreaManagerLike;
+  readonly afterEvents?: BedrockWorldAfterEventsLike;
   getDimension(dimensionId: string): BedrockDimensionLike;
   getAllPlayers(): BedrockPlayerLike[];
   getEntity(id: string): BedrockEntityLike | undefined;
+  getDynamicProperty?(identifier: string): boolean | number | string | Vec3 | undefined;
+  setDynamicProperty?(identifier: string, value?: boolean | number | string | Vec3): void;
 }
 
 export interface BedrockFactories {
@@ -364,6 +515,8 @@ type _CheckFog = _AssertAssignable<BedrockFogSettingsLike, McServer.FogSettings>
 type _CheckSpline = _AssertAssignable<BedrockCatmullRomSplineLike, McServer.CatmullRomSpline>;
 type _CheckBlockVolume = _AssertAssignable<BedrockBlockVolumeLike, McServer.BlockVolume>;
 type _CheckSystem = _AssertAssignable<BedrockSystemLike, McServer.System>;
+type _CheckScreen = _AssertAssignable<BedrockScreenDisplayLike, McServer.ScreenDisplay>;
+type _CheckLocator = _AssertAssignable<BedrockLocatorBarLike, McServer.LocatorBar>;
 export type BedrockRuntimeTypeCheck = [
   _CheckMolang,
   _CheckSound,
@@ -371,4 +524,6 @@ export type BedrockRuntimeTypeCheck = [
   _CheckSpline,
   _CheckBlockVolume,
   _CheckSystem,
+  _CheckScreen,
+  _CheckLocator,
 ];

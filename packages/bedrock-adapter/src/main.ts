@@ -1,0 +1,334 @@
+/**
+ * Shattered Pixel Dungeon v4.0.3 (GPLv3) — Bedrock `1.26.60.5` Live Entry Point.
+ *
+ * Bundled via `esbuild` into `packs/behavior_pack/scripts/main.js` (ZERO experimental toggles,
+ * `@minecraft/server@2.11.0`, `@minecraft/server-ui@2.3.0`, ZERO `@minecraft/server-graphics`).
+ *
+ * Boots `GameRuntimeController` for real gameplay AND preserves automated headless BDS
+ * verification (`scriptevent spd:probe_smoke`) + live playtest helper scriptevents:
+ *   /scriptevent spd:lobby    — Return to pitch-black void Title Screen
+ *   /scriptevent spd:bag      — Open World-Space 2D WndBag
+ *   /scriptevent spd:hero     — Open World-Space 2D WndHero
+ *   /scriptevent spd:menu     — Open World-Space 2D WndGame
+ *   /scriptevent spd:quickbar — Open World-Space 2D WndQuickBar (Touch/Mouse)
+ *   /scriptevent spd:lang es|en|pt|fr — Live hot-swap language
+ */
+
+import {
+  BlockPermutation,
+  CatmullRomSpline,
+  Player,
+  TextPrimitive,
+  system,
+  world,
+} from '@minecraft/server';
+import {
+  AVAILABLE_LOCALES,
+  BLOCK_IDS,
+  CAMERA_PRESET_IDS,
+  ENTITY_IDS,
+  ENTITY_PROPERTY_IDS,
+  FOG_IDS,
+  HERO_CLASS_IDS,
+  MUSIC_IDS,
+  PARTICLE_IDS,
+  SOUND_IDS,
+  isLocaleCode,
+  t,
+  type HeroClassId,
+} from '@spd/shared';
+import { SpdGameSession } from '@spd/spd-core';
+import { createLiveBedrockRuntime } from './runtime/live-runtime.ts';
+import { GameRuntimeController } from './session/game-runtime-controller.ts';
+
+const PROBE_PREFIX = '[SPD_PROBE]';
+let smokeRunning = false;
+
+function logProbe(tag: string, payload: Record<string, unknown>): void {
+  console.warn(`${PROBE_PREFIX}[${tag}] ${JSON.stringify(payload)}`);
+}
+
+const liveRuntime = createLiveBedrockRuntime();
+const controller = new GameRuntimeController(liveRuntime);
+controller.attachWorldEvents();
+
+function runBootSelfCheck(): void {
+  const localeSamples: Record<string, string> = {};
+  for (const loc of AVAILABLE_LOCALES) {
+    localeSamples[loc] = t('scenes.titlescene.enter', undefined, loc);
+  }
+
+  let soundDefsLoaded = 0;
+  let musicDefsLoaded = 0;
+  let soundRegistryError: string | null = null;
+  try {
+    const allDefs = world.soundDefinitionRegistry.getDefinitions();
+    soundDefsLoaded = allDefs.length;
+    const musicDefs = world.soundDefinitionRegistry.getDefinitions({
+      tags: { kind: ['music'] },
+    });
+    musicDefsLoaded = musicDefs.length;
+  } catch (err) {
+    soundRegistryError = err instanceof Error ? err.message : String(err);
+  }
+
+  let splineOk = false;
+  try {
+    const spline = new CatmullRomSpline();
+    spline.controlPoints = [
+      { x: 0, y: 100, z: 0 },
+      { x: 1, y: 101, z: 1 },
+      { x: 2, y: 102, z: 2 },
+    ];
+    splineOk = spline.controlPoints.length === 3;
+  } catch {
+    splineOk = false;
+  }
+
+  // Verify SpdGameSession initializes cleanly inside live Bedrock QuickJS
+  let coreSessionOk = false;
+  try {
+    const probeSession = new SpdGameSession({ heroClass: 'warrior', seed: 12345, locale: 'es' });
+    const snap = probeSession.getSnapshot();
+    coreSessionOk = snap.depth === 1 && snap.width > 0 && snap.tiles.length > 0;
+  } catch {
+    coreSessionOk = false;
+  }
+
+  logProbe('BOOT', {
+    mode: 'GAME_RUNTIME_M4',
+    blockIds: Object.keys(BLOCK_IDS).length,
+    entityIds: Object.keys(ENTITY_IDS).length,
+    soundIds: Object.keys(SOUND_IDS).length,
+    musicIds: Object.keys(MUSIC_IDS).length,
+    fogIds: Object.keys(FOG_IDS).length,
+    particleIds: Object.keys(PARTICLE_IDS).length,
+    heroClasses: HERO_CLASS_IDS.length,
+    cinematicPreset: CAMERA_PRESET_IDS.CINEMATIC,
+    maxShapes: world.primitiveShapesManager.maxShapes,
+    splineOk,
+    coreSessionOk,
+    soundDefsLoaded,
+    musicDefsLoaded,
+    soundRegistryError,
+    localeSamples,
+  });
+}
+
+function runHeadlessSmokeTest(): void {
+  if (smokeRunning) return;
+  smokeRunning = true;
+
+  const dim = world.getDimension('overworld');
+  const baseX = 0;
+  const baseY = 100;
+  const baseZ = 0;
+
+  try {
+    dim.runCommand(
+      `tickingarea add ${baseX - 16} ${baseY - 4} ${baseZ - 16} ${baseX + 64} ${baseY + 8} ${baseZ + 32} spd_smoke true`,
+    );
+  } catch (err) {
+    logProbe('SMOKE_WARN', { step: 'tickingarea_add', error: String(err) });
+  }
+
+  system.runTimeout(() => {
+    const blockIds = Object.values(BLOCK_IDS);
+    const entityIds = Object.values(ENTITY_IDS);
+    const blockFailures: string[] = [];
+    const entityFailures: string[] = [];
+    const extraFailures: string[] = [];
+    const spawnedIds: string[] = [];
+
+    for (let i = 0; i < blockIds.length; i++) {
+      const id = blockIds[i]!;
+      try {
+        const blk = dim.getBlock({ x: baseX + i * 2, y: baseY, z: baseZ });
+        if (!blk) {
+          blockFailures.push(`${id}: unloaded`);
+          continue;
+        }
+        blk.setPermutation(BlockPermutation.resolve(id));
+      } catch (err) {
+        blockFailures.push(`${id}: ${err instanceof Error ? err.message : String(err)}`);
+      }
+    }
+
+    for (const vis of [0, 1, 2]) {
+      try {
+        const b = dim.getBlock({ x: baseX + vis, y: baseY, z: baseZ + 2 });
+        b?.setPermutation(BlockPermutation.resolve(BLOCK_IDS.SEWER_FLOOR, { 'spd:vis': vis }));
+      } catch (err) {
+        extraFailures.push(`sewer_floor[vis=${vis}]: ${String(err)}`);
+      }
+    }
+    for (const variant of [0, 1, 2, 3]) {
+      try {
+        const b1 = dim.getBlock({ x: baseX + variant, y: baseY, z: baseZ + 4 });
+        b1?.setPermutation(BlockPermutation.resolve(BLOCK_IDS.STAIRS_DOWN, { 'spd:variant': variant }));
+        const b2 = dim.getBlock({ x: baseX + variant, y: baseY, z: baseZ + 6 });
+        b2?.setPermutation(BlockPermutation.resolve(BLOCK_IDS.STAIRS_UP, { 'spd:variant': variant }));
+      } catch (err) {
+        extraFailures.push(`stairs[variant=${variant}]: ${String(err)}`);
+      }
+    }
+
+    for (let i = 0; i < entityIds.length; i++) {
+      const id = entityIds[i]!;
+      try {
+        const ent = dim.spawnEntity(id, {
+          x: baseX + (i % 11) * 2 + 0.5,
+          y: baseY + 1,
+          z: baseZ + 10 + Math.floor(i / 11) * 3 + 0.5,
+        });
+        spawnedIds.push(ent.id);
+        if (id === ENTITY_IDS.RAT) {
+          ent.setProperty(ENTITY_PROPERTY_IDS.ANIM_STATE, 'attack');
+          ent.setProperty(ENTITY_PROPERTY_IDS.FLASH_STATE, 'hit');
+        }
+        if (id === ENTITY_IDS.DOOR_ENTITY) {
+          ent.triggerEvent('spd:open_door');
+          ent.setProperty(ENTITY_PROPERTY_IDS.DOOR_OPEN, true);
+        }
+        if (id === ENTITY_IDS.UI_ICON) {
+          ent.setProperty(ENTITY_PROPERTY_IDS.VARIANT, 1);
+          ent.setProperty(ENTITY_PROPERTY_IDS.ICON_U, 2);
+          ent.setProperty(ENTITY_PROPERTY_IDS.ICON_V, 3);
+        }
+      } catch (err) {
+        entityFailures.push(`${id}: ${err instanceof Error ? err.message : String(err)}`);
+      }
+    }
+
+    let textPrimitiveOk = false;
+    try {
+      const tp = new TextPrimitive(
+        { x: baseX + 0.5, y: baseY + 2.5, z: baseZ + 0.5 },
+        '§aSPD M4 RUNTIME OK',
+      );
+      tp.useRotation = false;
+      tp.depthTest = true;
+      world.primitiveShapesManager.addText(tp, dim);
+      const countAfterAdd = world.primitiveShapesManager.getShapes().length;
+      world.primitiveShapesManager.removeText(tp);
+      textPrimitiveOk = countAfterAdd >= 1;
+    } catch (err) {
+      extraFailures.push(`TextPrimitive: ${String(err)}`);
+    }
+
+    // Verify full 6-class SpdGameSession + BlockMapper live execution in BDS QuickJS
+    let sessionRoundTripOk = false;
+    try {
+      for (const cls of HERO_CLASS_IDS) {
+        const s = new SpdGameSession({ heroClass: cls, seed: 777, locale: 'es' });
+        s.dispatch({ type: 'wait' });
+        const serialized = s.serialize();
+        const restored = SpdGameSession.deserialize(serialized);
+        if (restored.getSnapshot().hero.heroClass !== cls) {
+          throw new Error(`class mismatch for ${cls}`);
+        }
+      }
+      sessionRoundTripOk = true;
+    } catch (err) {
+      extraFailures.push(`SpdGameSession: ${String(err)}`);
+    }
+
+    let soundDefsCount = 0;
+    let musicDefsCount = 0;
+    try {
+      soundDefsCount = world.soundDefinitionRegistry.getDefinitions().length;
+      musicDefsCount = world.soundDefinitionRegistry.getDefinitions({
+        tags: { kind: ['music'] },
+      }).length;
+    } catch (err) {
+      extraFailures.push(`soundDefinitionRegistry: ${String(err)}`);
+    }
+
+    system.runTimeout(() => {
+      for (const eid of spawnedIds) {
+        try {
+          const e = world.getEntity(eid);
+          if (e && e.isValid) e.remove();
+        } catch {
+          // ignore
+        }
+      }
+      try {
+        dim.runCommand('tickingarea remove spd_smoke');
+      } catch {
+        // ignore
+      }
+
+      const ok =
+        blockFailures.length === 0 &&
+        entityFailures.length === 0 &&
+        extraFailures.length === 0 &&
+        textPrimitiveOk &&
+        sessionRoundTripOk &&
+        soundDefsCount >= 101 &&
+        musicDefsCount === 31;
+
+      logProbe('SMOKE_RESULT', {
+        ok,
+        blocksOk: blockIds.length - blockFailures.length,
+        blocksTotal: blockIds.length,
+        entitiesOk: entityIds.length - entityFailures.length,
+        entitiesTotal: entityIds.length,
+        textPrimitiveOk,
+        sessionRoundTripOk,
+        soundDefsCount,
+        musicDefsCount,
+        blockFailures,
+        entityFailures,
+        extraFailures,
+      });
+      smokeRunning = false;
+    }, 4);
+  }, 10);
+}
+
+function resolveCommandPlayer(sourceEntity: unknown): Player | null {
+  if (sourceEntity instanceof Player) return sourceEntity;
+  const all = world.getAllPlayers();
+  return all.length > 0 ? all[0]! : null;
+}
+
+system.afterEvents.scriptEventReceive.subscribe((ev) => {
+  const id = ev.id.toLowerCase();
+  if (id === 'spd:probe_smoke') {
+    runHeadlessSmokeTest();
+    return;
+  }
+
+  const player = resolveCommandPlayer(ev.sourceEntity);
+  if (!player) return;
+  const adaptedPlayer = player as unknown as Parameters<typeof controller.enterLobby>[0];
+
+  if (id === 'spd:lobby') {
+    void controller.enterLobby(adaptedPlayer);
+  } else if (id === 'spd:start') {
+    const raw = ev.message.trim().toLowerCase() as HeroClassId;
+    const heroClass: HeroClassId = (HERO_CLASS_IDS as readonly string[]).includes(raw)
+      ? raw
+      : 'warrior';
+    void controller.startNewRun(adaptedPlayer, heroClass);
+  } else if (id === 'spd:bag') {
+    controller.handleShortcut(adaptedPlayer, 'open_bag');
+  } else if (id === 'spd:hero') {
+    controller.handleShortcut(adaptedPlayer, 'open_hero');
+  } else if (id === 'spd:menu') {
+    controller.handleShortcut(adaptedPlayer, 'open_menu');
+  } else if (id === 'spd:quickbar') {
+    controller.handleShortcut(adaptedPlayer, 'open_quickbar');
+  } else if (id === 'spd:lang') {
+    const next = ev.message.trim().toLowerCase();
+    if (isLocaleCode(next)) {
+      controller.setPlayerLocale(adaptedPlayer, next);
+    }
+  }
+});
+
+// Emit boot telemetry after 1 tick so BDS finishes loading packs & registries
+system.runTimeout(() => {
+  runBootSelfCheck();
+}, 1);

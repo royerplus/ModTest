@@ -1,0 +1,306 @@
+{
+  "namespace": "spd_hud",
+
+  "spd_hud_root": {
+    "type": "panel",
+    "size": ["100%", "100%"],
+    "layer": 12,
+    "controls": [
+      { "status_pane@spd_hud.status_pane": {} },
+      { "menu_pane@spd_hud.menu_pane": {} },
+      { "boss_health_bar@spd_hud.boss_health_bar": {} },
+      { "toolbar@spd_hud.toolbar": {} },
+      { "game_log@spd_hud.game_log": {} }
+    ],
+    "bindings": [
+      {
+        "binding_name": "#hud_title_text_string"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(not ((#hud_title_text_string - 'SPD:') = #hud_title_text_string))",
+        "target_property_name": "#visible"
+      }
+    ]
+  },
+
+  "status_pane": {
+    "type": "panel",
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "offset": [4, 4],
+    "size": [156, 48],
+    "controls": [
+      {
+        "bg": {
+          "type": "image",
+          "texture": "textures/ui/spd/status_pane",
+          "uv": [0, 0],
+          "uv_size": [128, 36],
+          "size": ["100%", "100%"],
+          "layer": 1,
+          "alpha": 0.92
+        }
+      },
+      {
+        "hero_skin_frame": {
+          "type": "panel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [4, 4],
+          "size": [28, 34],
+          "layer": 3,
+          "clips_children": true,
+          "controls": [
+            {
+              "spd_player_skin": {
+                "type": "custom",
+                "renderer": "hud_player_renderer",
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "offset": [0, 12],
+                "size": [24, 32],
+                "layer": 4
+              }
+            }
+          ]
+        }
+      },
+      {
+        "hp_label": {
+          "type": "label",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [36, 7],
+          "layer": 5,
+          "font_scale_factor": 0.85,
+          "color": [1.0, 0.35, 0.35],
+          "shadow": true,
+          "text": "#spd_hp_text",
+          "bindings": [
+            { "binding_name": "#hud_title_text_string" },
+            {
+              "binding_type": "view",
+              "source_property_name": "('HP ' + (('%.7s' * #hud_title_text_string) - 'SPD:') + '/' + (('%.10s' * #hud_title_text_string) - ('%.7s' * #hud_title_text_string)))",
+              "target_property_name": "#spd_hp_text"
+            }
+          ]
+        }
+      },
+      {
+        "exp_lvl_label": {
+          "type": "label",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [36, 20],
+          "layer": 5,
+          "font_scale_factor": 0.78,
+          "color": [1.0, 0.9, 0.35],
+          "shadow": true,
+          "text": "#spd_lvl_text",
+          "bindings": [
+            { "binding_name": "#hud_title_text_string" },
+            {
+              "binding_type": "view",
+              "source_property_name": "('LV ' + (('%.21s' * #hud_title_text_string) - ('%.19s' * #hud_title_text_string)) + '  SHD ' + (('%.13s' * #hud_title_text_string) - ('%.10s' * #hud_title_text_string)))",
+              "target_property_name": "#spd_lvl_text"
+            }
+          ]
+        }
+      },
+      {
+        "buffs_label": {
+          "type": "label",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [36, 33],
+          "layer": 5,
+          "font_scale_factor": 0.72,
+          "color": [0.75, 0.92, 1.0],
+          "shadow": true,
+          "text": "#spd_buffs_text",
+          "bindings": [
+            { "binding_name": "#hud_title_text_string" },
+            {
+              "binding_type": "view",
+              "source_property_name": "(('%.43s' * #hud_title_text_string) - ('%.35s' * #hud_title_text_string))",
+              "target_property_name": "#spd_buffs_text"
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  "menu_pane": {
+    "type": "panel",
+    "anchor_from": "top_right",
+    "anchor_to": "top_right",
+    "offset": [-4, 4],
+    "size": [112, 42],
+    "controls": [
+      {
+        "bg": {
+          "type": "image",
+          "texture": "textures/ui/spd/menu_pane",
+          "uv": [0, 0],
+          "uv_size": [64, 32],
+          "size": ["100%", "100%"],
+          "layer": 1,
+          "alpha": 0.92
+        }
+      },
+      {
+        "depth_gold_label": {
+          "type": "label",
+          "anchor_from": "top_right",
+          "anchor_to": "top_right",
+          "offset": [-6, 6],
+          "layer": 4,
+          "font_scale_factor": 0.82,
+          "color": [1.0, 0.92, 0.45],
+          "shadow": true,
+          "text": "#spd_depth_gold",
+          "bindings": [
+            { "binding_name": "#hud_title_text_string" },
+            {
+              "binding_type": "view",
+              "source_property_name": "('D' + (('%.23s' * #hud_title_text_string) - ('%.21s' * #hud_title_text_string)) + '  ' + (('%.28s' * #hud_title_text_string) - ('%.23s' * #hud_title_text_string)) + 'g')",
+              "target_property_name": "#spd_depth_gold"
+            }
+          ]
+        }
+      },
+      {
+        "keys_danger_label": {
+          "type": "label",
+          "anchor_from": "top_right",
+          "anchor_to": "top_right",
+          "offset": [-6, 22],
+          "layer": 4,
+          "font_scale_factor": 0.74,
+          "color": [0.95, 0.78, 0.78],
+          "shadow": true,
+          "text": "#spd_keys_danger",
+          "bindings": [
+            { "binding_name": "#hud_title_text_string" },
+            {
+              "binding_type": "view",
+              "source_property_name": "('K:' + (('%.33s' * #hud_title_text_string) - ('%.30s' * #hud_title_text_string)) + '  !:' + (('%.30s' * #hud_title_text_string) - ('%.28s' * #hud_title_text_string)))",
+              "target_property_name": "#spd_keys_danger"
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  "boss_health_bar": {
+    "type": "panel",
+    "anchor_from": "top_middle",
+    "anchor_to": "top_middle",
+    "offset": [0, 6],
+    "size": [140, 22],
+    "controls": [
+      {
+        "bg": {
+          "type": "image",
+          "texture": "textures/ui/spd/boss_hp",
+          "uv": [0, 0],
+          "uv_size": [64, 20],
+          "size": ["100%", "100%"],
+          "layer": 2
+        }
+      },
+      {
+        "boss_text": {
+          "type": "label",
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 4,
+          "font_scale_factor": 0.8,
+          "color": [1.0, 0.35, 0.35],
+          "shadow": true,
+          "text": "#hud_subtitle_text_string",
+          "bindings": [
+            { "binding_name": "#hud_subtitle_text_string" }
+          ]
+        }
+      }
+    ],
+    "bindings": [
+      { "binding_name": "#hud_title_text_string" },
+      {
+        "binding_type": "view",
+        "source_property_name": "(not ((('%.35s' * #hud_title_text_string) - ('%.34s' * #hud_title_text_string)) = '0') and not ((('%.35s' * #hud_title_text_string) - ('%.34s' * #hud_title_text_string)) = '4') and not ((('%.35s' * #hud_title_text_string) - ('%.34s' * #hud_title_text_string)) = '8') and not ((('%.35s' * #hud_title_text_string) - ('%.34s' * #hud_title_text_string)) = 'C'))",
+        "target_property_name": "#visible"
+      }
+    ]
+  },
+
+  "toolbar": {
+    "type": "panel",
+    "anchor_from": "bottom_middle",
+    "anchor_to": "bottom_middle",
+    "offset": [0, -6],
+    "size": [196, 26],
+    "controls": [
+      {
+        "bg": {
+          "type": "image",
+          "texture": "textures/ui/spd/toolbar",
+          "uv": [0, 0],
+          "uv_size": [128, 26],
+          "size": ["100%", "100%"],
+          "layer": 1,
+          "alpha": 0.9
+        }
+      },
+      {
+        "quickslots_label": {
+          "type": "label",
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 4,
+          "font_scale_factor": 0.82,
+          "color": [0.95, 0.92, 0.8],
+          "shadow": true,
+          "text": "#spd_qs_text",
+          "bindings": [
+            { "binding_name": "#hud_title_text_string" },
+            {
+              "binding_type": "view",
+              "source_property_name": "('[1-6] ' + ((#hud_title_text_string) - ('%.43s' * #hud_title_text_string)) + '  [7]BAG [8]HERO [9]MENU')",
+              "target_property_name": "#spd_qs_text"
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  "game_log": {
+    "type": "panel",
+    "anchor_from": "bottom_left",
+    "anchor_to": "bottom_left",
+    "offset": [6, -38],
+    "size": [220, 20],
+    "controls": [
+      {
+        "log_label": {
+          "type": "label",
+          "anchor_from": "bottom_left",
+          "anchor_to": "bottom_left",
+          "layer": 5,
+          "font_scale_factor": 0.78,
+          "color": [0.94, 0.94, 0.94],
+          "shadow": true,
+          "text": "#hud_subtitle_text_string",
+          "bindings": [
+            { "binding_name": "#hud_subtitle_text_string" }
+          ]
+        }
+      }
+    ]
+  }
+}

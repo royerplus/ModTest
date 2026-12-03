@@ -55,6 +55,21 @@
       "types": "./src/camera/cinematic-director.ts",
       "import": "./src/camera/cinematic-director.ts",
       "default": "./src/camera/cinematic-director.ts"
+    },
+    "./input": {
+      "types": "./src/input/index.ts",
+      "import": "./src/input/index.ts",
+      "default": "./src/input/index.ts"
+    },
+    "./ui": {
+      "types": "./src/ui/index.ts",
+      "import": "./src/ui/index.ts",
+      "default": "./src/ui/index.ts"
+    },
+    "./session": {
+      "types": "./src/session/index.ts",
+      "import": "./src/session/index.ts",
+      "default": "./src/session/index.ts"
     }
   }
 }

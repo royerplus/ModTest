@@ -121,12 +121,17 @@ export interface SpawnFloatingTextOptions {
 
 export class FloatingDamagePopups {
   private readonly runtime: BedrockRuntime;
-  private readonly dimension: BedrockDimensionLike;
+  private _dimension?: BedrockDimensionLike;
   private readonly activeTextPopups: ActiveTextPopup[] = [];
 
   constructor(runtime: BedrockRuntime, dimension?: BedrockDimensionLike) {
     this.runtime = runtime;
-    this.dimension = dimension ?? runtime.world.getDimension('overworld');
+    this._dimension = dimension;
+  }
+
+  private get dimension(): BedrockDimensionLike {
+    this._dimension ??= this.runtime.world.getDimension('overworld');
+    return this._dimension;
   }
 
   getActiveTextPopupCount(): number {

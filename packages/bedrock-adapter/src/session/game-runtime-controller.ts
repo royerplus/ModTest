@@ -1,0 +1,906 @@
+/**
+ * F23 — `GameRuntimeController`: Complete Session & Bedrock Runtime Orchestrator.
+ *
+ * Bridges pure deterministic `SpdGameSession` (`@spd/spd-core`) with all M3 + M4 Bedrock
+ * controllers (`ArenaManager`, `BlockMapper`, `DoorSync`, `EntitySyncManager`,
+ * `FloatingDamagePopups`, `FogAndVisionController`, `AudioDirector`, `CinematicDirector`,
+ * `InputController`, `WorldSpaceUIController`, `HudController`), including:
+ *  - Pitch-black void Lobby -> Title -> Language hot-swap -> 6-Class Hero Select -> Depth 1
+ *  - Full DomainEvent processing (Ping-Pong Arena swaps coordinated with 3rd-person cinematics!)
+ *  - Dynamic-property save persistence + full `playerSpawn` rejoin recovery
+ *  - Clean `playerLeave` teardown (zero leaked `TextPrimitive`s or `SoundInstance`s).
+ */
+
+import {
+  DEFAULT_LOCALE,
+  MUSIC_IDS,
+  TERRAIN_FLAGS,
+  getTerrainFlags,
+  isLocaleCode,
+  t,
+  tileToWorldCenter,
+  type BagId,
+  type CommandResult,
+  type DomainEvent,
+  type GridPos,
+  type HeroClassId,
+  type LocaleCode,
+  type PlayerCommand,
+  type Vec3,
+  type WindowDescriptor,
+  type WorldStateSnapshot,
+} from '@spd/shared';
+import { SpdGameSession } from '@spd/spd-core';
+import type {
+  BedrockPlayerLike,
+  BedrockRuntime,
+} from '../runtime/bedrock-types.ts';
+import { ArenaManager } from '../world/arena-manager.ts';
+import { BlockMapper } from '../world/block-mapper.ts';
+import { DoorSync } from '../world/door-sync.ts';
+import { EntitySyncManager } from '../entities/entity-sync-manager.ts';
+import { FloatingDamagePopups } from '../entities/floating-damage-popups.ts';
+import { FogAndVisionController } from '../atmosphere/fog-and-vision-controller.ts';
+import { AudioDirector } from '../audio/audio-director.ts';
+import { CinematicDirector } from '../camera/cinematic-director.ts';
+import { InputController, type InputShortcutAction } from '../input/input-controller.ts';
+import { WorldSpaceUIController } from '../ui/world-space-ui-controller.ts';
+import {
+  openAboutCreditsScreen,
+  openHeroSelectScreen,
+  openLanguageSelector,
+  openTitleScreen,
+} from '../ui/lobby-menus.ts';
+import { openWindowDescriptor } from '../ui/dungeon-windows.ts';
+import { HudController } from '../ui/hud-controller.ts';
+
+const SAVE_PROP_PREFIX = 'spd_save_v1_';
+const LOCALE_PROP_PREFIX = 'spd_locale_v1_';
+
+export type PlayerRuntimeMode = 'lobby' | 'dungeon';
+
+interface PlayerSessionState {
+  mode: PlayerRuntimeMode;
+  locale: LocaleCode;
+  selectedHeroClass: HeroClassId;
+  activeBag: BagId;
+  session: SpdGameSession | null;
+  lastLogLine: string;
+  bossName: string | undefined;
+  targetStatus: string | undefined;
+  lastHeroPos: GridPos | null;
+}
+
+export class GameRuntimeController {
+  readonly runtime: BedrockRuntime;
+  readonly arena: ArenaManager;
+  readonly blockMapper: BlockMapper;
+  readonly doorSync: DoorSync;
+  readonly entitySync: EntitySyncManager;
+  readonly popups: FloatingDamagePopups;
+  readonly fog: FogAndVisionController;
+  readonly audio: AudioDirector;
+  readonly cinematics: CinematicDirector;
+  readonly ui: WorldSpaceUIController;
+  readonly hud: HudController;
+  readonly input: InputController;
+
+  private readonly players = new Map<string, PlayerSessionState>();
+  private tickIntervalId: number | null = null;
+  private attached = false;
+
+  constructor(runtime: BedrockRuntime) {
+    this.runtime = runtime;
+
+    // Never call `world.getDimension()` here — Bedrock 1.26.60 forbids it in early execution!
+    this.arena = new ArenaManager(runtime, 'overworld');
+    this.blockMapper = new BlockMapper(runtime);
+    this.doorSync = new DoorSync(runtime);
+    this.entitySync = new EntitySyncManager(runtime);
+    this.popups = new FloatingDamagePopups(runtime);
+    this.fog = new FogAndVisionController();
+    this.audio = new AudioDirector(runtime);
+    this.cinematics = new CinematicDirector(runtime, this.audio);
+    this.ui = new WorldSpaceUIController(runtime, this.audio);
+    this.hud = new HudController();
+
+    this.input = new InputController(
+      runtime,
+      this.entitySync,
+      this.audio,
+      {
+        isInputBlocked: (playerId) => {
+          const st = this.players.get(playerId);
+          return !st || st.mode !== 'dungeon' || this.cinematics.isPlaying(playerId);
+        },
+        isModalOpen: (playerId) => this.ui.hasOpenPanel(playerId),
+        getArenaOrigin: () => this.arena.getActiveOrigin(),
+        getHeroTile: (playerId) => this.players.get(playerId)?.session?.getSnapshot().hero.pos ?? null,
+        getMobTile: (playerId, mobId) => {
+          const snap = this.players.get(playerId)?.session?.getSnapshot();
+          return snap?.mobs.find((m) => m.id === mobId)?.pos ?? null;
+        },
+        getMeleeReach: () => 1,
+        isDiagonalCornerBlocked: (playerId, from, to) => {
+          const snap = this.players.get(playerId)?.session?.getSnapshot();
+          if (!snap) return { cornerA: false, cornerB: false };
+          const tileAt = (x: number, y: number): number => {
+            const tile = snap.tiles.find((tt) => tt.pos.x === x && tt.pos.y === y);
+            return tile ? tile.terrain : 4;
+          };
+          const solidA = (getTerrainFlags(tileAt(to.x, from.y)) & TERRAIN_FLAGS.SOLID) !== 0;
+          const solidB = (getTerrainFlags(tileAt(from.x, to.y)) & TERRAIN_FLAGS.SOLID) !== 0;
+          return { cornerA: solidA, cornerB: solidB };
+        },
+        onCommand: (player, cmd) => {
+          this.dispatchCommand(player, cmd);
+        },
+        onShortcut: (player, action) => {
+          this.handleShortcut(player, action);
+        },
+        onTargetLocked: (player, mobId) => {
+          const st = this.players.get(player.id);
+          if (!st || !st.session) return;
+          if (!mobId) {
+            st.targetStatus = undefined;
+          } else {
+            const mob = st.session.getSnapshot().mobs.find((m) => m.id === mobId);
+            st.targetStatus = mob
+              ? `${t(mob.nameKey, undefined, st.locale)} (${mob.hp}/${mob.maxHp})`
+              : undefined;
+          }
+          this.pushHud(player, st);
+        },
+        onModalLeftClick: (player) => this.ui.handleLeftClick(player),
+        onModalTouchInteract: (player, target) => this.ui.handleTouchInteract(player, target),
+        onModalDismiss: (player) => {
+          this.ui.dismissPanel(player);
+        },
+      },
+    );
+  }
+
+  getPlayerMode(playerId: string): PlayerRuntimeMode | undefined {
+    return this.players.get(playerId)?.mode;
+  }
+
+  getPlayerLocale(playerId: string): LocaleCode {
+    return this.players.get(playerId)?.locale ?? DEFAULT_LOCALE;
+  }
+
+  getPlayerSession(playerId: string): SpdGameSession | null {
+    return this.players.get(playerId)?.session ?? null;
+  }
+
+  /**
+   * Subscribes to all Bedrock `world.afterEvents` and starts the `20 Hz` runtime tick loop.
+   */
+  attachWorldEvents(): void {
+    if (this.attached) return;
+    this.attached = true;
+
+    // Defer world dimension commands past Bedrock early execution
+    this.runtime.system.runTimeout(() => {
+      try {
+        this.hud.suppressWorldLocatorBar(this.arena.getDimension());
+      } catch {
+        // ignore if world not fully ready yet
+      }
+    }, 1);
+
+    const after = this.runtime.world.afterEvents;
+    if (after) {
+      after.playerSpawn.subscribe((ev) => {
+        void this.handlePlayerSpawn(ev.player, ev.initialSpawn);
+      });
+      after.playerLeave.subscribe((ev) => {
+        this.handlePlayerLeave(ev.playerId);
+      });
+      after.playerSwingStart.subscribe((ev) => {
+        this.input.handleSwingStart(ev.player);
+      });
+      after.entityHitEntity.subscribe((ev) => {
+        const attacker = this.runtime.world
+          .getAllPlayers()
+          .find((p) => p.id === ev.damagingEntity.id);
+        if (attacker) {
+          this.input.handleEntityHit(attacker, ev.hitEntity);
+        }
+      });
+      after.playerInteractWithEntity.subscribe((ev) => {
+        this.input.handleInteractWithEntity(ev.player, ev.target);
+      });
+      after.playerInteractWithBlock.subscribe((ev) => {
+        this.input.handleInteractWithBlock(ev.player, ev.block.location);
+      });
+      after.playerButtonInput.subscribe((ev) => {
+        this.input.handleButtonInput(ev.player, ev.button, ev.newButtonState);
+      });
+      after.playerHotbarSelectedSlotChange.subscribe((ev) => {
+        this.input.handleHotbarSlotChange(ev.player, ev.newSlotSelected);
+      });
+    }
+
+    this.tickIntervalId = this.runtime.system.runInterval(() => {
+      this.tick();
+    }, 1);
+  }
+
+  /**
+   * Stops the tick loop and cleans up all active entities, UI panels, popups, and music.
+   */
+  shutdown(): void {
+    if (this.tickIntervalId !== null) {
+      this.runtime.system.clearRun(this.tickIntervalId);
+      this.tickIntervalId = null;
+    }
+    for (const playerId of Array.from(this.players.keys())) {
+      this.handlePlayerLeave(playerId);
+    }
+    this.audio.stopAll();
+    this.popups.clearAll();
+    this.entitySync.clearAll();
+    this.doorSync.clear();
+  }
+
+  /**
+   * Per-tick (`20 Hz`) update:
+   *  - Advances `FloatingDamagePopups` (`TextPrimitive` vertical rise & cleanup)
+   *  - Advances `EntitySyncManager` smooth mob movement & damped turn-to-face yaw
+   *  - Updates `WorldSpaceUIController` analytical ray-plane hover highlights
+   *  - Polls 8-directional stick/WASD movement & hero step interpolation via `InputController`
+   */
+  tick(): void {
+    this.popups.tick();
+
+    const activePlayers = this.runtime.world.getAllPlayers();
+    const primaryHeroPos = activePlayers[0]?.location;
+    this.entitySync.tick(primaryHeroPos);
+
+    for (const player of activePlayers) {
+      if (!player.isValid) continue;
+      if (this.ui.hasOpenPanel(player.id)) {
+        this.ui.tickHover(player);
+      }
+      this.input.tickPlayer(player);
+    }
+  }
+
+  /**
+   * Handles player join & rejoin recovery (`world.afterEvents.playerSpawn`):
+   *  - Aborts any stale camera/cinematic
+   *  - Suppresses vanilla HUD + locator bar
+   *  - Restores persisted locale & saved `SpdGameSession` if present, else enters pitch-black Void Lobby!
+   */
+  async handlePlayerSpawn(player: BedrockPlayerLike, _initialSpawn = true): Promise<void> {
+    this.cinematics.abortAndRestore(player, false);
+    this.hud.suppressWorldLocatorBar(this.arena.getDimension());
+    this.hud.applySpdHudVisibility(player);
+
+    const state = this.getOrCreatePlayerState(player.id);
+    const savedLocale = this.loadSavedLocale(player.id);
+    if (savedLocale) state.locale = savedLocale;
+
+    const savedJson = this.loadSavedRun(player.id);
+    if (savedJson) {
+      try {
+        const restored = SpdGameSession.deserialize(savedJson);
+        const snap = restored.getSnapshot();
+        if (snap.hero.alive) {
+          state.session = restored;
+          state.locale = snap.locale;
+          state.mode = 'dungeon';
+          await this.mountSnapshotInActiveArena(player, state, snap);
+          return;
+        }
+      } catch {
+        this.clearSavedRun(player.id);
+      }
+    }
+
+    await this.enterLobby(player);
+  }
+
+  handlePlayerLeave(playerId: string): void {
+    const player = this.runtime.world.getAllPlayers().find((p) => p.id === playerId);
+    if (player) {
+      this.cinematics.abortAndRestore(player, false);
+      this.audio.stopMusic(player, 0);
+    }
+    this.ui.closeAllForPlayerId(playerId);
+    this.input.clearPlayer(playerId);
+    this.hud.clearPlayer(playerId);
+    this.players.delete(playerId);
+  }
+
+  /**
+   * Transitions `player` into the pitch-black `spd:void_black` Lobby with Title Screen UI.
+   */
+  async enterLobby(player: BedrockPlayerLike): Promise<void> {
+    const state = this.getOrCreatePlayerState(player.id);
+    state.mode = 'lobby';
+    this.cinematics.abortAndRestore(player, false);
+    this.input.clearTargetLock(player);
+
+    await this.arena.buildVoidLobby();
+    this.arena.lockPlayerInLobby(player);
+    this.fog.applyVisionState(player, { mode: 'lobby' }, true);
+    this.hud.clearLobbyHud(player);
+    this.audio.playMusic(player, MUSIC_IDS.THEME_1, 0.8);
+
+    this.showLobbyTitleScreen(player, false);
+  }
+
+  /**
+   * Starts a brand-new Phase 1 Sewers run for any of the **6 playable Hero classes**,
+   * renders Depth 1 into Arena A, releases the lobby ticking area, and enters 1st-person play!
+   */
+  async startNewRun(
+    player: BedrockPlayerLike,
+    heroClass: HeroClassId,
+    seed?: number,
+  ): Promise<SpdGameSession> {
+    const state = this.getOrCreatePlayerState(player.id);
+    state.selectedHeroClass = heroClass;
+    state.activeBag = 'backpack';
+    state.lastLogLine = '';
+    state.bossName = undefined;
+    state.targetStatus = undefined;
+
+    this.ui.closePanel(player, false);
+    const runSeed = seed ?? ((this.runtime.system.currentTick * 2654435761) >>> 0) + 1337;
+    const session = new SpdGameSession({
+      heroClass,
+      seed: runSeed,
+      locale: state.locale,
+    });
+    state.session = session;
+    state.mode = 'dungeon';
+
+    const snap = session.getSnapshot();
+    await this.mountSnapshotInActiveArena(player, state, snap);
+    this.persistRun(player.id, session);
+    return session;
+  }
+
+  /**
+   * Dispatches any of the 18 `PlayerCommand` variants into `SpdGameSession` and applies all
+   * resulting `DomainEvent`s across World, Entities, Popups, Fog, Audio, Cinematics, UI & HUD.
+   */
+  dispatchCommand(player: BedrockPlayerLike, command: PlayerCommand): CommandResult | null {
+    const state = this.players.get(player.id);
+    if (!state || !state.session) return null;
+
+    const prevSnapshot = state.session.getSnapshot();
+    const hadFeatherFall = prevSnapshot.hero.buffs.some((b) => b.id === 'feather_fall');
+    const prevOrigin = this.arena.getActiveOrigin();
+    const prevHeroPos = prevSnapshot.hero.pos;
+
+    const result = state.session.dispatch(command);
+    const nextSnapshot = state.session.getSnapshot();
+
+    // Sync locale updates cleanly
+    if (command.type === 'set_locale') {
+      state.locale = command.locale;
+      this.saveLocale(player.id, command.locale);
+    }
+
+    let levelChangedEvent: Extract<DomainEvent, { type: 'level_changed' }> | null = null;
+    for (const ev of result.events) {
+      if (ev.type === 'level_changed') {
+        levelChangedEvent = ev;
+        break;
+      }
+    }
+
+    if (levelChangedEvent && levelChangedEvent.mode !== 'start') {
+      // Trigger full 3rd-person staircase / chasm fall cinematic coordinated with Ping-Pong Arena swap!
+      this.handleFloorTransitionCinematic(
+        player,
+        state,
+        levelChangedEvent.mode,
+        prevOrigin,
+        prevHeroPos,
+        nextSnapshot,
+        hadFeatherFall,
+      );
+      this.persistRun(player.id, state.session);
+      return result;
+    }
+
+    // Apply all same-floor DomainEvents synchronously in exact order
+    const origin = this.arena.getActiveOrigin();
+    for (const ev of result.events) {
+      this.applyDomainEvent(player, state, origin, ev, nextSnapshot);
+    }
+
+    state.lastHeroPos = { ...nextSnapshot.hero.pos };
+    if (result.turnAdvanced) {
+      if (nextSnapshot.hero.alive) {
+        this.persistRun(player.id, state.session);
+      } else {
+        this.clearSavedRun(player.id);
+      }
+    }
+
+    return result;
+  }
+
+  handleShortcut(player: BedrockPlayerLike, action: InputShortcutAction): void {
+    const state = this.players.get(player.id);
+    if (!state || !state.session || state.mode !== 'dungeon') return;
+    const snap = state.session.getSnapshot();
+
+    if (action === 'open_bag') {
+      this.openDungeonWindow(player, state, {
+        kind: 'bag',
+        activeBag: state.activeBag,
+        availableBags: ['backpack', 'velvet_pouch'],
+        items: snap.hero.inventory,
+        gold: snap.hero.gold,
+      });
+    } else if (action === 'open_hero') {
+      this.openDungeonWindow(player, state, {
+        kind: 'hero',
+        hero: snap.hero,
+        depth: snap.depth,
+        seed: snap.seed,
+      });
+    } else if (action === 'open_menu') {
+      this.openDungeonWindow(player, state, {
+        kind: 'game_menu',
+        depth: snap.depth,
+        locale: state.locale,
+      });
+    } else if (action === 'open_quickbar') {
+      this.openDungeonWindow(player, state, {
+        kind: 'quick_bar',
+        quickslots: snap.hero.quickslots,
+      });
+    }
+  }
+
+  setPlayerLocale(player: BedrockPlayerLike, locale: LocaleCode): void {
+    const state = this.getOrCreatePlayerState(player.id);
+    state.locale = locale;
+    this.saveLocale(player.id, locale);
+    if (state.session) {
+      state.session.dispatch({ type: 'set_locale', locale });
+      this.pushHud(player, state);
+    }
+  }
+
+  private async mountSnapshotInActiveArena(
+    player: BedrockPlayerLike,
+    state: PlayerSessionState,
+    snap: WorldStateSnapshot,
+  ): Promise<void> {
+    const slot = this.arena.getActiveSlot();
+    await this.arena.prepareArena(slot, snap.width, snap.height);
+    this.arena.releaseLobbyTickingArea();
+    const origin = this.arena.getActiveOrigin();
+
+    this.blockMapper.renderFullLevel(origin, snap.width, snap.height, snap.tiles);
+    this.doorSync.syncFullLevel(origin, snap.width, snap.height, snap.tiles, [player]);
+    this.entitySync.syncFullLevel(origin, snap.mobs, snap.heaps, [player]);
+
+    this.input.configureDungeonPermissions(player);
+    this.input.snapHeroToTile(player, origin, snap.hero.pos);
+    state.lastHeroPos = { ...snap.hero.pos };
+
+    this.hud.applySpdHudVisibility(player);
+    this.fog.applyVisionState(
+      player,
+      {
+        mode: 'dungeon',
+        isDarkFloor: snap.isDarkFloor,
+        hasTorch: snap.hud.hasTorch,
+        isBlind: snap.hud.isBlind,
+      },
+      true,
+    );
+
+    const track =
+      snap.depth === 5
+        ? snap.floorLocked
+          ? MUSIC_IDS.SEWERS_BOSS
+          : MUSIC_IDS.SEWERS_TENSE
+        : snap.depth === 1
+          ? MUSIC_IDS.SEWERS_1
+          : snap.depth === 2 || snap.depth === 3
+            ? MUSIC_IDS.SEWERS_2
+            : MUSIC_IDS.SEWERS_3;
+    this.audio.playMusic(player, track, 1.0);
+    this.pushHud(player, state, true);
+  }
+
+  private handleFloorTransitionCinematic(
+    player: BedrockPlayerLike,
+    state: PlayerSessionState,
+    mode: 'descend' | 'ascend' | 'fall',
+    prevOrigin: Vec3,
+    prevHeroPos: GridPos,
+    nextSnap: WorldStateSnapshot,
+    featherFall: boolean,
+  ): void {
+    const startWorld = tileToWorldCenter(prevOrigin, prevHeroPos.x, prevHeroPos.y);
+    const targetSlot = this.arena.getInactiveSlot();
+    const targetOrigin = this.arena.getInactiveOrigin();
+    const destWorld = tileToWorldCenter(targetOrigin, nextSnap.hero.pos.x, nextSnap.hero.pos.y);
+
+    this.ui.closePanel(player, false);
+    this.input.clearTargetLock(player);
+
+    let prepared = false;
+    const ensureTargetArenaBuilt = async (): Promise<void> => {
+      if (prepared) return;
+      prepared = true;
+      await this.arena.prepareArena(targetSlot, nextSnap.width, nextSnap.height);
+      this.blockMapper.renderFullLevel(
+        targetOrigin,
+        nextSnap.width,
+        nextSnap.height,
+        nextSnap.tiles,
+      );
+    };
+
+    const swapAtBlack = async (): Promise<void> => {
+      await ensureTargetArenaBuilt();
+      this.arena.commitArenaSwap(targetSlot);
+      this.doorSync.syncFullLevel(
+        targetOrigin,
+        nextSnap.width,
+        nextSnap.height,
+        nextSnap.tiles,
+        [player],
+      );
+      this.entitySync.syncFullLevel(targetOrigin, nextSnap.mobs, nextSnap.heaps, [player]);
+      this.fog.applyVisionState(
+        player,
+        {
+          mode: 'dungeon',
+          isDarkFloor: nextSnap.isDarkFloor,
+          hasTorch: nextSnap.hud.hasTorch,
+          isBlind: nextSnap.hud.isBlind,
+        },
+        true,
+      );
+      state.lastHeroPos = { ...nextSnap.hero.pos };
+      this.pushHud(player, state, true);
+    };
+
+    if (mode === 'descend') {
+      void this.cinematics.playStairDescent(player, {
+        startWorldCenter: startWorld,
+        destWorldCenter: destWorld,
+        onBuildTargetArena: ensureTargetArenaBuilt,
+        onSwapAtBlack: swapAtBlack,
+      });
+    } else if (mode === 'ascend') {
+      void this.cinematics.playStairAscent(player, {
+        startWorldCenter: startWorld,
+        destWorldCenter: destWorld,
+        onBuildTargetArena: ensureTargetArenaBuilt,
+        onSwapAtBlack: swapAtBlack,
+      });
+    } else {
+      void this.cinematics.playChasmFall(player, {
+        startWorldCenter: startWorld,
+        destWorldCenter: destWorld,
+        featherFall,
+        onBuildTargetArena: ensureTargetArenaBuilt,
+        onSwapAtBlack: swapAtBlack,
+        onLandingEffects: () => {
+          if (!featherFall) {
+            this.popups.spawnFloatingText(targetOrigin, {
+              pos: nextSnap.hero.pos,
+              text: t('mod.chasm.impact', undefined, state.locale),
+              color: 'negative',
+              players: [player],
+            });
+          }
+        },
+      });
+    }
+  }
+
+  private applyDomainEvent(
+    player: BedrockPlayerLike,
+    state: PlayerSessionState,
+    origin: Vec3,
+    event: DomainEvent,
+    snap: WorldStateSnapshot,
+  ): void {
+    switch (event.type) {
+      case 'tile_updated': {
+        this.blockMapper.applyTileUpdate(origin, event.pos, event.terrain, event.vis);
+        this.doorSync.syncTile(origin, event.pos, event.terrain, event.vis > 0, undefined, [player]);
+        return;
+      }
+      case 'fov_updated': {
+        this.fog.applyFovUpdate(player, origin, event, {
+          blockMapper: this.blockMapper,
+          entitySync: this.entitySync,
+          doorSync: this.doorSync,
+          players: [player],
+        });
+        return;
+      }
+      case 'hero_moved': {
+        this.input.beginHeroStep(player, origin, event.from, event.to, event.durationTicks);
+        return;
+      }
+      case 'mob_spawned':
+      case 'mob_updated': {
+        this.entitySync.spawnOrUpdateMob(origin, event.mob, [player]);
+        return;
+      }
+      case 'mob_moved': {
+        this.entitySync.handleMobMoved(origin, event.mobId, event.from, event.to, event.anim);
+        return;
+      }
+      case 'mob_died': {
+        this.entitySync.handleMobDied(event.mobId);
+        if (this.input.getLockedMobId(player.id) === event.mobId) {
+          this.input.clearTargetLock(player);
+        }
+        return;
+      }
+      case 'door_toggled': {
+        this.doorSync.setDoorOpen(event.pos, event.open);
+        return;
+      }
+      case 'item_heap_updated': {
+        this.entitySync.syncHeap(
+          origin,
+          {
+            pos: event.pos,
+            heapType: event.heapType,
+            topItemSpriteId: event.topItemSpriteId,
+            count: event.count,
+          },
+          true,
+          [player],
+        );
+        return;
+      }
+      case 'floating_text': {
+        this.popups.spawnFloatingText(origin, {
+          pos: event.pos,
+          text: event.text,
+          color: event.color,
+          iconId: event.iconId,
+          viewerPos: player.location,
+          players: [player],
+        });
+        return;
+      }
+      case 'sound':
+      case 'music': {
+        this.audio.handleAudioEvent(player, event, origin);
+        return;
+      }
+      case 'open_window': {
+        this.openDungeonWindow(player, state, event.window);
+        return;
+      }
+      case 'log': {
+        state.lastLogLine = t(event.messageKey, event.params, state.locale);
+        this.pushHud(player, state);
+        return;
+      }
+      case 'boss_bar': {
+        state.bossName =
+          event.visible && event.nameKey ? t(event.nameKey, undefined, state.locale) : undefined;
+        this.pushHud(player, state);
+        return;
+      }
+      case 'hero_died': {
+        this.clearSavedRun(player.id);
+        this.openDungeonWindow(player, state, {
+          kind: 'death',
+          causeKey: event.causeKey,
+          depth: event.depth,
+          level: event.level,
+          gold: event.gold,
+          heroClass: snap.hero.heroClass,
+        });
+        return;
+      }
+      case 'hud_dirty': {
+        this.pushHud(player, state);
+        return;
+      }
+      case 'level_changed': {
+        return;
+      }
+    }
+  }
+
+  private showLobbyTitleScreen(player: BedrockPlayerLike, playOpenSfx = true): void {
+    const state = this.getOrCreatePlayerState(player.id);
+    openTitleScreen(
+      this.ui,
+      player,
+      state.locale,
+      {
+        onEnterDungeon: () => this.showLobbyHeroSelect(player),
+        onOpenLanguage: () =>
+          openLanguageSelector(
+            this.ui,
+            player,
+            state.locale,
+            (nextLocale) => {
+              this.setPlayerLocale(player, nextLocale);
+              this.showLobbyTitleScreen(player, true);
+            },
+            () => this.showLobbyTitleScreen(player, true),
+            'lobby',
+          ),
+        onOpenJournal: () =>
+          openAboutCreditsScreen(this.ui, player, state.locale, () => this.showLobbyTitleScreen(player, true), 'lobby'),
+        onOpenRankings: () =>
+          openAboutCreditsScreen(this.ui, player, state.locale, () => this.showLobbyTitleScreen(player, true), 'lobby'),
+        onOpenBadges: () =>
+          openAboutCreditsScreen(this.ui, player, state.locale, () => this.showLobbyTitleScreen(player, true), 'lobby'),
+        onOpenSettings: () =>
+          openLanguageSelector(
+            this.ui,
+            player,
+            state.locale,
+            (nextLocale) => {
+              this.setPlayerLocale(player, nextLocale);
+              this.showLobbyTitleScreen(player, true);
+            },
+            () => this.showLobbyTitleScreen(player, true),
+            'lobby',
+          ),
+        onOpenAbout: () =>
+          openAboutCreditsScreen(this.ui, player, state.locale, () => this.showLobbyTitleScreen(player, true), 'lobby'),
+      },
+      playOpenSfx,
+    );
+  }
+
+  private showLobbyHeroSelect(player: BedrockPlayerLike): void {
+    const state = this.getOrCreatePlayerState(player.id);
+    openHeroSelectScreen(this.ui, player, state.locale, state.selectedHeroClass, {
+      onSelectClass: (heroClass) => {
+        state.selectedHeroClass = heroClass;
+        this.showLobbyHeroSelect(player);
+      },
+      onInspectClass: (heroClass) => {
+        openWindowDescriptor(
+          this.ui,
+          player,
+          { kind: 'hero_info', heroClass },
+          state.locale,
+          {
+            onCommand: () => {},
+            onSelectLocale: (loc) => this.setPlayerLocale(player, loc),
+            onOpenWindow: () => {},
+          },
+        );
+      },
+      onStartGame: (heroClass) => {
+        void this.startNewRun(player, heroClass);
+      },
+      onBack: () => this.showLobbyTitleScreen(player, true),
+    });
+  }
+
+  private openDungeonWindow(
+    player: BedrockPlayerLike,
+    state: PlayerSessionState,
+    descriptor: WindowDescriptor,
+  ): void {
+    openWindowDescriptor(this.ui, player, descriptor, state.locale, {
+      onCommand: (cmd) => {
+        this.dispatchCommand(player, cmd);
+      },
+      onSelectLocale: (loc) => {
+        this.setPlayerLocale(player, loc);
+      },
+      onOpenWindow: (nextDesc) => {
+        this.openDungeonWindow(player, state, nextDesc);
+      },
+      onSelectBagTab: (bagId) => {
+        state.activeBag = bagId;
+        this.handleShortcut(player, 'open_bag');
+      },
+      onOpenQuickBar: () => this.handleShortcut(player, 'open_quickbar'),
+      onOpenBag: () => this.handleShortcut(player, 'open_bag'),
+      onOpenHero: () => this.handleShortcut(player, 'open_hero'),
+      onOpenGameMenu: () => this.handleShortcut(player, 'open_menu'),
+      onReturnToTitle: () => {
+        void this.enterLobby(player);
+      },
+      onStartNewRun: () => {
+        void this.startNewRun(player, state.selectedHeroClass);
+      },
+    });
+  }
+
+  private pushHud(player: BedrockPlayerLike, state: PlayerSessionState, force = false): void {
+    if (!state.session || state.mode !== 'dungeon') return;
+    const hud = state.session.getHudSnapshot();
+    this.hud.renderHud(
+      player,
+      hud,
+      {
+        bossName: hud.bossVisible ? state.bossName : undefined,
+        bossHp: hud.bossHp,
+        bossMaxHp: hud.bossMaxHp,
+        bossEnraged: hud.bossEnraged,
+        statusText: state.targetStatus,
+        logLine: state.lastLogLine || undefined,
+      },
+      force,
+    );
+  }
+
+  private getOrCreatePlayerState(playerId: string): PlayerSessionState {
+    let state = this.players.get(playerId);
+    if (!state) {
+      state = {
+        mode: 'lobby',
+        locale: DEFAULT_LOCALE,
+        selectedHeroClass: 'warrior',
+        activeBag: 'backpack',
+        session: null,
+        lastLogLine: '',
+        bossName: undefined,
+        targetStatus: undefined,
+        lastHeroPos: null,
+      };
+      this.players.set(playerId, state);
+    }
+    return state;
+  }
+
+  private persistRun(playerId: string, session: SpdGameSession): void {
+    try {
+      const json = session.serialize();
+      // Bedrock dynamic property string max is 32,767 chars; guard safely
+      if (json.length <= 32_000) {
+        this.runtime.world.setDynamicProperty?.(`${SAVE_PROP_PREFIX}${playerId}`, json);
+      }
+    } catch {
+      // ignore if dynamic property quota exceeded
+    }
+  }
+
+  private loadSavedRun(playerId: string): string | null {
+    try {
+      const val = this.runtime.world.getDynamicProperty?.(`${SAVE_PROP_PREFIX}${playerId}`);
+      return typeof val === 'string' && val.length > 0 ? val : null;
+    } catch {
+      return null;
+    }
+  }
+
+  private clearSavedRun(playerId: string): void {
+    try {
+      this.runtime.world.setDynamicProperty?.(`${SAVE_PROP_PREFIX}${playerId}`, undefined);
+    } catch {
+      // ignore
+    }
+  }
+
+  private saveLocale(playerId: string, locale: LocaleCode): void {
+    try {
+      this.runtime.world.setDynamicProperty?.(`${LOCALE_PROP_PREFIX}${playerId}`, locale);
+    } catch {
+      // ignore
+    }
+  }
+
+  private loadSavedLocale(playerId: string): LocaleCode | null {
+    try {
+      const val = this.runtime.world.getDynamicProperty?.(`${LOCALE_PROP_PREFIX}${playerId}`);
+      return typeof val === 'string' && isLocaleCode(val) ? val : null;
+    } catch {
+      return null;
+    }
+  }
+}

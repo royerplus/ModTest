@@ -571,6 +571,37 @@ function checkParticlesFogsCameraAndUiTextures(): void {
       }
     }
   }
+
+  // Custom SPD JSON UI (`RP/ui/_ui_defs.json`, `hud_screen.json`, `spd_hud.json`)
+  const uiDefsDoc = readJsonSafe(path.join(RP_DIR, 'ui', '_ui_defs.json'), 'RP/ui/_ui_defs.json') as Record<string, any> | null;
+  if (uiDefsDoc) {
+    const defs = Array.isArray(uiDefsDoc.ui_defs) ? uiDefsDoc.ui_defs : [];
+    if (!defs.includes('ui/spd_hud.json')) {
+      fail('RP/ui/_ui_defs.json must register "ui/spd_hud.json"');
+    }
+  }
+  const hudScreenDoc = readJsonSafe(path.join(RP_DIR, 'ui', 'hud_screen.json'), 'RP/ui/hud_screen.json') as Record<string, any> | null;
+  if (hudScreenDoc && hudScreenDoc.namespace !== 'hud') {
+    fail(`RP/ui/hud_screen.json must declare namespace "hud", got "${String(hudScreenDoc.namespace)}"`);
+  }
+  const spdHudPath = path.join(RP_DIR, 'ui', 'spd_hud.json');
+  const spdHudDoc = readJsonSafe(spdHudPath, 'RP/ui/spd_hud.json') as Record<string, any> | null;
+  if (spdHudDoc) {
+    if (spdHudDoc.namespace !== 'spd_hud') {
+      fail(`RP/ui/spd_hud.json must declare namespace "spd_hud", got "${String(spdHudDoc.namespace)}"`);
+    }
+    const rawSpdHud = fs.readFileSync(spdHudPath, 'utf8');
+    if (!rawSpdHud.includes('"hud_player_renderer"')) {
+      fail('RP/ui/spd_hud.json must embed "hud_player_renderer" to preserve the user skin portrait');
+    }
+    for (const match of rawSpdHud.matchAll(/"texture"\s*:\s*"([^"]+)"/g)) {
+      const texRel = match[1]!;
+      if (!fs.existsSync(path.join(RP_DIR, `${texRel}.png`))) {
+        fail(`RP/ui/spd_hud.json references missing texture '${texRel}.png'`);
+      }
+    }
+    stats.customUiFiles = 3;
+  }
 }
 
 function checkScriptBundle(): void {

@@ -26,26 +26,49 @@ import type {
   BedrockDimensionLike,
   BedrockEntityLike,
   BedrockEntityQueryOptionsLike,
+  BedrockEntityRaycastHitLike,
+  BedrockEntityRaycastOptionsLike,
   BedrockFactories,
   BedrockFogSettingsLike,
+  BedrockInputInfoLike,
   BedrockInputPermissionsLike,
+  BedrockLocatorBarLike,
   BedrockMolangVariableMapLike,
   BedrockPlayAnimationOptionsLike,
   BedrockPlayerLike,
   BedrockPlayerSoundOptionsLike,
   BedrockPrimitiveShapesManagerLike,
   BedrockRuntime,
+  BedrockScreenDisplayLike,
   BedrockSoundInstanceLike,
+  BedrockSystemAfterEventsLike,
   BedrockSystemLike,
   BedrockTeleportOptionsLike,
   BedrockTextPrimitiveLike,
   BedrockTickingAreaManagerLike,
   BedrockTickingAreaOptionsLike,
+  BedrockTitleDisplayOptionsLike,
+  BedrockWorldAfterEventsLike,
   BedrockWorldLike,
   BlockStateMap,
+  ButtonStateKind,
+  EntityHitEntityEventLike,
+  EventSignalLike,
+  HudElementCode,
+  HudVisibilityCode,
+  InputButtonKind,
+  InputModeKind,
   InputPermissionCategoryCode,
+  PlayerButtonInputEventLike,
+  PlayerHotbarSlotChangeEventLike,
+  PlayerInteractWithBlockEventLike,
+  PlayerInteractWithEntityEventLike,
+  PlayerLeaveEventLike,
+  PlayerSpawnEventLike,
+  PlayerSwingStartEventLike,
   RgbColor,
   RgbaColor,
+  ScriptEventReceiveEventLike,
 } from '../runtime/bedrock-types.ts';
 
 export const BEDROCK_MAX_FILL_BLOCKS = 32_768;
@@ -54,6 +77,29 @@ export const BEDROCK_MAX_TICKING_CHUNKS = 100;
 
 export function blockKey(x: number, y: number, z: number): string {
   return `${Math.floor(x)},${Math.floor(y)},${Math.floor(z)}`;
+}
+
+export class MockEventSignal<TEvent> implements EventSignalLike<TEvent> {
+  private readonly listeners = new Set<(event: TEvent) => void>();
+
+  subscribe(callback: (event: TEvent) => void): (event: TEvent) => void {
+    this.listeners.add(callback);
+    return callback;
+  }
+
+  unsubscribe(callback: (event: TEvent) => void): void {
+    this.listeners.delete(callback);
+  }
+
+  emit(event: TEvent): void {
+    for (const cb of Array.from(this.listeners)) {
+      cb(event);
+    }
+  }
+
+  get listenerCount(): number {
+    return this.listeners.size;
+  }
 }
 
 export class MockBlockPermutation implements BedrockBlockPermutationLike {
@@ -332,6 +378,99 @@ export class MockInputPermissions implements BedrockInputPermissionsLike {
   }
 }
 
+export class MockInputInfo implements BedrockInputInfoLike {
+  lastInputModeUsed: InputModeKind = 'KeyboardAndMouse';
+  private movementVec: Vec2 = { x: 0, y: 0 };
+  private readonly buttons = new Map<InputButtonKind, ButtonStateKind>();
+
+  setMovementVector(vec: Vec2): void {
+    this.movementVec = { x: vec.x, y: vec.y };
+  }
+
+  getMovementVector(): Vec2 {
+    return { ...this.movementVec };
+  }
+
+  setButtonState(button: InputButtonKind, state: ButtonStateKind): void {
+    this.buttons.set(button, state);
+  }
+
+  getButtonState(button: InputButtonKind): ButtonStateKind {
+    return this.buttons.get(button) ?? 'Released';
+  }
+}
+
+export class MockScreenDisplay implements BedrockScreenDisplayLike {
+  hiddenAllExcept: HudElementCode[] | null = null;
+  hudResetCount = 0;
+  readonly titles: Array<{ title: string; options?: BedrockTitleDisplayOptionsLike }> = [];
+  readonly subtitles: string[] = [];
+  readonly actionBars: string[] = [];
+  private readonly hiddenElements = new Set<HudElementCode>();
+
+  hideAllExcept(hudElements: HudElementCode[] = []): void {
+    this.hiddenAllExcept = [...hudElements];
+    this.hiddenElements.clear();
+    for (let code = 0; code <= 12; code++) {
+      if (!hudElements.includes(code as HudElementCode)) {
+        this.hiddenElements.add(code as HudElementCode);
+      }
+    }
+  }
+
+  resetHudElementsVisibility(): void {
+    this.hiddenAllExcept = null;
+    this.hiddenElements.clear();
+    this.hudResetCount += 1;
+  }
+
+  setHudVisibility(visible: HudVisibilityCode, hudElements: HudElementCode[] = []): void {
+    for (const el of hudElements) {
+      if (visible === 0) this.hiddenElements.add(el);
+      else this.hiddenElements.delete(el);
+    }
+  }
+
+  isElementHidden(el: HudElementCode): boolean {
+    return this.hiddenElements.has(el);
+  }
+
+  setTitle(title: string, options?: BedrockTitleDisplayOptionsLike): void {
+    this.titles.push({ title, options });
+    if (options?.subtitle !== undefined) {
+      this.subtitles.push(options.subtitle);
+    }
+  }
+
+  updateSubtitle(subtitle: string): void {
+    this.subtitles.push(subtitle);
+  }
+
+  setActionBar(text: string): void {
+    this.actionBars.push(text);
+  }
+
+  get latestTitle(): string | undefined {
+    return this.titles.at(-1)?.title;
+  }
+
+  get latestSubtitle(): string | undefined {
+    return this.subtitles.at(-1);
+  }
+
+  get latestActionBar(): string | undefined {
+    return this.actionBars.at(-1);
+  }
+}
+
+export class MockLocatorBar implements BedrockLocatorBarLike {
+  removeAllCalls = 0;
+
+  removeAllWaypoints(): void {
+    this.removeAllCalls += 1;
+  }
+}
+
 export type MockCameraEvent =
   | { kind: 'setCamera'; preset: string; options?: BedrockCameraSetOptionsLike; tick: number }
   | { kind: 'clear'; tick: number }
@@ -476,7 +615,6 @@ export class MockEntity implements BedrockEntityLike {
     return this.committedProps.get(identifier);
   }
 
-  /** Inspection helper for tests even when 1-tick deferred reads are enabled. */
   getLatestWrittenProperty(identifier: string): boolean | number | string | undefined {
     if (this.pendingProps.has(identifier)) return this.pendingProps.get(identifier);
     return this.committedProps.get(identifier);
@@ -508,6 +646,9 @@ export class MockPlayer extends MockEntity implements BedrockPlayerLike {
   readonly camera: MockCamera;
   readonly fogSettings = new MockFogSettings();
   readonly inputPermissions = new MockInputPermissions();
+  readonly inputInfo = new MockInputInfo();
+  readonly onScreenDisplay = new MockScreenDisplay();
+  readonly locatorBar = new MockLocatorBar();
   readonly soundHistory: MockSoundInstance[] = [];
   readonly propertyOverrides = new Map<string, Map<string, boolean | number | string>>();
   private soundSeq = 0;
@@ -541,6 +682,43 @@ export class MockPlayer extends MockEntity implements BedrockPlayerLike {
       y: -Math.sin(pitchRad),
       z: Math.cos(yawRad) * cosPitch,
     };
+  }
+
+  /** Helper for tests: aims the player's camera directly at a 3D world point. */
+  lookAt(target: Vec3): void {
+    const head = this.getHeadLocation();
+    const dx = target.x - head.x;
+    const dy = target.y - head.y;
+    const dz = target.z - head.z;
+    const horiz = Math.hypot(dx, dz);
+    const yaw = (Math.atan2(-dx, dz) * 180) / Math.PI;
+    const pitch = (-Math.atan2(dy, horiz) * 180) / Math.PI;
+    this.setRotation({ x: pitch, y: yaw });
+  }
+
+  getEntitiesFromViewDirection(
+    options: BedrockEntityRaycastOptionsLike = {},
+  ): BedrockEntityRaycastHitLike[] {
+    const maxDist = options.maxDistance ?? 16;
+    const origin = this.getHeadLocation();
+    const dir = this.getViewDirection();
+    const hits: BedrockEntityRaycastHitLike[] = [];
+
+    for (const ent of this.dimension.getEntities()) {
+      if (ent.id === this.id || !ent.isValid) continue;
+      if (options.type && ent.typeId !== options.type) continue;
+      // Sphere hit test around entity torso `(x, y + 0.85, z)` with radius `0.75m`
+      const cx = ent.location.x - origin.x;
+      const cy = ent.location.y + 0.85 - origin.y;
+      const cz = ent.location.z - origin.z;
+      const proj = cx * dir.x + cy * dir.y + cz * dir.z;
+      if (proj <= 0 || proj > maxDist) continue;
+      const perpSq = cx * cx + cy * cy + cz * cz - proj * proj;
+      if (perpSq <= 0.75 * 0.75) {
+        hits.push({ entity: ent, distance: proj });
+      }
+    }
+    return hits.sort((a, b) => a.distance - b.distance);
   }
 
   playSound(
@@ -869,7 +1047,12 @@ interface ScheduledTask {
   callback: () => void;
 }
 
+export class MockSystemAfterEvents implements BedrockSystemAfterEventsLike {
+  readonly scriptEventReceive = new MockEventSignal<ScriptEventReceiveEventLike>();
+}
+
 export class MockSystem implements BedrockSystemLike {
+  readonly afterEvents = new MockSystemAfterEvents();
   private _tick = 0;
   private taskSeq = 0;
   private readonly tasks = new Map<number, ScheduledTask>();
@@ -941,7 +1124,6 @@ export class MockSystem implements BedrockSystemLike {
     }
   }
 
-  /** Advances ticks yielding microtasks between ticks so async await chains resolve cleanly. */
   async tickManyAsync(ticks: number): Promise<void> {
     for (let i = 0; i < ticks; i++) {
       this.tick();
@@ -950,11 +1132,24 @@ export class MockSystem implements BedrockSystemLike {
   }
 }
 
+export class MockWorldAfterEvents implements BedrockWorldAfterEventsLike {
+  readonly playerSwingStart = new MockEventSignal<PlayerSwingStartEventLike>();
+  readonly entityHitEntity = new MockEventSignal<EntityHitEntityEventLike>();
+  readonly playerInteractWithEntity = new MockEventSignal<PlayerInteractWithEntityEventLike>();
+  readonly playerInteractWithBlock = new MockEventSignal<PlayerInteractWithBlockEventLike>();
+  readonly playerButtonInput = new MockEventSignal<PlayerButtonInputEventLike>();
+  readonly playerHotbarSelectedSlotChange = new MockEventSignal<PlayerHotbarSlotChangeEventLike>();
+  readonly playerSpawn = new MockEventSignal<PlayerSpawnEventLike>();
+  readonly playerLeave = new MockEventSignal<PlayerLeaveEventLike>();
+}
+
 export class MockWorld implements BedrockWorldLike {
   readonly primitiveShapesManager = new MockPrimitiveShapesManager();
   readonly tickingAreaManager = new MockTickingAreaManager();
+  readonly afterEvents = new MockWorldAfterEvents();
   private readonly dimensions = new Map<string, MockDimension>();
   private readonly players = new Map<string, MockPlayer>();
+  private readonly dynamicProps = new Map<string, boolean | number | string | Vec3>();
 
   constructor() {
     this.dimensions.set('overworld', new MockDimension('minecraft:overworld'));
@@ -993,6 +1188,18 @@ export class MockWorld implements BedrockWorldLike {
       if (found) return found;
     }
     return undefined;
+  }
+
+  getDynamicProperty(identifier: string): boolean | number | string | Vec3 | undefined {
+    return this.dynamicProps.get(identifier);
+  }
+
+  setDynamicProperty(identifier: string, value?: boolean | number | string | Vec3): void {
+    if (value === undefined) {
+      this.dynamicProps.delete(identifier);
+    } else {
+      this.dynamicProps.set(identifier, value);
+    }
   }
 }
 

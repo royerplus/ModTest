@@ -1,9 +1,8 @@
 /**
- * `@spd/bedrock-adapter` — M3 Bedrock `1.26.60.5` Runtime Subsystems (F14–F18).
+ * `@spd/bedrock-adapter` — Complete Bedrock `1.26.60.5` Runtime Bridge (M3 + M4, F14–F23).
  *
- * NOTE: `src/main.ts` is intentionally added in M4 once Controls, World-Space 2D UI,
- * Custom HUD, and `GameRuntimeController` are wired. Until then `packs/behavior_pack/scripts/main.js`
- * continues bundling `tools/live-probe/probe_main.ts` for live BDS verification.
+ * Pure structural runtime exports (100% Node 24 / Bun headless testable; `live-runtime.ts`
+ * and `main.ts` are the ONLY modules importing `@minecraft/server` at value level).
  */
 
 export * from './runtime/bedrock-types.ts';
@@ -13,3 +12,6 @@ export * from './entities/index.ts';
 export * from './atmosphere/fog-and-vision-controller.ts';
 export * from './audio/audio-director.ts';
 export * from './camera/cinematic-director.ts';
+export * from './input/index.ts';
+export * from './ui/index.ts';
+export * from './session/index.ts';

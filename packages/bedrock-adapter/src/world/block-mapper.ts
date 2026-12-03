@@ -126,7 +126,7 @@ export function getStairSubBlockVariant(
 
 export class BlockMapper {
   private readonly runtime: BedrockRuntime;
-  private readonly dimension: BedrockDimensionLike;
+  private _dimension?: BedrockDimensionLike;
   private readonly tileCache = new Map<string, CachedTileState>();
   private readonly permCache = new Map<string, BedrockBlockPermutationLike>();
   private terrainGrid: Int32Array | null = null;
@@ -136,7 +136,12 @@ export class BlockMapper {
 
   constructor(runtime: BedrockRuntime, dimension?: BedrockDimensionLike) {
     this.runtime = runtime;
-    this.dimension = dimension ?? runtime.world.getDimension('overworld');
+    this._dimension = dimension;
+  }
+
+  private get dimension(): BedrockDimensionLike {
+    this._dimension ??= this.runtime.world.getDimension('overworld');
+    return this._dimension;
   }
 
   getBlockWriteCount(): number {
