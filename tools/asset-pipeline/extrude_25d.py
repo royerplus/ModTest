@@ -2814,7 +2814,7 @@ def generate_ui_and_door_entities(
         },
     )
 
-    # --- 6. spd:target_reticle (2.5D extruded gold reticle, centered pivot for radial pulse!) ---
+    # --- 6. spd:target_reticle (sleek compact gold corner frame — frames enemy cleanly without blocking face!) ---
     reticle_crop = icons_rgba.crop((0, 32, 16, 48))
     save_png_deterministic(
         build_double_width_bevel_atlas(reticle_crop),
@@ -2827,11 +2827,11 @@ def generate_ui_and_door_entities(
         fy=0,
         fw=16,
         fh=16,
-        scale=1.1,
+        scale=0.62,
         alpha_threshold=128,
         include_shadow=False,
-        lift_y=0.0,
-        body_pivot=[0, 8.8, 0],
+        lift_y=0.05,
+        body_pivot=[0, 5.4, 0],
     )
     write_json_deterministic(
         rp_dir / "models" / "entity" / "spd_target_reticle.geo.json",

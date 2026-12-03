@@ -835,24 +835,21 @@ def build_all_custom_geometries(rp_dir: Path) -> dict[str, str]:
                 "name": "arch_left",
                 "pivot": [0, 0, 0],
                 "cubes": [
-                    make_cube([-8, 16, -8], [3, 8, 7], per_face_uv_box("*", uv_north=(0, 0, 3, 8), uv_south=(13, 0, 3, 8), uv_east=(0, 0, 7, 8), uv_west=(4, 0, 7, 8), uv_up=(0, 0, 3, 7), uv_down=(0, 7, 3, -7))),
-                    make_cube([-8, 12, -6], [3, 4, 5], per_face_uv_box("*", uv_north=(0, 8, 3, 4), uv_south=(13, 8, 3, 4), uv_east=(4, 8, 5, 4), uv_west=(4, 8, 5, 4), uv_up=(0, 4, 3, 5), uv_down=(0, 9, 3, -5))),
+                    make_cube([-8, 4, -8], [3, 10, 5], per_face_uv_box("*", uv_north=(0, 2, 3, 10), uv_south=(13, 2, 3, 10), uv_east=(0, 2, 5, 10), uv_west=(6, 2, 5, 10), uv_up=(0, 0, 3, 5), uv_down=(0, 5, 3, -5))),
                 ],
             },
             {
                 "name": "arch_right",
                 "pivot": [0, 0, 0],
                 "cubes": [
-                    make_cube([5, 16, -8], [3, 8, 7], per_face_uv_box("*", uv_north=(13, 0, 3, 8), uv_south=(0, 0, 3, 8), uv_east=(4, 0, 7, 8), uv_west=(0, 0, 7, 8), uv_up=(13, 0, 3, 7), uv_down=(13, 7, 3, -7))),
-                    make_cube([5, 12, -6], [3, 4, 5], per_face_uv_box("*", uv_north=(13, 8, 3, 4), uv_south=(0, 8, 3, 4), uv_east=(4, 8, 5, 4), uv_west=(4, 8, 5, 4), uv_up=(13, 4, 3, 5), uv_down=(13, 9, 3, -5))),
+                    make_cube([5, 4, -8], [3, 10, 5], per_face_uv_box("*", uv_north=(13, 2, 3, 10), uv_south=(0, 2, 3, 10), uv_east=(6, 2, 5, 10), uv_west=(0, 2, 5, 10), uv_up=(13, 0, 3, 5), uv_down=(13, 5, 3, -5))),
                 ],
             },
             {
                 "name": "arch_vault",
                 "pivot": [0, 0, 0],
                 "cubes": [
-                    make_cube([-8, 24, -8], [16, 4, 7], per_face_uv_box("*", uv_north=(0, 0, 16, 4), uv_south=(0, 0, 16, 4), uv_east=(0, 0, 7, 4), uv_west=(4, 0, 7, 4), uv_up=(0, 0, 16, 7), uv_down=(0, 7, 16, -7))),
-                    make_cube([-5, 16, -8], [10, 8, 2], per_face_uv_box("alcove", uv_north=(3, 4, 10, 8), uv_south=(3, 4, 10, 8), uv_east=(0, 4, 2, 8), uv_west=(14, 4, 2, 8), uv_up=(3, 0, 10, 2), uv_down=(3, 2, 10, -2))),
+                    make_cube([-5, 10, -8], [10, 4, 3], per_face_uv_box("alcove", uv_north=(3, 4, 10, 4), uv_south=(3, 4, 10, 4), uv_east=(0, 4, 3, 4), uv_west=(13, 4, 3, 4), uv_up=(3, 0, 10, 3), uv_down=(3, 3, 10, -3))),
                 ],
             },
         ],

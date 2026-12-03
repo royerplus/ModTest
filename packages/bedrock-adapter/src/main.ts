@@ -331,12 +331,62 @@ system.afterEvents.scriptEventReceive.subscribe((ev) => {
     if (isLocaleCode(next)) {
       controller.setPlayerLocale(adaptedPlayer, next);
     }
-  } else if (id === 'spd:qa_combat') {
-    // Live visual QA helper: teleports hero adjacent to the nearest enemy, faces it, and optionally strikes it
+  } else if (id === 'spd:qa_ping') {
+    logProbe('PONG', {
+      version: '0.3.0',
+      tick: system.currentTick,
+      mode: controller.getPlayerMode(adaptedPlayer.id),
+      player: player.name,
+    });
+  } else if (id === 'spd:qa_hud_mut') {
+    // Live QA Checkpoint 4: mutates hero HP/EXP/LVL/Gold/Shield/Keys/Buff to verify EVERY HUD number updates live!
     const session = controller.getPlayerSession(adaptedPlayer.id);
     if (session) {
+      session.hero.level = 2;
+      session.hero.maxHp = 25;
+      session.hero.hp = 11;
+      session.hero.exp = 6;
+      session.hero.shield = 4;
+      session.hero.belongings.gold = 45;
+      session.hero.belongings.keys.iron = 1;
+      session.hero.hunger.level = 320;
+      controller.dispatchCommand(adaptedPlayer, { type: 'wait', rest: false });
+      const hud = session.getHudSnapshot();
+      logProbe('HUD_MUT', {
+        hp: hud.hp,
+        maxHp: hud.maxHp,
+        exp: hud.exp,
+        maxExp: hud.maxExp,
+        level: hud.level,
+        gold: hud.gold,
+        shield: hud.shield,
+        keys: hud.keys.iron,
+      });
+    }
+  } else if (id === 'spd:qa_combat') {
+    // Live QA Checkpoints 5–7: `lock` (reticle + reach + HP bar), `hit` (damage enemy), `hurt` (hero hit + water — verify ZERO camera particles!)
+    const modeArg = ev.message.trim().toLowerCase();
+    const session = controller.getPlayerSession(adaptedPlayer.id);
+    if (session) {
+      const origin = controller.arena.getActiveOrigin();
+      if (modeArg === 'hurt') {
+        const snap = session.getSnapshot();
+        controller.popups.spawnFloatingText(origin, {
+          pos: snap.hero.pos,
+          text: '-4',
+          color: 'negative',
+          iconId: 0,
+          viewerPos: player.location,
+          players: [adaptedPlayer],
+        });
+        controller.popups.spawnEffectParticle(origin, snap.hero.pos, PARTICLE_IDS.BLOOD_BURST, undefined, player.location);
+        controller.popups.spawnEffectParticle(origin, snap.hero.pos, PARTICLE_IDS.WATER_SPLASH, undefined, player.location);
+        logProbe('QA_HURT', { heroPos: snap.hero.pos, shapes: world.primitiveShapesManager.getShapes().length });
+        return;
+      }
+
       const snap = session.getSnapshot();
-      const mob = snap.mobs.find((m) => m.hostile);
+      const mob = snap.mobs.find((m) => m.hostile && m.maxHp >= 8) ?? snap.mobs.find((m) => m.hostile);
       if (mob) {
         const floor = session.dungeon.currentFloor;
         const lvl = floor.level;
@@ -355,19 +405,102 @@ system.afterEvents.scriptEventReceive.subscribe((ev) => {
           if (tr === 1 || tr === 2 || tr === 14 || tr === 29) {
             session.hero.pos = cell;
             controller.dispatchCommand(adaptedPlayer, { type: 'wait', rest: false });
-            const origin = controller.arena.getActiveOrigin();
             const hWorld = { x: origin.x + nx * 2 + 1, y: origin.y, z: origin.z + ny * 2 + 1 };
             const mWorld = { x: origin.x + mob.pos.x * 2 + 1, y: origin.y, z: origin.z + mob.pos.y * 2 + 1 };
             const yaw = (Math.atan2(-(mWorld.x - hWorld.x), mWorld.z - hWorld.z) * 180) / Math.PI;
             player.teleport(hWorld, { dimension: player.dimension, rotation: { x: 8, y: yaw } });
-            if (ev.message.trim().toLowerCase() === 'hit') {
+            if (modeArg === 'lock') {
+              const mobEnt = controller.entitySync.getMobEntity(mob.id);
+              if (mobEnt) {
+                controller.input.handleEntityHit(adaptedPlayer, mobEnt);
+              }
+            } else if (modeArg === 'hit') {
               controller.dispatchCommand(adaptedPlayer, { type: 'attack_mob', mobId: mob.id });
             }
+            logProbe('QA_COMBAT', { mode: modeArg || 'pos', mobId: mob.id, hp: mob.hp, maxHp: mob.maxHp });
             break;
           }
         }
       }
     }
+  } else if (id === 'spd:qa_gold') {
+    // Live QA Checkpoint 8: places hero next to a real dungeon heap (preferring gold) and steps onto it!
+    const session = controller.getPlayerSession(adaptedPlayer.id);
+    if (session) {
+      const origin = controller.arena.getActiveOrigin();
+      const snap = session.getSnapshot();
+      const floor = session.dungeon.currentFloor;
+      const lvl = floor.level;
+      const beforeGold = session.hero.belongings.gold;
+      const targetHeap =
+        snap.heaps.find((h) => h.count > 0 && h.heapType === 'heap' && h.topItemSpriteId === 'gold') ??
+        snap.heaps.find((h) => h.count > 0 && h.heapType === 'heap');
+      if (targetHeap) {
+        const dirs: ReadonlyArray<{ stepDir: 'S' | 'N' | 'E' | 'W'; dx: number; dy: number }> = [
+          { stepDir: 'N', dx: 0, dy: 1 },
+          { stepDir: 'S', dx: 0, dy: -1 },
+          { stepDir: 'W', dx: 1, dy: 0 },
+          { stepDir: 'E', dx: -1, dy: 0 },
+        ];
+        for (const d of dirs) {
+          const hx = targetHeap.pos.x + d.dx;
+          const hy = targetHeap.pos.y + d.dy;
+          if (!lvl.inBounds(hx, hy)) continue;
+          const cell = lvl.cellIndex(hx, hy);
+          const tr = lvl.getTerrain(cell);
+          const blockedByMob = snap.mobs.some((m) => m.pos.x === hx && m.pos.y === hy);
+          if (!blockedByMob && (tr === 1 || tr === 2 || tr === 14 || tr === 29)) {
+            session.hero.pos = cell;
+            controller.dispatchCommand(adaptedPlayer, { type: 'wait', rest: false });
+            const hWorld = { x: origin.x + hx * 2 + 1, y: origin.y, z: origin.z + hy * 2 + 1 };
+            const tWorld = { x: origin.x + targetHeap.pos.x * 2 + 1, y: origin.y, z: origin.z + targetHeap.pos.y * 2 + 1 };
+            const yaw = (Math.atan2(-(tWorld.x - hWorld.x), tWorld.z - hWorld.z) * 180) / Math.PI;
+            player.teleport(hWorld, { dimension: player.dimension, rotation: { x: 10, y: yaw } });
+            if (ev.message.trim().toLowerCase() === 'pickup') {
+              controller.dispatchCommand(adaptedPlayer, { type: 'step', dir: d.stepDir });
+            }
+            const afterGold = session.hero.belongings.gold;
+            logProbe('QA_GOLD', {
+              mode: ev.message.trim() || 'pos',
+              sprite: targetHeap.topItemSpriteId,
+              beforeGold,
+              afterGold,
+              delta: afterGold - beforeGold,
+              remainingHeaps: session.getSnapshot().heaps.length,
+            });
+            break;
+          }
+        }
+      }
+    }
+  } else if (id === 'spd:qa_audit_ghosts') {
+    // Live QA Checkpoint 9: counts EVERY `spd:*` entity in the active arena vs tracked live entities!
+    const origin = controller.arena.getActiveOrigin();
+    const dim = player.dimension;
+    const allInArena = dim
+      .getEntities({
+        location: { x: origin.x - 4, y: 80, z: origin.z - 4 },
+        volume: { x: 112, y: 30, z: 112 },
+      })
+      .filter((e) => e.typeId.startsWith('spd:'));
+    const trackedMobs = controller.entitySync.getTrackedMobCount();
+    const trackedHeaps = controller.entitySync.getTrackedHeapCount();
+    const doors = allInArena.filter((e) => e.typeId === ENTITY_IDS.DOOR_ENTITY).length;
+    const reticles = allInArena.filter((e) => e.typeId === ENTITY_IDS.TARGET_RETICLE).length;
+    const uiEnts = allInArena.filter((e) => e.typeId.startsWith('spd:ui_')).length;
+    const nonDoorWorld = allInArena.length - doors - reticles - uiEnts;
+    const trackedTotal = trackedMobs + trackedHeaps;
+    const orphans = Math.max(0, nonDoorWorld - trackedTotal);
+    logProbe('GHOST_AUDIT', {
+      worldSpdTotal: allInArena.length,
+      worldMobsAndHeaps: nonDoorWorld,
+      trackedMobs,
+      trackedHeaps,
+      doors,
+      reticles,
+      uiEnts,
+      orphans,
+    });
   }
 });
 

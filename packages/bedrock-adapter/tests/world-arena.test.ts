@@ -248,4 +248,29 @@ describe('M3 F14 — ArenaManager, BlockMapper & DoorSync', () => {
     expect(doorSync.getDoorEntity({ x: 1, y: 1 })).toBeUndefined();
     expect(doorSync.getDoorCount()).toBe(1);
   });
+
+  it('purges persisted ghost spd:* mobs, gold, doors and UI entities on prepareArena and buildVoidLobby', async () => {
+    const { runtime, dimension } = createMockBedrockRuntime();
+    const arena = new ArenaManager(runtime);
+    const originA = SPATIAL_CONSTANTS.ARENA_A_ORIGIN;
+
+    // Simulate leftover persisted entities saved in world chunks from an earlier session/run
+    dimension.spawnEntity(ENTITY_IDS.RAT, { x: originA.x + 6, y: 100, z: originA.z + 6 });
+    dimension.spawnEntity(ENTITY_IDS.ITEM_DROP, { x: originA.x + 8, y: 100, z: originA.z + 10 });
+    dimension.spawnEntity(ENTITY_IDS.DOOR_ENTITY, { x: originA.x + 12, y: 100, z: originA.z + 12 });
+    dimension.spawnEntity(ENTITY_IDS.TARGET_RETICLE, { x: originA.x + 6, y: 100, z: originA.z + 6 });
+    dimension.spawnEntity(ENTITY_IDS.UI_BUTTON, { x: 0.5, y: 101, z: -2.8 });
+
+    await arena.prepareArena('A', 20, 20);
+    const leftoversInArena = dimension
+      .getEntities({ location: { x: originA.x, y: 80, z: originA.z }, volume: { x: 110, y: 30, z: 110 } })
+      .filter((e) => e.typeId.startsWith('spd:'));
+    expect(leftoversInArena.length).toBe(0);
+
+    await arena.buildVoidLobby();
+    const leftoversInLobby = dimension
+      .getEntities({ location: { x: -12, y: 94, z: -12 }, volume: { x: 24, y: 16, z: 24 } })
+      .filter((e) => e.typeId.startsWith('spd:'));
+    expect(leftoversInLobby.length).toBe(0);
+  });
 });

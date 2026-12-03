@@ -232,4 +232,35 @@ describe('M3 F15 — EntitySyncManager & FloatingDamagePopups', () => {
     tightPopups.clearAll();
     expect(tightMgr.getShapes().length).toBe(0);
   });
+
+  it('never spawns blinding billboard particles on hero own tile (distXZ < 0.9m) and lowers foot splashes', () => {
+    const { runtime, dimension, world, player } = createMockBedrockRuntime();
+    const popups = new FloatingDamagePopups(runtime);
+    const origin = SPATIAL_CONSTANTS.ARENA_A_ORIGIN;
+    const heroPos = { x: 4, y: 4 };
+    const heroCenter = tileToWorldCenter(origin, heroPos.x, heroPos.y);
+
+    // Damage popup directly on hero tile -> MUST NOT spawn giant camera-blinding digit/icon particles!
+    const mode = popups.spawnFloatingText(origin, {
+      pos: heroPos,
+      text: '-4',
+      color: 'negative',
+      iconId: FLOATING_TEXT_ICON_IDS.PHYS_DMG,
+      viewerPos: heroCenter,
+      players: [player],
+    });
+    expect(mode).toBe('text_primitive');
+    expect(dimension.particles.length).toBe(0);
+    expect(world.primitiveShapesManager.getShapes().length).toBe(1);
+    const prim = world.primitiveShapesManager.getShapes()[0]!;
+    // Shifted cleanly in front of the viewer (>= 1.4m away from eye!)
+    expect(Math.hypot(prim.location.x - heroCenter.x, prim.location.z - heroCenter.z)).toBeGreaterThan(1.4);
+
+    // BLOOD_BURST on hero tile is suppressed; WATER_SPLASH spawns at low foot level (`y + 0.12`)
+    popups.spawnEffectParticle(origin, heroPos, PARTICLE_IDS.BLOOD_BURST, undefined, heroCenter);
+    expect(dimension.particles.length).toBe(0);
+    popups.spawnEffectParticle(origin, heroPos, PARTICLE_IDS.WATER_SPLASH, undefined, heroCenter);
+    expect(dimension.particles.length).toBe(1);
+    expect(dimension.particles[0]!.location.y).toBeCloseTo(origin.y + 0.12, 3);
+  });
 });

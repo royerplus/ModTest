@@ -156,6 +156,39 @@ export class FloatingDamagePopups {
     const rgb = FLOATING_COLORS[opts.color] ?? FLOATING_COLORS.default;
     const resolvedIcon = resolveFloatingIconId(opts.iconId);
 
+    // CRITICAL 1st-person camera guard: if the popup is on the viewer's OWN tile (`distXZ < 0.9m`,
+    // e.g. hero taking damage, earning XP, picking up gold, healing), NEVER spawn giant billboard
+    // particles (`spd:damage_digit`/`spd:damage_icon`) inside the player's eyeballs! Instead show
+    // a small peripheral `TextPrimitive` cleanly offset in front & to the right of the camera.
+    const distXZ = opts.viewerPos
+      ? Math.hypot(anchor.x - opts.viewerPos.x, anchor.z - opts.viewerPos.z)
+      : Infinity;
+    if (distXZ < 0.9) {
+      const players = opts.players ?? this.runtime.world.getAllPlayers();
+      const primary = players[0];
+      if (primary && opts.viewerPos) {
+        const view = primary.getViewDirection();
+        const fLen = Math.hypot(view.x, view.z);
+        const fx = fLen > 1e-4 ? view.x / fLen : 0;
+        const fz = fLen > 1e-4 ? view.z / fLen : -1;
+        // right = cross(forward, up) = (-fz, 0, fx)
+        const rx = -fz;
+        const rz = fx;
+        this.spawnTextPrimitivePopup(
+          {
+            x: opts.viewerPos.x + fx * 1.65 + rx * 0.48,
+            y: opts.viewerPos.y + 1.08,
+            z: opts.viewerPos.z + fz * 1.65 + rz * 0.48,
+          },
+          opts.text.trim(),
+          { ...rgb, alpha: 1.0 },
+          players,
+          0.22,
+        );
+      }
+      return 'text_primitive';
+    }
+
     if (isParticleDigitText(opts.text)) {
       this.spawnParticleDigits(anchor, opts.text.trim(), rgb, resolvedIcon, opts.viewerPos);
       return 'particle';
@@ -186,14 +219,31 @@ export class FloatingDamagePopups {
     arenaOrigin: Vec3,
     pos: GridPos,
     particleId: ParticleId,
-    yOffset = 0.85,
+    yOffset?: number,
+    viewerPos?: Vec3,
   ): void {
     const center = tileToWorldCenter(arenaOrigin, pos.x, pos.y);
-    this.dimension.spawnParticle(particleId, {
-      x: center.x,
-      y: center.y + yOffset,
-      z: center.z,
-    });
+    const distXZ = viewerPos
+      ? Math.hypot(center.x - viewerPos.x, center.z - viewerPos.z)
+      : Infinity;
+    if (distXZ < 0.9 && particleId === PARTICLE_IDS.BLOOD_BURST) {
+      return;
+    }
+    const defaultY =
+      particleId === PARTICLE_IDS.WATER_SPLASH
+        ? 0.12
+        : particleId === PARTICLE_IDS.GRASS_LEAF
+          ? 0.24
+          : 0.85;
+    try {
+      this.dimension.spawnParticle(particleId, {
+        x: center.x,
+        y: center.y + (yOffset ?? defaultY),
+        z: center.z,
+      });
+    } catch {
+      // ignore if chunk unloaded
+    }
   }
 
   /**
@@ -317,6 +367,7 @@ export class FloatingDamagePopups {
     text: string,
     color: RgbaColor,
     players: ReadonlyArray<BedrockPlayerLike>,
+    scale = 0.42,
   ): void {
     const mgr = this.runtime.world.primitiveShapesManager;
     const allowedMax = Math.max(1, mgr.maxShapes - POPUP_SHAPES_HEADROOM);
@@ -337,7 +388,7 @@ export class FloatingDamagePopups {
     const prim = this.runtime.factories.createTextPrimitive(anchor, text);
     prim.useRotation = false; // camera-facing 1st-person billboard
     prim.depthTest = true; // MUST explicitly set `true` (BDS default is `false`!)
-    prim.scale = 0.42;
+    prim.scale = scale;
     prim.color = color;
     prim.backgroundColorOverride = { red: 0, green: 0, blue: 0, alpha: 0 };
     if (players.length > 0) {

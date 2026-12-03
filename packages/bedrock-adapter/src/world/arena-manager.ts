@@ -25,6 +25,7 @@ import {
   INPUT_PERMISSION_CATEGORY,
   type BedrockBlockPermutationLike,
   type BedrockDimensionLike,
+  type BedrockEntityLike,
   type BedrockPlayerLike,
   type BedrockRuntime,
 } from '../runtime/bedrock-types.ts';
@@ -233,6 +234,12 @@ export class ArenaManager {
       });
     }
 
+    // Purge any stale persisted `spd:*` UI entities from previous sessions/reloads in the Lobby box!
+    this.purgeSpdEntitiesInBox(
+      { x: b.minX - 6, y: b.minY - 2, z: b.minZ - 6 },
+      { x: b.maxX + 6, y: b.maxY + 4, z: b.maxZ + 6 },
+    );
+
     const voidPerm = this.runtime.factories.resolvePermutation(BLOCK_IDS.VOID_BLACK);
     // Solid outer shell in `spd:void_black`, then hollow interior to `minecraft:air`.
     fillBlocksChunked(
@@ -344,6 +351,14 @@ export class ArenaManager {
     }
     await mgr.createTickingArea(areaId, { dimension: dim, from, to });
 
+    // Purge ALL leftover/persisted `spd:*` entities (ghost mobs, ghost gold, ghost chests, doors,
+    // reticles, UI panels) across the full max 52x52 arena footprint BEFORE spawning the new floor!
+    const sweepSpanXZ = 52 * SPATIAL_CONSTANTS.TILE_SIZE_XZ;
+    this.purgeSpdEntitiesInBox(
+      { x: origin.x - 4, y: SPATIAL_CONSTANTS.CHASM_FLOOR_Y - 2, z: origin.z - 4 },
+      { x: origin.x + sweepSpanXZ + 4, y: SPATIAL_CONSTANTS.CEILING_Y + 4, z: origin.z + sweepSpanXZ + 4 },
+    );
+
     // Build structural shell via chunked `fillBlocks` (each call <= 32,000 blocks).
     const ceilingPerm = this.runtime.factories.resolvePermutation(BLOCK_IDS.CEILING_VOID);
     const voidPerm = this.runtime.factories.resolvePermutation(BLOCK_IDS.VOID_BLACK);
@@ -423,22 +438,28 @@ export class ArenaManager {
   }
 
   /**
-   * Removes all non-player `spd:*` entities inside the given arena slot's bounding volume.
+   * Removes all non-player `spd:*` entities inside an arbitrary axis-aligned world box.
+   * Essential when reopening persisted local worlds (`12345`) or starting a new run in the same
+   * arena slot so old saved mobs, gold piles, doors, and reticles never survive as lifeless ghosts!
    */
-  clearArenaEntities(slot: ArenaSlot): number {
-    const meta = this.preparedArenas.get(slot);
-    if (!meta) return 0;
+  purgeSpdEntitiesInBox(from: Vec3, to: Vec3): number {
     const dim = this.getDimension();
-    const volumeX = meta.width * SPATIAL_CONSTANTS.TILE_SIZE_XZ;
-    const volumeZ = meta.height * SPATIAL_CONSTANTS.TILE_SIZE_XZ;
-    const entities = dim.getEntities({
-      location: { x: meta.origin.x, y: SPATIAL_CONSTANTS.CHASM_FLOOR_Y, z: meta.origin.z },
-      volume: {
-        x: volumeX,
-        y: SPATIAL_CONSTANTS.CEILING_Y - SPATIAL_CONSTANTS.CHASM_FLOOR_Y + 2,
-        z: volumeZ,
-      },
-    });
+    const minX = Math.min(from.x, to.x);
+    const minY = Math.min(from.y, to.y);
+    const minZ = Math.min(from.z, to.z);
+    const volX = Math.max(1, Math.abs(to.x - from.x));
+    const volY = Math.max(1, Math.abs(to.y - from.y));
+    const volZ = Math.max(1, Math.abs(to.z - from.z));
+
+    let entities: BedrockEntityLike[] = [];
+    try {
+      entities = dim.getEntities({
+        location: { x: minX, y: minY, z: minZ },
+        volume: { x: volX, y: volY, z: volZ },
+      });
+    } catch {
+      return 0;
+    }
 
     let removed = 0;
     for (const ent of entities) {
@@ -454,5 +475,19 @@ export class ArenaManager {
       }
     }
     return removed;
+  }
+
+  /**
+   * Removes all non-player `spd:*` entities inside the given arena slot's bounding volume.
+   */
+  clearArenaEntities(slot: ArenaSlot): number {
+    const meta = this.preparedArenas.get(slot);
+    if (!meta) return 0;
+    const volumeX = Math.max(meta.width, 52) * SPATIAL_CONSTANTS.TILE_SIZE_XZ;
+    const volumeZ = Math.max(meta.height, 52) * SPATIAL_CONSTANTS.TILE_SIZE_XZ;
+    return this.purgeSpdEntitiesInBox(
+      { x: meta.origin.x - 2, y: SPATIAL_CONSTANTS.CHASM_FLOOR_Y - 2, z: meta.origin.z - 2 },
+      { x: meta.origin.x + volumeX + 2, y: SPATIAL_CONSTANTS.CEILING_Y + 4, z: meta.origin.z + volumeZ + 2 },
+    );
   }
 }

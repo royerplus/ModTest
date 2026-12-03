@@ -601,6 +601,36 @@ function checkParticlesFogsCameraAndUiTextures(): void {
         fail(`RP/ui/spd_hud.json references missing texture '${texRel}.png'`);
       }
     }
+    // Empirically verified on Bedrock 1.26.60.5 ContentLog: reject invalid JSON UI binding expressions
+    // (`'' +`, suffix-only `((...) + 'g')`, or multi-subtraction label text expressions that fail silently!).
+    const walkBindings = (node: unknown, trail: string): void => {
+      if (!node || typeof node !== 'object') return;
+      if (Array.isArray(node)) {
+        node.forEach((v, i) => walkBindings(v, `${trail}[${i}]`));
+        return;
+      }
+      const obj = node as Record<string, unknown>;
+      if (typeof obj.source_property_name === 'string' && typeof obj.target_property_name === 'string') {
+        const expr = obj.source_property_name;
+        const target = obj.target_property_name;
+        if (expr.includes("('' +")) {
+          fail(`RP/ui/spd_hud.json ${trail}: empty-string prefix "('' +" fails Bedrock JSON UI parser (${expr})`);
+        }
+        if (target !== '#visible') {
+          const minusCount = (expr.match(/\s-\s/g) ?? []).length;
+          if (minusCount > 1) {
+            fail(`RP/ui/spd_hud.json ${trail}: label binding has ${minusCount} slice subtractions (max 1 in Bedrock JSON UI): ${expr}`);
+          }
+          if (/\+\s*'[^']+'\)\)?$/.test(expr) && !/^\('[^']+'\s*\+/.test(expr)) {
+            fail(`RP/ui/spd_hud.json ${trail}: suffix-only string concatenation without leading literal fails Bedrock JSON UI parser: ${expr}`);
+          }
+        }
+      }
+      for (const [k, v] of Object.entries(obj)) {
+        walkBindings(v, `${trail}.${k}`);
+      }
+    };
+    walkBindings(spdHudDoc, 'spd_hud');
     stats.customUiFiles = 3;
   }
 }

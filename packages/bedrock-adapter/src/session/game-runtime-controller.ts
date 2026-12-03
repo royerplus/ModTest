@@ -165,30 +165,7 @@ export class GameRuntimeController {
         onTargetLocked: (player, mobId) => {
           const st = this.players.get(player.id);
           if (!st || !st.session) return;
-          if (!mobId) {
-            st.targetStatus = undefined;
-          } else {
-            const snap = st.session.getSnapshot();
-            const mob = snap.mobs.find((m) => m.id === mobId);
-            if (mob) {
-              const dist = Math.max(
-                Math.abs(snap.hero.pos.x - mob.pos.x),
-                Math.abs(snap.hero.pos.y - mob.pos.y),
-              );
-              const mobName = titleCase(t(mob.nameKey, undefined, st.locale), st.locale);
-              const reachTag =
-                dist <= 1
-                  ? st.locale === 'es'
-                    ? 'A ALCANCE (Doble-Click)'
-                    : 'IN REACH (Double-Click)'
-                  : st.locale === 'es'
-                    ? `${dist} casillas`
-                    : `${dist} tiles`;
-              st.targetStatus = `${mobName} ${mob.hp}/${mob.maxHp} • ${reachTag}`;
-            } else {
-              st.targetStatus = undefined;
-            }
-          }
+          this.refreshTargetStatus(st, mobId);
           this.pushHud(player, st);
         },
         onModalLeftClick: (player) => this.ui.handleLeftClick(player),
@@ -943,8 +920,36 @@ export class GameRuntimeController {
     });
   }
 
+  private refreshTargetStatus(state: PlayerSessionState, mobId: string | null): void {
+    if (!mobId || !state.session) {
+      state.targetStatus = undefined;
+      return;
+    }
+    const snap = state.session.getSnapshot();
+    const mob = snap.mobs.find((m) => m.id === mobId && m.inFov && m.hp > 0);
+    if (!mob) {
+      state.targetStatus = undefined;
+      return;
+    }
+    const dist = Math.max(
+      Math.abs(snap.hero.pos.x - mob.pos.x),
+      Math.abs(snap.hero.pos.y - mob.pos.y),
+    );
+    const mobName = titleCase(t(mob.nameKey, undefined, state.locale), state.locale);
+    const reachTag =
+      dist <= 1
+        ? state.locale === 'es'
+          ? 'A ALCANCE (Doble-Click)'
+          : 'IN REACH (Double-Click)'
+        : state.locale === 'es'
+          ? `${dist} casillas`
+          : `${dist} tiles`;
+    state.targetStatus = `${mobName} ${mob.hp}/${mob.maxHp} • ${reachTag}`;
+  }
+
   private pushHud(player: BedrockPlayerLike, state: PlayerSessionState, force = false): void {
     if (!state.session || state.mode !== 'dungeon') return;
+    this.refreshTargetStatus(state, this.input.getLockedMobId(player.id));
     const hud = state.session.getHudSnapshot();
     this.hud.renderHud(
       player,
