@@ -594,7 +594,7 @@ export class GameRuntimeController {
           if (!featherFall) {
             this.popups.spawnFloatingText(targetOrigin, {
               pos: nextSnap.hero.pos,
-              text: t('mod.chasm.impact', undefined, state.locale),
+              text: t('mod.chasm.title', undefined, state.locale),
               color: 'negative',
               players: [player],
             });

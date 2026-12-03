@@ -383,9 +383,10 @@ function checkEntitiesAndMaterials(): void {
       for (const rcRef of desc.render_controllers) {
         const rcName = typeof rcRef === 'string' ? rcRef : typeof rcRef === 'object' && rcRef ? Object.keys(rcRef)[0] : '';
         if (!rcName || !availableRcs.has(rcName)) {
-          fail(`RP/entity/${rel} references unknown render_controller '${rcName}'`);
+          fail(`RP/entity/${rel} references unknown render_controller '${rcName ?? ''}'`);
+        } else if (uvAnimRcs.has(rcName)) {
+          usesUvAnimRc = true;
         }
-        if (uvAnimRcs.has(rcName)) usesUvAnimRc = true;
       }
     }
     if (usesUvAnimRc) {

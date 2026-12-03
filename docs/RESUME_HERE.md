@@ -2,8 +2,8 @@
 
 > **Última actualización**: 2026-12-03  
 > **Repositorio**: `https://github.com/royerplus/ModTest` (`main`)  
-> **Avance aproximado Fase 1 (`F01`–`F25`)**: **~93 % (`M1A`–`M1D` + `E2E-1` + `M2` + `M3` + `M4` 100 % completados y verificados en BDS `1.26.65.1` real; 105/105 pruebas unitarias + fuzz 500 semillas / 2,500 pisos)**  
-> **Objetivo actual**: Completar **100 % de la Fase 1** (Alcantarillas Pisos 1–5 + Jefe Goo + 6 clases + HUD/ventanas 2D/cinemáticas 3D + `.mcaddon` verificado) y **detenerse al terminar Fase 1** antes de pasar a Fase 2 (Prisión) para revisar con el usuario.
+> **Avance Fase 1 (`F01`–`F25`)**: **100 % COMPLETADA Y VERIFICADA** (`M1`–`M5` + `372/372` pruebas unitarias/E2E + fuzz 500 semillas / 2,500 pisos + `0` errores `tsc`/`validate` + `.mcaddon` determinista + BDS `1.26.65.1` real con `0` errores)  
+> **Estado actual**: **Detenido en el cierre de Fase 1** para revisión y pruebas en vivo con el usuario antes de iniciar Fase 2 (Prisión). Ver [`TEST_READY.md`](../TEST_READY.md).
 
 ---
 
@@ -41,21 +41,20 @@
 | **M2** (`F08`–`F13`) | `packages/spd-core`: PRNG determinista, Alcantarillas Pisos 1–5 + sala secreta Rey Rata, `ShadowCaster` FOV 8 octantes, cola de turnos `ActorScheduler` (6 prioridades + snap `0.001`), 8-dir `PathFinder`/`Ballistica`/`Door`/`HighGrass`/`Chasm`, **las 6 clases**, inventario + random ID 12×3 + Waterskin + Hunger, combate + sorpresa + compresión Slime, 14 enemigos + Sad Ghost + Jefe Goo, `Dungeon` y fachada `SpdGameSession` (18 comandos + serialización lossless) | **100 % completado y verificado** (82/82 unit + fuzz 500 semillas = 2,500 pisos, 0 errores `tsc`, 0 imports `@minecraft/*`). |
 | **M3** (`F14`–`F18`) | `packages/bedrock-adapter`: interfaces estructurales `@minecraft/server@2.11.0` + `bedrock-mock` determinista, `ArenaManager` (Lobby negro `spd:void_black` + Arenas Ping-Pong A/B con chunking `fillBlocks <= 32,000` y presupuesto `<= 100` chunks), `BlockMapper` (`2×2×4` 40 terrenos + caché diferencial `spd:vis` 0/1/2 + escaleras `2×2` `variant 1..3`), `DoorSync` (`spd:open_door`/`spd:close_door`), `EntitySyncManager` (interpolación 4 ticks + yaw amortiguado + máscara FOV por jugador + heaps), `FloatingDamagePopups` (GPU `spd:damage_digit`/`spd:damage_icon` + `TextPrimitive` `depthTest=true` con tope `maxShapes`), `FogAndVisionController` (5 nieblas estables sin `@minecraft/server-graphics`), `AudioDirector` (`Map` fuerte anti-GC + crossfade `SoundInstance.fade`), `CinematicDirector` (boom seguro 8 rayos + `CatmullRomSpline` + skin real: bajada 57t / subida 53t / caída 64t + Feather Fall) | **100 % completado y verificado** (97/97 unit tests PASS, 0 errores `tsc`, 0 errores `validate`, 0 imports `@minecraft/server-graphics`). |
 | **M4** (`F19`–`F23`) | `InputController` (8 direcciones incluidas diagonales `W+A/W+D/S+A/S+D`, interpolación 4t `computeStepWaypoints`, doble click enemigos con `spd:target_reticle` 400ms ataque/aproximación, fallback Touch, `Shift`/`Space`/slots `1–9`), `WorldSpaceUIController` (anclaje wall-safe en pasillos + ray-plane analítico + `spd.ui.open` obligatorio + guardia `0.2s` abismo), `LobbyMenus` (Title negro `Z=-3.0` 100 % click izquierdo + `WndLangs` en vivo + Hero Select 6 clases + About GPLv3), `DungeonWindows` (`WndOptions`, `WndInfoMob`, `WndInfoCell`, `WndBag` 5 cols dual-atlas `items.png`, `WndUseItem`, `WndHero`, `WndSadGhost`, `WndQuickBar`, `WndGame`, `WndDeath`), `HudController` + `RP/ui/{_ui_defs,hud_screen,spd_hud}.json` (sin corazones/hotbar/locator_bar, con `hud_player_renderer` skin real + protocolo 49B ASCII), `GameRuntimeController` + `main.ts` compilado a `BP/scripts/main.js` (3.1 MB, `early-execution` safe) y `.mcaddon` (27.57 MiB) | **100 % completado y verificado en BDS `1.26.65.1` real** (105/105 unit tests PASS, `validate` 0 errores, BDS real `19/19` bloques, `33/33` entidades, `102` sonidos/`31` músicas, 6 clases round-trip, `0` errores). |
-| **E2E + M5** (`F24`–`F25`) | Suites E2E de caja opaca (`tests/e2e/tier1..tier4`), `TEST_READY.md`, auditoría final y `.mcaddon` de entrega Fase 1 | **Siguiente paso inmediato (recta final)**. |
+| **E2E + M5** (`F24`–`F25`) | 18 suites E2E de caja opaca (`tests/e2e/tier1..tier4`: `115` Tier 1 + `115` Tier 2 + `25` Tier 3 + `12` Tier 4 `S01`–`S12` = `267/267` PASS), correcciones reales de i18n (`mod.*`) y `early-execution` BDS, [`TEST_READY.md`](../TEST_READY.md), doble pasada determinista `.mcaddon` (`27.57 MiB`, SHA-256 idéntico) y verificación final en BDS `1.26.65.1` real | **100 % completado y verificado** (`372/372` pruebas totales, `0` errores `tsc`/`validate`/BDS). **FIN DE FASE 1 — esperando revisión del usuario antes de Fase 2.** |
 
 ---
 
-## 4. Prueba Rápida en Vivo (PC / Móvil) con `dist/ShatteredPixelDungeon_Bedrock.mcaddon`
+## 4. Prueba en Vivo (PC / Móvil) con `dist/ShatteredPixelDungeon_Bedrock.mcaddon`
 
-Antes de arrancar `M2`/`M3`/`M4`, puedes importar `dist/ShatteredPixelDungeon_Bedrock.mcaddon` en Minecraft Bedrock `1.26.60.5+` (**SIN activar ningún toggle experimental**) y validar en 2 minutos los 5 comportamientos dependientes del cliente:
+Importa `dist/ShatteredPixelDungeon_Bedrock.mcaddon` en Minecraft Bedrock `1.26.60.5+` (**SIN activar ningún toggle experimental**), crea un mundo nuevo activando **Shattered Pixel Dungeon BP + RP** y entra al mundo:
 
-- `/scriptevent spd:probe_help` — lista todos los comandos.
-- `/scriptevent spd:probe_gallery` — genera frente a ti los 19 bloques (`spd:vis` 0/1/2, agua 2×2, escaleras 2×2), los 6 héroes + mobs 2.5D ciclando animaciones, `ui_icon` (en modo `icons.png` y modo `items.png`), `door_entity` abriendo/cerrando, `TextPrimitive` y partículas `spd:damage_digit`/`spd:damage_icon`.
-- `/scriptevent spd:probe_input` — muestra en tiempo real `inputInfo.getMovementVector()` (`x, y`), `lastInputModeUsed`, `dir8`, swings y cambios de slot de hotbar (**confirma si `A` da `x > 0` o `x < 0`** en teclado y táctil).
-- `/scriptevent spd:probe_hud` — alterna `hideAllExcept([Crosshair, TouchControls])` vs `resetHudElementsVisibility()` (verifica `playerHotbarSelectedSlotChange` con hotbar oculta).
-- `/scriptevent spd:probe_anim` — prueba `spd:cinematic` + `animation.spd.player_stair_walk` mostrando tu skin real.
-- `/scriptevent spd:probe_audio` — prueba `spd.ui.open`, `spd.hit_slash` y la música `spd.music.sewers_1`.
-- `/scriptevent spd:probe_fog <normal|dark|torch|blind|void|clear>` y `/scriptevent spd:probe_lang <es|en|pt|fr>`.
+1. **Lobby en negro (`spd:void_black`)**: Entrarás automáticamente frente al Title Screen 2D original con música `theme_1`.
+   - Click izquierdo en **Idioma** para cambiar en vivo entre **Español / English / Português / Français**.
+   - Click izquierdo en **Entrar a la Mazmorra** → elige cualquiera de las **6 clases** (Guerrero, Mago, Pícaro, Cazadora, Duelista, Clérigo) → **Iniciar**.
+2. **Alcantarillas 3D (`2×2×4`)**:
+   - Muévete en **8 direcciones** (incluidas diagonales `W+A/W+D/S+A/S+D`), **doble click izquierdo** sobre enemigos para bloquear/atacar, `Shift` para esperar/buscar, slots `1–9` para Mochila (`WndBag`), Héroe (`WndHero`), Quickslots y Menú (`WndGame`).
+   - Comandos de diagnóstico opcionales (`/scriptevent`): `spd:enter_lobby`, `spd:new_run <clase> [semilla]`, `spd:lang <es|en|pt|fr>`, `spd:open_bag`, `spd:open_hero`, `spd:open_menu`, `spd:status`.
 
 ---
 
@@ -65,8 +64,9 @@ Antes de arrancar `M2`/`M3`/`M4`, puedes importar `dist/ShatteredPixelDungeon_Be
 npm install
 npm run assets          # 6 etapas deterministas (~4.6s)
 npm run build           # tsc --noEmit + esbuild --minify -> BP/scripts/main.js
-npm run test:unit       # 58/58 unit tests (Node 24+ o Bun)
+npm run test:unit       # 105/105 unit + fuzz 500 semillas (Node 24+ o Bun)
+npm run test:e2e        # 267/267 E2E Tiers 1-4 (18 suites, ~4.3s)
 npm run validate        # validador estricto Bedrock 1.26.60.5 (0 errores)
 npm run pack            # genera dist/SPD_BP.mcpack, SPD_RP.mcpack y .mcaddon determinista
-python tools/bds_smoke_test.py   # opcional: prueba en BDS 1.26.65.1 aislado (~10s, 0 errores)
+python tools/bds_smoke_test.py   # verificación en BDS 1.26.65.1 real (~10s, 0 errores)
 ```

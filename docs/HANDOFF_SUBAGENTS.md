@@ -78,8 +78,12 @@ Este documento resume todo el conocimiento técnico, avances, correcciones y **r
 
 ---
 
-## 4. Orden Recomendado para Continuar (Recta Final — M5)
+## 4. Estado Final de Fase 1 (`F01`–`F25` — 100 % Completada)
 
-1. ~~**`M3` (`F14`–`F18`)**: `packages/bedrock-adapter/`~~ — **100 % completado y verificado** (`1559798`).
-2. ~~**`M4` (`F19`–`F23`)**: Controles 8-dir + doble click enemigos, Title Screen negro + selector idioma + 6 clases, ventanas 2D fijas (`WndBag` dual-atlas `items.png` + `spd.ui.open` + guardia `0.2s` abismo), `RP/ui/{_ui_defs,hud_screen,spd_hud}.json` (`hud_player_renderer`), `GameRuntimeController` + `main.ts` (`BP/scripts/main.js` 3.1 MB, `World::getDimension` perezoso para `early execution` de BDS `1.26.65.1`)~~ — **100 % completado y verificado en BDS `1.26.65.1` real** (105/105 pruebas unitarias, 0 errores BDS).
-3. **`M5` (`F24`–`F25`)**: Suites E2E (`Tiers 1–4`), `TEST_READY.md`, `npm run validate`, `npm run pack`, `python tools/bds_smoke_test.py` → **detenerse al completar Fase 1** para revisión con el usuario.
+1. ~~**`M1` (`F01`–`F07`) + `E2E-1`**~~ — **100 % completado y verificado** (`c5dbd2b`).
+2. ~~**`M2` (`F08`–`F13`)**: `packages/spd-core/`~~ — **100 % completado y verificado** (`122bb55`, 82/82 pruebas + fuzz 500 semillas / 2,500 pisos, 0 imports `@minecraft/*`).
+3. ~~**`M3` (`F14`–`F18`)**: `packages/bedrock-adapter/`~~ — **100 % completado y verificado** (`1559798`, 97/97 pruebas).
+4. ~~**`M4` (`F19`–`F23`)**: Controles 8-dir + doble click enemigos, Title Screen negro + selector idioma + 6 clases, ventanas 2D fijas (`WndBag` dual-atlas `items.png` + `spd.ui.open` + guardia `0.2s` abismo), `RP/ui/{_ui_defs,hud_screen,spd_hud}.json` (`hud_player_renderer`), `GameRuntimeController` + `main.ts` (`BP/scripts/main.js` 3.1 MB, `World::getDimension` perezoso para `early execution` de BDS `1.26.65.1`)~~ — **100 % completado y verificado en BDS `1.26.65.1` real** (`f3a6078`, 105/105 pruebas unitarias, 0 errores BDS).
+5. ~~**`M5` (`F24`–`F25`)**: 18 suites E2E de caja opaca (`267/267` PASS: 115 Tier 1 + 115 Tier 2 + 25 Tier 3 + 12 Tier 4 `S01`–`S12`), alineación real de claves i18n `mod.*`, [`TEST_READY.md`](../TEST_READY.md), `tsc --noEmit` 0 errores, `validate` 0 errores, doble pasada determinista `.mcaddon` (`27.57 MiB`, SHA-256 `DC33C732959BD06DDAB94A0EE791F8E4A6EF83663AAC8A16C7133FD6B597CA36`) y BDS `1.26.65.1` real `PASS` (`0` errores)~~ — **100 % completado y verificado**.
+
+> **Nota de frontera:** **NO iniciar Fase 2 (Prisión)** sin confirmación explícita del usuario tras probar Fase 1 (`dist/ShatteredPixelDungeon_Bedrock.mcaddon`).

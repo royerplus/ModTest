@@ -62,7 +62,7 @@ export function buildTitleScreenSpec(
     },
     {
       id: 'language',
-      label: `${t('mod.ui.language', undefined, locale)}: ${LOCALE_NATIVE_NAMES[locale]}`,
+      label: `${t('mod.title.language', undefined, locale)}: ${LOCALE_NATIVE_NAMES[locale]}`,
       u0: 0.12,
       v0: 0.51,
       u1: 0.48,
@@ -204,7 +204,7 @@ export function buildHeroSelectSpec(
   buttons.push(
     {
       id: 'back',
-      label: t('mod.ui.back', undefined, locale),
+      label: t('mod.hero_select.back', undefined, locale),
       u0: 0.08,
       v0: 0.8,
       u1: 0.28,
@@ -215,7 +215,7 @@ export function buildHeroSelectSpec(
     },
     {
       id: 'hero_info',
-      label: t('mod.ui.hero_info', undefined, locale),
+      label: t('mod.window.inspect', undefined, locale),
       u0: 0.31,
       v0: 0.8,
       u1: 0.56,
@@ -226,7 +226,7 @@ export function buildHeroSelectSpec(
     },
     {
       id: 'start_game',
-      label: t('scenes.heroselectscene.start', undefined, locale),
+      label: t('mod.hero_select.start', undefined, locale),
       u0: 0.59,
       v0: 0.8,
       u1: 0.92,
@@ -238,12 +238,12 @@ export function buildHeroSelectSpec(
     },
   );
 
-  const selectedName = t(`actors.hero.heroclass.${selectedClass}`, undefined, locale);
-  const selectedDesc = t(`actors.hero.heroclass.${selectedClass}_desc`, undefined, locale);
+  const selectedName = t(`mod.hero_select.${selectedClass}.name`, undefined, locale);
+  const selectedDesc = t(`mod.hero_select.${selectedClass}.desc`, undefined, locale);
 
   const labels: UiTextLabel[] = [
     {
-      text: t('scenes.heroselectscene.title', undefined, locale),
+      text: t('mod.hero_select.title', undefined, locale),
       u: 0.5,
       v: 0.08,
       scale: 0.72,
@@ -311,7 +311,7 @@ export function openLanguageSelector(
 
   buttons.push({
     id: 'close',
-    label: t('mod.ui.back', undefined, currentLocale),
+    label: t('mod.lang.back', undefined, currentLocale),
     u0: 0.3,
     v0: 0.82,
     u1: 0.7,
@@ -330,7 +330,7 @@ export function openLanguageSelector(
     buttons,
     labels: [
       {
-        text: t('mod.ui.language', undefined, currentLocale),
+        text: t('mod.lang.title', undefined, currentLocale),
         u: 0.5,
         v: 0.1,
         scale: 0.7,
@@ -359,7 +359,7 @@ export function openAboutCreditsScreen(
     buttons: [
       {
         id: 'close',
-        label: t('mod.ui.back', undefined, locale),
+        label: t('mod.about.back', undefined, locale),
         u0: 0.32,
         v0: 0.82,
         u1: 0.68,
@@ -371,32 +371,32 @@ export function openAboutCreditsScreen(
     ],
     labels: [
       {
-        text: t('scenes.aboutscene.title', undefined, locale),
+        text: t('mod.about.title', undefined, locale),
         u: 0.5,
         v: 0.1,
         scale: 0.7,
         color: { red: 1.0, green: 0.9, blue: 0.4, alpha: 1 },
       },
       {
-        text: 'Shattered Pixel Dungeon v4.0.3 (GPLv3)',
+        text: t('mod.about.license', undefined, locale),
         u: 0.5,
         v: 0.28,
         scale: 0.5,
       },
       {
-        text: 'Original: Evan Debenham / Watabou',
+        text: t('mod.about.spd_credit', undefined, locale),
         u: 0.5,
         v: 0.42,
         scale: 0.46,
       },
       {
-        text: 'Audio: Kristjan Thomas Haaristo + Freesound CC-BY/CC0',
+        text: t('mod.about.freesound_credit', undefined, locale),
         u: 0.5,
         v: 0.56,
         scale: 0.42,
       },
       {
-        text: t('mod.credits.bedrock_port', undefined, locale),
+        text: t('mod.about.derivative_notice', undefined, locale),
         u: 0.5,
         v: 0.68,
         scale: 0.42,

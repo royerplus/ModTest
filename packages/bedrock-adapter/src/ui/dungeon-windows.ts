@@ -115,7 +115,7 @@ export function openWindowDescriptor(
       if (mob.hostile) {
         buttons.push({
           id: 'attack',
-          label: t('mod.ui.attack', undefined, locale),
+          label: t('mod.window.attack', undefined, locale),
           u0: 0.1,
           v0: 0.76,
           u1: 0.48,
@@ -131,7 +131,7 @@ export function openWindowDescriptor(
       }
       buttons.push({
         id: 'close',
-        label: t('mod.ui.close', undefined, locale),
+        label: t('mod.window.close', undefined, locale),
         u0: mob.hostile ? 0.52 : 0.25,
         v0: 0.76,
         u1: mob.hostile ? 0.9 : 0.75,
@@ -190,7 +190,7 @@ export function openWindowDescriptor(
         buttons: [
           {
             id: 'interact',
-            label: t('mod.ui.interact', undefined, locale),
+            label: t('mod.window.inspect', undefined, locale),
             u0: 0.1,
             v0: 0.76,
             u1: 0.48,
@@ -204,7 +204,7 @@ export function openWindowDescriptor(
           },
           {
             id: 'close',
-            label: t('mod.ui.close', undefined, locale),
+            label: t('mod.window.close', undefined, locale),
             u0: 0.52,
             v0: 0.76,
             u1: 0.9,
@@ -345,7 +345,7 @@ export function openWindowDescriptor(
 
       buttons.push({
         id: 'close',
-        label: t('mod.ui.back', undefined, locale),
+        label: t('mod.lang.back', undefined, locale),
         u0: 0.3,
         v0: 0.83,
         u1: 0.7,
@@ -429,7 +429,7 @@ export function openWindowDescriptor(
         buttons: [
           {
             id: 'close',
-            label: t('mod.ui.close', undefined, locale),
+            label: t('mod.window.close', undefined, locale),
             u0: 0.28,
             v0: 0.78,
             u1: 0.72,
@@ -464,7 +464,7 @@ export function openWindowDescriptor(
       if (buttons.length === 0) {
         buttons.push({
           id: 'close',
-          label: t('mod.ui.close', undefined, locale),
+          label: t('mod.window.close', undefined, locale),
           u0: 0.28,
           v0: 0.78,
           u1: 0.72,
@@ -530,7 +530,7 @@ export function openWindowDescriptor(
       buttons.push(
         {
           id: 'wait',
-          label: t('mod.ui.wait', undefined, locale),
+          label: t('mod.hud.wait', undefined, locale),
           u0: 0.06,
           v0: 0.68,
           u1: 0.28,
@@ -544,7 +544,7 @@ export function openWindowDescriptor(
         },
         {
           id: 'search',
-          label: t('mod.ui.search', undefined, locale),
+          label: t('mod.hud.search', undefined, locale),
           u0: 0.3,
           v0: 0.68,
           u1: 0.52,
@@ -558,7 +558,7 @@ export function openWindowDescriptor(
         },
         {
           id: 'bag',
-          label: t('mod.ui.bag', undefined, locale),
+          label: t('mod.window.bag', undefined, locale),
           u0: 0.54,
           v0: 0.68,
           u1: 0.74,
@@ -569,7 +569,7 @@ export function openWindowDescriptor(
         },
         {
           id: 'hero',
-          label: t('mod.ui.hero', undefined, locale),
+          label: t('mod.window.hero', undefined, locale),
           u0: 0.76,
           v0: 0.68,
           u1: 0.94,
@@ -580,7 +580,7 @@ export function openWindowDescriptor(
         },
         {
           id: 'close',
-          label: t('mod.ui.close', undefined, locale),
+          label: t('mod.window.close', undefined, locale),
           u0: 0.32,
           v0: 0.84,
           u1: 0.68,
@@ -600,7 +600,7 @@ export function openWindowDescriptor(
         buttons,
         labels: [
           {
-            text: t('mod.ui.quickbar', undefined, locale),
+            text: t('mod.window.quick_bar', undefined, locale),
             u: 0.5,
             v: 0.1,
             scale: 0.6,
@@ -623,7 +623,7 @@ export function openWindowDescriptor(
         buttons: [
           {
             id: 'resume',
-            label: t('mod.ui.resume', undefined, locale),
+            label: t('mod.window.resume', undefined, locale),
             u0: 0.16,
             v0: 0.24,
             u1: 0.84,
@@ -634,7 +634,7 @@ export function openWindowDescriptor(
           },
           {
             id: 'language',
-            label: t('mod.ui.language', undefined, locale),
+            label: t('mod.title.language', undefined, locale),
             u0: 0.16,
             v0: 0.42,
             u1: 0.84,
@@ -656,7 +656,7 @@ export function openWindowDescriptor(
           },
           {
             id: 'quickbar',
-            label: t('mod.ui.quickbar', undefined, locale),
+            label: t('mod.window.quick_bar', undefined, locale),
             u0: 0.16,
             v0: 0.6,
             u1: 0.84,
@@ -667,7 +667,7 @@ export function openWindowDescriptor(
           },
           {
             id: 'main_menu',
-            label: t('windows.wndgame.menu', undefined, locale),
+            label: t('mod.window.main_menu', undefined, locale),
             u0: 0.16,
             v0: 0.78,
             u1: 0.84,
@@ -682,7 +682,7 @@ export function openWindowDescriptor(
         ],
         labels: [
           {
-            text: `${t('mod.ui.menu', undefined, locale)} • Depth ${descriptor.depth}`,
+            text: `${t('mod.window.game_menu', undefined, locale)} • Depth ${descriptor.depth}`,
             u: 0.5,
             v: 0.12,
             scale: 0.62,
@@ -705,7 +705,7 @@ export function openWindowDescriptor(
         buttons: [
           {
             id: 'new_run',
-            label: t('mod.ui.new_run', undefined, locale),
+            label: t('mod.window.new_run', undefined, locale),
             u0: 0.1,
             v0: 0.74,
             u1: 0.48,
@@ -719,7 +719,7 @@ export function openWindowDescriptor(
           },
           {
             id: 'main_menu',
-            label: t('windows.wndgame.menu', undefined, locale),
+            label: t('mod.window.main_menu', undefined, locale),
             u0: 0.52,
             v0: 0.74,
             u1: 0.9,
@@ -734,7 +734,7 @@ export function openWindowDescriptor(
         ],
         labels: [
           {
-            text: t('mod.ui.you_died', undefined, locale),
+            text: t('mod.window.death', undefined, locale),
             u: 0.5,
             v: 0.14,
             scale: 0.72,
@@ -796,7 +796,7 @@ export function openWindowDescriptor(
         buttons: [
           {
             id: 'close',
-            label: t('mod.ui.back', undefined, locale),
+            label: t('mod.hero_select.back', undefined, locale),
             u0: 0.3,
             v0: 0.8,
             u1: 0.7,
@@ -808,14 +808,14 @@ export function openWindowDescriptor(
         ],
         labels: [
           {
-            text: t(`actors.hero.heroclass.${cls}`, undefined, locale),
+            text: t(`mod.hero_select.${cls}.name`, undefined, locale),
             u: 0.5,
             v: 0.14,
             scale: 0.72,
             color: { red: 1.0, green: 0.9, blue: 0.4, alpha: 1 },
           },
           {
-            text: t(`actors.hero.heroclass.${cls}_desc`, undefined, locale).slice(0, 96),
+            text: t(`mod.hero_select.${cls}.desc`, undefined, locale).slice(0, 96),
             u: 0.5,
             v: 0.42,
             scale: 0.46,
